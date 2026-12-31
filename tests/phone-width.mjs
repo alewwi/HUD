@@ -63,7 +63,7 @@ const панель = читать('settings-ui.js'), раздел = панель
 проверить('виден и в «Основных» настройках', !/'hud-phone-card-width'/.test(читать('settings-easy.js')));
 проверить('применяется сразу и при запуске', /phoneCardWidth = [^;]+; основа\.saveSettings\(\); основа\.applyThemeColors\(\)/.test(панель) && /сменитьШиринуТелефона\(settings\.phoneCardWidth\)/.test(читать('index.js')));
 проверить('новые карточки раздвигаются', /раздвинуть\(у\)/.test(читать('events.js')));
-const css = читать('css/wide.css');
+const css = читать('css/wide.css').replace(/:where\([^()]*\)(?=:is\()/g, '');
 проверить('стили только под включённой настройкой, кнопку панели сбоку не трогаем', !/^#chat[^\n]*hud-mes-full/m.test(css) && /:root\.hud-mes-full-on #chat \.mes\.hud-mes-full :is\(\.hud-os-card:not\(\.hud-side-stub\)/.test(css));
 // На широкой карточке телефона (295–430px) четыре кольца «Быта» в ряд не помещались, «Свежесть» срезалась.
 проверить('«Быт»: кольца на телефоне по два в ряд', /@container \(max-width: 460px\) \{\s*\.hud-life \.hud-life-gauges\.is-rings \{ grid-auto-flow: row; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/.test(читать('css/decor-life.css')));

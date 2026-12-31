@@ -411,7 +411,7 @@ body.no-blur .hud-kids > .hud-kid-tabs.is-stuck { background-color: rgb(from var
 /* «После родов» меряется по своей ширине: и на телефоне, и в узкой колонке на ПК. */
 .hud-pp { container-type: inline-size; width: 100%; box-sizing: border-box; }
 .hud-pp-weeks span, .hud-pp-track > span, .hud-pp-milk figcaption, .hud-pp-row > span { font-size: calc(11px * var(--hud-fs, 1)); }
-.hud-pp-head :is(em, small), .hud-pp-milk .chips > span, .hud-pp-milk .fill-meter .lbl small { font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-pp-head em, .hud-pp-head small, .hud-pp-milk .chips > span, .hud-pp-milk .fill-meter .lbl small { font-size: calc(11.5px * var(--hud-fs, 1)); }
 @container (max-width: 240px) {
   /* Шесть недель в одну строку не влезали и распирали карточку — два ряда по три. */
   .hud-pp-weeks { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
@@ -450,10 +450,19 @@ body.no-blur .hud-kids > .hud-kid-tabs.is-stuck { background-color: rgb(from var
   .hud-pp .hud-pp-track .now { animation: hud-fam-glow 1.6s ease-in-out infinite; }
   .hud-kid-chip .toy svg { animation: hud-fam-swing 1.6s ease-in-out infinite; }
 }
-:is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
+:where(.deco):is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
+  .hud-kid-care .ms-track .me, .hud-pp .breasts .drop, .hud-pp-track .now, .hud-kid-chip .toy svg), :where(.bunting):is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
+  .hud-kid-care .ms-track .me, .hud-pp .breasts .drop, .hud-pp-track .now, .hud-kid-chip .toy svg), :where(.hang):is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
+  .hud-kid-care .ms-track .me, .hud-pp .breasts .drop, .hud-pp-track .now, .hud-kid-chip .toy svg), :where(.cloud):is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
+  .hud-kid-care .ms-track .me, .hud-pp .breasts .drop, .hud-pp-track .now, .hud-kid-chip .toy svg), :where(.baby):is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
+  .hud-kid-care .ms-track .me, .hud-pp .breasts .drop, .hud-pp-track .now, .hud-kid-chip .toy svg), :where(path):is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
+  .hud-kid-care .ms-track .me, .hud-pp .breasts .drop, .hud-pp-track .now, .hud-kid-chip .toy svg), :where(.me):is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
+  .hud-kid-care .ms-track .me, .hud-pp .breasts .drop, .hud-pp-track .now, .hud-kid-chip .toy svg), :where(.drop):is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
+  .hud-kid-care .ms-track .me, .hud-pp .breasts .drop, .hud-pp-track .now, .hud-kid-chip .toy svg), :where(.now):is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
+  .hud-kid-care .ms-track .me, .hud-pp .breasts .drop, .hud-pp-track .now, .hud-kid-chip .toy svg), :where(svg):is(.hud-kid-card > .deco, .hud-kid-card > .bunting, .hud-kids-head .bunting, .hud-kids-head .hang, .hud-kids-head .cloud, .hud-fetus-baby .baby, .hud-fetus .beat path,
   .hud-kid-care .ms-track .me, .hud-pp .breasts .drop, .hud-pp-track .now, .hud-kid-chip .toy svg), .hud-fetus .wombs::before { animation-play-state: paused; }
-.hud-kid-card:is(.fx-on) > .deco, .hud-kid-card:is(.fx-on) > .bunting, .hud-kids-head:is(.fx-on) .bunting, .hud-kids-head:is(.fx-on) .hang, .hud-kids-head:is(.fx-on) .cloud, .hud-fetus:is(.fx-on) :is(.hud-fetus-baby .baby, .beat path), .hud-fetus:is(.fx-on) .wombs::before, .hud-kid-care:is(.fx-on) .ms-track .me, .hud-pp:is(.fx-on) :is(.breasts .drop, .hud-pp-track .now), .hud-kid-chip:is(.fx-on) .toy svg { animation-play-state: running !important; }
-@media (hover: hover) and (pointer: fine) { .hud-kid-card:hover > .deco, .hud-kid-card:hover > .bunting, .hud-kids-head:hover .bunting, .hud-kids-head:hover .hang, .hud-kids-head:hover .cloud, .hud-fetus:hover :is(.hud-fetus-baby .baby, .beat path), .hud-fetus:hover .wombs::before, .hud-kid-care:hover .ms-track .me, .hud-pp:hover :is(.breasts .drop, .hud-pp-track .now), .hud-kid-chip:hover .toy svg { animation-play-state: running !important; } }
+.hud-kid-card:is(.fx-on) > .deco, .hud-kid-card:is(.fx-on) > .bunting, .hud-kids-head:is(.fx-on) .bunting, .hud-kids-head:is(.fx-on) .hang, .hud-kids-head:is(.fx-on) .cloud, .hud-fetus:is(.fx-on) :where(.baby):is(.hud-fetus-baby .baby, .beat path), .hud-fetus:is(.fx-on) :where(path):is(.hud-fetus-baby .baby, .beat path), .hud-fetus:is(.fx-on) .wombs::before, .hud-kid-care:is(.fx-on) .ms-track .me, .hud-pp:is(.fx-on) :where(.drop):is(.breasts .drop, .hud-pp-track .now), .hud-pp:is(.fx-on) :where(.now):is(.breasts .drop, .hud-pp-track .now), .hud-kid-chip:is(.fx-on) .toy svg { animation-play-state: running !important; }
+@media (hover: hover) and (pointer: fine) { .hud-kid-card:hover > .deco, .hud-kid-card:hover > .bunting, .hud-kids-head:hover .bunting, .hud-kids-head:hover .hang, .hud-kids-head:hover .cloud, .hud-fetus:hover :where(.baby):is(.hud-fetus-baby .baby, .beat path), .hud-fetus:hover :where(path):is(.hud-fetus-baby .baby, .beat path), .hud-fetus:hover .wombs::before, .hud-kid-care:hover .ms-track .me, .hud-pp:hover :where(.drop):is(.breasts .drop, .hud-pp-track .now), .hud-pp:hover :where(.now):is(.breasts .drop, .hud-pp-track .now), .hud-kid-chip:hover .toy svg { animation-play-state: running !important; } }
 @keyframes hud-fam-wobble { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 @keyframes hud-fam-swing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(8deg); } 75% { transform: rotate(-8deg); } }
 @keyframes hud-fam-kick { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-8deg) scale(1.04); } }
@@ -475,7 +484,7 @@ body.no-blur .hud-kids > .hud-kid-tabs.is-stuck { background-color: rgb(from var
 /* cq ↑ */
 
 /* Имя малыша — круглым почерком, как на бирке в роддоме. */
-.hud-kid-card .hud-header :is(.hud-name, h2, h3) { font-family: 'Segoe Print', 'Comic Sans MS', cursive !important; color: var(--c) !important; }
+.hud-kid-card .hud-header :where(.hud-name):is(.hud-name, h2, h3), .hud-kid-card .hud-header :where(h2):is(.hud-name, h2, h3), .hud-kid-card .hud-header :where(h3):is(.hud-name, h2, h3) { font-family: 'Segoe Print', 'Comic Sans MS', cursive !important; color: var(--c) !important; }
 .hud-kid-card .hud-avatar-placeholder, .hud-kid-card .hud-avatar { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 55%, transparent) !important; }
 
 /* Узкий экран: малыши в животе — значки сверху, текст и кнопки под ними. */
@@ -492,7 +501,7 @@ body.no-blur .hud-kids > .hud-kid-tabs.is-stuck { background-color: rgb(from var
 /* cq ↑ */
 /* Мелкие подписи — не прозрачностью, а приглушённым цветом: на светлых темах
    прозрачность съедала текст. */
-:is(.hud-pp-head small, .hud-pp-head em, .hud-pp-milk .info small, .hud-kids-head small, .hud-kid-chip .who small, .hud-fetus .txt > small, .hud-kid-care .ms-count, .hud-pp-row > span) {
+:where(small):is(.hud-pp-head small, .hud-pp-head em, .hud-pp-milk .info small, .hud-kids-head small, .hud-kid-chip .who small, .hud-fetus .txt > small, .hud-kid-care .ms-count, .hud-pp-row > span), :where(em):is(.hud-pp-head small, .hud-pp-head em, .hud-pp-milk .info small, .hud-kids-head small, .hud-kid-chip .who small, .hud-fetus .txt > small, .hud-kid-care .ms-count, .hud-pp-row > span), :where(.ms-count):is(.hud-pp-head small, .hud-pp-head em, .hud-pp-milk .info small, .hud-kids-head small, .hud-kid-chip .who small, .hud-fetus .txt > small, .hud-kid-care .ms-count, .hud-pp-row > span), :where(span):is(.hud-pp-head small, .hud-pp-head em, .hud-pp-milk .info small, .hud-kids-head small, .hud-kid-chip .who small, .hud-fetus .txt > small, .hud-kid-care .ms-count, .hud-pp-row > span) {
   opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690));
 }
 

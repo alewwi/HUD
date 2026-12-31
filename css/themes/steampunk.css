@@ -46,7 +46,7 @@
   background-size: 100% 100%, 8px 26px;
   background-repeat: no-repeat, repeat-y;
 }
-.hud-theme-steampunk :is(.hud-key, .hud-key-label)::after { content: ' \25C9'; margin-left: 4px; font-size: .85em; opacity: .8; }
+.hud-theme-steampunk .hud-key::after, .hud-theme-steampunk .hud-key-label::after { content: ' \25C9'; margin-left: 4px; font-size: .85em; opacity: .8; }
 .hud-theme-steampunk .hud-world-title::after { content: ' \2699\FE0E'; }
 .hud-theme-steampunk .hud-key-item { border-left-color: #d69b4a; }
 .hud-theme-steampunk .hud-diary-entry { border-left-color: #8a5a1e; }

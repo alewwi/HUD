@@ -250,12 +250,12 @@
 /* Плашки, которые остаются тёмными и на светлой теме (граф связей, лунное
    приглашение): подписи на них светлые, и белый блик светлой темы их топил.
    Стекло здесь — как на тёмных темах. */
-:root.hud-scheme-light.hud-glass-frosted :is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover) {
+:root.hud-scheme-light.hud-glass-frosted :where(.hud-rel-shell):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-frosted :where(.hud-v-expo):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-frosted :where(.real):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-frosted :where(.ed-cipher):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-frosted :where(.ed-tavern):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-frosted :where(.lower):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-frosted :where(.cover):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover) {
   --glass-sheen: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.04));
   --glass-plate: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 22px rgba(255,255,255,.045);
   --glass-chip: inset 0 0 14px rgba(255,255,255,.06);
 }
-:root.hud-scheme-light.hud-glass-liquid :is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover) {
+:root.hud-scheme-light.hud-glass-liquid :where(.hud-rel-shell):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-liquid :where(.hud-v-expo):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-liquid :where(.real):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-liquid :where(.ed-cipher):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-liquid :where(.ed-tavern):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-liquid :where(.lower):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light.hud-glass-liquid :where(.cover):is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover) {
   --glass-sheen: radial-gradient(70% 46px at 26% 0, rgba(255,255,255,.2), transparent 100%), linear-gradient(0deg, rgba(255,255,255,.085), transparent 34px);
   --glass-plate: inset 0 1.5px 2px rgba(255,255,255,.42), inset 0 -1.5px 2px rgba(255,255,255,.14), inset 5px 0 9px -5px rgba(255,255,255,.26), inset -5px 0 9px -5px rgba(255,255,255,.16), 0 5px 12px -4px rgba(0,0,0,.45);
   --glass-chip: inset 0 1.5px 2px rgba(255,255,255,.3), inset 0 -4px 7px -3px rgba(255,255,255,.16), 0 3px 7px -3px rgba(0,0,0,.4);
@@ -1151,7 +1151,7 @@
    стеклянной темы прозрачный (у «Льда» 32%): сквозь окно читался чат. Под цвет
    темы — сплошной лист из цвета её текста (base.css, --hud-paper-2): у светлого
    текста тёмный, у тёмного светлый. С размытием окна выглядят как раньше. */
-body.no-blur :is(.hud-modal, .hud-media-view) { background-color: var(--hud-paper-2, #1b1a20); }
+body.no-blur .hud-modal, body.no-blur .hud-media-view { background-color: var(--hud-paper-2, #1b1a20); }
 /* Окно выбора пола пишет цветом текста Таверны — и лист под ним из того же цвета. */
 body.no-blur .hud-gender-dialog { background: linear-gradient(var(--SmartThemeBlurTintColor, transparent), var(--SmartThemeBlurTintColor, transparent)), #1d1a22; }
 @supports (color: oklch(from red l c h)) {
@@ -1211,7 +1211,7 @@ body.no-blur .hud-gender-dialog { background: linear-gradient(var(--SmartThemeBl
   border: 1px solid var(--hud-border, rgba(255,255,255,.14));
 }
 /* На светлых темах чёрная вуаль делала поля грязно-серыми — там поля светлее листа. */
-:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-modal-text, .hud-modal-keys, .hud-modal-book, .hud-modal-title) { background: rgba(255, 255, 255, .62); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-modal-text, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-modal-keys, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-modal-book, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-modal-title { background: rgba(255, 255, 255, .62); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-modal-tokens { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 10%, rgba(255, 255, 255, .62)); }
 /* Токены на ответ модели: без своего правила поле было белой плашкой
    браузера даже на тёмной теме. Число — коротким полем, цифры ровно,
@@ -1224,7 +1224,7 @@ body.no-blur .hud-gender-dialog { background: linear-gradient(var(--SmartThemeBl
   color-scheme: dark;
 }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-modal-tokens { color-scheme: light; }
-.hud-modal :is(.hud-modal-text, .hud-modal-keys, .hud-modal-book, .hud-modal-title, .hud-modal-tokens):focus-visible {
+.hud-modal .hud-modal-text:focus-visible, .hud-modal .hud-modal-keys:focus-visible, .hud-modal .hud-modal-book:focus-visible, .hud-modal .hud-modal-title:focus-visible, .hud-modal .hud-modal-tokens:focus-visible {
   outline: none; border-color: var(--hud-accent, #8c5ad2);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--hud-accent, #8c5ad2) 35%, transparent);
 }

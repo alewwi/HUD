@@ -73,10 +73,10 @@
 @keyframes hud-mis-talk { to { stroke-dashoffset: -11.2; } }
 
 @media (hover: hover) and (pointer: fine) {
-  .hud-mis:hover :is(.teeter, .dust circle, .talk) { animation-play-state: running; }
+  .hud-mis:hover :where(.teeter):is(.teeter, .dust circle, .talk), .hud-mis:hover :where(circle):is(.teeter, .dust circle, .talk), .hud-mis:hover :where(.talk):is(.teeter, .dust circle, .talk) { animation-play-state: running; }
   .hud-mis-head:hover .hud-mis-chev { color: var(--mis-ink); }
 }
-.hud-mis.fx-tap :is(.teeter, .dust circle, .talk) { animation-play-state: running; }
+.hud-mis.fx-tap :where(.teeter):is(.teeter, .dust circle, .talk), .hud-mis.fx-tap :where(circle):is(.teeter, .dust circle, .talk), .hud-mis.fx-tap :where(.talk):is(.teeter, .dust circle, .talk) { animation-play-state: running; }
 
 .hud-mis-event { margin: 0; font-size: max(calc(11px * var(--hud-fs, 1)), .9em); line-height: 1.42; text-wrap: pretty; overflow-wrap: break-word; color: var(--mis-ink);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -158,7 +158,7 @@
 @media (hover: hover) and (pointer: fine) { .hud-mis-btn:hover { background: color-mix(in srgb, var(--mis-acc) 24%, transparent); } }
 
 /* «Уже поговорили»: кирпичи осыпаются (разово, по нажатию, index.js). */
-.hud-mis-wall.is-falling :is(.b, .teeter) { transform-box: fill-box; transform-origin: 50% 100%; animation: hud-mis-fall .6s cubic-bezier(.55, 0, 1, .45) both !important; animation-play-state: running !important; }
+.hud-mis-wall.is-falling .b, .hud-mis-wall.is-falling .teeter { transform-box: fill-box; transform-origin: 50% 100%; animation: hud-mis-fall .6s cubic-bezier(.55, 0, 1, .45) both !important; animation-play-state: running !important; }
 .hud-mis-wall.is-falling .b:nth-of-type(3n) { animation-delay: .05s !important; }
 .hud-mis-wall.is-falling .b:nth-of-type(3n+1) { animation-delay: .1s !important; }
 @keyframes hud-mis-fall { to { translate: 0 14px; rotate: 24deg; opacity: 0; } }
@@ -188,7 +188,7 @@
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-mis-wall .shade { fill: rgba(60,20,20,.16); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hud-mis :is(.teeter, .dust circle, .talk) { animation: none !important; }
+  .hud-mis :where(.teeter):is(.teeter, .dust circle, .talk), .hud-mis :where(circle):is(.teeter, .dust circle, .talk), .hud-mis :where(.talk):is(.teeter, .dust circle, .talk) { animation: none !important; }
   .hud-mis-more, .hud-mis-more-in, .hud-mis-chev, .hud-mis-truth-text { transition: none; }
-  .hud-mis-wall.is-falling :is(.b, .teeter) { animation: none !important; }
+  .hud-mis-wall.is-falling .b, .hud-mis-wall.is-falling .teeter { animation: none !important; }
 }

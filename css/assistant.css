@@ -32,27 +32,27 @@
 .hud-as-win:not(.is-sheet) .hud-as-compose { border-radius: 0 0 17px 17px; }
 .hud-as-win.is-sheer { --as-plate: color-mix(in srgb, var(--hud-text, #e6e6ee) 5%, var(--hud-paper-2, #1b1a20)); --as-plate-2: color-mix(in srgb, var(--hud-text, #e6e6ee) 11%, var(--hud-paper-2, #1b1a20)); }
 .hud-modal.hud-as.hud-as-win.is-sheer { border-color: color-mix(in srgb, var(--hud-border, rgba(255, 255, 255, .14)) calc(30% + var(--as-solid, 1) * 70%), transparent); box-shadow: 0 2px 10px rgba(0, 0, 0, calc(var(--as-solid, 1) * .35)); }
-.hud-as-win.is-sheer :is(.hud-as-bar, .hud-as-compose) { border-color: transparent; background: none; }
-.hud-as-win.is-sheer :is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link) { background-color: var(--as-plate) !important; }
-.hud-as-win.is-sheer :is(.hud-ask-chip, .hud-ask-input, .hud-as-btn:not(.is-main, .is-go), .hud-ask-send.is-stop, .hud-as-books-in, .hud-as-menu select, .hud-as-menu textarea, .hud-as-menu input:not([type="range"], [type="checkbox"])) { background-color: var(--as-plate-2) !important; }
-.hud-as-win.is-sheer :is(.hud-as-tools, .hud-as-word) { background-color: var(--as-plate) !important; border-radius: 11px; box-shadow: 0 1px 5px rgba(0, 0, 0, .3); }
+.hud-as-win.is-sheer .hud-as-bar, .hud-as-win.is-sheer .hud-as-compose { border-color: transparent; background: none; }
+.hud-as-win.is-sheer :where(.hud-ask-a):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-card):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-about):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-title):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-icon):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-set):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-ses-row):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-miss):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-empty):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-price):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-note):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-ask-size):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-link):is(.hud-ask-a, .hud-as-card, .hud-as-about, .hud-as-title, .hud-as-icon, .hud-as-set, .hud-as-ses-row, .hud-as-miss, .hud-as-empty, .hud-as-price, .hud-as-note, .hud-ask-size:not(:empty), .hud-as-panel > .hud-as-menu > .hud-as-link) { background-color: var(--as-plate) !important; }
+.hud-as-win.is-sheer :where(.hud-ask-chip):is(.hud-ask-chip, .hud-ask-input, .hud-as-btn:not(.is-main, .is-go), .hud-ask-send.is-stop, .hud-as-books-in, .hud-as-menu select, .hud-as-menu textarea, .hud-as-menu input:not([type="range"], [type="checkbox"])), .hud-as-win.is-sheer :where(.hud-ask-input):is(.hud-ask-chip, .hud-ask-input, .hud-as-btn:not(.is-main, .is-go), .hud-ask-send.is-stop, .hud-as-books-in, .hud-as-menu select, .hud-as-menu textarea, .hud-as-menu input:not([type="range"], [type="checkbox"])), .hud-as-win.is-sheer :where(.hud-as-btn):is(.hud-ask-chip, .hud-ask-input, .hud-as-btn:not(.is-main, .is-go), .hud-ask-send.is-stop, .hud-as-books-in, .hud-as-menu select, .hud-as-menu textarea, .hud-as-menu input:not([type="range"], [type="checkbox"])), .hud-as-win.is-sheer :where(.hud-ask-send):is(.hud-ask-chip, .hud-ask-input, .hud-as-btn:not(.is-main, .is-go), .hud-ask-send.is-stop, .hud-as-books-in, .hud-as-menu select, .hud-as-menu textarea, .hud-as-menu input:not([type="range"], [type="checkbox"])), .hud-as-win.is-sheer :where(.hud-as-books-in):is(.hud-ask-chip, .hud-ask-input, .hud-as-btn:not(.is-main, .is-go), .hud-ask-send.is-stop, .hud-as-books-in, .hud-as-menu select, .hud-as-menu textarea, .hud-as-menu input:not([type="range"], [type="checkbox"])), .hud-as-win.is-sheer :where(select):is(.hud-ask-chip, .hud-ask-input, .hud-as-btn:not(.is-main, .is-go), .hud-ask-send.is-stop, .hud-as-books-in, .hud-as-menu select, .hud-as-menu textarea, .hud-as-menu input:not([type="range"], [type="checkbox"])), .hud-as-win.is-sheer :where(textarea):is(.hud-ask-chip, .hud-ask-input, .hud-as-btn:not(.is-main, .is-go), .hud-ask-send.is-stop, .hud-as-books-in, .hud-as-menu select, .hud-as-menu textarea, .hud-as-menu input:not([type="range"], [type="checkbox"])), .hud-as-win.is-sheer :where(input):is(.hud-ask-chip, .hud-ask-input, .hud-as-btn:not(.is-main, .is-go), .hud-ask-send.is-stop, .hud-as-books-in, .hud-as-menu select, .hud-as-menu textarea, .hud-as-menu input:not([type="range"], [type="checkbox"])) { background-color: var(--as-plate-2) !important; }
+.hud-as-win.is-sheer .hud-as-tools, .hud-as-win.is-sheer .hud-as-word { background-color: var(--as-plate) !important; border-radius: 11px; box-shadow: 0 1px 5px rgba(0, 0, 0, .3); }
 .hud-as-win.is-sheer .hud-as-pick { margin: 0 10px 10px; border: 0; border-radius: 16px; background-color: var(--as-plate); box-shadow: 0 1px 6px rgba(0, 0, 0, .3); }
-.hud-as-win.is-sheer .hud-ask-log.is-picking :is(.hud-as-card, .hud-as-miss, .hud-as-all) { opacity: .65; }
-.hud-as-win.is-sheer .hud-as-set :is(.hud-as-note, .hud-as-link) { background: none !important; }
+.hud-as-win.is-sheer .hud-ask-log.is-picking .hud-as-card, .hud-as-win.is-sheer .hud-ask-log.is-picking .hud-as-miss, .hud-as-win.is-sheer .hud-ask-log.is-picking .hud-as-all { opacity: .65; }
+.hud-as-win.is-sheer .hud-as-set .hud-as-note, .hud-as-win.is-sheer .hud-as-set .hud-as-link { background: none !important; }
 .hud-as-win.is-sheer .hud-as-bar { gap: 6px; }
 .hud-as-win.is-sheer .hud-ask-input::placeholder { color: inherit; opacity: .7; }
-.hud-as-win.is-sheer :is(.hud-as-icon, .hud-as-title) { box-shadow: 0 1px 5px rgba(0, 0, 0, .3); }
+.hud-as-win.is-sheer .hud-as-icon, .hud-as-win.is-sheer .hud-as-title { box-shadow: 0 1px 5px rgba(0, 0, 0, .3); }
 .hud-as-win.is-sheer .hud-as-ses-row .hud-as-icon { box-shadow: none; }
 .hud-as-win.is-sheer .hud-as-set { padding: 12px 14px; border-radius: 16px; box-shadow: 0 1px 6px rgba(0, 0, 0, .28); }
 .hud-as-win.is-sheer .hud-as-menu { gap: 12px; }
 .hud-as-win.is-sheer .hud-as-ses { gap: 8px; margin: 0; }
-.hud-as-win.is-sheer :is(.hud-ask-size:not(:empty), .hud-as-empty, .hud-as-menu > .hud-as-note, .hud-as-menu > .hud-as-link) { padding: 5px 12px; border-radius: 12px; }
+.hud-as-win.is-sheer :where(.hud-ask-size):is(.hud-ask-size:not(:empty), .hud-as-empty, .hud-as-menu > .hud-as-note, .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-empty):is(.hud-ask-size:not(:empty), .hud-as-empty, .hud-as-menu > .hud-as-note, .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-note):is(.hud-ask-size:not(:empty), .hud-as-empty, .hud-as-menu > .hud-as-note, .hud-as-menu > .hud-as-link), .hud-as-win.is-sheer :where(.hud-as-link):is(.hud-ask-size:not(:empty), .hud-as-empty, .hud-as-menu > .hud-as-note, .hud-as-menu > .hud-as-link) { padding: 5px 12px; border-radius: 12px; }
 .hud-as-win.is-sheer .hud-as-price { bottom: -15px; border-top: 0; border-radius: 14px; margin: 0 !important; padding-inline: 14px; background-color: var(--as-plate-2) !important; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
-.hud-as-win.is-sheer :is(small, .hud-as-path, .hud-as-why, .hud-as-link, .hud-ask-size, .hud-as-hint) { opacity: 1 !important; }
+.hud-as-win.is-sheer :where(small):is(small, .hud-as-path, .hud-as-why, .hud-as-link, .hud-ask-size, .hud-as-hint), .hud-as-win.is-sheer :where(.hud-as-path):is(small, .hud-as-path, .hud-as-why, .hud-as-link, .hud-ask-size, .hud-as-hint), .hud-as-win.is-sheer :where(.hud-as-why):is(small, .hud-as-path, .hud-as-why, .hud-as-link, .hud-ask-size, .hud-as-hint), .hud-as-win.is-sheer :where(.hud-as-link):is(small, .hud-as-path, .hud-as-why, .hud-as-link, .hud-ask-size, .hud-as-hint), .hud-as-win.is-sheer :where(.hud-ask-size):is(small, .hud-as-path, .hud-as-why, .hud-as-link, .hud-ask-size, .hud-as-hint), .hud-as-win.is-sheer :where(.hud-as-hint):is(small, .hud-as-path, .hud-as-why, .hud-as-link, .hud-ask-size, .hud-as-hint) { opacity: 1 !important; }
 /* За что тянуть: ручки выходят за край, иначе скруглённый угол не поймать.
    Угол под мышью показывает дугу. */
 .hud-as-grip { position: absolute; z-index: 3; touch-action: none; }
-.hud-as-win :is(.hud-as-bar, .hud-as-grip) { user-select: none; -webkit-user-select: none; }
+.hud-as-win .hud-as-bar, .hud-as-win .hud-as-grip { user-select: none; -webkit-user-select: none; }
 .hud-as-grip:is(.is-n, .is-s) { left: 18px; right: 18px; height: 9px; cursor: ns-resize; }
 .hud-as-grip:is(.is-e, .is-w) { top: 18px; bottom: 18px; width: 9px; cursor: ew-resize; }
 .hud-as-grip:is(.is-ne, .is-se, .is-sw, .is-nw) { width: 24px; height: 24px; }
@@ -88,7 +88,7 @@
 .hud-modal.hud-as.hud-as-win.is-sheet.is-full { border-radius: 0; }
 .hud-as-win.is-dragging { user-select: none; -webkit-user-select: none; }
 .hud-as [hidden], .hud-as[hidden] { display: none !important; }
-.hud-as :is(button, select, summary, input):focus-visible { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #8c5ad2)); outline-offset: 2px; }
+.hud-as button:focus-visible, .hud-as select:focus-visible, .hud-as summary:focus-visible, .hud-as input:focus-visible { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #8c5ad2)); outline-offset: 2px; }
 
 /* --- Шапка --- */
 .hud-as .hud-as-bar { flex: none; display: flex; align-items: center; gap: 2px; padding: 6px 8px 6px 6px; letter-spacing: 0; cursor: grab; touch-action: none; }
@@ -109,7 +109,7 @@
 .hud-as-icon svg { opacity: .8; }
 .hud-as-icon:active { transform: scale(.96); }
 .hud-as :is(.hud-as-icon, .hud-as-title)[aria-expanded="true"] { background-color: color-mix(in srgb, currentColor 11%, transparent); }
-@media (hover: hover) and (pointer: fine) { .hud-as :is(.hud-as-icon, .hud-as-title:not(:disabled)):hover { background-color: color-mix(in srgb, currentColor 9%, transparent); } .hud-as-icon:hover svg { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) { .hud-as :where(.hud-as-icon):is(.hud-as-icon, .hud-as-title:not(:disabled)):hover, .hud-as :where(.hud-as-title):is(.hud-as-icon, .hud-as-title:not(:disabled)):hover { background-color: color-mix(in srgb, currentColor 9%, transparent); } .hud-as-icon:hover svg { opacity: 1; } }
 .hud-as .hud-as-journal-btn b { position: absolute; top: 2px; right: 0; min-width: 17px; padding: 0 4px; border-radius: 9px; box-sizing: border-box; font-size: calc(11px * var(--hud-fs, 1)); line-height: 17px; text-align: center; color: #fff; background: var(--as-fill); font-variant-numeric: tabular-nums; }
 /* Светящийся шар: дышит под мышью, в покое стоит. */
 .hud-as .hud-ask-orb { width: 28px; height: 28px; animation-play-state: paused; }
@@ -150,7 +150,7 @@
 @keyframes hud-as-grow { 0%, 100% { stroke-dashoffset: 0; } 55% { stroke-dashoffset: 0; } 56% { stroke-dashoffset: 1; } }
 @keyframes hud-as-lid { 0%, 70%, 100% { transform: none; } 35% { transform: rotate(-16deg); } }
 @media (hover: hover) and (pointer: fine) {
-  .hud-as-turn > :is(.hud-ask-q:hover + .hud-as-tools, .hud-ask-a:hover + .hud-as-tools, .hud-as-tools:hover) { opacity: 1; }
+  .hud-as-turn > :where(.hud-as-tools):is(.hud-ask-q:hover + .hud-as-tools, .hud-ask-a:hover + .hud-as-tools, .hud-as-tools:hover) { opacity: 1; }
   .hud-as-tool:not(:disabled):hover { background-color: color-mix(in srgb, currentColor 11%, transparent); }
   .hud-as-tool:not(:disabled):hover svg { opacity: 1; }
   .hud-as-tool:not(:disabled):hover .hud-as-mv { animation-play-state: running; }
@@ -159,7 +159,7 @@
 .hud-as-win.is-touch .hud-as-tools:not(.is-last, .is-shown) { display: none; }
 .hud-as-win.is-touch .hud-as-tool { width: 44px; height: 44px; }
 .hud-as-win.is-touch .hud-as-tools { margin-block: -8px -6px; }
-.hud-as-win.is-touch .hud-ask-log:not(.is-picking) :is(.hud-ask-q, .hud-ask-a) { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hud-as-win.is-touch .hud-ask-log:not(.is-picking) .hud-ask-q, .hud-as-win.is-touch .hud-ask-log:not(.is-picking) .hud-ask-a { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* Правка своего сообщения: тот же пузырь, раскрытый в поле. Пальцем нижнее поле на
    это время уходит: с клавиатурой на экране места хватает только одному. */
@@ -181,7 +181,7 @@
 
 /* Удаление: у каждого сообщения кружок, отмеченное гаснет и зачёркивается. */
 .hud-ask-log.is-picking .hud-as-tools { display: none; }
-.hud-ask-log.is-picking :is(.hud-as-card, .hud-as-miss, .hud-as-all) { opacity: .4; }
+.hud-ask-log.is-picking .hud-as-card, .hud-ask-log.is-picking .hud-as-miss, .hud-ask-log.is-picking .hud-as-all { opacity: .4; }
 .hud-as .hud-ask-log.is-picking :is(.hud-ask-q, .hud-ask-a)[role] { cursor: pointer; -webkit-user-select: none; user-select: none; }
 .hud-as .hud-ask-log.is-picking .hud-ask-a[role] { margin-inline-start: 34px; max-width: calc(94% - 34px); }
 .hud-as .hud-ask-log.is-picking .hud-ask-q[role] { max-width: calc(94% - 34px); }
@@ -191,7 +191,7 @@
 }
 .hud-as .hud-ask-log.is-picking .is-picked[role]::before { content: '✓'; border-color: transparent; background: #c22f4b; }
 .hud-as .hud-ask-log.is-picking .is-picked[role] { outline: 2px solid #c22f4b; outline-offset: 1px; }
-.hud-as .hud-ask-log.is-picking .is-picked[role], .hud-as .hud-ask-log.is-picking .is-picked[role] :is(p, li) { text-decoration: line-through 1.5px; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
+.hud-as .hud-ask-log.is-picking .is-picked[role], .hud-as .hud-ask-log.is-picking .is-picked[role] p, .hud-as .hud-ask-log.is-picking .is-picked[role] li { text-decoration: line-through 1.5px; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
 .hud-as .hud-ask-log.is-picking [role="checkbox"]:focus-visible { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #8c5ad2)); outline-offset: 3px; }
 .hud-as-pick { flex: none; display: grid; gap: 8px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--hud-border, rgba(255, 255, 255, .12)); }
 .hud-as-pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -204,9 +204,9 @@
 .hud-as-word:empty { display: none; }
 .hud-as-word .hud-as-link { font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 600; opacity: 1; }
 .hud-as-word .hud-as-about-x { margin-inline-start: auto; }
-.hud-modal.hud-as.hud-as-win.is-touch .hud-as-word :is(.hud-as-link, .hud-as-about-x) { min-width: 44px; min-height: 44px; }
+.hud-modal.hud-as.hud-as-win.is-touch .hud-as-word .hud-as-link, .hud-modal.hud-as.hud-as-win.is-touch .hud-as-word .hud-as-about-x { min-width: 44px; min-height: 44px; }
 .hud-as-empty { margin: auto; padding: 20px; max-width: 30em; text-align: center; text-wrap: balance; opacity: .75; }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-as .hud-ask-a :is(b, strong, i, em) { color: inherit; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-as .hud-ask-a b, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as .hud-ask-a strong, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as .hud-ask-a i, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as .hud-ask-a em { color: inherit; }
 
 /* --- Оформление на карточке: нарисовано так, как встанет в чат --- */
 .hud-as-look { overflow: hidden; border-radius: 12px; background: var(--hud-paper-2, #1b1a20); box-shadow: inset 0 0 0 1px var(--as-line); }
@@ -231,7 +231,7 @@
 .hud-as-looks-file svg { flex: none; width: 20px; height: 20px; }
 .hud-as-looks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 12px; margin-top: 4px; }
 .hud-as .hud-as-look-card { position: relative; display: grid; grid-template-rows: auto 1fr; min-width: 0; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 14px; color: var(--hud-text, #e6e6ee); background: var(--hud-paper-2, #1b1a20); box-shadow: inset 0 0 0 1px var(--as-line); font: inherit; text-align: start; cursor: pointer; transition: transform .12s ease-out, box-shadow .15s ease; }
-.hud-as :is(.hud-as-look-card, .hud-as-looks-file):active { transform: scale(.96); }
+.hud-as .hud-as-look-card:active, .hud-as .hud-as-looks-file:active { transform: scale(.96); }
 .hud-as-look-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--as-line); pointer-events: none; }
 .hud-as-look-card[aria-pressed="true"]::after { box-shadow: inset 0 0 0 2.5px var(--hud-accent-text, var(--hud-accent, #8c5ad2)); }
 .hud-as-mini { display: block; height: 132px; overflow: hidden; }
@@ -240,7 +240,7 @@
 .hud-as-look-name { overflow: hidden; padding: 6px 12px 10px; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 .hud-as .hud-as-look-name b { color: inherit; font-weight: 700; font-variant-numeric: tabular-nums; }
 .hud-as .hud-as-looks-more { justify-self: center; margin-top: 4px; }
-.hud-as :is(.hud-as-look-card, .hud-as-looks-file, .hud-as-look-head button):focus-visible { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #8c5ad2)); outline-offset: 2px; }
+.hud-as :where(.hud-as-look-card):is(.hud-as-look-card, .hud-as-looks-file, .hud-as-look-head button):focus-visible, .hud-as :where(.hud-as-looks-file):is(.hud-as-look-card, .hud-as-looks-file, .hud-as-look-head button):focus-visible, .hud-as :where(button):is(.hud-as-look-card, .hud-as-looks-file, .hud-as-look-head button):focus-visible { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #8c5ad2)); outline-offset: 2px; }
 .hud-as-look-head button:focus-visible { outline-offset: -2px; }
 .hud-as-view-code > summary { min-height: 44px; padding: 12px 18px; font-size: calc(13px * var(--hud-fs, 1)); cursor: pointer; }
 .hud-as-view-code > pre { margin: 0; padding: 0 18px 20px; max-width: 72ch; font: calc(13px * var(--hud-fs, 1))/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; color: inherit; background: none; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
@@ -264,11 +264,11 @@
 .hud-as-pair { flex: 0 1 auto; display: flex; gap: 6px; min-width: 0; max-width: 100%; }
 .hud-as .hud-as-menu .hud-as-pair select { flex: 0 1 auto; min-width: 0; }
 .hud-as small.hud-as-note { display: block; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; color: inherit; opacity: .72; text-wrap: pretty; }
-.hud-as-menu :is(select, input[type="number"], input[type="text"], input[type="search"], textarea) {
+.hud-as-menu :where(select):is(select, input[type="number"], input[type="text"], input[type="search"], textarea), .hud-as-menu :where([type="number"]):is(select, input[type="number"], input[type="text"], input[type="search"], textarea), .hud-as-menu :where([type="text"]):is(select, input[type="number"], input[type="text"], input[type="search"], textarea), .hud-as-menu :where([type="search"]):is(select, input[type="number"], input[type="text"], input[type="search"], textarea), .hud-as-menu :where(textarea):is(select, input[type="number"], input[type="text"], input[type="search"], textarea) {
   box-sizing: border-box; width: auto; max-width: 100%; min-height: 36px; margin: 0; padding: 5px 10px; border-radius: 10px;
   font: inherit; font-size: calc(13px * var(--hud-fs, 1)); color: inherit; background-color: var(--as-field); border: 1px solid var(--as-line); color-scheme: dark;
 }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-menu :is(select, input, textarea) { color-scheme: light; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-menu select, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-menu input, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-menu textarea { color-scheme: light; }
 .hud-as .hud-as-menu select { flex: 0 1 auto; min-width: 8em; max-width: min(17em, 100%); padding-inline-end: 28px; text-overflow: ellipsis; }
 .hud-as-menu option { color: #e6e6ee; background: #1b1b24; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-menu option { color: #1c1a22; background: #fff; }
@@ -327,9 +327,9 @@
 .hud-as-prompt .hud-as-btn[hidden] { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .hud-as-prompt.hud-as .hud-as-prompt-pill:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
-  .hud-as-prompt-pill:hover :is(.hud-as-pencil, .hud-as-line) { animation-play-state: running; }
+  .hud-as-prompt-pill:hover .hud-as-pencil, .hud-as-prompt-pill:hover .hud-as-line { animation-play-state: running; }
 }
-.hud-as-prompt.is-live .hud-as-prompt-pill :is(.hud-as-pencil, .hud-as-line) { animation-play-state: running; }
+.hud-as-prompt.is-live .hud-as-prompt-pill .hud-as-pencil, .hud-as-prompt.is-live .hud-as-prompt-pill .hud-as-line { animation-play-state: running; }
 .hud-as-win.is-sheer .hud-as-prompt { background: var(--as-plate-2); }
 /* На экране настроек цвета — от Таверны, а не от темы HUD. */
 #hud-ask-prompt .hud-as-prompt { --as-line: color-mix(in srgb, currentColor 20%, transparent); --as-field: color-mix(in srgb, currentColor 5%, transparent); }
@@ -478,8 +478,8 @@
 .hud-as .hud-as-knob.b { animation-name: hud-as-knob-b; }
 @keyframes hud-as-knob { from { transform: none; } to { transform: translateY(-6px); } }
 @keyframes hud-as-knob-b { from { transform: none; } to { transform: translateY(6px); } }
-@media (hover: hover) and (pointer: fine) { .hud-as-card:hover :is(.hud-as-feed, .hud-as-tape-text, .hud-as-pencil, .hud-as-line, .hud-as-shackle, .hud-as-step, .hud-as-knob) { animation-play-state: running; } }
-.hud-as-card.is-live :is(.hud-as-feed, .hud-as-tape-text, .hud-as-pencil, .hud-as-line, .hud-as-shackle, .hud-as-step, .hud-as-knob) { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-as-card:hover .hud-as-feed, .hud-as-card:hover .hud-as-tape-text, .hud-as-card:hover .hud-as-pencil, .hud-as-card:hover .hud-as-line, .hud-as-card:hover .hud-as-shackle, .hud-as-card:hover .hud-as-step, .hud-as-card:hover .hud-as-knob { animation-play-state: running; } }
+.hud-as-card.is-live .hud-as-feed, .hud-as-card.is-live .hud-as-tape-text, .hud-as-card.is-live .hud-as-pencil, .hud-as-card.is-live .hud-as-line, .hud-as-card.is-live .hud-as-shackle, .hud-as-card.is-live .hud-as-step, .hud-as-card.is-live .hud-as-knob { animation-play-state: running; }
 
 /* --- Следы: ответы, где это записано --- */
 .hud-as-count { margin: 8px 0 0; font-size: calc(12px * var(--hud-fs, 1)); opacity: .75; font-variant-numeric: tabular-nums; }
@@ -497,7 +497,7 @@
 .hud-as-step-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-variant-numeric: tabular-nums; }
 /* Строка открывает ответ в чате. */
 .hud-as-step-top::after { content: "→"; margin-inline-start: auto; opacity: .55; }
-.hud-as .hud-as-step-top :is(b, em, small) { font-size: calc(12px * var(--hud-fs, 1)); font-style: normal; color: inherit; }
+.hud-as .hud-as-step-top b, .hud-as .hud-as-step-top em, .hud-as .hud-as-step-top small { font-size: calc(12px * var(--hud-fs, 1)); font-style: normal; color: inherit; }
 .hud-as .hud-as-step-top small { opacity: .65; }
 .hud-as-step-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; opacity: .85; }
 
@@ -533,7 +533,7 @@
   background: linear-gradient(150deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #8c5ad2) 70%, #17101f) var(--as-k), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #8c5ad2) 34%, #100c17) var(--as-k), transparent));
   box-shadow: 0 8px 22px rgba(0, 0, 0, calc(var(--as-solid, 1) * .45)), inset 0 1px 0 rgba(255, 255, 255, calc(var(--as-solid, 1) * .18));
 }
-.hud-as-fab.is-sheer > :is(svg, .hud-as-dots) { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .75)) drop-shadow(0 1px 3px rgba(0, 0, 0, .6)); }
+.hud-as-fab.is-sheer > :where(svg):is(svg, .hud-as-dots), .hud-as-fab.is-sheer > :where(.hud-as-dots):is(svg, .hud-as-dots) { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .75)) drop-shadow(0 1px 3px rgba(0, 0, 0, .6)); }
 /* Открыто окно HUD — кнопка над ним: ассистента зовут, не закрывая окна. Позвали при открытом
    окне — и сам ассистент выше (is-over): .hud-modal-overlay — 100000, окно правки — 31000. */
 body:has(> .hud-shot-over) > .hud-as-fab { z-index: 29950; }
@@ -554,7 +554,7 @@ body:has(> .hud-modal-overlay) > .hud-as-fab { z-index: 100010; }
 .hud-as-spark { transform-box: fill-box; transform-origin: center; animation: hud-as-spark 2.4s ease-in-out infinite paused; }
 .hud-as-spark.b { animation-delay: -1.2s; animation-duration: 1.8s; }
 @keyframes hud-as-spark { 0%, 100% { transform: none; } 50% { transform: rotate(45deg) scale(.82); } }
-@media (hover: hover) and (pointer: fine) { .hud-as-fab:hover :is(.hud-as-spark, .hud-as-dots i) { animation-play-state: running; } }
+@media (hover: hover) and (pointer: fine) { .hud-as-fab:hover :where(.hud-as-spark):is(.hud-as-spark, .hud-as-dots i), .hud-as-fab:hover :where(i):is(.hud-as-spark, .hud-as-dots i) { animation-play-state: running; } }
 /* Думает: вместо искры — многоточие. */
 .hud-as-dots { display: none; gap: 4px; }
 .hud-as-fab.is-busy > svg { display: none; }
@@ -576,7 +576,7 @@ body:has(> .hud-modal-overlay) > .hud-as-fab { z-index: 100010; }
 /* Пишет: у конца строки стоит курсор. */
 .hud-ask-a.is-typing > :last-child:not(ul, ol, .hud-as-soon)::after, .hud-ask-a.is-typing > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; width: .5em; height: 1em; margin-inline-start: 3px; border-radius: 2px; vertical-align: -.12em; background: currentColor; color: var(--hud-accent-text, var(--hud-accent, #8c5ad2)); }
 .hud-ask-a .hud-as-soon { font-size: calc(12px * var(--hud-fs, 1)); opacity: .75; }
-.hud-ask-log :is(.hud-ask-q, .hud-ask-a) { transition: outline-color .4s ease; outline: 3px solid transparent; outline-offset: 2px; }
+.hud-ask-log .hud-ask-q, .hud-ask-log .hud-ask-a { transition: outline-color .4s ease; outline: 3px solid transparent; outline-offset: 2px; }
 .hud-ask-log .is-found { outline-color: var(--as-lore); }
 
 /* --- Картинки и файлы --- */
@@ -633,15 +633,14 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 /* --- Лорбук и память: ключи, под ними лист записи --- */
 .hud-as-card.is-лорбук { --as-c: var(--as-lore); }
 .hud-as-card.is-память { --as-c: var(--as-mem); }
-.hud-as-card :is(select, input[type="text"], input[type="number"], textarea) { box-sizing: border-box; width: 100%; max-width: none; min-height: 40px; margin: 0; padding: 8px 10px; border: 1px solid var(--as-line); border-radius: 10px; font: inherit; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; color: inherit; background-color: var(--as-field); color-scheme: dark; }
+.hud-as-card :where(select):is(select, input[type="text"], input[type="number"], textarea), .hud-as-card :where([type="text"]):is(select, input[type="text"], input[type="number"], textarea), .hud-as-card :where([type="number"]):is(select, input[type="text"], input[type="number"], textarea), .hud-as-card :where(textarea):is(select, input[type="text"], input[type="number"], textarea) { box-sizing: border-box; width: 100%; max-width: none; min-height: 40px; margin: 0; padding: 8px 10px; border: 1px solid var(--as-line); border-radius: 10px; font: inherit; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; color: inherit; background-color: var(--as-field); color-scheme: dark; }
 /* Темы Таверны красят поля с !important, а щит темы (theme-shield.js) добавляет их правилам вес id. */
-.hud-as-card:not(#as#as) :is(select, input[type="text"], input[type="number"], textarea),
-.hud-as-menu:not(#as#as) .hud-as-field :is(input[type="text"], textarea) { color: inherit !important; background-color: var(--as-field) !important; }
+.hud-as-card:not(#as#as) :where(select):is(select, input[type="text"], input[type="number"], textarea), .hud-as-card:not(#as#as) :where([type="text"]):is(select, input[type="text"], input[type="number"], textarea), .hud-as-card:not(#as#as) :where([type="number"]):is(select, input[type="text"], input[type="number"], textarea), .hud-as-card:not(#as#as) :where(textarea):is(select, input[type="text"], input[type="number"], textarea), .hud-as-menu:not(#as#as) .hud-as-field :where([type="text"]):is(input[type="text"], textarea), .hud-as-menu:not(#as#as) .hud-as-field :where(textarea):is(input[type="text"], textarea) { color: inherit !important; background-color: var(--as-field) !important; }
 .hud-as-menu:not(#as#as) .hud-as-search input { color: inherit !important; background-color: transparent !important; }
 .hud-as-card textarea { resize: vertical; overscroll-behavior: contain; }
 .hud-as-card select { padding-inline-end: 28px; text-overflow: ellipsis; }
 .hud-as-card option { color: #e6e6ee; background: #1b1b24; }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-card :is(select, input, textarea) { color-scheme: light; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-card select, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-card input, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-card textarea { color-scheme: light; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-card option { color: #1c1a22; background: #fff; }
 .hud-as-field { display: grid; gap: 3px; margin: 8px 0 0; cursor: pointer; }
 .hud-as .hud-as-field > small, .hud-as .hud-as-line-row > small { font-size: calc(12px * var(--hud-fs, 1)); color: inherit; opacity: .75; }
@@ -679,13 +678,13 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-leaf > span { opacity: 1; }
 .hud-as-card.is-память .hud-as-leaf { border-radius: 10px 10px 10px 2px; }
 .hud-as .hud-as-btn.is-danger { color: #fff; border-color: transparent; background: #b3273f; }
-.hud-as .hud-as-card :is(.is-page, .is-bow) { transform-box: fill-box; animation: 1.5s ease-in-out infinite alternate paused; }
+.hud-as .hud-as-card .is-page, .hud-as .hud-as-card .is-bow { transform-box: fill-box; animation: 1.5s ease-in-out infinite alternate paused; }
 .hud-as .hud-as-card .is-page { transform-origin: 0 50%; animation-name: hud-as-page; }
 .hud-as .hud-as-card .is-bow { transform-origin: 50% 35%; animation-name: hud-as-bow; }
 @keyframes hud-as-page { from { transform: none; } to { transform: scaleX(.25) skewY(-8deg); } }
 @keyframes hud-as-bow { from { transform: none; } to { transform: scale(1.06, .9); } }
-@media (hover: hover) and (pointer: fine) { .hud-as-card:hover :is(.is-page, .is-bow) { animation-play-state: running; } }
-.hud-as-card.is-live :is(.is-page, .is-bow) { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-as-card:hover .is-page, .hud-as-card:hover .is-bow { animation-play-state: running; } }
+.hud-as-card.is-live .is-page, .hud-as-card.is-live .is-bow { animation-play-state: running; }
 
 /* --- Снимок: что вписать в «Детали кадра». Справа в шапке — сама картинка, по нажатию крупнее --- */
 .hud-as .hud-as-shot { flex: none; align-self: start; width: 48px; height: 48px; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 10px; background: var(--as-field); cursor: zoom-in; transition: scale .15s ease; }
@@ -754,7 +753,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as .hud-as-leafs > h3 { margin: 0 0 -4px; padding: 0; border: 0; font-size: calc(16px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.3; text-align: start; color: var(--tab); background: none; text-transform: none; letter-spacing: 0; }
 .hud-as .hud-as-leafs .hud-as-set { gap: 6px; padding-top: 4px; }
 .hud-as .hud-as-leafs .hud-as-set > h4 { font-size: calc(13.5px * var(--hud-fs, 1)); }
-.hud-as-leafs :is(.hud-as-check input, input[type="range"]) { accent-color: var(--tab) !important; }
+.hud-as-leafs :where(input):is(.hud-as-check input, input[type="range"]), .hud-as-leafs :where([type="range"]):is(.hud-as-check input, input[type="range"]) { accent-color: var(--tab) !important; }
 .hud-as .hud-as-leafs .hud-as-books-in { max-height: none; }
 .hud-as-leafs .hud-as-books-list { max-height: min(300px, 42vh); }
 /* Права: три положения. */
@@ -782,7 +781,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-as-note-row.is-quick { grid-template-columns: minmax(0, 1fr); padding-right: 14px; }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-as-row-acts { justify-content: flex-end; margin-right: -10px; }
 .hud-as-add { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.hud-as .hud-as-add :is(textarea, input[type="text"]), .hud-as .hud-as-note-row.is-edit textarea { width: 100%; }
+.hud-as .hud-as-add :where(textarea):is(textarea, input[type="text"]), .hud-as .hud-as-add :where([type="text"]):is(textarea, input[type="text"]), .hud-as .hud-as-note-row.is-edit textarea { width: 100%; }
 .hud-as-menu textarea { resize: vertical; line-height: 1.45; }
 .hud-as-add-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .hud-as .hud-as-menu .hud-as-add-row > select { flex: 1 1 9em; max-width: none; }
@@ -792,9 +791,9 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win.is-sheer .hud-as-tabs { background: none; }
 .hud-as-win.is-sheer .hud-as-cards-menu { gap: 0; }
 .hud-as-win.is-sheer .hud-as-leafs { margin-inline: -6px; padding: 14px; border-radius: 0 0 16px 16px; background: var(--as-plate); }
-.hud-as-win.is-sheer .hud-as-leafs :is(.hud-as-set, .hud-as-note) { padding: 0; background: none !important; box-shadow: none; }
+.hud-as-win.is-sheer .hud-as-leafs .hud-as-set, .hud-as-win.is-sheer .hud-as-leafs .hud-as-note { padding: 0; background: none !important; box-shadow: none; }
 .hud-as-win.is-sheer .hud-as-leafs .hud-as-set { padding-top: 4px; }
-.hud-as-win.is-sheer :is(.hud-as-drafts .hud-as-draft, .hud-as-search, .hud-as-hit, .hud-as-wipe) { background-color: var(--as-plate) !important; }
+.hud-as-win.is-sheer :where(.hud-as-draft):is(.hud-as-drafts .hud-as-draft, .hud-as-search, .hud-as-hit, .hud-as-wipe), .hud-as-win.is-sheer :where(.hud-as-search):is(.hud-as-drafts .hud-as-draft, .hud-as-search, .hud-as-hit, .hud-as-wipe), .hud-as-win.is-sheer :where(.hud-as-hit):is(.hud-as-drafts .hud-as-draft, .hud-as-search, .hud-as-hit, .hud-as-wipe), .hud-as-win.is-sheer :where(.hud-as-wipe):is(.hud-as-drafts .hud-as-draft, .hud-as-search, .hud-as-hit, .hud-as-wipe) { background-color: var(--as-plate) !important; }
 .hud-as-win.is-sheer .hud-as-clip { box-shadow: none; }
 .hud-as-win.is-narrow .hud-as-tabs { top: -12px; gap: 2px; margin: -12px -14px 0; padding-inline: 5px; }
 .hud-as-win.is-narrow .hud-as-tab { font-size: calc(10.5px * var(--hud-fs, 1)); }
@@ -804,7 +803,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win.is-touch .hud-as-seg label { min-height: 44px; }
 .hud-as-win.is-slim .hud-as-seg { grid-template-columns: 1.2fr 1.1fr .8fr; }
 .hud-as-win.is-slim .hud-as-seg label { padding-inline: 0; font-size: calc(11.5px * var(--hud-fs, 1)); }
-.hud-as-win.is-narrow :is(.hud-as-card select, .hud-as-card input[type="text"], .hud-as-card input[type="number"], .hud-as-card textarea) { min-height: 44px; font-size: calc(16px * var(--hud-fs, 1)); }
+.hud-as-win.is-narrow :where(select):is(.hud-as-card select, .hud-as-card input[type="text"], .hud-as-card input[type="number"], .hud-as-card textarea), .hud-as-win.is-narrow :where([type="text"]):is(.hud-as-card select, .hud-as-card input[type="text"], .hud-as-card input[type="number"], .hud-as-card textarea), .hud-as-win.is-narrow :where([type="number"]):is(.hud-as-card select, .hud-as-card input[type="text"], .hud-as-card input[type="number"], .hud-as-card textarea), .hud-as-win.is-narrow :where(textarea):is(.hud-as-card select, .hud-as-card input[type="text"], .hud-as-card input[type="number"], .hud-as-card textarea) { min-height: 44px; font-size: calc(16px * var(--hud-fs, 1)); }
 
 /* --- Сессии: поиск и удаление --- */
 .hud-as .hud-as-btn.is-go { color: #fff; border-color: transparent; background: #b3273f; }
@@ -833,8 +832,8 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win.is-narrow .hud-as-mid > .hud-modal-body { padding: 10px 12px; scrollbar-gutter: auto; }
 .hud-as-win.is-narrow .hud-as-panel { padding: 12px 14px 18px; }
 .hud-as-win.is-narrow .hud-as-price { margin-inline: -14px; padding-inline: 14px; }
-.hud-as-win.is-narrow :is(.hud-ask-input, .hud-as-menu input, .hud-as-menu select, .hud-as-menu textarea) { font-size: calc(16px * var(--hud-fs, 1)); }
-.hud-modal.hud-as.hud-as-win.is-narrow :is(.hud-as-menu select, .hud-as-menu input:not([type="checkbox"]):not([type="range"]), .hud-as-row, .hud-as-check, .hud-as-books > summary, .hud-as-link) { min-height: 44px; }
+.hud-as-win.is-narrow :where(.hud-ask-input):is(.hud-ask-input, .hud-as-menu input, .hud-as-menu select, .hud-as-menu textarea), .hud-as-win.is-narrow :where(input):is(.hud-ask-input, .hud-as-menu input, .hud-as-menu select, .hud-as-menu textarea), .hud-as-win.is-narrow :where(select):is(.hud-ask-input, .hud-as-menu input, .hud-as-menu select, .hud-as-menu textarea), .hud-as-win.is-narrow :where(textarea):is(.hud-ask-input, .hud-as-menu input, .hud-as-menu select, .hud-as-menu textarea) { font-size: calc(16px * var(--hud-fs, 1)); }
+.hud-modal.hud-as.hud-as-win.is-narrow :where(select):is(.hud-as-menu select, .hud-as-menu input:not([type="checkbox"]):not([type="range"]), .hud-as-row, .hud-as-check, .hud-as-books > summary, .hud-as-link), .hud-modal.hud-as.hud-as-win.is-narrow :where(input):is(.hud-as-menu select, .hud-as-menu input:not([type="checkbox"]):not([type="range"]), .hud-as-row, .hud-as-check, .hud-as-books > summary, .hud-as-link), .hud-modal.hud-as.hud-as-win.is-narrow :where(.hud-as-row):is(.hud-as-menu select, .hud-as-menu input:not([type="checkbox"]):not([type="range"]), .hud-as-row, .hud-as-check, .hud-as-books > summary, .hud-as-link), .hud-modal.hud-as.hud-as-win.is-narrow :where(.hud-as-check):is(.hud-as-menu select, .hud-as-menu input:not([type="checkbox"]):not([type="range"]), .hud-as-row, .hud-as-check, .hud-as-books > summary, .hud-as-link), .hud-modal.hud-as.hud-as-win.is-narrow :where(summary):is(.hud-as-menu select, .hud-as-menu input:not([type="checkbox"]):not([type="range"]), .hud-as-row, .hud-as-check, .hud-as-books > summary, .hud-as-link), .hud-modal.hud-as.hud-as-win.is-narrow :where(.hud-as-link):is(.hud-as-menu select, .hud-as-menu input:not([type="checkbox"]):not([type="range"]), .hud-as-row, .hud-as-check, .hud-as-books > summary, .hud-as-link) { min-height: 44px; }
 .hud-as-win.is-narrow .hud-as-icon { width: 44px; height: 44px; }
 /* Общее правило окон HUD на телефоне ужимает кнопки до 34px. */
 .hud-modal.hud-as.hud-as-win.is-narrow .hud-as-title { min-height: 44px; }
@@ -842,7 +841,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-ask-orb { display: none; }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-ask-a { margin-left: 0; max-width: 94%; }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-ask-a::before { display: none; }
-.hud-as-win:is(.is-narrow, .is-slim) :is(.hud-as-card, .hud-as-all, .hud-as-miss) { margin-left: 0; }
+.hud-as-win:is(.is-narrow, .is-slim) .hud-as-card, .hud-as-win:is(.is-narrow, .is-slim) .hud-as-all, .hud-as-win:is(.is-narrow, .is-slim) .hud-as-miss { margin-left: 0; }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-as-tools.is-a { margin-inline-start: 0; }
 .hud-modal.hud-as.hud-as-win.is-narrow :is(.hud-as-acts, .hud-as-new) .hud-as-btn { min-height: 44px; }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-as-card .hud-as-acts .hud-as-btn { flex: 1 1 100%; }
@@ -853,8 +852,8 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win.is-touch .hud-as-about-x { width: 44px; height: 44px; }
 .hud-modal.hud-as.hud-as-win.is-touch .hud-as-btn { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) {
-  .hud-as :is(.hud-as-feed, .hud-as-tape-text, .hud-as-mv, .hud-as-pencil, .hud-as-line, .hud-as-shackle, .hud-as-step, .hud-as-knob), .hud-as-fab :is(.hud-as-spark, .hud-as-dots i) { animation: none; }
-  :is(.hud-as-prompt-fold, .hud-as-prompt-caret, .hud-as-btn, .hud-be-ask, .hud-as-fab, .hud-as-icon, .hud-as-tool, .hud-as-tools, .hud-ask-send) { transition: none; }
+  .hud-as .hud-as-feed, .hud-as .hud-as-tape-text, .hud-as .hud-as-mv, .hud-as .hud-as-pencil, .hud-as .hud-as-line, .hud-as .hud-as-shackle, .hud-as .hud-as-step, .hud-as .hud-as-knob, .hud-as-fab :where(.hud-as-spark):is(.hud-as-spark, .hud-as-dots i), .hud-as-fab :where(i):is(.hud-as-spark, .hud-as-dots i) { animation: none; }
+  .hud-as-prompt-fold, .hud-as-prompt-caret, .hud-as-btn, .hud-be-ask, .hud-as-fab, .hud-as-icon, .hud-as-tool, .hud-as-tools, .hud-ask-send { transition: none; }
 }
 
 /* =========================================================================
@@ -863,17 +862,17 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
    ========================================================================= */
 .hud-as { --as-find: #e6d56c; --as-lines: #e2a5f5; --as-pics: #b9dc74; --as-set: #b3c4d6; --md: var(--as-model); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as { --as-find: #655800; --as-lines: #80309f; --as-pics: #49660f; --as-set: #42566b; }
-:is(.hud-as[data-mode="talk"], .hud-as [data-mode="talk"]) { --md: var(--as-model); }
-:is(.hud-as[data-mode="hud"], .hud-as [data-mode="hud"]) { --md: var(--as-right); }
-:is(.hud-as[data-mode="style"], .hud-as [data-mode="style"]) { --md: var(--as-mem); }
-:is(.hud-as[data-mode="plot"], .hud-as [data-mode="plot"]) { --md: var(--as-see); }
-:is(.hud-as[data-mode="npc"], .hud-as [data-mode="npc"]) { --md: var(--as-lore); }
-:is(.hud-as[data-mode="build"], .hud-as [data-mode="build"]) { --md: var(--as-quick); }
-:is(.hud-as[data-mode="lore"], .hud-as [data-mode="lore"]) { --md: var(--as-place); }
-:is(.hud-as[data-mode="find"], .hud-as [data-mode="find"]) { --md: var(--as-find); }
-:is(.hud-as[data-mode="lines"], .hud-as [data-mode="lines"]) { --md: var(--as-lines); }
-:is(.hud-as[data-mode="pics"], .hud-as [data-mode="pics"]) { --md: var(--as-pics); }
-:is(.hud-as[data-mode="set"], .hud-as [data-mode="set"]) { --md: var(--as-set); }
+:where(.hud-as):is(.hud-as[data-mode="talk"], .hud-as [data-mode="talk"]), :where([data-mode="talk"]):is(.hud-as[data-mode="talk"], .hud-as [data-mode="talk"]) { --md: var(--as-model); }
+:where(.hud-as):is(.hud-as[data-mode="hud"], .hud-as [data-mode="hud"]), :where([data-mode="hud"]):is(.hud-as[data-mode="hud"], .hud-as [data-mode="hud"]) { --md: var(--as-right); }
+:where(.hud-as):is(.hud-as[data-mode="style"], .hud-as [data-mode="style"]), :where([data-mode="style"]):is(.hud-as[data-mode="style"], .hud-as [data-mode="style"]) { --md: var(--as-mem); }
+:where(.hud-as):is(.hud-as[data-mode="plot"], .hud-as [data-mode="plot"]), :where([data-mode="plot"]):is(.hud-as[data-mode="plot"], .hud-as [data-mode="plot"]) { --md: var(--as-see); }
+:where(.hud-as):is(.hud-as[data-mode="npc"], .hud-as [data-mode="npc"]), :where([data-mode="npc"]):is(.hud-as[data-mode="npc"], .hud-as [data-mode="npc"]) { --md: var(--as-lore); }
+:where(.hud-as):is(.hud-as[data-mode="build"], .hud-as [data-mode="build"]), :where([data-mode="build"]):is(.hud-as[data-mode="build"], .hud-as [data-mode="build"]) { --md: var(--as-quick); }
+:where(.hud-as):is(.hud-as[data-mode="lore"], .hud-as [data-mode="lore"]), :where([data-mode="lore"]):is(.hud-as[data-mode="lore"], .hud-as [data-mode="lore"]) { --md: var(--as-place); }
+:where(.hud-as):is(.hud-as[data-mode="find"], .hud-as [data-mode="find"]), :where([data-mode="find"]):is(.hud-as[data-mode="find"], .hud-as [data-mode="find"]) { --md: var(--as-find); }
+:where(.hud-as):is(.hud-as[data-mode="lines"], .hud-as [data-mode="lines"]), :where([data-mode="lines"]):is(.hud-as[data-mode="lines"], .hud-as [data-mode="lines"]) { --md: var(--as-lines); }
+:where(.hud-as):is(.hud-as[data-mode="pics"], .hud-as [data-mode="pics"]), :where([data-mode="pics"]):is(.hud-as[data-mode="pics"], .hud-as [data-mode="pics"]) { --md: var(--as-pics); }
+:where(.hud-as):is(.hud-as[data-mode="set"], .hud-as [data-mode="set"]), :where([data-mode="set"]):is(.hud-as[data-mode="set"], .hud-as [data-mode="set"]) { --md: var(--as-set); }
 
 /* Рисунок на цветном квадрате. */
 .hud-as-face { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: var(--md); background: color-mix(in srgb, var(--md) 20%, var(--hud-paper-2, #1b1a20)); }
@@ -914,7 +913,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win .hud-as-bar { border-bottom: 1px solid color-mix(in srgb, var(--md) 45%, transparent); background: linear-gradient(to bottom, color-mix(in srgb, var(--md) 20%, transparent), color-mix(in srgb, var(--md) 7%, transparent)); }
 .hud-as-win.is-sheer .hud-as-bar { background: none; border-color: transparent; }
 .hud-as .hud-as-title > .hud-as-face { width: 30px; height: 30px; border-radius: 10px; color: var(--as-on); background: var(--md); }
-.hud-as .hud-as-title > .hud-as-face :is(.is-b1, .is-b2, .is-b3) { stroke: currentColor; fill: color-mix(in srgb, currentColor 30%, transparent); }
+.hud-as .hud-as-title > .hud-as-face .is-b1, .hud-as .hud-as-title > .hud-as-face .is-b2, .hud-as .hud-as-title > .hud-as-face .is-b3 { stroke: currentColor; fill: color-mix(in srgb, currentColor 30%, transparent); }
 .hud-as-title:not(:disabled) { background-color: color-mix(in srgb, var(--md) 12%, transparent); }
 .hud-as .hud-as-names b { font-size: calc(14px * var(--hud-fs, 1)); }
 .hud-as .hud-as-names small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(11.5px * var(--hud-fs, 1)); color: var(--md); opacity: 1; }
@@ -937,7 +936,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-mode { flex: none; display: grid; grid-template-rows: auto auto 1fr; justify-items: start; gap: 1px; width: 104px; margin: 0; padding: 5px 5px 8px; border: 0; border-radius: 14px; font: inherit; text-align: start; color: inherit; background: color-mix(in srgb, var(--md) 14%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md) 34%, transparent); cursor: pointer; user-select: none; transition: transform .12s ease-out; }
 .hud-as-mode .hud-as-face { width: 100%; height: 42px; margin-bottom: 5px; border-radius: 10px; background: color-mix(in srgb, var(--md) 22%, var(--hud-paper-2, #1b1a20)); }
 .hud-as-mode .hud-as-face svg { width: 27px; height: 27px; }
-.hud-as-mode > :is(b, small) { padding-inline: 4px; }
+.hud-as-mode > b, .hud-as-mode > small { padding-inline: 4px; }
 .hud-as .hud-as-mode b { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.3; color: inherit; }
 .hud-as .hud-as-mode small { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; color: inherit; opacity: .85; text-wrap: pretty; }
 .hud-as-mode:active { transform: scale(.96); }
@@ -964,7 +963,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-make-go { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
 .hud-as-field { display: grid; gap: 4px; margin: 0; }
 .hud-as-field > span, .hud-as .hud-as-sub { font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.4; color: inherit; }
-.hud-as .hud-as-menu .hud-as-field :is(input, textarea) { width: 100%; max-width: none; min-height: 36px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45; }
+.hud-as .hud-as-menu .hud-as-field input, .hud-as .hud-as-menu .hud-as-field textarea { width: 100%; max-width: none; min-height: 36px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45; }
 .hud-as-field textarea { resize: vertical; }
 .hud-as :is(.hud-as-make, .hud-as-ses-edit) .hud-as-btn.is-main { min-height: 36px; padding-inline: 16px; border-radius: 11px; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 700; color: var(--as-on); background: var(--md); }
 @media (hover: hover) and (pointer: fine) { .hud-as :is(.hud-as-make, .hud-as-ses-edit) .hud-as-btn.is-main:hover { background: color-mix(in srgb, var(--md) 86%, var(--hud-text, #fff)); } }
@@ -994,7 +993,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-ses-open { display: flex; align-items: flex-start; gap: 10px; min-width: 0; min-height: 50px; margin: 0; padding: 8px 2px 8px 9px; border: 0; border-radius: 13px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 .hud-as-ses-open > .hud-as-face { width: 34px; height: 34px; border-radius: 11px; background: color-mix(in srgb, var(--md) 26%, var(--hud-paper-2, #1b1a20)); }
 .hud-as-ses-row.is-on > .hud-as-ses-open > .hud-as-face { color: var(--as-on); background: var(--md); }
-.hud-as-ses-row.is-on > .hud-as-ses-open > .hud-as-face :is(.is-b1, .is-b2, .is-b3) { stroke: currentColor; fill: color-mix(in srgb, currentColor 30%, transparent); }
+.hud-as-ses-row.is-on > .hud-as-ses-open > .hud-as-face .is-b1, .hud-as-ses-row.is-on > .hud-as-ses-open > .hud-as-face .is-b2, .hud-as-ses-row.is-on > .hud-as-ses-open > .hud-as-face .is-b3 { stroke: currentColor; fill: color-mix(in srgb, currentColor 30%, transparent); }
 .hud-as-ses-text { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .hud-as .hud-as-ses-text > b { overflow-wrap: anywhere; font-size: calc(13.5px * var(--hud-fs, 1)); line-height: 1.35; color: inherit; }
 .hud-as-ses-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
@@ -1016,7 +1015,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-ses-edit .hud-as-acts .hud-as-btn { min-height: 36px; }
 .hud-as-ses-sure { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 2px 10px 11px; }
 .hud-as-ses-sure > span { flex: 1 1 10em; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 600; }
-.hud-modal.hud-as.hud-as-win.is-sheer :is(.hud-as-ses-row, .hud-as-make, .hud-as-mode[aria-expanded="false"]) { background-color: color-mix(in srgb, var(--md) 15%, var(--as-plate)) !important; }
+.hud-modal.hud-as.hud-as-win.is-sheer :where(.hud-as-ses-row):is(.hud-as-ses-row, .hud-as-make, .hud-as-mode[aria-expanded="false"]), .hud-modal.hud-as.hud-as-win.is-sheer :where(.hud-as-make):is(.hud-as-ses-row, .hud-as-make, .hud-as-mode[aria-expanded="false"]), .hud-modal.hud-as.hud-as-win.is-sheer :where(.hud-as-mode):is(.hud-as-ses-row, .hud-as-make, .hud-as-mode[aria-expanded="false"]) { background-color: color-mix(in srgb, var(--md) 15%, var(--as-plate)) !important; }
 .hud-as-win.is-sheer .hud-as-h { justify-self: start; padding: 4px 12px; border-radius: 12px; background: var(--as-plate); }
 
 /* --- Заставка пустого разговора --- */
@@ -1024,7 +1023,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-modal-body:has(> .hud-ask-log > *) > .hud-as-hero { display: none; }
 .hud-as-hero-head { display: flex; align-items: center; gap: 11px; }
 .hud-as-hero-head > .hud-as-face { width: 46px; height: 46px; border-radius: 15px; color: var(--as-on); background: var(--md); }
-.hud-as-hero-head > .hud-as-face :is(.is-b1, .is-b2, .is-b3) { stroke: currentColor; fill: color-mix(in srgb, currentColor 30%, transparent); }
+.hud-as-hero-head > .hud-as-face .is-b1, .hud-as-hero-head > .hud-as-face .is-b2, .hud-as-hero-head > .hud-as-face .is-b3 { stroke: currentColor; fill: color-mix(in srgb, currentColor 30%, transparent); }
 .hud-as-hero-head > div { min-width: 0; display: grid; gap: 2px; }
 .hud-as .hud-as-hero-head b { font-size: calc(16px * var(--hud-fs, 1)); line-height: 1.25; color: inherit; }
 .hud-as .hud-as-hero-head small { font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.45; color: inherit; opacity: .85; text-wrap: pretty; }
@@ -1039,13 +1038,13 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win.is-sheer .hud-as-hero { padding: 14px; border-radius: 22px; background: var(--as-plate); }
 
 /* --- Разговор в цвете --- */
-.hud-as :is(.hud-ask-q, .hud-ask-a) { padding: 9px 12px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; }
+.hud-as .hud-ask-q, .hud-as .hud-ask-a { padding: 9px 12px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; }
 .hud-as .hud-ask-a:not(.is-error) { border-color: color-mix(in srgb, var(--md) 34%, transparent); background: color-mix(in srgb, var(--md) 9%, var(--hud-paper-2, #1b1a20)); box-shadow: none; }
 .hud-as .hud-ask-a::before { width: 26px; height: 26px; border-radius: 9px; left: -34px; color: var(--as-on); background: var(--md); box-shadow: none; }
 .hud-as .hud-ask-a:not(.is-wait) b { color: color-mix(in srgb, var(--md) 72%, var(--hud-text, #fff)); }
 .hud-as .hud-ask-a p { margin-bottom: 7px; }
 .hud-as .hud-ask-a p:last-child { margin-bottom: 0; }
-.hud-as .hud-ask-a :is(ul, ol) { margin-bottom: 7px; padding-left: 22px; }
+.hud-as .hud-ask-a ul, .hud-as .hud-ask-a ol { margin-bottom: 7px; padding-left: 22px; }
 .hud-as .hud-ask-a li { margin: 3px 0; }
 .hud-as .hud-ask-a li::marker { color: var(--md); font-weight: 700; }
 .hud-as .hud-ask-typing i { background: var(--md); }
@@ -1065,7 +1064,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-card .hud-as-btn.is-main:not(.is-danger) { color: var(--as-on); background: var(--kd); }
 @media (hover: hover) and (pointer: fine) { .hud-as-card .hud-as-btn.is-main:not(.is-danger, :disabled):hover { background: color-mix(in srgb, var(--kd) 86%, var(--hud-text, #fff)); } }
 .hud-as-card[data-state="отклонено"] { --kd: color-mix(in srgb, var(--hud-text, #e6e6ee) 45%, var(--hud-paper-2, #1b1a20)); }
-.hud-modal.hud-as.hud-as-win.is-sheer :is(.hud-as-card, .hud-ask-a, .hud-as-try) { background-color: color-mix(in srgb, var(--kd, var(--md)) 10%, var(--as-plate)) !important; }
+.hud-modal.hud-as.hud-as-win.is-sheer .hud-as-card, .hud-modal.hud-as.hud-as-win.is-sheer .hud-ask-a, .hud-modal.hud-as.hud-as-win.is-sheer .hud-as-try { background-color: color-mix(in srgb, var(--kd, var(--md)) 10%, var(--as-plate)) !important; }
 
 /* --- Цвета «Как тема HUD»: вместо цветов режимов, карточек и закладок — акцент темы ---
    Тон акцента тот же, светлота — чтобы читался мелкий текст и буквы на заливке (--as-on). */
@@ -1083,9 +1082,9 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-modal.hud-as.hud-as-win.is-plain.is-sheer .hud-ask-a { background-color: var(--as-plate) !important; }
 
 /* --- Размер текста и лёгкое чтение --- */
-.hud-as-win[data-size="l"] :is(.hud-ask-log, .hud-as-hero, .hud-as-panel) { zoom: 1.14; }
-.hud-as-win[data-size="xl"] :is(.hud-ask-log, .hud-as-hero, .hud-as-panel) { zoom: 1.3; }
-.hud-as-win.is-narrow[data-size="xl"] :is(.hud-ask-log, .hud-as-hero, .hud-as-panel) { zoom: 1.24; }
+.hud-as-win[data-size="l"] .hud-ask-log, .hud-as-win[data-size="l"] .hud-as-hero, .hud-as-win[data-size="l"] .hud-as-panel { zoom: 1.14; }
+.hud-as-win[data-size="xl"] .hud-ask-log, .hud-as-win[data-size="xl"] .hud-as-hero, .hud-as-win[data-size="xl"] .hud-as-panel { zoom: 1.3; }
+.hud-as-win.is-narrow[data-size="xl"] .hud-ask-log, .hud-as-win.is-narrow[data-size="xl"] .hud-as-hero, .hud-as-win.is-narrow[data-size="xl"] .hud-as-panel { zoom: 1.24; }
 /* Кнопки под сообщением и так в палец: крупнее становится текст. */
 .hud-as-win[data-size="l"] .hud-as-tools { zoom: .88; }
 .hud-as-win[data-size="xl"] .hud-as-tools { zoom: .78; }
@@ -1095,17 +1094,17 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win[data-size="xl"] .hud-ask-chip { font-size: calc(15px * var(--hud-fs, 1)); }
 /* Для тех, кому трудно читать сплошной текст: простой шрифт, воздух между
    буквами, словами и строками, без курсива; абзац под мышью подсвечен. */
-.hud-as-win.is-easy, .hud-as-win.is-easy :is(p, li, b, small, span, label, h3, h4, button, input, textarea, select, summary, mark, del, ins, dt, dd) { font-family: "Atkinson Hyperlegible", "Lexend", "OpenDyslexic", Verdana, "Noto Sans", sans-serif; letter-spacing: .025em; word-spacing: .14em; }
-.hud-as-win.is-easy :is(i, em, cite) { font-style: normal; font-weight: 700; }
-.hud-as-win.is-easy :is(.hud-ask-q, .hud-ask-a, .hud-as-card) { max-width: none; font-size: calc(14px * var(--hud-fs, 1)); line-height: 1.85; }
+.hud-as-win.is-easy, .hud-as-win.is-easy p, .hud-as-win.is-easy li, .hud-as-win.is-easy b, .hud-as-win.is-easy small, .hud-as-win.is-easy span, .hud-as-win.is-easy label, .hud-as-win.is-easy h3, .hud-as-win.is-easy h4, .hud-as-win.is-easy button, .hud-as-win.is-easy input, .hud-as-win.is-easy textarea, .hud-as-win.is-easy select, .hud-as-win.is-easy summary, .hud-as-win.is-easy mark, .hud-as-win.is-easy del, .hud-as-win.is-easy ins, .hud-as-win.is-easy dt, .hud-as-win.is-easy dd { font-family: "Atkinson Hyperlegible", "Lexend", "OpenDyslexic", Verdana, "Noto Sans", sans-serif; letter-spacing: .025em; word-spacing: .14em; }
+.hud-as-win.is-easy i, .hud-as-win.is-easy em, .hud-as-win.is-easy cite { font-style: normal; font-weight: 700; }
+.hud-as-win.is-easy .hud-ask-q, .hud-as-win.is-easy .hud-ask-a, .hud-as-win.is-easy .hud-as-card { max-width: none; font-size: calc(14px * var(--hud-fs, 1)); line-height: 1.85; }
 .hud-as-win.is-easy .hud-as-diff { line-height: 1.85; }
-.hud-as-win.is-easy .hud-ask-a :is(p, ul, ol) { margin-bottom: 16px; max-width: 58ch; }
+.hud-as-win.is-easy .hud-ask-a p, .hud-as-win.is-easy .hud-ask-a ul, .hud-as-win.is-easy .hud-ask-a ol { margin-bottom: 16px; max-width: 58ch; }
 .hud-as-win.is-easy .hud-ask-a li { margin: 10px 0; }
-.hud-as-win.is-easy :is(small, .hud-as-note, .hud-as-why, .hud-as-path, .hud-as-foot) { opacity: 1 !important; line-height: 1.65 !important; text-wrap: wrap; }
-.hud-as-win.is-easy :is(.hud-as-ses-last, .hud-as-can li, .hud-as-try) { font-size: calc(13.5px * var(--hud-fs, 1)); line-height: 1.65; }
-.hud-as-win.is-easy .hud-ask-a :is(p, li) { border-radius: 6px; }
+.hud-as-win.is-easy :where(small):is(small, .hud-as-note, .hud-as-why, .hud-as-path, .hud-as-foot), .hud-as-win.is-easy :where(.hud-as-note):is(small, .hud-as-note, .hud-as-why, .hud-as-path, .hud-as-foot), .hud-as-win.is-easy :where(.hud-as-why):is(small, .hud-as-note, .hud-as-why, .hud-as-path, .hud-as-foot), .hud-as-win.is-easy :where(.hud-as-path):is(small, .hud-as-note, .hud-as-why, .hud-as-path, .hud-as-foot), .hud-as-win.is-easy :where(.hud-as-foot):is(small, .hud-as-note, .hud-as-why, .hud-as-path, .hud-as-foot) { opacity: 1 !important; line-height: 1.65 !important; text-wrap: wrap; }
+.hud-as-win.is-easy :where(.hud-as-ses-last):is(.hud-as-ses-last, .hud-as-can li, .hud-as-try), .hud-as-win.is-easy :where(li):is(.hud-as-ses-last, .hud-as-can li, .hud-as-try), .hud-as-win.is-easy :where(.hud-as-try):is(.hud-as-ses-last, .hud-as-can li, .hud-as-try) { font-size: calc(13.5px * var(--hud-fs, 1)); line-height: 1.65; }
+.hud-as-win.is-easy .hud-ask-a p, .hud-as-win.is-easy .hud-ask-a li { border-radius: 6px; }
 .hud-as-win.is-easy .hud-ask-a :is(p, li).is-reading { background: color-mix(in srgb, var(--md) 22%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--md) 22%, transparent); }
-@media (hover: hover) and (pointer: fine) { .hud-as-win.is-easy .hud-ask-a :is(p, li):hover { background: color-mix(in srgb, var(--md) 22%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--md) 22%, transparent); } }
+@media (hover: hover) and (pointer: fine) { .hud-as-win.is-easy .hud-ask-a p:hover, .hud-as-win.is-easy .hud-ask-a li:hover { background: color-mix(in srgb, var(--md) 22%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--md) 22%, transparent); } }
 .hud-as-seg.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hud-as-seg:is(.is-size, .is-two) label { --seg: var(--tab); }
 .hud-as-seg.is-size label:nth-child(1) { font-size: calc(13px * var(--hud-fs, 1)); } .hud-as-seg.is-size label:nth-child(2) { font-size: calc(15px * var(--hud-fs, 1)); } .hud-as-seg.is-size label:nth-child(3) { font-size: calc(17px * var(--hud-fs, 1)); }
@@ -1115,7 +1114,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win.is-narrow .hud-as-modes { margin-inline: -14px; }
 .hud-as-win.is-narrow .hud-as-modes-row { padding-inline: 14px; }
 .hud-as-win.is-narrow .hud-as-mode { width: 106px; }
-.hud-as-win.is-narrow :is(.hud-as-field input, .hud-as-field textarea) { font-size: calc(16px * var(--hud-fs, 1)); }
+.hud-as-win.is-narrow :where(input):is(.hud-as-field input, .hud-as-field textarea), .hud-as-win.is-narrow :where(textarea):is(.hud-as-field input, .hud-as-field textarea) { font-size: calc(16px * var(--hud-fs, 1)); }
 .hud-as-win.is-slim .hud-as-make { padding: 14px 12px; }
 .hud-as-win.is-slim .hud-as-make-go { grid-template-columns: minmax(0, 1fr); }
 .hud-as-win.is-slim .hud-as-ses-open { gap: 10px; padding-left: 10px; }
@@ -1125,16 +1124,16 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-as-tick { top: 50%; right: 12px; margin-top: -8px; }
 .hud-as .hud-as-menu > .hud-as-note { opacity: .82; }
 .hud-modal.hud-as.hud-as-win.is-sheer .hud-as-menu .hud-as-search input[type="search"] { background: none !important; }
-.hud-modal.hud-as.hud-as-win.is-touch :is(.hud-as-try, .hud-as-card .hud-as-btn, .hud-as-make .hud-as-btn, .hud-as-ses-edit .hud-as-btn, .hud-as-field input) { min-height: 44px; }
+.hud-modal.hud-as.hud-as-win.is-touch :where(.hud-as-try):is(.hud-as-try, .hud-as-card .hud-as-btn, .hud-as-make .hud-as-btn, .hud-as-ses-edit .hud-as-btn, .hud-as-field input), .hud-modal.hud-as.hud-as-win.is-touch :where(.hud-as-btn):is(.hud-as-try, .hud-as-card .hud-as-btn, .hud-as-make .hud-as-btn, .hud-as-ses-edit .hud-as-btn, .hud-as-field input), .hud-modal.hud-as.hud-as-win.is-touch :where(input):is(.hud-as-try, .hud-as-card .hud-as-btn, .hud-as-make .hud-as-btn, .hud-as-ses-edit .hud-as-btn, .hud-as-field input) { min-height: 44px; }
 
 /* --- Код в ответах (assistant-code.js) ---
    Бирка — поле HUD: лицо с названием, на обороте код. Тумблер — настройка. Маркер — слова. Плашка —
    кусочек кода. Распечатка — код на несколько строк: лента с перфорацией, строки через одну. */
 .hud-as-win .hud-ask-a { --cd: var(--md); --cd-paper: color-mix(in srgb, var(--cd) 13%, var(--hud-paper-2, #1b1a20)); --cd-ink: var(--hud-text, #fff); }
-.hud-as-win .hud-ask-a :is(.hud-as-code, .hud-as-print) { -webkit-tap-highlight-color: transparent; }
+.hud-as-win .hud-ask-a .hud-as-code, .hud-as-win .hud-ask-a .hud-as-print { -webkit-tap-highlight-color: transparent; }
 .hud-as-win .hud-ask-a .hud-as-code { cursor: pointer; border-radius: 6px; }
 .hud-as-win .hud-ask-a .hud-as-code:focus-visible { outline: 2px solid var(--cd); outline-offset: 2px; }
-.hud-as-win .hud-ask-a :is(.hud-as-code.is-chip, .hud-as-code.is-chip span, .hud-as-tag-b, .hud-as-print:not(.is-text) .hud-as-print-in, .hud-as-print:not(.is-text) .hud-as-print-in span) { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; letter-spacing: 0; word-spacing: 0; }
+.hud-as-win .hud-ask-a :where(.hud-as-code):is(.hud-as-code.is-chip, .hud-as-code.is-chip span, .hud-as-tag-b, .hud-as-print:not(.is-text) .hud-as-print-in, .hud-as-print:not(.is-text) .hud-as-print-in span), .hud-as-win .hud-ask-a :where(span):is(.hud-as-code.is-chip, .hud-as-code.is-chip span, .hud-as-tag-b, .hud-as-print:not(.is-text) .hud-as-print-in, .hud-as-print:not(.is-text) .hud-as-print-in span), .hud-as-win .hud-ask-a :where(.hud-as-tag-b):is(.hud-as-code.is-chip, .hud-as-code.is-chip span, .hud-as-tag-b, .hud-as-print:not(.is-text) .hud-as-print-in, .hud-as-print:not(.is-text) .hud-as-print-in span), .hud-as-win .hud-ask-a :where(.hud-as-print-in):is(.hud-as-code.is-chip, .hud-as-code.is-chip span, .hud-as-tag-b, .hud-as-print:not(.is-text) .hud-as-print-in, .hud-as-print:not(.is-text) .hud-as-print-in span) { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; letter-spacing: 0; word-spacing: 0; }
 
 /* Плашка */
 .hud-as-win .hud-ask-a .hud-as-code.is-chip { padding: .1em .42em .14em; font-size: .9em; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: inherit; background: var(--cd-paper); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cd) 30%, transparent); }
@@ -1160,7 +1159,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 /* Бирка: качается на своей дырочке, по нажатию переворачивается */
 .hud-as-win .hud-ask-a .hud-as-code.is-tag { --hole: .58em; position: relative; display: inline-grid; max-width: 100%; box-sizing: border-box; vertical-align: baseline; margin: .06em 0; font-size: .93em; line-height: 1.35; font-weight: 600; transform-style: preserve-3d; transform-origin: var(--hole) 50%; transform: perspective(340px) rotateX(0deg); transition: transform .42s cubic-bezier(.3, .7, .2, 1); animation: hud-as-sway 1.5s ease-in-out infinite paused; }
 .hud-as-win .hud-ask-a .hud-as-code.is-tag.is-turned { transform: perspective(340px) rotateX(180deg); }
-.hud-as-win .hud-ask-a :is(.hud-as-tag-a, .hud-as-tag-b) { grid-area: 1 / 1; display: block; min-width: 0; padding: .14em .6em .16em 1.36em; border-radius: 1em .42em .42em 1em; overflow-wrap: anywhere; color: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+.hud-as-win .hud-ask-a .hud-as-tag-a, .hud-as-win .hud-ask-a .hud-as-tag-b { grid-area: 1 / 1; display: block; min-width: 0; padding: .14em .6em .16em 1.36em; border-radius: 1em .42em .42em 1em; overflow-wrap: anywhere; color: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   background: radial-gradient(circle at var(--hole) 50%, var(--hud-paper-2, #1b1a20) 0 .17em, color-mix(in srgb, var(--cd) 85%, transparent) .2em .27em, transparent .31em) color-mix(in srgb, var(--cd) 24%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cd) 42%, transparent); }
 .hud-as-win .hud-ask-a .hud-as-tag-b { transform: rotateX(180deg); font-weight: 400; background-color: var(--cd-paper); }
 @keyframes hud-as-sway { 0%, 100% { rotate: 0deg; } 28% { rotate: 2.4deg; } 72% { rotate: -2.4deg; } }
@@ -1235,4 +1234,4 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 }
 @media (prefers-reduced-motion: reduce) { .hud-as-win .hud-ask-a .hud-as-code.is-tag { transition: none; animation: none; } .hud-as-win .hud-ask-a .hud-as-code.is-go::after, .hud-as-win .hud-ask-a .hud-as-sw::after { animation: none; } .hud-as-win .hud-ask-a .hud-as-print-in::before, .hud-as-win .hud-ask-a .hud-as-print-in::after, .hud-as-win .hud-ask-a .hud-as-print-show .is-eye { animation: none; } }
 /* Отмечают на удаление: нажимается сообщение, а не код в нём. */
-.hud-as-win .hud-ask-log.is-picking :is(.hud-as-look, .hud-as-code, .hud-as-print-copy, .hud-as-print-more, .hud-as-print-show, .hud-as-show iframe) { pointer-events: none; }
+.hud-as-win .hud-ask-log.is-picking :where(.hud-as-look):is(.hud-as-look, .hud-as-code, .hud-as-print-copy, .hud-as-print-more, .hud-as-print-show, .hud-as-show iframe), .hud-as-win .hud-ask-log.is-picking :where(.hud-as-code):is(.hud-as-look, .hud-as-code, .hud-as-print-copy, .hud-as-print-more, .hud-as-print-show, .hud-as-show iframe), .hud-as-win .hud-ask-log.is-picking :where(.hud-as-print-copy):is(.hud-as-look, .hud-as-code, .hud-as-print-copy, .hud-as-print-more, .hud-as-print-show, .hud-as-show iframe), .hud-as-win .hud-ask-log.is-picking :where(.hud-as-print-more):is(.hud-as-look, .hud-as-code, .hud-as-print-copy, .hud-as-print-more, .hud-as-print-show, .hud-as-show iframe), .hud-as-win .hud-ask-log.is-picking :where(.hud-as-print-show):is(.hud-as-look, .hud-as-code, .hud-as-print-copy, .hud-as-print-more, .hud-as-print-show, .hud-as-show iframe), .hud-as-win .hud-ask-log.is-picking :where(iframe):is(.hud-as-look, .hud-as-code, .hud-as-print-copy, .hud-as-print-more, .hud-as-print-show, .hud-as-show iframe) { pointer-events: none; }

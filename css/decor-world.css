@@ -21,7 +21,7 @@
 :root.hud-scheme-light .dw { --dw-base: #fffaf6; --dw-lit: rgba(255,255,255,.8); --dw-dim: rgba(70,40,55,.2); --dw-tone: color-mix(in oklab, var(--v-acc, var(--hud-accent, #a34a68)) 42%, var(--hud-text, #33222b)); }
 :root:is(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .dw { --dw-a: 92%; }
 /* рвётся только длинное слово, и с переносом */
-.dw :is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite) { hyphens: auto; hyphenate-limit-chars: 10 4 3; overflow-wrap: break-word; }
+.dw :where(p):is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite), .dw :where(h4):is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite), .dw :where(b):is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite), .dw :where(.nm):is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite), .dw :where(.pd):is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite), .dw :where(.tp):is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite), .dw :where(.foot):is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite), .dw :where(span):is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite), .dw :where(.hud-horo-text):is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite), .dw :where(.dw-cite):is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite) { hyphens: auto; hyphenate-limit-chars: 10 4 3; overflow-wrap: break-word; }
 .dw.dw.dw.is-front p { text-align: start; hyphenate-limit-chars: 6 3 3; }
 .dw.dw.dw.is-sky .band > span { align-self: stretch; margin-inline: -4px; padding-inline: var(--dw-sky-pi, 5px); text-align: center; background: var(--tw); }
 .dw.dw.dw.is-sky .band > .pd { padding-top: 9px; background: linear-gradient(color-mix(in srgb, var(--tw) 0%, transparent), var(--tw) 10px); }
@@ -67,7 +67,7 @@
 .dw-crest .br path:nth-child(even) { fill: var(--ink); }
 .dw-crest .sh { fill: var(--ink); }
 .dw-crest .in { fill: color-mix(in oklab, var(--v-acc) 55%, var(--gn)); }
-.dw-crest :is(.tw, .cr) { fill: var(--ink); }
+.dw-crest .tw, .dw-crest .cr { fill: var(--ink); }
 .dw-crest .dr { fill: var(--gn); }
 .dw-crest .cr2 { stroke: var(--gn); stroke-width: 1; fill: none; }
 .dw.dw.dw.is-front .mast .rule { flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0 5px; font-size: var(--dw-t1); line-height: 1.2; }
@@ -303,7 +303,7 @@
 .dw-scene .wd path { fill: none; stroke: #eaf2ff; stroke-width: 2; stroke-linecap: round; } .dw-scene .wd { animation: dw-drift 1.800s ease-in-out infinite alternate; }
 .dw-scene .fg path { fill: none; stroke: color-mix(in oklab, var(--cl) 82%, #fff); stroke-width: 4.500; stroke-linecap: round; stroke-opacity: .5; } .dw-scene .fg { animation: dw-drift 5s ease-in-out infinite alternate; }
 .dw-scene .st path { stroke: #fff; stroke-width: 1.800; stroke-linecap: round; animation: dw-twinkle 2.400s ease-in-out infinite; } .dw-scene .s2 path { stroke-width: 1.300; animation-delay: -1.200s; }
-.dw.dw.dw.is-sky .band :is(.pd, .tp) { position: relative; z-index: 2; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7) !important; }
+.dw.dw.dw.is-sky .band .pd, .dw.dw.dw.is-sky .band .tp { position: relative; z-index: 2; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7) !important; }
 .dw.dw.dw.is-sky .pd { font-size: var(--dw-t1); letter-spacing: .05em; line-height: 1.2; }
 .dw.dw.dw.is-sky .tp { font-size: 1.4em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 /* Шесть полос и больше: подпись мельче и без разрядки, градусы одной строкой, — иначе «Вечер» рвался. */
@@ -346,7 +346,7 @@
 .dw-zod .zr { fill: none; stroke: color-mix(in oklab, var(--el) 40%, #fff); stroke-width: 1.800; stroke-linecap: round; stroke-dasharray: 7 93; stroke-dashoffset: 60; animation: dw-run 3.200s linear infinite; }
 .dw-zod .zs { fill: color-mix(in oklab, var(--el) 30%, #fff); animation: dw-twinkle 2.800s ease-in-out infinite; } .dw-zod .zs.o { animation-delay: -1.400s; }
 .dw-zod .zx { fill: color-mix(in srgb, var(--el) 62%, transparent); }
-:root.hud-scheme-light .dw-zod :is(.zs, .zx) { fill: color-mix(in oklab, var(--el) 80%, #1c1216); } :root.hud-scheme-light .dw-zod .zr { stroke: var(--el); }
+:root.hud-scheme-light .dw-zod .zs, :root.hud-scheme-light .dw-zod .zx { fill: color-mix(in oklab, var(--el) 80%, #1c1216); } :root.hud-scheme-light .dw-zod .zr { stroke: var(--el); }
 .dw .dw-elem { grid-column: 1; display: inline-flex; align-items: center; gap: 4px; padding-left: 2px; font-size: var(--dw-t1); color: var(--dw-soft); }
 .dw-el { width: 16px; height: 16px; } .dw-el :is(.a) { fill: var(--el); } .dw-el .c { fill: color-mix(in oklab, var(--el) 40%, #fff); } .dw-el .s, .dw-el .t { fill: none; stroke: var(--el); stroke-width: 2; stroke-linecap: round; } .dw-el .t { stroke: #fff; }
 .dw .hud-horo-text.hud-horo-text { grid-column: 1 / -1; margin: 6px 0 9px; font-size: var(--dw-t3); line-height: 1.42; color: var(--dw-ink); text-wrap: pretty; }

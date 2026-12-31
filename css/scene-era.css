@@ -16,13 +16,11 @@
 }
 /* Свет: окна и фонари — ночью; магия видна и днём, ночью ярче. */
 .hud-se-l .hud-se-p { opacity: var(--scene-night-strength, 0); }
-.hud-se-l :is(.se-tower, .se-circle, .se-crystals, .se-broom, .se-fring, .se-fox, .se-waterarc, .se-deer) { opacity: calc(.12 + var(--scene-night-strength, 0) * .75); }
-.hud-se-l :is(.se-floats, .se-lantern, .se-shrine, .se-gaslamp) { opacity: calc(.08 + var(--scene-night-strength, 0) * .75); }
+.hud-se-l .se-tower, .hud-se-l .se-circle, .hud-se-l .se-crystals, .hud-se-l .se-broom, .hud-se-l .se-fring, .hud-se-l .se-fox, .hud-se-l .se-waterarc, .hud-se-l .se-deer { opacity: calc(.12 + var(--scene-night-strength, 0) * .75); }
+.hud-se-l .se-floats, .hud-se-l .se-lantern, .hud-se-l .se-shrine, .hud-se-l .se-gaslamp { opacity: calc(.08 + var(--scene-night-strength, 0) * .75); }
 
 /* Мягкая тень в точке опоры. Ночные двойники содержат только свет. */
-.hud-se:not(.hud-se-l) :is(.se-tent, .se-shelter, .se-row, .se-dome, .se-gaslamp, .se-pylon,
-  .se-stones, .se-rack, .se-hut, .se-factory, .se-towers, .se-greenhouse, .se-turbine,
-  .se-bathing, .se-canopy, .se-robo, .se-tower, .se-crystals, .se-lantern, .se-shrine)::before {
+.hud-se:not(.hud-se-l) .se-tent::before, .hud-se:not(.hud-se-l) .se-shelter::before, .hud-se:not(.hud-se-l) .se-row::before, .hud-se:not(.hud-se-l) .se-dome::before, .hud-se:not(.hud-se-l) .se-gaslamp::before, .hud-se:not(.hud-se-l) .se-pylon::before, .hud-se:not(.hud-se-l) .se-stones::before, .hud-se:not(.hud-se-l) .se-rack::before, .hud-se:not(.hud-se-l) .se-hut::before, .hud-se:not(.hud-se-l) .se-factory::before, .hud-se:not(.hud-se-l) .se-towers::before, .hud-se:not(.hud-se-l) .se-greenhouse::before, .hud-se:not(.hud-se-l) .se-turbine::before, .hud-se:not(.hud-se-l) .se-bathing::before, .hud-se:not(.hud-se-l) .se-canopy::before, .hud-se:not(.hud-se-l) .se-robo::before, .hud-se:not(.hud-se-l) .se-tower::before, .hud-se:not(.hud-se-l) .se-crystals::before, .hud-se:not(.hud-se-l) .se-lantern::before, .hud-se:not(.hud-se-l) .se-shrine::before {
   content: "";
   position: absolute;
   left: 0;
@@ -70,13 +68,7 @@
 .tech-industrial .hud-se.is-spring { --se-shelf-left: 47%; --se-shelf-right: 32%; }
 
 /* ───────────── что прятать ───────────── */
-.tech-primitive :is(.hud-winter-house, .hud-era-castle, .hud-sp-lamp, .hud-spl-lamp, .hud-sp-sled, .hud-sp-lighthouse, .hud-spl-lighthouse, .hud-sailboat, .hud-rowboat, .hud-fishnet,
-  .hud-sp-scarecrow, .hud-sp-pumpkins, .hud-sp-lantern, .hud-spl-lantern, .hud-sp-farm, .hud-sp-mill, .hud-watering-can, .hud-birdhouse, .hud-sp-kite, .hud-sp-kite-down, .hud-fence),
-.tech-industrial :is(.hud-winter-house, .hud-era-castle, .hud-sp-lamp, .hud-spl-lamp, .hud-surfboard, .hud-surfboard-shadow, .hud-volleyball-net, .hud-volleyball, .hud-towel, .hud-towel-shadow,
-  .hud-sailboat, .hud-sp-lantern, .hud-spl-lantern, .hud-sp-mill),
-.tech-future :is(.hud-winter-house, .hud-era-castle, .hud-sp-lamp, .hud-spl-lamp, .hud-surfboard, .hud-surfboard-shadow, .hud-umbrella, .hud-sp-scarecrow, .hud-sp-lantern, .hud-spl-lantern,
-  .hud-sp-mill, .hud-sp-farm, .hud-watering-can),
-.magic-high .hud-era-castle { display: none !important; }
+.tech-primitive .hud-winter-house, .tech-primitive .hud-era-castle, .tech-primitive .hud-sp-lamp, .tech-primitive .hud-spl-lamp, .tech-primitive .hud-sp-sled, .tech-primitive .hud-sp-lighthouse, .tech-primitive .hud-spl-lighthouse, .tech-primitive .hud-sailboat, .tech-primitive .hud-rowboat, .tech-primitive .hud-fishnet, .tech-primitive .hud-sp-scarecrow, .tech-primitive .hud-sp-pumpkins, .tech-primitive .hud-sp-lantern, .tech-primitive .hud-spl-lantern, .tech-primitive .hud-sp-farm, .tech-primitive .hud-sp-mill, .tech-primitive .hud-watering-can, .tech-primitive .hud-birdhouse, .tech-primitive .hud-sp-kite, .tech-primitive .hud-sp-kite-down, .tech-primitive .hud-fence, .tech-industrial .hud-winter-house, .tech-industrial .hud-era-castle, .tech-industrial .hud-sp-lamp, .tech-industrial .hud-spl-lamp, .tech-industrial .hud-surfboard, .tech-industrial .hud-surfboard-shadow, .tech-industrial .hud-volleyball-net, .tech-industrial .hud-volleyball, .tech-industrial .hud-towel, .tech-industrial .hud-towel-shadow, .tech-industrial .hud-sailboat, .tech-industrial .hud-sp-lantern, .tech-industrial .hud-spl-lantern, .tech-industrial .hud-sp-mill, .tech-future .hud-winter-house, .tech-future .hud-era-castle, .tech-future .hud-sp-lamp, .tech-future .hud-spl-lamp, .tech-future .hud-surfboard, .tech-future .hud-surfboard-shadow, .tech-future .hud-umbrella, .tech-future .hud-sp-scarecrow, .tech-future .hud-sp-lantern, .tech-future .hud-spl-lantern, .tech-future .hud-sp-mill, .tech-future .hud-sp-farm, .tech-future .hud-watering-can, .magic-high .hud-era-castle { display: none !important; }
 
 /* Старинные варианты, у которых уже есть собственная разметка. */
 .tech-preindustrial .hud-era-castle {
@@ -321,8 +313,8 @@
 .hud-se .se-train-cars { animation: hud-se-travel 18s linear -9s infinite; }
 .hud-se .se-train-wheel { animation: hud-se-turn var(--se-wheel-period) linear infinite reverse; transform-origin: 0 0; }
 .hud-se .se-reflected-light { opacity: .55; animation: hud-se-reflection 12s ease-in-out infinite; }
-.hud-se .se-tower :is(.ring, .ring-gl) { animation: hud-se-roof-ring 9s linear infinite; }
-.hud-se-l :is(.se-factory, .se-towers, .se-hut, .se-greenhouse) svg > :is(.hot, .hot-cyan, .hot-fire, .gl-violet) {
+.hud-se .se-tower .ring, .hud-se .se-tower .ring-gl { animation: hud-se-roof-ring 9s linear infinite; }
+.hud-se-l :is(.se-factory, .se-towers, .se-hut, .se-greenhouse) svg > .hot, .hud-se-l :is(.se-factory, .se-towers, .se-hut, .se-greenhouse) svg > .hot-cyan, .hud-se-l :is(.se-factory, .se-towers, .se-hut, .se-greenhouse) svg > .hot-fire, .hud-se-l :is(.se-factory, .se-towers, .se-hut, .se-greenhouse) svg > .gl-violet {
   animation: hud-se-breathe 9s ease-in-out infinite;
 }
 .hud-se .se-blades { animation: hud-se-turn 12s linear infinite; transform-origin: 20px 26px; }
@@ -381,11 +373,11 @@
   .hud-se .se-tower { left: 80%; bottom: 15.5%; width: 8.5%; z-index: 1; }
   .magic-high.season-winter .hud-winter-house.h3 { display: none !important; }
   /* Дальние постройки — над передним сугробом и чуть крупнее, иначе на узкой карточке их не видно. */
-  .hud-se.is-winter :is(.se-stones, .se-towers, .se-factory) { bottom: 14%; width: 17%; left: 41%; z-index: 2; }
+  .hud-se.is-winter .se-stones, .hud-se.is-winter .se-towers, .hud-se.is-winter .se-factory { bottom: 14%; width: 17%; left: 41%; z-index: 2; }
   .hud-se .se-island { left: 73%; top: 8%; width: 23%; }
   /* Низкие шатры и купола иначе тонут в переднем сугробе. */
-  .hud-se.is-winter :is(.se-tent, .se-dome) { bottom: 14%; z-index: 8; }
-  .hud-se.is-winter :is(.se-tent.t3, .se-dome.d3) { bottom: 16%; }
+  .hud-se.is-winter .se-tent, .hud-se.is-winter .se-dome { bottom: 14%; z-index: 8; }
+  .hud-se.is-winter .se-tent.t3, .hud-se.is-winter .se-dome.d3 { bottom: 16%; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
@@ -393,10 +385,10 @@
   .hud-se .se-tower { left: 80%; bottom: 15.5%; width: 8.5%; z-index: 1; }
   .magic-high.season-winter .hud-winter-house.h3 { display: none !important; }
   /* Дальние постройки — над передним сугробом и чуть крупнее, иначе на узкой карточке их не видно. */
-  .hud-se.is-winter :is(.se-stones, .se-towers, .se-factory) { bottom: 14%; width: 17%; left: 41%; z-index: 2; }
+  .hud-se.is-winter .se-stones, .hud-se.is-winter .se-towers, .hud-se.is-winter .se-factory { bottom: 14%; width: 17%; left: 41%; z-index: 2; }
   .hud-se .se-island { left: 73%; top: 8%; width: 23%; }
   /* Низкие шатры и купола иначе тонут в переднем сугробе. */
-  .hud-se.is-winter :is(.se-tent, .se-dome) { bottom: 14%; z-index: 8; }
-  .hud-se.is-winter :is(.se-tent.t3, .se-dome.d3) { bottom: 16%; }
+  .hud-se.is-winter .se-tent, .hud-se.is-winter .se-dome { bottom: 14%; z-index: 8; }
+  .hud-se.is-winter .se-tent.t3, .hud-se.is-winter .se-dome.d3 { bottom: 16%; }
 } }
 /* cq ↑ */

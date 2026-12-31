@@ -32,7 +32,7 @@
 .hud-prg .hud-kp.is-hot::before { content: '!'; font-weight: 900; }
 :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light) .hud-prg .hud-kp.is-hot { background: var(--kc); color: #fff; }
 .hud-prg-sec > .in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; padding: 4px 10px 12px; }
-.hud-prg-sec > .in > :is(.hud-note-card, .hud-kick, .hud-knw, .hud-names, .hud-fetus, .hud-birth-row, .hud-prg-tips), .hud-prg-main.is-mom > .hud-kick { margin: 0; }
+.hud-prg-sec > .in > .hud-note-card, .hud-prg-sec > .in > .hud-kick, .hud-prg-sec > .in > .hud-knw, .hud-prg-sec > .in > .hud-names, .hud-prg-sec > .in > .hud-fetus, .hud-prg-sec > .in > .hud-birth-row, .hud-prg-sec > .in > .hud-prg-tips, .hud-prg-main.is-mom > .hud-kick { margin: 0; }
 .hud-prg-sec > .in > .hud-prg-row:first-child, .hud-prg-main .hud-prg-row { padding-top: 0; border-top: 0; }
 .hud-prg-sec .hud-note-body { flex-basis: 96px; }
 .hud-prg-sec button { max-width: 100%; white-space: normal; }
@@ -200,7 +200,7 @@
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-note-card.is-warn { --note: color-mix(in srgb, #d6a8c0 45%, #3a0f24); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-note-card.is-part { --note: color-mix(in srgb, #b9b1d8 45%, #1a1240); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-note-ico svg { stroke-width: 2; }
-:root:is(.hud-scheme-light, .hud-tavern-light) :is(.hud-kick, .hud-knw, .hud-names) { --pp-acc: color-mix(in srgb, var(--fam-acc, #c31f38) 68%, #2a0f1c); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-kick, :root:is(.hud-scheme-light, .hud-tavern-light) .hud-knw, :root:is(.hud-scheme-light, .hud-tavern-light) .hud-names { --pp-acc: color-mix(in srgb, var(--fam-acc, #c31f38) 68%, #2a0f1c); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-names.is-girl { --nm-tint: color-mix(in srgb, var(--fam-girl, #e79ac0) 52%, #3a0f24); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-names.is-boy { --nm-tint: color-mix(in srgb, var(--fam-boy, #8db8ee) 52%, #0f1f3a); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-kick-pad .ring { opacity: .45; }

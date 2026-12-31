@@ -197,9 +197,9 @@
   .hud-sp-ducks .dl-walk { animation: hud-sp-duck-waddle 1.1s ease-in-out infinite; }
   .hud-sp-ducks .dl-walk .lg1 { animation: hud-sp-duck-leg 1.1s ease-in-out infinite; }
   .hud-sp-ducks .dl-walk .lg2 { animation: hud-sp-duck-leg 1.1s ease-in-out infinite reverse; }
-  .hud-sp-ducks .d2 .dl-walk, .hud-sp-ducks .d2 .dl-walk :is(.lg1, .lg2) { animation-duration: 1.25s; animation-delay: .3s; }
-  .hud-sp-ducks .d3 .dl-walk, .hud-sp-ducks .d3 .dl-walk :is(.lg1, .lg2) { animation-duration: .95s; animation-delay: .6s; }
-  .hud-sp-tulips :is(.tulip, .drop) { animation: hud-sp-sway 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .25s); }
+  .hud-sp-ducks .d2 .dl-walk, .hud-sp-ducks .d2 .dl-walk .lg1, .hud-sp-ducks .d2 .dl-walk .lg2 { animation-duration: 1.25s; animation-delay: .3s; }
+  .hud-sp-ducks .d3 .dl-walk, .hud-sp-ducks .d3 .dl-walk .lg1, .hud-sp-ducks .d3 .dl-walk .lg2 { animation-duration: .95s; animation-delay: .6s; }
+  .hud-sp-tulips .tulip, .hud-sp-tulips .drop { animation: hud-sp-sway 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .25s); }
 }
 @keyframes hud-sp-sway { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(3deg); } 70% { transform: rotate(-2.5deg); } }
 @keyframes hud-sp-beam { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -718,7 +718,7 @@
 .hud-woodpecker.is-svg > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .hud-wp-art .wp-branch { fill: #5a3e28; }
 .hud-wp-art .wp-leaf { fill: #5aa448; }
-.hud-wp-art :is(.wp-tail, .wp-body, .wp-wing, .wp-crown) { fill: #1c1c21; }
+.hud-wp-art .wp-tail, .hud-wp-art .wp-body, .hud-wp-art .wp-wing, .hud-wp-art .wp-crown { fill: #1c1c21; }
 .hud-wp-art .wp-chest, .hud-wp-art .wp-cheek { fill: #efece4; }
 .hud-wp-art .wp-bars { fill: none; stroke: #efece4; stroke-width: .45; stroke-linecap: round; }
 .hud-wp-art .wp-vent, .hud-wp-art .wp-nape { fill: #d52a2e; }
@@ -783,7 +783,7 @@
 /* --- Осень: фонарь стоит на последнем столбике ограды. Ограда — 74px от
    4% слева, столбик p3 — 68…71.4px, высота 17px; низ фонаря в рисунке —
    на 6 из 26 единиц выше края, крючок для подвеса не нужен. --- */
-.season-autumn :is(.hud-sp-lantern, .hud-spl-lantern) { left: calc(4% + 63.7px); bottom: calc(6.5% + 12.5px); }
+.season-autumn .hud-sp-lantern, .season-autumn .hud-spl-lantern { left: calc(4% + 63.7px); bottom: calc(6.5% + 12.5px); }
 .hud-sp-lantern .hook { display: none; }
 
 /* --- Осень: дым костра — клубы поднимаются, растут и тают, чуть сносит
@@ -886,7 +886,7 @@
 .hud-era-castle > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .hud-castle-art .cs-hill { fill: #e4ebf3; } .hud-castle-art .cs-hill-snow { fill: #f2f6fb; }
 .hud-castle-art .cs-road { fill: none; stroke: rgba(120, 130, 150, .5); stroke-width: 1; stroke-linecap: round; }
-.hud-castle-art :is(.cs-wall, .cs-tower, .cs-keep) { fill: #8f9bb0; }
+.hud-castle-art .cs-wall, .hud-castle-art .cs-tower, .hud-castle-art .cs-keep { fill: #8f9bb0; }
 .hud-castle-art .cs-keep { fill: #8592a8; }
 .hud-castle-art .cs-crenel { fill: #8f9bb0; }
 .hud-castle-art .cs-cone { fill: #6e7c94; } .hud-castle-art .cs-cone-snow { fill: #f2f6fb; }
@@ -992,7 +992,7 @@
 .hud-mill-art .wm-hub { fill: #3a2818; }
 .hud-mill-art .wm-sails { transform-origin: 12px 10px; animation: hud-wm-turn 9s linear infinite; }
 @keyframes hud-wm-turn { to { transform: rotate(360deg); } }
-.season-spring:is(.phase-evening, .phase-night, .phase-deep-night) :is(.hud-sp-fields, .hud-sp-farm, .hud-sp-mill) { filter: brightness(.55) saturate(.6); }
+.season-spring:is(.phase-evening, .phase-night, .phase-deep-night) .hud-sp-fields, .season-spring:is(.phase-evening, .phase-night, .phase-deep-night) .hud-sp-farm, .season-spring:is(.phase-evening, .phase-night, .phase-deep-night) .hud-sp-mill { filter: brightness(.55) saturate(.6); }
 /* Узкая карточка: хутор и мельница мельче и ближе к своим просветам между деревьями. */
 @container hud (max-width: 300px) {
   .season-spring .hud-sp-farm { left: 30%; width: 40px; }
@@ -1072,9 +1072,55 @@
    ========================================================================= */
 .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
   :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
-  :is(.hud-frog, .hud-butterfly, .hud-bee, .hud-starling, .hud-woodpecker, .hud-hollow-chick, .hud-spring-flock, .hud-snail, .hud-sp-ducks,
-  .hud-gull, .hud-gull-glide, .hud-summer-dragonfly, .hud-summer-cicada-sound, .hud-sp-crab, .hud-bird-flock, .hud-hedgehog, .hud-burrow-animal,
-  .crow, .bullfinch, .bh-chick, .se-fox, .se-deer, .se-dragon, .hud-se-fairies, .se-broom) { display: none !important; }
+  .hud-frog, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-butterfly, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-bee, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-starling, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-woodpecker, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-hollow-chick, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-spring-flock, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-snail, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-sp-ducks, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-gull, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-gull-glide, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-summer-dragonfly, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-summer-cicada-sound, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-sp-crab, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-bird-flock, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-hedgehog, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-burrow-animal, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .crow, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .bullfinch, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .bh-chick, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .se-fox, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .se-deer, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .se-dragon, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-se-fairies, .hud-scene-widget:is(.weather-storm, .weather-rain, .weather-hail, .weather-windy-strong,
+  :is(.weather-wind, .weather-snow):is(.weather-intensity-high, .weather-intensity-heavy, .weather-intensity-gale, .weather-intensity-extreme))
+  .se-broom { display: none !important; }
 .hud-scene-widget:is(.weather-hail, .weather-windy-strong, .weather-snow.weather-intensity-heavy, .weather-snow.weather-intensity-gale, .weather-snow.weather-intensity-extreme) > .hud-fx-fireflies { display: none; }
 
 /* =========================================================================
@@ -1095,11 +1141,13 @@
 .hud-sp-spruce, .season-winter .hud-xmas-tree { transform-origin: 50% 100%; }
 .lamp-swing { transform-box: view-box; transform-origin: 26px 11px; }
 .hud-scene-widget:is(.weather-wind, .weather-windy, .weather-windy-strong, .weather-storm, .weather-snow:is(.weather-intensity-high, .weather-intensity-gale, .weather-intensity-extreme))
-  :is(.hud-sp-spruce, .hud-xmas-tree) { animation: hud-spruce-lean 3.1s ease-in-out var(--lean-d, 0s) infinite; }
+  .hud-sp-spruce, .hud-scene-widget:is(.weather-wind, .weather-windy, .weather-windy-strong, .weather-storm, .weather-snow:is(.weather-intensity-high, .weather-intensity-gale, .weather-intensity-extreme))
+  .hud-xmas-tree { animation: hud-spruce-lean 3.1s ease-in-out var(--lean-d, 0s) infinite; }
 .hud-scene-widget:is(.weather-wind, .weather-windy, .weather-windy-strong, .weather-storm, .weather-snow:is(.weather-intensity-high, .weather-intensity-gale, .weather-intensity-extreme))
   :is(.hud-sp-lamp, .hud-spl-lamp) .lamp-swing { animation: hud-lamp-swing 2.3s ease-in-out infinite; }
 .hud-scene-widget:is(.weather-windy-strong, .weather-storm, .weather-wind:is(.weather-intensity-high, .weather-intensity-heavy), .weather-snow:is(.weather-intensity-gale, .weather-intensity-extreme))
-  :is(.hud-sp-spruce, .hud-xmas-tree) { animation: hud-spruce-lean-strong 2s ease-in-out var(--lean-d, 0s) infinite; }
+  .hud-sp-spruce, .hud-scene-widget:is(.weather-windy-strong, .weather-storm, .weather-wind:is(.weather-intensity-high, .weather-intensity-heavy), .weather-snow:is(.weather-intensity-gale, .weather-intensity-extreme))
+  .hud-xmas-tree { animation: hud-spruce-lean-strong 2s ease-in-out var(--lean-d, 0s) infinite; }
 .hud-scene-widget:is(.weather-windy-strong, .weather-storm, .weather-wind:is(.weather-intensity-high, .weather-intensity-heavy), .weather-snow:is(.weather-intensity-gale, .weather-intensity-extreme))
   :is(.hud-sp-lamp, .hud-spl-lamp) .lamp-swing { animation: hud-lamp-swing-strong 1.4s ease-in-out infinite; }
 .hud-sp-spruce.e2 { --lean-d: -.9s; }
@@ -1141,11 +1189,11 @@
   animation-name: hud-fire-smoke-wind; animation-duration: 3s; /* задержки клубов — прежние */
 }
 /* Дождь и гроза: угли вместо огня. */
-.hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg :is(.flames, .spark, .glow) { display: none; }
+.hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg .flames, .hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg .spark, .hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg .glow { display: none; }
 .hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg .embers { display: inline; }
 .hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg .em { animation: hud-ember-glow 2.6s ease-in-out infinite; }
 .hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg .em:is(.e2, .e4) { animation-delay: -1.3s; }
-.hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg :is(.log, .log-end) { filter: brightness(.55) saturate(.6); }
+.hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg .log, .hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg .log-end { filter: brightness(.55) saturate(.6); }
 .hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire.is-svg .puff { fill: rgba(196, 200, 206, .4); }
 .hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-campfire::before { display: none; }
 .hud-scene-widget:is(.weather-storm, .weather-rain:not(.weather-intensity-low)) .hud-spl-campfire { opacity: calc(var(--scene-night-strength, 0) * .45); }

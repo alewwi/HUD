@@ -101,8 +101,18 @@ function померить(mes) {
   });
 }
 const ПЕРЕМЕННЫЕ = [['слева', '--hud-mf-l', -1], ['справа', '--hud-mf-r', -1], ['сверху', '--hud-mf-t', 1], ['снизу', '--hud-mf-b', 1]];
+function поставить(mes, о) {
+  const было = стоит.get(mes);
+  if (!mes.classList.contains('hud-mes-full')) mes.classList.add('hud-mes-full');
+  for (const [поле, имя, знак] of ПЕРЕМЕННЫЕ) if (!было || было[поле] !== о[поле]) mes.style.setProperty(имя, о[поле] * знак + 'px');
+  стоит.set(mes, о);
+}
+// Поля слева и справа у сообщений чата одинаковые: новой карточке сразу даём поля прошлой,
+// и почти всегда замер их подтверждает — иначе она раскладывалась бы дважды, узкой и широкой.
+let обычные = null;
 function расставить(сообщения) {
   if (!вкл()) return;
+  if (обычные) for (const mes of сообщения) if (mes.isConnected && !стоит.has(mes) && mes.querySelector(ЧТО)) поставить(mes, { ...обычные, сверху: 0, снизу: 0 });
   // Сначала всё меряем, потом всё ставим: длинный чат не раскладывается заново на каждом сообщении.
   const итог = [];
   for (const mes of сообщения) {
@@ -110,12 +120,8 @@ function расставить(сообщения) {
     const о = померить(mes);
     if (о) итог.push([mes, о]);
   }
-  for (const [mes, о] of итог) {
-    const было = стоит.get(mes);
-    if (!mes.classList.contains('hud-mes-full')) mes.classList.add('hud-mes-full');
-    for (const [поле, имя, знак] of ПЕРЕМЕННЫЕ) if (!было || было[поле] !== о[поле]) mes.style.setProperty(имя, о[поле] * знак + 'px');
-    стоит.set(mes, о);
-  }
+  for (const [mes, о] of итог) поставить(mes, о);
+  if (итог.length) обычные = { слева: итог[итог.length - 1][1].слева, справа: итог[итог.length - 1][1].справа };
 }
 
 let режим = 'full';

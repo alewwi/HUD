@@ -233,9 +233,9 @@
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube { --пр: color-mix(in srgb, var(--tc) 45%, #2b0f1c); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube .g1 { stop-color: #fff; stop-opacity: .42; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube .g0 { stop-color: color-mix(in srgb, var(--tc) 55%, #ffb36b); stop-opacity: .38; }
-:root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube :is(.tk, .tk.is-big) { stroke: var(--пр); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube :where(.tk):is(.tk, .tk.is-big) { stroke: var(--пр); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube .nums text { fill: var(--пр); }
-:root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube .ndl:not(.is-shade) :is(path, circle) { fill: #d3202f; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube .ndl:not(.is-shade) path, :root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube .ndl:not(.is-shade) circle { fill: #d3202f; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube .z1 { stroke: #2f9ba0; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube .z2 { stroke: #d39a1c; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-tempo.is-tube .hud-tempo-meter { background: linear-gradient(180deg, color-mix(in srgb, var(--пр) 26%, transparent), color-mix(in srgb, var(--пр) 12%, transparent)); box-shadow: inset 0 1px 3px color-mix(in srgb, var(--пр) 40%, transparent), 0 1px 0 rgba(255, 255, 255, .7); }

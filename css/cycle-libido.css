@@ -7,7 +7,7 @@
    искажений (non-scaling-stroke), кружки — HTML поверх, в процентах. */
 .hud-libido-plot { position: relative; height: 72px; }
 .hud-libido-svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.hud-libido-svg :is(path, rect) { vector-effect: non-scaling-stroke; }
+.hud-libido-svg path, .hud-libido-svg rect { vector-effect: non-scaling-stroke; }
 .hud-libido-plot > i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; box-sizing: border-box; }
 .hud-libido-svg .lib-pms { fill: rgba(170,150,220,.12); }
 .hud-libido-svg .lib-line { fill: none; stroke: var(--phase, var(--hud-accent, #d96a8a)); stroke-linejoin: round; }

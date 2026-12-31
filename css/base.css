@@ -132,15 +132,15 @@
    Щит тем (theme-shield.js) ограждает только то, что внутри HUD, а правило
    вида `.mes_text div { … !important }` попадает и в саму карточку — отсюда
    !important и вес id через :is(). */
-:is(.hud-os-card, .hud-pf, #hud-side) { text-align: start !important; }
+:where(.hud-os-card):is(.hud-os-card, .hud-pf, #hud-side), :where(.hud-pf):is(.hud-os-card, .hud-pf, #hud-side), :where(#hud-side):is(.hud-os-card, .hud-pf, #hud-side) { text-align: start !important; }
 /* Газетная выключка самого HUD (статья, нуар, первая полоса) — только на
    широком экране: на телефоне без русских переносов она даёт те же дыры. */
 @media (max-width: 600px) {
-  :is(.hud-os-card, .hud-pf, #hud-side) :is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p) { text-align: start; }
+  :is(.hud-os-card, .hud-pf, #hud-side) :where(.article-text):is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p), :is(.hud-os-card, .hud-pf, #hud-side) :where(.hud-diary-text):is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p), :is(.hud-os-card, .hud-pf, #hud-side) :where(.hud-diary-about-user):is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p), :is(.hud-os-card, .hud-pf, #hud-side) :where(p):is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p) { text-align: start; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
-  :is(.hud-os-card, .hud-pf, #hud-side) :is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p) { text-align: start; }
+  :is(.hud-os-card, .hud-pf, #hud-side) :where(.article-text):is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p), :is(.hud-os-card, .hud-pf, #hud-side) :where(.hud-diary-text):is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p), :is(.hud-os-card, .hud-pf, #hud-side) :where(.hud-diary-about-user):is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p), :is(.hud-os-card, .hud-pf, #hud-side) :where(p):is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p) { text-align: start; }
 } }
 /* cq ↑ */
 
@@ -3459,13 +3459,13 @@
    Раньше «Бой» и «Быт» были ниже карточки, «Мир», «Сны», «Перехваты» и
    «Спутники» — выше, а «Детская», «Шкатулка» и «Подслушанное» росли без предела. */
 /* Список блоков — тот же, что в card-heights.js и css/wide.css: переменные не наследуются. */
-:is(.hud-tab-content, .hud-body, .hud-user-body, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard, .hud-memory-scroll, .hud-phone-mockup, .hud-phone-subbody) {
+.hud-tab-content, .hud-body, .hud-user-body, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard, .hud-memory-scroll, .hud-phone-mockup, .hud-phone-subbody {
   --hud-tab-full: calc(var(--hud-tab-max-height, 300px) + 60px);
   /* Заданная высота больше экрана значит «не листать внутри»: короткую вкладку
      пустотой на два экрана не растягиваем, ей хватает обычных 360px. */
   --hud-tab-min: min(var(--hud-tab-full), max(360px, (100vh - var(--hud-tab-full)) * 9999));
 }
-.hud-tab-content > :is(.hud-body, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard) { box-sizing: border-box; align-content: start; min-height: var(--hud-tab-min); }
+.hud-tab-content > .hud-body, .hud-tab-content > .hud-world-container, .hud-tab-content > .hud-dream-container, .hud-tab-content > .hud-diary-container, .hud-tab-content > .hud-intercepts-alt, .hud-tab-content > .hud-kids, .hud-tab-content > .hud-cask, .hud-tab-content > .hud-overheard { box-sizing: border-box; align-content: start; min-height: var(--hud-tab-min); }
 /* Одна короткая запись — страница на весь лист, а не полоска над пустотой. */
 .hud-tab-content > .hud-diary-container > .hud-diary-entry:only-child { flex: 1 0 auto; }
 /* Персонаж и вы: шапка бывает любой (баннер, рамка аватарки, имя в три строки), поэтому
@@ -3479,17 +3479,17 @@
 .hud-tab-content.hud-tab-col.active > .hud-intercepts-alt { min-height: 0; max-height: none; overflow: visible; }
 .hud-tab-content.hud-tab-col.active > .hud-phone-mockup.intercept-mode { min-height: 340px; }
 .hud-tab-content > .hud-body.hud-memory-scroll { min-height: min(var(--hud-tab-min), calc(var(--hud-memory-max-height, var(--hud-tab-max-height, 300px)) + 60px)); }
-.hud-tab-content > :is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard) { max-height: var(--hud-tab-full); }
-.hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard) { overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+.hud-tab-content > :where(.hud-body):is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard), .hud-tab-content > :where(.hud-world-container):is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard), .hud-tab-content > :where(.hud-dream-container):is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard), .hud-tab-content > :where(.hud-diary-container):is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard), .hud-tab-content > :where(.hud-intercepts-alt):is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard), .hud-tab-content > :where(.hud-kids):is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard), .hud-tab-content > :where(.hud-cask):is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard), .hud-tab-content > :where(.hud-overheard):is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard) { max-height: var(--hud-tab-full); }
+.hud-tab-content > .hud-kids, .hud-tab-content > .hud-cask, .hud-tab-content > .hud-overheard { overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
 /* В «Детской» листается вся вкладка: у списка в карточке малыша своей
    прокрутки нет, иначе прокрутка в прокрутке. */
 .hud-tab-content > .hud-kids .hud-kid-card .hud-body { max-height: none; }
 /* Игрушки на краях карточки малыша выглядывают за неё на 6–8px: прокрутка
    их резала бы. Поля по бокам взяты из отступа вкладки, ширина та же. */
 .hud-tab-content > .hud-kids { margin-inline: -10px; padding-inline: 12px; }
-.hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard)::-webkit-scrollbar { width: 4px; }
-.hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard)::-webkit-scrollbar-track { background: transparent; }
-.hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard)::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+.hud-tab-content > .hud-kids::-webkit-scrollbar, .hud-tab-content > .hud-cask::-webkit-scrollbar, .hud-tab-content > .hud-overheard::-webkit-scrollbar { width: 4px; }
+.hud-tab-content > .hud-kids::-webkit-scrollbar-track, .hud-tab-content > .hud-cask::-webkit-scrollbar-track, .hud-tab-content > .hud-overheard::-webkit-scrollbar-track { background: transparent; }
+.hud-tab-content > .hud-kids::-webkit-scrollbar-thumb, .hud-tab-content > .hud-cask::-webkit-scrollbar-thumb, .hud-tab-content > .hud-overheard::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
 /* «Перехваты» в виде телефона — той же высоты, но не ниже 340px: на узком экране
    шапка перехвата в три строки, и переписке не оставалось бы места. */
 .hud-tab-content > .hud-phone-mockup.intercept-mode { box-sizing: border-box; height: auto; min-height: max(var(--hud-tab-min), 340px); max-height: max(var(--hud-tab-full), 340px); }
@@ -4132,8 +4132,8 @@
 /* Лист внутри вида (бумага, доска, экран): цвет — тема, a — лёгкий, b — материал поплотнее. */
 .hud-os-card, .hud-phone-emulator { --hud-sheet-c: color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, var(--hud-card-inner-color, #1c161b)); --hud-sheet-a: calc(7% + var(--hud-card-inner-alpha, 15%) * .55); --hud-sheet-b: calc(15% + var(--hud-card-inner-alpha, 15%) * .6); }
 /* Цвета смысла для подписей-пилюль: у каждой подписи свой цвет, не акцент темы — иначе пилюля сливается с плашкой. */
-:is(.hud-os-card, .hud-phone-emulator) { --hud-k-green: #5fc98a; --hud-k-red: #ee7a80; --hud-k-amber: #e7c46a; --hud-k-blue: #7fb4f0; --hud-k-violet: #b89cf2; --hud-k-teal: #5fc9c4; --hud-k-orange: #f0a56c; --hud-k-pink: #f08fc2; }
-:root:is(.hud-kinds-light, .hud-scheme-light, .hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :is(.hud-os-card, .hud-phone-emulator) { --hud-k-green: #1f7a48; --hud-k-red: #b3303c; --hud-k-amber: #7d580c; --hud-k-blue: #235f9e; --hud-k-violet: #6a45ad; --hud-k-teal: #146d69; --hud-k-orange: #97480f; --hud-k-pink: #a32d6c; }
+.hud-os-card, .hud-phone-emulator { --hud-k-green: #5fc98a; --hud-k-red: #ee7a80; --hud-k-amber: #e7c46a; --hud-k-blue: #7fb4f0; --hud-k-violet: #b89cf2; --hud-k-teal: #5fc9c4; --hud-k-orange: #f0a56c; --hud-k-pink: #f08fc2; }
+:root:is(.hud-kinds-light, .hud-scheme-light, .hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-os-card, :root:is(.hud-kinds-light, .hud-scheme-light, .hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-phone-emulator { --hud-k-green: #1f7a48; --hud-k-red: #b3303c; --hud-k-amber: #7d580c; --hud-k-blue: #235f9e; --hud-k-violet: #6a45ad; --hud-k-teal: #146d69; --hud-k-orange: #97480f; --hud-k-pink: #a32d6c; }
 .hud-kp { --kc: var(--hud-k-blue); display: inline-flex; align-items: center; gap: 5px; max-width: 100%; box-sizing: border-box; padding: 2px 9px; border-radius: var(--hud-r-chip); background: color-mix(in srgb, color-mix(in srgb, var(--kc) 34%, #150c12) 46%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 55%, transparent); color: color-mix(in srgb, var(--kc) 46%, #fff); font-size: max(11px, calc(11.5px * var(--hud-fs, 1))); font-weight: 700; font-style: normal; line-height: 1.4; overflow-wrap: break-word; }
 :root:is(.hud-kinds-light, .hud-scheme-light, .hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-kp { color: color-mix(in srgb, var(--kc) 78%, #000); background: color-mix(in srgb, var(--kc) 14%, transparent); }
 /* Курсив Таверны (.mes_text em, i) красит своим цветом: пилюле-курсиву нужен вес повыше. */
@@ -4143,7 +4143,7 @@
 /* Размеры в em телефон брал у карточки: база своя, 14px как и была. */
 .hud-os-card .hud-phone-emulator { font-size: calc(14px * var(--hud-fs)); }
 :is(.hud-os-card, .hud-phone-emulator) svg { --hud-fs: 1; }
-:is(.hud-os-card, .hud-phone-emulator) {
+.hud-os-card, .hud-phone-emulator {
   --hud-fs-xs: calc(10px * var(--hud-fs)); --hud-fs-sm: calc(11px * var(--hud-fs)); --hud-fs-md: calc(12px * var(--hud-fs)); --hud-fs-lg: calc(13px * var(--hud-fs));
 }
 /* Подпись <small> без своего размера браузер ужимает до 0.83 от соседнего текста: 11px становилось 9. */
@@ -5099,7 +5099,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   border-bottom: 1px dashed rgba(148,197,214,.18);
 }
 .hud-route-name { font-weight: 700; font-size: .92em; color: #99f6e4; letter-spacing: .2px; }
-.hud-route-span { font-size: max(calc(11px * var(--hud-fs, 1)), .72em); font-family: monospace; color: #a7adba; white-space: nowrap; }
+.hud-route-span { font-size: max(calc(11px * var(--hud-fs, 1)), .72em); font-family: monospace; color: #a7adba; min-width: 0; text-wrap: balance; }
 .hud-route-strip { list-style: none; margin: 0; padding: 0; }
 .hud-route-stop {
   display: grid;
@@ -8837,7 +8837,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-custom-off { margin: -2px 0 4px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.4; opacity: .78; text-wrap: pretty; }
 /* Серый, к которому приглушаются подписи: на светлых темах темнее, иначе они бледнеют на бумаге. */
 :root.hud-scheme-light { --hud-grey: #6a6570; }
-:root.hud-muted-auto :is(.hud-custom-settings, .hud-custom-head, .hud-body) { --hud-text-muted: color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 68%, var(--hud-grey, #8a8690)); }
+:root.hud-muted-auto .hud-custom-settings, :root.hud-muted-auto .hud-custom-head, :root.hud-muted-auto .hud-body { --hud-text-muted: color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 68%, var(--hud-grey, #8a8690)); }
 .hud-chatlook-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; color: var(--hud-text-muted); }
 .hud-chatlook-line:empty { display: none; }
 :root.hud-scheme-light .hud-custom-settings .hud-theme-select-input { background: color-mix(in srgb, var(--hud-text, #222) 7%, #fff); color: color-mix(in srgb, var(--hud-text, #222) 60%, #111); border-color: color-mix(in srgb, var(--hud-text, #222) 30%, transparent); }
@@ -9640,12 +9640,12 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 /* На телефоне свёрнутый граф — превью: слова там по 4–5px, их читают в
    списке под графом. В раскрытом окне — видны. */
 @media (max-width: 600px) {
-  .hud-rel-graph.is-v2:not(.is-expanded) :is(.hud-rel-word, .hud-rel-badge) { display: none; }
+  .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-word, .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-badge { display: none; }
   .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-name { font-size: calc(34px * var(--hud-fs, 1)); }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
-  .hud-rel-graph.is-v2:not(.is-expanded) :is(.hud-rel-word, .hud-rel-badge) { display: none; }
+  .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-word, .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-badge { display: none; }
   .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-name { font-size: calc(34px * var(--hud-fs, 1)); }
 } }
 /* cq ↑ */

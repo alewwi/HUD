@@ -475,6 +475,7 @@ The **🎨 Customization** window with a live preview:
 - **Your own theme** — palette, glow, glass (frosted, tinted, clear, pearl, liquid), fonts, blur, separate colors for memory, the phone, alerts and intercepts. The theme file takes the whole look: colors, fonts, block views, decorations. You can share it — when loading someone else's file, only known fields are taken and their values are checked.
 - **More than 80 blocks with alternative views** — for example, trust as bars, hearts, a shield, a traffic light or orbits; fears as a list, thermometers, skulls, clouds or a radar; secrets as safes, folders, a web or envelopes; the route as a diagram, a strip, a map or tickets.
 - **Wide screen** — how blocks stand when the chat is stretched on a computer: “Wide blocks, up to three”, “Narrow columns, up to four” or “As before”. Dividers run the full width, with their whole section below. Nothing changes on a phone.
+- **Clothespins** — choose which blocks come first on a tab. Press the pale clothespin in the corner of a block: it turns bright and the block moves to the top, the others follow. Clip as many as you like. Change the order in “Block order” — the clothespin button in the card's top bar, on a phone at the bottom of the card; everything clipped at once is in Customization → 📎 Clothespins. Works on every tab except the phone and intercepts.
 - **Tab order** — arrange the card's tabs (characters, phone, memory, daily life, diary…) in any order right in the chat: press and hold a tab for half a second and drag it along the strip — with a finger or the mouse, it works on phones too (a short tap still opens the tab, and a swipe scrolls the strip). The same in Customization → 🗂 Tabs: by the ⠿ handle or with ↑ ↓ buttons. Any tab can be pinned first or hidden — a hidden block is still written and accumulates, and you can see what it costs in tokens.
 - **Avatars** — one image for any number of name spellings; names listed together count as one person in the graph, chats and intercepts. Photos show wherever there used to be initials: in relationships, combat, the diary, dreams, intercepts, the phone, pets and other avatar circles, in any block view. The pencil on a portrait changes the picture right in the card: a file, the clipboard or a link, with cropping. Avatars live on your SillyTavern server, so the phone sees them too.
 - **Its own look for every chat** — the era, theme, fonts and block views are remembered for each story separately and come back when you open it. Prompts and turned-on blocks are shared.
@@ -779,8 +780,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.38-omega.1**
+Test branch `omegaverse` — **23.91.39-omega.1**
 
+- 📎 Clothespins: you decide which blocks come first. Memory starts with the newest, and the HUD understands dates in words. “Map”, “Ship's log”, “Traces”, “Stained glass” and “Palette” are redrawn. The HUD loads as one file, and editing a message no longer clashes with a new HUD.
 - 🎨 The assistant draws designs for the chat: letters, posters, diary pages. A “Show” button under the code, blocks inserted in full, a sample from the chat under the paperclip. The bell takes you to the question at once, and news about jubilees and balls has its own pictures.
 - 🗜 Unloading the chat: you decide how many of the latest HUDs to leave alone and how many previous versions to keep, and the model gets everything as usual. Playing on two devices is explained. In “Daily life” the weather hint knows clothes better.
 - 🎂 The assistant corrects a character's age and yours, and a fix in an older reply reaches the current HUD. It no longer freezes before a request on a long chat, and the bell frame does not blink.
@@ -1201,6 +1203,7 @@ node tests/run.mjs                          # all test suites
 node tests/tools/audit-chat.mjs "<chat.jsonl>"  # run a real chat: parse and draw every turn
 node tests/tools/build-cq.mjs               # rebuild style copies for the narrow card
 node bump-version.cjs 23.61.1               # change the asset version (otherwise phones keep old modules)
+node build.mjs                             # build the HUD into one file (build/); changing the version does it too
 node tests/tools/docs-shots.mjs [--lang en] [--era medieval] # README screenshots (SillyTavern must be running)
 ```
 

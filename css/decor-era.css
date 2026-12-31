@@ -22,7 +22,7 @@
   --d-paper-lo: color-mix(in oklab, var(--d-paper) 70%, #2a2028);
   --d-tint: calc(var(--hud-card-inner-alpha, 62%) * .55);
 }
-:root.hud-scheme-light :is(.dce-doc, .dce-keep, .wl-atlas, .wl-glass, .wl-keys, .wl-court, .dce-dial, .dce-slip) {
+:root.hud-scheme-light .dce-doc, :root.hud-scheme-light .dce-keep, :root.hud-scheme-light .wl-atlas, :root.hud-scheme-light .wl-glass, :root.hud-scheme-light .wl-keys, :root.hud-scheme-light .wl-court, :root.hud-scheme-light .dce-dial, :root.hud-scheme-light .dce-slip {
   --d-paper: color-mix(in oklab, #fffaf0 88%, var(--hud-accent, #b08a4a));
   --d-dark: color-mix(in oklab, var(--hud-accent, #b08a4a) 22%, #fbf5ec);
   --d-a-hi: color-mix(in oklab, var(--hud-accent, #b08a4a) 62%, #fff);
@@ -149,7 +149,7 @@
 .dce-cushion .ts { transform-origin: 70px 88px; animation: dce-tassel 2.6s ease-in-out infinite; }
 @keyframes dce-tassel { 0%, 100% { transform: none; } 50% { transform: scaleX(1.03) translateY(1.5px); } }
 .dce-emo { grid-area: 1 / 1; z-index: 1; display: grid; place-items: center; width: calc(64px * var(--hud-fs, 1)); height: calc(64px * var(--hud-fs, 1)); margin-top: 2px; font-size: calc(50px * var(--hud-fs, 1)); line-height: 1; filter: drop-shadow(0 5px 3px rgba(0, 0, 0, .45)); transform-origin: 50% 90%; animation: dce-lift 4s ease-in-out infinite; }
-.dce-emo > :is(svg, img, i, span) { width: 1em; height: 1em; }
+.dce-emo > svg, .dce-emo > img, .dce-emo > i, .dce-emo > span { width: 1em; height: 1em; }
 @keyframes dce-lift { 0%, 100% { transform: none; } 30% { transform: translateY(-5px) rotate(-5deg); } 68% { transform: translateY(-3px) rotate(4deg); } }
 .dce-keep-in { padding: 10px 12px 13px; min-width: 0; }
 .hud-cask .dce-keep-in > b { display: block; font-family: var(--fh, inherit); font-size: calc(17px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.2; text-wrap: balance; overflow-wrap: break-word; }
@@ -182,12 +182,12 @@
 /* «Ещё» на старинном листе — чернилами самого листа: на светлой теме часть листов
    остаётся тёмной, и надпись цветом темы на них пропадала. */
 .hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more { color: inherit; border-color: color-mix(in srgb, currentColor 45%, transparent); background: color-mix(in srgb, currentColor 9%, transparent); }
-.hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more :is(span, b, small) { color: inherit; }
+.hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more span, .hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more b, .hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more small { color: inherit; }
 .hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more:focus-visible { background: color-mix(in srgb, currentColor 20%, transparent); }
 @media (hover: hover) and (pointer: fine) { .hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more:hover { background: color-mix(in srgb, currentColor 20%, transparent); } }
 /* «Ещё N из M» — по середине листа, как у остальных списков. */
 .hud-os-card .hud-mv .wl-sheet .hud-cap-more { width: max-content; max-width: 100%; margin: 8px auto 10px; padding: 4px 16px; font-size: calc(13.5px * var(--hud-fs, 1)); line-height: 1.3; white-space: nowrap; }
-.hud-os-card .hud-mv .wl-sheet .hud-cap-more :is(span, b, small, svg) { font: inherit; letter-spacing: 0; vertical-align: baseline; } .hud-os-card .hud-mv .wl-sheet .hud-cap-more:not(.is-open) :is(.to-more, .to-more *), .hud-os-card .hud-mv .wl-sheet .hud-cap-more.is-open :is(.to-less, .to-less *), .hud-os-card .hud-mv .wl-sheet .hud-cap-more > svg { display: inline; }
+.hud-os-card .hud-mv .wl-sheet .hud-cap-more span, .hud-os-card .hud-mv .wl-sheet .hud-cap-more b, .hud-os-card .hud-mv .wl-sheet .hud-cap-more small, .hud-os-card .hud-mv .wl-sheet .hud-cap-more svg { font: inherit; letter-spacing: 0; vertical-align: baseline; } .hud-os-card .hud-mv .wl-sheet .hud-cap-more:not(.is-open) :is(.to-more, .to-more *), .hud-os-card .hud-mv .wl-sheet .hud-cap-more.is-open :is(.to-less, .to-less *), .hud-os-card .hud-mv .wl-sheet .hud-cap-more > svg { display: inline; }
 
 /* --- План слободы: сумерки на тёмных темах, день на светлых ----------------------------- */
 .hud-mv .wl-atlas { border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
@@ -212,10 +212,10 @@
 .hud-mv .wl-atlas .map-smoke { stroke: var(--mp-smoke); stroke-width: 1.6; }
 .hud-mv .wl-atlas .map-win { stroke-width: .5; }
 /* Участки: кнопки и записи — в цвет темы; у булавок на карте и у кружков с буквой краски свои, как у самой карты. */
-.hud-mv .wl-atlas :is(.map-dot, .map-tab, .map-record) { --loc: color-mix(in oklab, var(--hud-accent, #b08a4a) 60%, #3a3040); --loc-hi: var(--d-a-hi); }
-@supports (color: oklch(from red l c h)) { .hud-mv .wl-atlas :is(.map-dot, .map-tab, .map-record) { --loc: oklch(from var(--hud-accent, #b08a4a) .5 clamp(.075, c, .15) calc(h + var(--n, 0) * 61)); --loc-hi: oklch(from var(--hud-accent, #b08a4a) .8 clamp(.05, c, .12) calc(h + var(--n, 0) * 61)); }
-  :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-atlas :is(.map-tab, .map-record) { --loc-hi: oklch(from var(--hud-accent, #b08a4a) .44 clamp(.075, c, .15) calc(h + var(--n, 0) * 61)); } }
-@supports (color: oklch(.5 .1 10deg)) { .hud-mv .wl-atlas :is(.map-dot, .map-tab i) { --loc: oklch(.47 .14 calc((25 + var(--n, 0) * 61) * 1deg)); --loc-hi: oklch(.82 .11 calc((25 + var(--n, 0) * 61) * 1deg)); } }
+.hud-mv .wl-atlas .map-dot, .hud-mv .wl-atlas .map-tab, .hud-mv .wl-atlas .map-record { --loc: color-mix(in oklab, var(--hud-accent, #b08a4a) 60%, #3a3040); --loc-hi: var(--d-a-hi); }
+@supports (color: oklch(from red l c h)) { .hud-mv .wl-atlas .map-dot, .hud-mv .wl-atlas .map-tab, .hud-mv .wl-atlas .map-record { --loc: oklch(from var(--hud-accent, #b08a4a) .5 clamp(.075, c, .15) calc(h + var(--n, 0) * 61)); --loc-hi: oklch(from var(--hud-accent, #b08a4a) .8 clamp(.05, c, .12) calc(h + var(--n, 0) * 61)); }
+  :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-atlas .map-tab, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-atlas .map-record { --loc-hi: oklch(from var(--hud-accent, #b08a4a) .44 clamp(.075, c, .15) calc(h + var(--n, 0) * 61)); } }
+@supports (color: oklch(.5 .1 10deg)) { .hud-mv .wl-atlas :where(.map-dot):is(.map-dot, .map-tab i), .hud-mv .wl-atlas :where(i):is(.map-dot, .map-tab i) { --loc: oklch(.47 .14 calc((25 + var(--n, 0) * 61) * 1deg)); --loc-hi: oklch(.82 .11 calc((25 + var(--n, 0) * 61) * 1deg)); } }
 .hud-mv .wl-atlas .map-tab i { background: var(--loc); }
 .hud-mv .wl-atlas .map-dot { isolation: isolate; width: clamp(24px, 6.2cqi, 30px); height: clamp(24px, 6.2cqi, 30px); border: 0; background: none; box-shadow: none; transform: translate(-50%, -100%); color: #fff; }
 .hud-mv .wl-atlas .map-dot::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50% 50% 4px 50%; transform: rotate(45deg); background: radial-gradient(circle at 32% 38%, color-mix(in oklab, var(--loc) 84%, #fff), var(--loc) 46%, color-mix(in oklab, var(--loc) 76%, #000)); border: 1.6px solid #fff; box-shadow: 2px 2px 5px rgba(0, 0, 0, .5); }
@@ -257,10 +257,10 @@
 
 /* --- Окна часовни: витраж в свинце, цветной свет ложится на пол --------------------------- */
 .hud-mv .wl-glass { padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--glass-sheen, none), var(--ground); }
-.hud-mv .wl-sheet.wl-glass :is(.glass-0, .glass-1, .glass-2) { --jewel: color-mix(in oklab, var(--hud-accent, #b08a4a) 70%, #4a90c0); --jewel-2: color-mix(in oklab, var(--jewel) 58%, #16121c); --foil: color-mix(in oklab, var(--hud-accent, #b08a4a) 40%, #ffdf9e); }
+.hud-mv .wl-sheet.wl-glass .glass-0, .hud-mv .wl-sheet.wl-glass .glass-1, .hud-mv .wl-sheet.wl-glass .glass-2 { --jewel: color-mix(in oklab, var(--hud-accent, #b08a4a) 70%, #4a90c0); --jewel-2: color-mix(in oklab, var(--jewel) 58%, #16121c); --foil: color-mix(in oklab, var(--hud-accent, #b08a4a) 40%, #ffdf9e); }
 @supports (color: oklch(from red l c h)) {
   .hud-mv .wl-sheet.wl-glass .glass-0 { --turn: 175; } .hud-mv .wl-sheet.wl-glass .glass-1 { --turn: 262; } .hud-mv .wl-sheet.wl-glass .glass-2 { --turn: 0; }
-  .hud-mv .wl-sheet.wl-glass :is(.glass-0, .glass-1, .glass-2) { --jewel: oklch(from var(--hud-accent, #b08a4a) .68 clamp(.09, c, .16) calc(h + var(--turn))); --jewel-2: oklch(from var(--hud-accent, #b08a4a) .4 clamp(.08, c, .13) calc(h + var(--turn) + 34)); --foil: oklch(from var(--hud-accent, #b08a4a) .85 clamp(.06, c, .11) calc(h + var(--turn) - 95)); } }
+  .hud-mv .wl-sheet.wl-glass .glass-0, .hud-mv .wl-sheet.wl-glass .glass-1, .hud-mv .wl-sheet.wl-glass .glass-2 { --jewel: oklch(from var(--hud-accent, #b08a4a) .68 clamp(.09, c, .16) calc(h + var(--turn))); --jewel-2: oklch(from var(--hud-accent, #b08a4a) .4 clamp(.08, c, .13) calc(h + var(--turn) + 34)); --foil: oklch(from var(--hud-accent, #b08a4a) .85 clamp(.06, c, .11) calc(h + var(--turn) - 95)); } }
 /* Стена: кладка сквозь стекло листа. */
 .hud-mv .wl-glass .rose-wall { position: relative; display: grid; gap: 0; padding: 14px 0 0; border: 0;
   background: linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--d-dark) 50%, transparent)), linear-gradient(90deg, transparent calc(100% - 1px), color-mix(in srgb, var(--d-ink) 9%, transparent) 0) 0 0 / 46px 36px, linear-gradient(90deg, transparent calc(100% - 1px), color-mix(in srgb, var(--d-ink) 9%, transparent) 0) 23px 18px / 46px 36px, linear-gradient(180deg, transparent calc(100% - 1px), color-mix(in srgb, var(--d-ink) 10%, transparent) 0) 0 0 / 100% 18px; }
@@ -399,7 +399,7 @@
 :root.hud-scheme-light .dce-dial .pw-d-dial :is(.hand) { stroke: var(--d-a-lo); } :root.hud-scheme-light .dce-dial .pw-d-dial .runes path { stroke: var(--d-a-lo); }
 :root.hud-scheme-light .dce-dial .pw-d-dial .night { fill: color-mix(in srgb, color-mix(in oklab, var(--hud-accent, #b08a4a) 34%, #b9b6d8) calc(var(--plate) * .7), transparent); }
 
-:root.hud-scheme-light .dce-dial .pw-d-dial :is(.arc, .end) { stroke: color-mix(in oklab, var(--ef) 68%, #2a1a40); }
+:root.hud-scheme-light .dce-dial .pw-d-dial .arc, :root.hud-scheme-light .dce-dial .pw-d-dial .end { stroke: color-mix(in oklab, var(--ef) 68%, #2a1a40); }
 /* Запись: печать стихии слева, имя, срок — пломбой, источник и действие строками. */
 .dce-dial .pw-d-legend { gap: 9px; }
 .dce-dial .pw-d-item { --efi: color-mix(in oklab, var(--ef) 58%, var(--d-ink)); position: relative; grid-template-columns: 38px minmax(0, 1fr); gap: 11px; padding: 10px 12px 10px 10px; border-left: 0; border-radius: 19px 6px 6px 19px; color: var(--d-ink);
@@ -411,12 +411,12 @@
 .dce-dial .hud-ef-head { gap: 5px 10px; } .dce-dial .pw-d-item .hud-ef-head > b { flex: 1 1 140px; color: var(--d-ink); font-family: var(--hud-font-headers, inherit); line-height: 1.3; overflow-wrap: break-word; }
 .dce-dial .hud-ef-left { display: block; margin-left: 0; white-space: normal; max-width: 100%; box-sizing: border-box; padding: 3px 10px 3px 7px; border-radius: 13px; color: var(--efi); background: color-mix(in srgb, var(--ef) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ef) 40%, transparent); }
 .dce-dial .hud-ef-left svg { display: inline-block; vertical-align: -2px; margin-right: 5px; } .dce-dial .hud-ef-left small { margin-left: 5px; color: color-mix(in srgb, currentColor 84%, var(--hud-grey, #8a8690)); font-size: .84em; }
-.dce-dial .hud-ef-left:not(.is-over) :is(b, b + small) { display: inline-block; white-space: nowrap; }
+.dce-dial .hud-ef-left:not(.is-over) :where(b):is(b, b + small), .dce-dial .hud-ef-left:not(.is-over) :where(small):is(b, b + small) { display: inline-block; white-space: nowrap; }
 .dce-dial .hud-ef-left.is-free { opacity: 1; color: var(--d-soft); }
 .dce-dial .hud-ef-left.is-soon { --ef: #f2b84e; color: color-mix(in oklab, #f2b84e 70%, var(--d-ink)); } :root.hud-scheme-light .dce-dial .hud-ef-left.is-soon { color: #7b4c06; }
 .dce-dial .hud-ef-src { margin-top: 7px; color: var(--d-soft); } .dce-dial .hud-ef-sy { position: relative; margin-top: 6px; padding-left: 14px; color: var(--d-ink); }
 .dce-dial .hud-ef-sy::before { content: ''; position: absolute; left: 1px; top: .5em; width: 6px; height: 6px; background: var(--ef); transform: rotate(45deg); animation: dce-spark 2.6s ease-in-out infinite; }
-.dce-dial :is(.hud-ef-src, .hud-ef-sy) { overflow-wrap: break-word; }
+.dce-dial .hud-ef-src, .dce-dial .hud-ef-sy { overflow-wrap: break-word; }
 .dce-dial .pw-d-item.is-over { opacity: 1; color: var(--d-soft); } .dce-dial .pw-d-item.is-over .hud-ef-head > b { color: var(--d-soft); text-decoration-color: currentColor; } .dce-dial .pw-d-item.is-over .hud-ef-sy { color: var(--d-soft); }
 @media (prefers-reduced-motion: no-preference) {
   .dce-dial .pw-d-dial .runes { animation: dce-rune-turn 46s linear infinite; } .dce-dial .pw-d-dial .star { animation: dce-rune-turn 60s linear infinite reverse; }
@@ -426,7 +426,7 @@
 @keyframes dce-halo { 50% { stroke-opacity: .25; } }
 @keyframes dce-spark { 50% { transform: rotate(45deg) scale(1.45); } }
 @container (max-width: 380px) { .dce-dial .pw-d-wrap { grid-template-columns: minmax(0, 1fr); } .dce-dial .pw-d-face { width: min(100%, 216px); } }
-@container (max-width: 300px) { .dce-dial .pw-d-item { padding: 10px 11px; border-radius: 8px; align-items: center; } .dce-dial .pw-d-item > div:last-child, .dce-dial .pw-d-item .hud-ef-head { display: contents; } .dce-dial .pw-d-item :is(.hud-ef-left, .hud-ef-src, .hud-ef-sy) { grid-column: 1 / -1; justify-self: start; margin-top: 0; } .dce-dial .hud-ef-left { padding-inline: 6px 8px; } .dce-dial .hud-ef-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0 5px; } .dce-dial .hud-ef-left > b { order: -1; font-size: min(1em, 10.4cqi); } .dce-dial .hud-ef-left > :is(svg, small) { margin: 0; } }
+@container (max-width: 300px) { .dce-dial .pw-d-item { padding: 10px 11px; border-radius: 8px; align-items: center; } .dce-dial .pw-d-item > div:last-child, .dce-dial .pw-d-item .hud-ef-head { display: contents; } .dce-dial .pw-d-item .hud-ef-left, .dce-dial .pw-d-item .hud-ef-src, .dce-dial .pw-d-item .hud-ef-sy { grid-column: 1 / -1; justify-self: start; margin-top: 0; } .dce-dial .hud-ef-left { padding-inline: 6px 8px; } .dce-dial .hud-ef-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0 5px; } .dce-dial .hud-ef-left > b { order: -1; font-size: min(1em, 10.4cqi); } .dce-dial .hud-ef-left > svg, .dce-dial .hud-ef-left > small { margin: 0; } }
 @container (max-width: 210px) { .dce-dial .pw-d-item { grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding-inline: 8px; } .dce-dial .pw-d-key { width: 28px; height: 28px; } .dce-dial .pw-d-key::before { inset: 3px; } .dce-dial .pw-d-key svg { width: 14px; height: 14px; } }
 .dce-dial .pw-d-wrap > .hud-cap-more { grid-column: -2 / -1; }
 
@@ -456,7 +456,7 @@
 .dce-slip.is-old .hud-sti-what { margin-inline-start: 0; } .dce-slip.is-old .hud-sti-what[open] { flex: 1 1 100%; display: flex; align-items: baseline; gap: 6px; } .dce-slip.is-old .hud-sti-what > span { margin-inline-start: 0; }
 .dce-slip .hud-sti-list > li > b { color: var(--soft); } .dce-slip .hud-sti-list > li.is-pos > b { color: var(--hit); letter-spacing: .02em; } :root:not(.hud-scheme-light) .dce-slip .hud-sti-list > li.is-pos > b { color: color-mix(in oklab, #ff8f88 58%, #fff); }
 .dce-slip .hud-sti-list > li.is-pos { background: color-mix(in srgb, var(--hit) 11%, transparent); box-shadow: inset 3px 0 0 var(--hit); padding-block: 8px; }
-.dce-slip .hud-sti-list > li > :is(small, .hud-sti-fate) { grid-column: 2 / -1; justify-self: start; } .dce-slip.is-old .hud-sti-list > li > :is(small, .hud-sti-facts, .hud-sti-fate) { grid-column: 1 / -1; } .dce-slip .hud-sti-list > li > small { color: var(--soft); }
+.dce-slip .hud-sti-list > li > :where(small):is(small, .hud-sti-fate), .dce-slip .hud-sti-list > li > :where(.hud-sti-fate):is(small, .hud-sti-fate) { grid-column: 2 / -1; justify-self: start; } .dce-slip.is-old .hud-sti-list > li > :where(small):is(small, .hud-sti-facts, .hud-sti-fate), .dce-slip.is-old .hud-sti-list > li > :where(.hud-sti-facts):is(small, .hud-sti-facts, .hud-sti-fate), .dce-slip.is-old .hud-sti-list > li > :where(.hud-sti-fate):is(small, .hud-sti-facts, .hud-sti-fate) { grid-column: 1 / -1; } .dce-slip .hud-sti-list > li > small { color: var(--soft); }
 .dce-slip :is(em, i).hud-sti-probe { font-size: calc(11px * var(--hud-fs, 1)); padding: 3px 7px; color: var(--soft); } .dce-slip :is(em, i).hud-sti-probe.is-blood { color: var(--hit); }
 .dce-slip svg.dce-check { width: 18px; height: 18px; max-width: none; } .dce-check .n { fill: none; stroke: var(--lab); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .dce-check .a { fill: var(--hit); } .dce-check .w { fill: none; stroke: var(--hud-paper); stroke-width: 2.2; stroke-linecap: round; }
 .dce-slip small.hud-sti-note { margin-top: 10px; padding-left: 10px; border-left: 2.5px solid var(--hit); color: var(--ink); }
@@ -466,7 +466,7 @@
 .dce-slip svg.dce-lab-stamp { width: 62px; height: 62px; max-width: none; flex: none; rotate: -11deg; } .dce-lab-stamp .n, .dce-lab-stamp .n2 { fill: none; stroke: color-mix(in oklab, var(--lab) 84%, var(--hud-paper)); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; } .dce-lab-stamp .n2 { stroke-width: 2.3; }
 @container dce-slip (max-width: 290px) { .dce-slip .dce-lab-head { grid-template-columns: 36px minmax(0, 1fr); } .dce-slip .dce-code { grid-column: 1 / -1; justify-items: stretch; text-align: center; } .dce-slip svg.dce-bars { width: 100%; }
   .dce-slip .hud-sti-list > li { grid-template-columns: 18px minmax(0, 1fr); padding-inline: 5px; } .dce-slip .hud-sti-list > li > b { grid-column: 2; } .dce-slip.is-old .hud-sti-list > li { grid-template-columns: minmax(0, 1fr); } .dce-slip.is-old .hud-sti-list > li > b { grid-column: 1; } .dce-slip .hud-sti-slip-head { justify-content: flex-start; } }
-@container dce-slip (max-width: 180px) { .dce-slip .dce-lab-head { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .dce-slip .dce-code { justify-self: stretch; } .dce-slip svg.dce-lab-stamp { width: 48px; height: 48px; } .dce-slip svg.dce-sign-off { width: 70px; margin-left: 0; } .dce-slip .dce-lab-foot { gap: 5px; } .dce-slip .hud-sti-list > li { align-items: start; } .dce-slip .hud-sti-list > li > :is(b, small, .hud-sti-fate) { grid-column: 1 / -1; } .dce-slip .hud-sti-list > li > b { white-space: normal; hyphens: auto; } .dce-slip .hud-sti-list > li.is-pos > b { text-transform: none; letter-spacing: 0; } }
+@container dce-slip (max-width: 180px) { .dce-slip .dce-lab-head { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .dce-slip .dce-code { justify-self: stretch; } .dce-slip svg.dce-lab-stamp { width: 48px; height: 48px; } .dce-slip svg.dce-sign-off { width: 70px; margin-left: 0; } .dce-slip .dce-lab-foot { gap: 5px; } .dce-slip .hud-sti-list > li { align-items: start; } .dce-slip .hud-sti-list > li > :where(b):is(b, small, .hud-sti-fate), .dce-slip .hud-sti-list > li > :where(small):is(b, small, .hud-sti-fate), .dce-slip .hud-sti-list > li > :where(.hud-sti-fate):is(b, small, .hud-sti-fate) { grid-column: 1 / -1; } .dce-slip .hud-sti-list > li > b { white-space: normal; hyphens: auto; } .dce-slip .hud-sti-list > li.is-pos > b { text-transform: none; letter-spacing: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .dce-slip .up1, .dce-slip .up2 { animation: dce-bubble 2.2s ease-in-out infinite; } .dce-slip .up2 { animation-duration: 2.9s; } .dce-slip .dce-rack .liq { transform-box: fill-box; transform-origin: 50% 100%; animation: dce-liquid 3s ease-in-out infinite; } .dce-slip .dce-rack g:nth-of-type(2n) .liq { animation-duration: 3.8s; }
   .dce-slip .dce-lab-stamp { animation: dce-lab-press 4s ease-in-out infinite; } .dce-slip .dce-sign-off path { stroke-dasharray: 100; animation: dce-write 4.6s ease-in-out infinite; } }
@@ -480,5 +480,4 @@
 .dce-slip.fx-active *, .dce-slip.fx-active *::before { animation-play-state: running !important; }
 
 /* Крупный шрифт на узкой карточке: длинное слово переносится по слогам, а не рвётся. */
-.dce-doc :is(.hud-doc-title, .dce-doc-text, dt, dd, .dce-doc-warn, small, .hud-doc-kind), .dce-keep-in > *, .dce-dial .pw-d-item :is(b, p), .dce-slip :is(.hud-sti-list > li > span, small, .dce-lab-head > span),
-.hud-mv .wl-sheet:is(.wl-atlas, .wl-glass, .wl-keys, .wl-court) :is(h3, h4, small, strong, b, p, dt, dd) { hyphens: auto; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3; hyphenate-limit-chars: 8 3 3; }
+.dce-doc :where(.hud-doc-title):is(.hud-doc-title, .dce-doc-text, dt, dd, .dce-doc-warn, small, .hud-doc-kind), .dce-doc :where(.dce-doc-text):is(.hud-doc-title, .dce-doc-text, dt, dd, .dce-doc-warn, small, .hud-doc-kind), .dce-doc :where(dt):is(.hud-doc-title, .dce-doc-text, dt, dd, .dce-doc-warn, small, .hud-doc-kind), .dce-doc :where(dd):is(.hud-doc-title, .dce-doc-text, dt, dd, .dce-doc-warn, small, .hud-doc-kind), .dce-doc :where(.dce-doc-warn):is(.hud-doc-title, .dce-doc-text, dt, dd, .dce-doc-warn, small, .hud-doc-kind), .dce-doc :where(small):is(.hud-doc-title, .dce-doc-text, dt, dd, .dce-doc-warn, small, .hud-doc-kind), .dce-doc :where(.hud-doc-kind):is(.hud-doc-title, .dce-doc-text, dt, dd, .dce-doc-warn, small, .hud-doc-kind), .dce-keep-in > *, .dce-dial .pw-d-item b, .dce-dial .pw-d-item p, .dce-slip :where(span):is(.hud-sti-list > li > span, small, .dce-lab-head > span), .dce-slip :where(small):is(.hud-sti-list > li > span, small, .dce-lab-head > span), .hud-mv .wl-sheet:is(.wl-atlas, .wl-glass, .wl-keys, .wl-court) h3, .hud-mv .wl-sheet:is(.wl-atlas, .wl-glass, .wl-keys, .wl-court) h4, .hud-mv .wl-sheet:is(.wl-atlas, .wl-glass, .wl-keys, .wl-court) small, .hud-mv .wl-sheet:is(.wl-atlas, .wl-glass, .wl-keys, .wl-court) strong, .hud-mv .wl-sheet:is(.wl-atlas, .wl-glass, .wl-keys, .wl-court) b, .hud-mv .wl-sheet:is(.wl-atlas, .wl-glass, .wl-keys, .wl-court) p, .hud-mv .wl-sheet:is(.wl-atlas, .wl-glass, .wl-keys, .wl-court) dt, .hud-mv .wl-sheet:is(.wl-atlas, .wl-glass, .wl-keys, .wl-court) dd { hyphens: auto; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3; hyphenate-limit-chars: 8 3 3; }

@@ -39,7 +39,7 @@
 /* Прядка на образце: цвет волос — настоящий, без подмеса темы. */
 .hud-f-looks.is-sketch .dz .card { --cd: #30262d; fill: var(--cd); stroke: color-mix(in srgb, var(--f-pen) 46%, var(--cd)); stroke-width: .8; }
 .hud-f-looks.is-sketch .dz .card-e { stroke: color-mix(in srgb, var(--f-pen) 26%, var(--cd)); stroke-width: .6; stroke-dasharray: 1.500 1.800; }
-.hud-f-looks.is-sketch .dz.is-deep :is(.card, .card-e) { --cd: #cdbcae; }
+.hud-f-looks.is-sketch .dz.is-deep .card, .hud-f-looks.is-sketch .dz.is-deep .card-e { --cd: #cdbcae; }
 .hud-f-looks.is-sketch .dz .hr { stroke-width: .85; }
 .hud-f-looks.is-sketch .dz .h0 { stroke: var(--pc, var(--t-acc)); }
 .hud-f-looks.is-sketch .dz .h1 { stroke: color-mix(in srgb, var(--pc, var(--t-acc)) 72%, #fff); }
@@ -239,7 +239,7 @@
 }
 /* Широкий блок: метро лежит. Из тоннеля слева выезжает поезд, каждая станция — вагон
    с табличкой, головной — «вы здесь», перед ним упор и платформа. */
-.hud-f-place.is-crumbs :is(.wag, .portal) { display: none; }
+.hud-f-place.is-crumbs .wag, .hud-f-place.is-crumbs .portal { display: none; }
 @container (min-width: 860px) {
   .hud-f-place.is-crumbs .tunnel, .hud-f-place.is-crumbs .line::before, .hud-f-place.is-crumbs .train { display: none; }
   .hud-f-place.is-crumbs > div { --wg: 24px; margin-inline: -12px; overflow-x: clip; }
@@ -276,7 +276,7 @@
   .hud-f-place.is-crumbs .cab .lamp { fill: #fff6d8; stroke: #ffd98a; stroke-width: 2; }
   .hud-f-place.is-crumbs .stop { position: absolute; right: -31px; bottom: calc(9px - var(--wg)); width: 20px; height: 38px; } .hud-f-place.is-crumbs .stop .leg { fill: none; stroke: #8d8694; stroke-width: 2.6; stroke-linecap: round; }
   .hud-f-place.is-crumbs .stop .bar { fill: #f4f0f6; stroke: #2a222b; stroke-width: 1; } .hud-f-place.is-crumbs .stop .str { fill: none; stroke: #d8404e; stroke-width: 3; }
-  .hud-f-place.is-crumbs li > :is(.st, span) { z-index: 1; }
+  .hud-f-place.is-crumbs li > :where(.st):is(.st, span), .hud-f-place.is-crumbs li > :where(span):is(.st, span) { z-index: 1; }
   .hud-f-place.is-crumbs :is(li, .is-start, .is-here) > .st { justify-self: start; width: 18px; height: 18px; border: 4px solid color-mix(in srgb, var(--t-acc) 80%, #2a1a26); border-radius: 50%; background: #f7f4fa; box-shadow: 0 0 0 2px #0d0a0f; }
   .hud-f-place.is-crumbs .is-here > .st { background: #ffd98a; }
   .hud-f-place.is-crumbs li > span, .hud-f-place.is-crumbs .is-here > span { margin-left: 4px; background-color: color-mix(in srgb, var(--t-acc) 14%, var(--f-paper)); }
@@ -304,7 +304,7 @@
 :root:not(.hud-ink-wash) .hud-row.f-thoughts .hud-dk-th { position: relative; display: block; isolation: isolate; align-self: stretch; box-sizing: border-box; padding: 14px min(18px, 7%) 40px; line-height: 1.55; hyphens: auto; hyphenate-limit-chars: 8 3 3; }
 .hud-row.f-thoughts:has(> .hud-dk-th)::before { background: linear-gradient(118deg, color-mix(in srgb, var(--kind) 13%, transparent), transparent 62%); }
 .hud-dk-th .mist, .hud-dk-th .puffs, .hud-dk-th .next { position: absolute; pointer-events: none; }
-:root.hud-ink-wash .hud-dk-th > :is(.mist, .puffs, .next) { display: none; }
+:root.hud-ink-wash .hud-dk-th > .mist, :root.hud-ink-wash .hud-dk-th > .puffs, :root.hud-ink-wash .hud-dk-th > .next { display: none; }
 .hud-dk-th .mist { inset: 0 0 24px; z-index: -1;
   background: radial-gradient(70% 90% at 20% 0, rgba(255,255,255,.13), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--kind) 30%, transparent), color-mix(in srgb, var(--kind) 13%, transparent)), color-mix(in srgb, color-mix(in srgb, var(--kind) 24%, var(--hud-card-inner-color, #1b161f)) var(--dk-g), transparent);
   -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - 24px) calc(100% - 24px) no-repeat, radial-gradient(farthest-side, #000 96%, transparent) 0 0 / 27px 27px round; mask: linear-gradient(#000 0 0) center / calc(100% - 24px) calc(100% - 24px) no-repeat, radial-gradient(farthest-side, #000 96%, transparent) 0 0 / 27px 27px round; }
@@ -483,7 +483,7 @@
   .hud-bs-bat .bat .liq2 { animation: hud-dk-slosh 3.8s linear infinite reverse; }
   .hud-bs-bat .bat .bub { animation: hud-dk-bubble 2.8s ease-in infinite; }
   .hud-bs-bat .bat .b2 { animation-duration: 3.7s; animation-delay: .5s; } .hud-bs-bat .bat .b3 { animation-duration: 3.2s; animation-delay: 1.1s; }
-  .hud-bs-bat .bat :is(.spark, .zap) { animation: hud-dk-spark 1.7s linear infinite; }
+  .hud-bs-bat .bat .spark, .hud-bs-bat .bat .zap { animation: hud-dk-spark 1.7s linear infinite; }
   .hud-bs-bat .hud-bs-cell em::after { animation: hud-dk-nub 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .22s); }
   .hud-bs-bat .hud-bs-work::before { animation: hud-dk-coil 1.8s ease-in-out infinite; }
   .hud-bs-bat .win .cloud { animation: hud-dk-cloud 9s ease-in-out infinite; }
@@ -557,7 +557,7 @@
   .era.era-cand.orn .row4 { flex: 1 1 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
   .era.era-cand .row4::after { display: none; }
   .era.era-cand .side { flex: 1 1 100%; }
-  .era.era-cand :is(.nm, .st) { max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
+  .era.era-cand .nm, .era.era-cand .st { max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
   .era.era-cand .nm { letter-spacing: 0; hyphens: manual; }
   .era.era-cand .night > :not(svg) { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
 }

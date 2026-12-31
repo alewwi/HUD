@@ -8,7 +8,7 @@
 /* Сцены — тонированное стекло: сквозь них видна карточка. Плотность идёт от
    ползунка прозрачности плашек; на светлой теме стекло темнее, чтобы держать текст. */
 .hud-v, .hud-ktv.is-growth { --ga: calc(9% + var(--hud-card-inner-alpha, 15%) * .5); --gt: 0%; }
-:root:is(.hud-scheme-light, .hud-tavern-light) :is(.hud-v, .hud-ktv.is-growth) { --ga: calc(34% + var(--hud-card-inner-alpha, 15%) * .4); --gt: 46%; }
+:root:is(.hud-scheme-light, .hud-tavern-light) :where(.hud-v):is(.hud-v, .hud-ktv.is-growth), :root:is(.hud-scheme-light, .hud-tavern-light) :where(.hud-ktv):is(.hud-v, .hud-ktv.is-growth) { --ga: calc(34% + var(--hud-card-inner-alpha, 15%) * .4); --gt: 46%; }
 
 /* --- Разоблачение: общее --------------------------------------------------- */
 .hud-v-expo.is-scene { display: block; position: relative; padding: 0; overflow: hidden; isolation: isolate; color: var(--hud-text-on-dark, #ece3ea); }
@@ -56,7 +56,7 @@
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-expo.is-bar.is-scene .hud-v-big em { color: #6a3f12; } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-expo.is-bar.is-scene .hud-v-big b { color: var(--hud-text-on-light, #3a1f12) !important; text-shadow: none !important; } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-expo.is-bar.is-scene .hud-v-note { color: var(--hud-text-on-light, #33201c); box-shadow: inset 0 1px 0 rgba(120,70,30,.28); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .fill { background: linear-gradient(90deg, #b8743a, #e09a3e 45%, #ffc65a 88%, #ffe08f) 0 0 / calc(var(--v) * 1%) 100% no-repeat, linear-gradient(180deg, #cfc2c6, #e6dcde); box-shadow: 0 0 0 1px #8a6a58, inset 0 1px 0 rgba(255,255,255,.6), 0 2px 4px -2px rgba(60,30,20,.5); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .tk { background: linear-gradient(90deg, #4a2e22 1px, transparent 1px) 0 0 / 10% 100%, linear-gradient(90deg, #7a5a4a 1px, transparent 1px) 0 0 / 2% 5px repeat-x; }
-:root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux :is(.rule b, .zones em) { color: var(--hud-muted-on-light, #66505a); } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux :is(.rule b.is-past, .zones em.is-past) { color: #7a430e; } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .zones em { border-color: #b3a0a6; } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .zones em.is-past { border-color: #c98a3e; } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .zones em.is-now { color: #6a3406; border-color: #d98a1e; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux :where(b):is(.rule b, .zones em), :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux :where(em):is(.rule b, .zones em) { color: var(--hud-muted-on-light, #66505a); } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux :where(.is-past):is(.rule b.is-past, .zones em.is-past) { color: #7a430e; } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .zones em { border-color: #b3a0a6; } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .zones em.is-past { border-color: #c98a3e; } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .zones em.is-now { color: #6a3406; border-color: #d98a1e; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .wr { stroke: #6a4a34; } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .glow { background: radial-gradient(circle, rgba(255,205,96,.75), rgba(255,190,80,.25) 42%, transparent 68%); } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .cone { background: linear-gradient(178deg, rgba(255,205,96,.6), rgba(255,200,90,.22) 78%, transparent); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .man .b { fill: color-mix(in srgb, #c98f5c calc(var(--l) * 70%), #3a2c38); } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .man .r { stroke: color-mix(in srgb, #fff0c8 calc(20% + var(--l) * 80%), #6a5460); } :root:is(.hud-scheme-light, .hud-tavern-light) .xs-lux .man::before { background: rgba(60,30,20,.3); }
 
@@ -64,8 +64,8 @@
 .xs-duo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 22px; padding: 14px 20px 14px 16px; }
 .xs-duo .txt { display: grid; gap: 8px; min-width: 0; }
 .xs-duo .left { font-size: calc(12.500px * var(--hud-fs, 1)); line-height: 1.35; }
-@container hud-expo (max-width: 330px) { .xs-duo { gap: 9px 12px; padding: 13px; } .xs-duo .txt { display: contents; } .xs-duo :is(.hud-v-big, .left) { grid-column: 2; } .xs-duo .hud-v-big { align-self: end; } .xs-duo .left { align-self: start; } .xs-duo > svg { grid-row: 1 / span 2; } .xs-duo :is(.hud-v-note, .orn, .xs-plate) { grid-column: 1 / -1; } .xs-duo .orn { justify-self: center; } }
-@container hud-expo (max-width: 230px) { .xs-duo { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 7px; } .xs-duo > svg { grid-row: auto; } .xs-duo :is(.hud-v-big, .left) { grid-column: 1; align-self: auto; justify-content: center; text-align: center; } .xs-duo :is(.hud-v-note, .xs-plate) { justify-self: stretch; } }
+@container hud-expo (max-width: 330px) { .xs-duo { gap: 9px 12px; padding: 13px; } .xs-duo .txt { display: contents; } .xs-duo .hud-v-big, .xs-duo .left { grid-column: 2; } .xs-duo .hud-v-big { align-self: end; } .xs-duo .left { align-self: start; } .xs-duo > svg { grid-row: 1 / span 2; } .xs-duo .hud-v-note, .xs-duo .orn, .xs-duo .xs-plate { grid-column: 1 / -1; } .xs-duo .orn { justify-self: center; } }
+@container hud-expo (max-width: 230px) { .xs-duo { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 7px; } .xs-duo > svg { grid-row: auto; } .xs-duo .hud-v-big, .xs-duo .left { grid-column: 1; align-self: auto; justify-content: center; text-align: center; } .xs-duo .hud-v-note, .xs-duo .xs-plate { justify-self: stretch; } }
 
 /* Маска: ложа с бархатом и золотой каймой. */
 .hud-v-expo.is-mask.is-scene { border-color: rgba(222,184,104,.42); background: var(--glass-sheen, none), radial-gradient(ellipse 60% 90% at 22% 45%, color-mix(in srgb, color-mix(in srgb, var(--v-acc) 40%, #3a1826) 46%, transparent), transparent 72%), repeating-linear-gradient(97deg, rgba(0,0,0,.2) 0 5px, rgba(255,255,255,.025) 15px, rgba(0,0,0,.2) 27px), color-mix(in srgb, color-mix(in srgb, var(--v-acc) 26%, #1e0d17) var(--ga), transparent); box-shadow: inset 0 1px 0 rgba(255,232,190,.42), inset 0 0 30px rgba(255,210,150,.07), var(--glass-plate, 0 0 0 0 transparent); }
@@ -172,7 +172,7 @@
   .hud-v-thermo.is-scale .mark { flex-direction: column; gap: 1px; padding-top: calc(var(--y) * 1px - (13px + var(--s) * .5px) * .575 * var(--hud-fs, 1)); }
   .hud-v-thermo.is-scale .mark b { font-size: min(calc((13 + var(--s) * .5) * var(--xs-px)), 9.4cqi); max-width: 100%; hyphens: auto; hyphenate-limit-chars: 9 4 3; }
   .hud-v-thermo.is-scale, .hud-v-thermo.is-scale:is(.s1, .s2) { grid-template-rows: minmax(0, 1fr) auto; } .hud-v-thermo.is-scale .mark { grid-area: 1 / 2; } .hud-v-thermo.is-scale .ic, .hud-v-thermo.is-scale:is(.s1, .s2) .ic { grid-row: 2; }
-  .hud-v-thermo.is-scale :is(.what, .hud-v-why) { grid-column: 1 / -1; margin: 8px 0 0 6px; } .hud-v-thermo.is-scale .what { grid-row: 3; } .hud-v-thermo.is-scale .hud-v-why { grid-row: 4; }
+  .hud-v-thermo.is-scale .what, .hud-v-thermo.is-scale .hud-v-why { grid-column: 1 / -1; margin: 8px 0 0 6px; } .hud-v-thermo.is-scale .what { grid-row: 3; } .hud-v-thermo.is-scale .hud-v-why { grid-row: 4; }
   .hud-v-thermo.is-scale .what { padding-top: 13px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tc) 70%, #fff) 0 1px, transparent 1px 6px) 0 0 / 100% 4px no-repeat, repeating-linear-gradient(90deg, color-mix(in srgb, var(--tc) 70%, #fff) 0 1px, transparent 1px 24px) 0 0 / 100% 8px no-repeat; }
 }
 
@@ -224,7 +224,7 @@
   .xs-dark .names li { grid-template-columns: 22px minmax(0, 1fr); justify-items: start; gap: 1px 9px; padding: 9px 0; text-align: start; }
   .xs-dark .names li + li { border-top: 1px solid rgba(150,140,170,.2); }
   .xs-dark .names .num { grid-row: 1 / span 3; align-self: start; justify-self: center; font-size: calc(22 * var(--xs-px)); }
-  .xs-dark .names :is(b, small) { grid-column: 2; } .xs-dark .names b { font-size: calc(14.500 * var(--xs-px)); }
+  .xs-dark .names b, .xs-dark .names small { grid-column: 2; } .xs-dark .names b { font-size: calc(14.500 * var(--xs-px)); }
   .xs-dark .names small::before, .xs-dark .names small::after { display: none; }
 }
 
@@ -239,7 +239,7 @@
   .xs-thermo .ice { animation: hud-xs-twinkle 2.200s ease-in-out infinite; }
   .xs-hall .shd svg { animation: hud-xs-loom 5.200s ease-in-out infinite; animation-delay: calc(var(--i) * -1.700s); }
   .xs-hall .leaf { transform-box: fill-box; transform-origin: 0 50%; animation: hud-xs-creak 6s ease-in-out infinite; }
-  .xs-hall :is(.gap, .spill), .xs-hall .fog { animation: hud-xs-lamp 4.200s ease-in-out infinite; }
+  .xs-hall .gap, .xs-hall .spill, .xs-hall .fog { animation: hud-xs-lamp 4.200s ease-in-out infinite; }
 }
 @keyframes hud-xs-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(5deg); } }
 @keyframes hud-xs-lamp { 0%, 100% { opacity: 1; } 42% { opacity: .72; } 55% { opacity: .94; } 70% { opacity: .8; } }
@@ -422,7 +422,7 @@
 .xs-seam .hole { stroke: #2a0a0d; stroke-width: 6; } .xs-seam .sd { stroke: rgba(0,0,0,.5); stroke-width: 5.500; transform: translate(1.200px, 2.400px); } .xs-seam .th { stroke: var(--thr); stroke-width: 5; } .xs-seam .tw { stroke: color-mix(in srgb, var(--thr) 55%, #6b4526); stroke-width: 1; }
 .xs-seam .st { transform-box: fill-box; transform-origin: 50% 50%; }
 .xs-seam .fr { stroke: var(--thr); stroke-width: 2.600; } .xs-seam .kb { fill: var(--thr); stroke: color-mix(in srgb, var(--thr) 55%, #5a3b22); stroke-width: 1; } .xs-seam .kl { stroke: color-mix(in srgb, var(--thr) 45%, #5a3b22); stroke-width: 1.200; }
-.xs-seam :is(.knot, .ndl) { filter: drop-shadow(0 2px 1.500px rgba(0,0,0,.5)); } .xs-seam .ns { fill: #cfd5de; stroke: #6d7480; stroke-width: .6; } .xs-seam .ne { stroke: #23262d; stroke-width: 1.500; } .xs-seam .nh { stroke: #fff; stroke-width: 1; }
+.xs-seam .knot, .xs-seam .ndl { filter: drop-shadow(0 2px 1.500px rgba(0,0,0,.5)); } .xs-seam .ns { fill: #cfd5de; stroke: #6d7480; stroke-width: .6; } .xs-seam .ne { stroke: #23262d; stroke-width: 1.500; } .xs-seam .nh { stroke: #fff; stroke-width: 1; }
 .xs-seam.sm .hole { stroke-width: 3.800; } .xs-seam.sm .th { stroke-width: 3.400; } .xs-seam.sm .sd { stroke-width: 3.600; transform: translate(.8px, 1.600px); } .xs-seam.sm .tw { display: none; } .xs-seam.sm .lip { stroke-width: 5; } .xs-seam.sm .cut { stroke-width: 1.600; }
 /* Имя — как вышитое ниткой, падение — на тканой метке. */
 .hud-vp-seam-head b { font: 600 calc(16 * var(--xs-px))/1.3 var(--xs-hand); color: color-mix(in srgb, var(--thr) 82%, #fff); }
@@ -441,9 +441,9 @@
   .xs-seam .st { animation: hud-xs-stitch 2.600s ease-in-out infinite; animation-delay: calc(var(--i) * .12s); } .xs-seam .ndl { animation: hud-xs-needle 2.600s ease-in-out infinite; }
   .xs-toy .hd, .xs-face .hd { animation: hud-xs-nod 1.800s ease-in-out infinite; } .xs-toy .arm { animation: hud-xs-wave 1.200s ease-in-out infinite; }
 }
-.hud-ktv.is-growth :is(.xs-toy .hd, .xs-face .hd, .xs-toy .arm) { animation-play-state: paused; }
-.hud-kid-chip.fx-on :is(.hd, .arm) { animation-play-state: running !important; }
-@media (hover: hover) and (pointer: fine) { .hud-kid-chip:hover :is(.hd, .arm), .hud-ktv .kg-wall:hover :is(.hd, .arm) { animation-play-state: running !important; } }
+.hud-ktv.is-growth :where(.hd):is(.xs-toy .hd, .xs-face .hd, .xs-toy .arm), .hud-ktv.is-growth :where(.arm):is(.xs-toy .hd, .xs-face .hd, .xs-toy .arm) { animation-play-state: paused; }
+.hud-kid-chip.fx-on .hd, .hud-kid-chip.fx-on .arm { animation-play-state: running !important; }
+@media (hover: hover) and (pointer: fine) { .hud-kid-chip:hover .hd, .hud-kid-chip:hover .arm, .hud-ktv .kg-wall:hover .hd, .hud-ktv .kg-wall:hover .arm { animation-play-state: running !important; } }
 @keyframes hud-xs-cloud { 0%, 100% { transform: none; } 50% { transform: translateX(12px); } }
 @keyframes hud-xs-snow { to { transform: translate(-26px, 60px); } }
 @keyframes hud-xs-rain { to { transform: translate(-18px, 60px); } }
@@ -476,9 +476,9 @@
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-ktv .kg-paper { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--fam-acc) 9%, transparent) 0 20px, transparent 20px 40px); } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-ktv .kg-paper::before { opacity: .7; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-ktv .kg-mark i { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 80%, #5a2030) 60%, transparent); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .feed { --fb: #fff; --fl: rgba(60,40,60,.17); --fs: #5c5564; --fh: rgba(60,40,60,.06); color: var(--hud-text-on-light, #1d1822); background: var(--glass-sheen, none), linear-gradient(180deg, rgba(255,255,255,.6), transparent 46px), rgba(255,255,255,.52); }
-:root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .feed :is(.tw header b, .tw p, .more) { color: var(--hud-text-on-light, #1d1822); } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .to i { color: #14619f; } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .more b { color: #134a78; background: #d5e8f8; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .feed :where(b):is(.tw header b, .tw p, .more), :root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .feed :where(p):is(.tw header b, .tw p, .more), :root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .feed :where(.more):is(.tw header b, .tw p, .more) { color: var(--hud-text-on-light, #1d1822); } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .to i { color: #14619f; } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .more b { color: #134a78; background: #d5e8f8; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .feed .tw .a-like.is-set { color: #c4123f; } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-wv.is-threads .feed .tw .a-repost.is-set { color: #0c7247; }
-:root:is(.hud-scheme-light, .hud-tavern-light) .hud-ktv.is-growth .kg-line .who b { color: color-mix(in srgb, var(--c) 30%, #3a1226); } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-os-card .hud-ktv.is-growth :is(.kg-line .who small, .kg-note) { color: var(--hud-text-on-light, #55404d) !important; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-ktv.is-growth .kg-line .who b { color: color-mix(in srgb, var(--c) 30%, #3a1226); } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-os-card .hud-ktv.is-growth :where(small):is(.kg-line .who small, .kg-note), :root:is(.hud-scheme-light, .hud-tavern-light) .hud-os-card .hud-ktv.is-growth :where(.kg-note):is(.kg-line .who small, .kg-note) { color: var(--hud-text-on-light, #55404d) !important; }
 
 /* Указатели на светлой теме — светлые, со тёмными буквами. */
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-os-card .hud-v-route.is-timeline .hud-v-card { --sg: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 24%, #fff) var(--sa, 62%), transparent); color: var(--hud-text-on-light, #2a1f28); background: var(--glass-sheen, none), linear-gradient(180deg, rgba(255,255,255,.45), transparent 45%), linear-gradient(90deg, transparent 13px, rgba(60,40,55,.4) 13px 14.5px, transparent 14.5px), var(--sg); }

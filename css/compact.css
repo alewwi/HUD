@@ -52,7 +52,7 @@
 .hud-cap-more small { margin-left: 3px; font-size: max(calc(11px * var(--hud-fs, 1)), .92em); opacity: 1; font-variant-numeric: tabular-nums; }
 /* Внутри вида у b, small и svg свои правила (строкой, по центру) — в кнопке они не действуют: надпись одной строкой. */
 .hud-os-card .hud-cap-more.hud-cap-more { white-space: nowrap; max-width: 100%; }
-.hud-os-card .hud-cap-more.hud-cap-more.hud-cap-more :is(b, small) { display: inline; margin-block: 0; font-family: inherit; font-style: normal; line-height: inherit; }
+.hud-os-card .hud-cap-more.hud-cap-more.hud-cap-more b, .hud-os-card .hud-cap-more.hud-cap-more.hud-cap-more small { display: inline; margin-block: 0; font-family: inherit; font-style: normal; line-height: inherit; }
 .hud-os-card .hud-cap-more.hud-cap-more.hud-cap-more .hud-cap-chev { display: inline-block; width: 10px; height: 10px; }
 .hud-cap-chev { width: 10px; height: 10px; margin-left: 6px; vertical-align: -1px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
 .hud-cap-more.is-open .hud-cap-chev { transform: rotate(180deg); }
@@ -111,7 +111,7 @@
 /* Значок — наверху у названия, а не посреди высокого текста; описание и
    «Симптомы» — во всю ширину, без пустой колонки под значком слева. */
 .hud-os-card .hud-marks.is-capped-x > .hud-mark > .hud-mark-ico { align-self: start; margin-top: 2px; }
-.hud-os-card .hud-marks.is-capped-x > .hud-mark > :is(.hud-mark-look, .hud-mark-rows, .hud-mark-heal) { grid-column: 1 / -1; }
+.hud-os-card .hud-marks.is-capped-x > .hud-mark > .hud-mark-look, .hud-os-card .hud-marks.is-capped-x > .hud-mark > .hud-mark-rows, .hud-os-card .hud-marks.is-capped-x > .hud-mark > .hud-mark-heal { grid-column: 1 / -1; }
 .hud-os-card .hud-marks.is-capped-x .hud-mark-stage { display: table; margin: 4px 0 2px; }
 .hud-os-card .hud-marks.is-capped-x > .hud-mark > .hud-mark-timer { grid-column: 1 / -1; justify-content: flex-start; }
 .hud-os-card .hud-marks.is-capped-x .hud-mark-timer small { white-space: normal; }
@@ -143,13 +143,13 @@
   .hud-os-card .hud-sound { font-size: calc(11px + var(--г, 5) * .55px); }
   /* Одежда и органы под картой: третья колонка с описанием сжималась до
      25px — «шелк / овая» по слогу в строке. Описание — строкой ниже. */
-  .hud-os-card :is(.hud-heat-cloth, .hud-heat-organ) { grid-template-columns: auto minmax(0, 1fr); }
+  .hud-os-card .hud-heat-cloth, .hud-os-card .hud-heat-organ { grid-template-columns: auto minmax(0, 1fr); }
   .hud-os-card :is(.hud-heat-cloth, .hud-heat-organ) > span { grid-column: 1 / -1; }
   /* Фазы цикла: «Фолликулярная» не влезала и рвалась на «…рна / я». */
   .hud-os-card .hud-cycle-legend li { gap: 5px; font-size: calc(11px * var(--hud-fs, 1)); }
   /* Маршруты: колонки «время · номер · место» оставляли месту 71px —
      «кофемашин / ой)». Время — строкой над местом, колонка времени уходит. */
-  .hud-os-card :is(.hud-route-stop, .hud-route-leg) { grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; row-gap: 0; }
+  .hud-os-card .hud-route-stop, .hud-os-card .hud-route-leg { grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; row-gap: 0; }
   .hud-os-card .hud-route-stop > .hud-route-time { grid-column: 2; grid-row: 1; text-align: left; }
   .hud-os-card .hud-route-stop > .hud-route-pin { grid-column: 1; grid-row: 1 / span 2; align-self: start; margin-top: 2px; }
   .hud-os-card .hud-route-stop > .hud-route-info { grid-column: 2; grid-row: 2; }
@@ -274,7 +274,7 @@
   .hud-os-card .hud-life-gauges.is-bars .hud-life-gauge { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name num' 'bar bar' 'tag tag'; row-gap: 4px; }
   /* Секреты «Шкалы»: колонки 92 + 130px шире узкой карточки — «секретно» уезжал за край. */
   .hud-os-card .hud-v-meter { grid-template-columns: minmax(0, 1fr) auto; row-gap: 3px; }
-  .hud-os-card .hud-v-meter > :is(.hud-v-segments, .hud-v-mini-bar) { grid-column: 1 / -1; grid-row: 2; }
+  .hud-os-card .hud-v-meter > .hud-v-segments, .hud-os-card .hud-v-meter > .hud-v-mini-bar { grid-column: 1 / -1; grid-row: 2; }
   .hud-os-card .hud-v-meter > em { grid-column: 2; grid-row: 1; }
   /* Гардероб «Список»: метки справа («на себе · не носили 3 дн.») сжимали название до буквы. Метки — строкой ниже. */
   .hud-os-card .hud-life-wlist li { grid-template-columns: 18px 10px minmax(0, 1fr); row-gap: 1px; }
@@ -319,13 +319,13 @@
   .hud-os-card .hud-sound { font-size: calc(11px + var(--г, 5) * .55px); }
   /* Одежда и органы под картой: третья колонка с описанием сжималась до
      25px — «шелк / овая» по слогу в строке. Описание — строкой ниже. */
-  .hud-os-card :is(.hud-heat-cloth, .hud-heat-organ) { grid-template-columns: auto minmax(0, 1fr); }
+  .hud-os-card .hud-heat-cloth, .hud-os-card .hud-heat-organ { grid-template-columns: auto minmax(0, 1fr); }
   .hud-os-card :is(.hud-heat-cloth, .hud-heat-organ) > span { grid-column: 1 / -1; }
   /* Фазы цикла: «Фолликулярная» не влезала и рвалась на «…рна / я». */
   .hud-os-card .hud-cycle-legend li { gap: 5px; font-size: calc(11px * var(--hud-fs, 1)); }
   /* Маршруты: колонки «время · номер · место» оставляли месту 71px —
      «кофемашин / ой)». Время — строкой над местом, колонка времени уходит. */
-  .hud-os-card :is(.hud-route-stop, .hud-route-leg) { grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; row-gap: 0; }
+  .hud-os-card .hud-route-stop, .hud-os-card .hud-route-leg { grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; row-gap: 0; }
   .hud-os-card .hud-route-stop > .hud-route-time { grid-column: 2; grid-row: 1; text-align: left; }
   .hud-os-card .hud-route-stop > .hud-route-pin { grid-column: 1; grid-row: 1 / span 2; align-self: start; margin-top: 2px; }
   .hud-os-card .hud-route-stop > .hud-route-info { grid-column: 2; grid-row: 2; }
@@ -450,7 +450,7 @@
   .hud-os-card .hud-life-gauges.is-bars .hud-life-gauge { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name num' 'bar bar' 'tag tag'; row-gap: 4px; }
   /* Секреты «Шкалы»: колонки 92 + 130px шире узкой карточки — «секретно» уезжал за край. */
   .hud-os-card .hud-v-meter { grid-template-columns: minmax(0, 1fr) auto; row-gap: 3px; }
-  .hud-os-card .hud-v-meter > :is(.hud-v-segments, .hud-v-mini-bar) { grid-column: 1 / -1; grid-row: 2; }
+  .hud-os-card .hud-v-meter > .hud-v-segments, .hud-os-card .hud-v-meter > .hud-v-mini-bar { grid-column: 1 / -1; grid-row: 2; }
   .hud-os-card .hud-v-meter > em { grid-column: 2; grid-row: 1; }
   /* Гардероб «Список»: метки справа («на себе · не носили 3 дн.») сжимали название до буквы. Метки — строкой ниже. */
   .hud-os-card .hud-life-wlist li { grid-template-columns: 18px 10px minmax(0, 1fr); row-gap: 1px; }
@@ -638,5 +638,5 @@
 } }
 /* cq ↑ */
 /* Узкие подписи: длинное слово переносится по слогам, а не рвётся посреди. */
-.hud-os-card :is(.hud-heat-cloth, .hud-heat-organ, .hud-cb-people li, .hud-horo-card, .hud-v-note, .hud-v-tickets) { hyphens: auto; overflow-wrap: break-word; }
-.hud-os-card :is(.hud-wv, .hud-f, .hud-v, .hud-bs-bat, .hud-lore-text) { hyphens: auto; hyphenate-limit-chars: 13 5 4; }
+.hud-os-card :where(.hud-heat-cloth):is(.hud-heat-cloth, .hud-heat-organ, .hud-cb-people li, .hud-horo-card, .hud-v-note, .hud-v-tickets), .hud-os-card :where(.hud-heat-organ):is(.hud-heat-cloth, .hud-heat-organ, .hud-cb-people li, .hud-horo-card, .hud-v-note, .hud-v-tickets), .hud-os-card :where(li):is(.hud-heat-cloth, .hud-heat-organ, .hud-cb-people li, .hud-horo-card, .hud-v-note, .hud-v-tickets), .hud-os-card :where(.hud-horo-card):is(.hud-heat-cloth, .hud-heat-organ, .hud-cb-people li, .hud-horo-card, .hud-v-note, .hud-v-tickets), .hud-os-card :where(.hud-v-note):is(.hud-heat-cloth, .hud-heat-organ, .hud-cb-people li, .hud-horo-card, .hud-v-note, .hud-v-tickets), .hud-os-card :where(.hud-v-tickets):is(.hud-heat-cloth, .hud-heat-organ, .hud-cb-people li, .hud-horo-card, .hud-v-note, .hud-v-tickets) { hyphens: auto; overflow-wrap: break-word; }
+.hud-os-card .hud-wv, .hud-os-card .hud-f, .hud-os-card .hud-v, .hud-os-card .hud-bs-bat, .hud-os-card .hud-lore-text { hyphens: auto; hyphenate-limit-chars: 13 5 4; }

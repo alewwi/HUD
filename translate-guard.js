@@ -16,8 +16,8 @@
 //    сервисом на тот же язык, только для показа. Логика HUD читает
 //    оригинал, как и модель.
 
-import { hudБлоки } from './hud-block.js?v=23.91.38-omega.1';
-import { сохранитьЧат } from './chat-save.js?v=23.91.38-omega.1';
+import { hudБлоки } from './hud-block.js?v=23.91.39-omega.1';
+import { сохранитьЧат } from './chat-save.js?v=23.91.39-omega.1';
 
 const ПУТЬ = /\/api\/translate\/(google|bing|lingva|deeplx|libre|deepl|onering|yandex)(?:[/?#]|$)/;
 let сырой = null;
@@ -467,7 +467,8 @@ function вернутьПослеExtBlocks(ctx, id, m, было) {
   if (!в) return false;
   m.extra.display_text = в.текст;
   if (в.хвост) m.extra.hud_eb_tail = в.хвост; else delete m.extra.hud_eb_tail;
-  if (typeof ctx.updateMessageBlock === 'function') try { ctx.updateMessageBlock(Number(id), m); } catch (_) { /* перерисуется позже */ }
+  // Открытое окно правки перерисовка стёрла бы вместе со словами игрока.
+  if (typeof ctx.updateMessageBlock === 'function' && !document.querySelector(`#chat .mes[mesid="${id}"] .edit_textarea`)) try { ctx.updateMessageBlock(Number(id), m); } catch (_) { /* перерисуется позже */ }
   return true;
 }
 const показСообщения = (m) => (m && m.extra && typeof m.extra.display_text === 'string' ? m.extra.display_text : null);

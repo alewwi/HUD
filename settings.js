@@ -774,6 +774,10 @@ export const defaultSettings = {
   containerQueries: 'off',
   // Широкая карточка на ПК (wide-layout.js): rows — широкие блоки, columns — узкие колонки, off — как раньше.
   wideLayout: 'rows',
+  // Прищепки (block-pins.js): { вкладка: [ключи плашек, что стоят первыми] } — общие для всех чатов.
+  // blockPinHint: 'on' — контурная прищепка на каждой плашке, 'hover' — только под мышью и после нажатия пальцем.
+  blockPins: {},
+  blockPinHint: 'on',
   // Значки: 'emoji' — эмодзи везде; 'header' — рисунки в шапке свёрнутой
   // карточки (время, погода, дата, кнопки), остальное эмодзи; 'svg' — рисунки
   // везде. iconStyle — рисунок набора: 'auto' (по теме) | 'line' | 'duotone' |

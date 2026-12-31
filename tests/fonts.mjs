@@ -54,7 +54,7 @@ for (const вид of ['book', 'blog', 'type']) {
   const dm = читать('css/diary-moods.css').replace(/\r/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
   const почерк = {}, замена = {};
   for (const м of dm.matchAll(/([^{}]+)\{ --hud-dm-font: var\(--hud-dm-gate\) '([^']+)'/g)) for (const т of м[1].matchAll(/hud-diary-mood-([a-z]+)/g)) почерк[т[1]] = м[2];
-  for (const м of dm.matchAll(/:root\[data-hud-main-font="([^"]+)"\]([^{]*?)(?=,\n:root|\{)/g)) for (const т of м[2].matchAll(/hud-diary-mood-([a-z]+)/g)) замена[т[1]] = м[1];
+  for (const м of dm.matchAll(/:root\[data-hud-main-font="([^"]+)"\]([^{]*?)(?=,\s*:root|\{)/g)) for (const т of м[2].matchAll(/hud-diary-mood-([a-z]+)/g)) замена[т[1]] = м[1];
   проверить('почерки найдены', Object.keys(почерк).length >= 16, Object.keys(почерк).join());
   for (const [т, ш] of Object.entries(почерк)) if (ш !== 'Cascadia Mono') проверить('почерк «' + т + '» уступает шрифту карточки', замена[т] === ш, ш + ' / ' + замена[т]);
   проверить('почерк — не шрифт интерфейса', !Object.values(почерк).includes('Comfortaa'));
@@ -85,7 +85,7 @@ for (const к of ['hud-font-own-main', 'hud-font-own-head', 'hud-font-own-phone'
 const СВОИ = /fonts-own|all\.css|^phone-|^diary-moods/;
 for (const ф of [...fs.readdirSync(new URL('../css', import.meta.url)).map(x => x), ...fs.readdirSync(new URL('../css/themes', import.meta.url)).map(x => 'themes/' + x)]) {
   if (!ф.endsWith('.css') || СВОИ.test(ф)) continue;
-  const текст = читать('css/' + ф).replace(/\/\*[\s\S]*?\*\//g, '');
+  const текст = читать('css/' + ф).replace(/\/\*[\s\S]*?\*\//g, '').replace(/:where\([^()]*\)(?=:is\()/g, '');
   for (const п of текст.matchAll(/([^{}]*)\{([^{}]*font(?:-family)?:[^;{}]*!important[^{}]*)\}/g)) {
     for (const сел of п[1].split(/,(?![^()]*\))/)) {
       const вес = (сел.replace(/:(is|where|not|has)\(/g, '(').match(/\.[\w-]+|\[[^\]]+\]|(?<!:):(?!:)[a-z-]+/g) || []).length;

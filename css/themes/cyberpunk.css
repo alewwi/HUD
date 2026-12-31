@@ -33,7 +33,7 @@
 .hud-theme-cyberpunk .hud-key-block::after { right: -1px; bottom: -1px; border-width: 0 1px 1px 0; }
 .hud-theme-cyberpunk .hud-os-wrapper::after { display: none; }
 /* --- Киберпанк: хроматическое двоение и табличные цифры --- */
-.hud-theme-cyberpunk :is(.hud-key, .hud-key-label) {
+.hud-theme-cyberpunk .hud-key, .hud-theme-cyberpunk .hud-key-label {
   text-shadow: -1px 0 rgba(255,45,111,.5), 1px 0 rgba(45,226,255,.5);
   letter-spacing: .06em;
 }
@@ -79,12 +79,12 @@
 
 /* --- из css/misc.css --- */
 /* Киберпанк: хроматическое двоение остаётся, свечение — поверх него. */
-html.hud-theme-cyberpunk .hud-os-card :is(.hud-row:not(.nsfw) > .hud-key, .hud-key-block > .hud-key-label, .hud-world-title) {
+html.hud-theme-cyberpunk .hud-os-card :where(.hud-key):is(.hud-row:not(.nsfw) > .hud-key, .hud-key-block > .hud-key-label, .hud-world-title), html.hud-theme-cyberpunk .hud-os-card :where(.hud-key-label):is(.hud-row:not(.nsfw) > .hud-key, .hud-key-block > .hud-key-label, .hud-world-title), html.hud-theme-cyberpunk .hud-os-card :where(.hud-world-title):is(.hud-row:not(.nsfw) > .hud-key, .hud-key-block > .hud-key-label, .hud-world-title) {
   text-shadow: -1px 0 rgba(255,45,111,.5), 1px 0 rgba(45,226,255,.5), 0 0 calc(1px * var(--hud-glow-r)) var(--hud-glow-strong), 0 0 calc(5px * var(--hud-glow-r)) var(--hud-glow-strong),
     0 0 calc(12px * var(--hud-glow-r)) var(--hud-glow), 0 0 calc(26px * var(--hud-glow-r)) var(--hud-glow-soft),
     0 0 calc(4px * var(--hud-glow-r)) color-mix(in srgb, currentColor min(100%, calc(45% * var(--hud-glow-k, 1) * var(--hud-glow-i, 1))), transparent);
 }
-html.hud-theme-cyberpunk body.noShadows .hud-os-card :is(.hud-row:not(.nsfw) > .hud-key, .hud-key-block > .hud-key-label, .hud-world-title) { text-shadow: -1px 0 rgba(255,45,111,.5), 1px 0 rgba(45,226,255,.5), 0 0 calc(1px * var(--hud-glow-r)) var(--hud-glow-strong), 0 0 calc(5px * var(--hud-glow-r)) var(--hud-glow-strong),
+html.hud-theme-cyberpunk body.noShadows .hud-os-card :where(.hud-key):is(.hud-row:not(.nsfw) > .hud-key, .hud-key-block > .hud-key-label, .hud-world-title), html.hud-theme-cyberpunk body.noShadows .hud-os-card :where(.hud-key-label):is(.hud-row:not(.nsfw) > .hud-key, .hud-key-block > .hud-key-label, .hud-world-title), html.hud-theme-cyberpunk body.noShadows .hud-os-card :where(.hud-world-title):is(.hud-row:not(.nsfw) > .hud-key, .hud-key-block > .hud-key-label, .hud-world-title) { text-shadow: -1px 0 rgba(255,45,111,.5), 1px 0 rgba(45,226,255,.5), 0 0 calc(1px * var(--hud-glow-r)) var(--hud-glow-strong), 0 0 calc(5px * var(--hud-glow-r)) var(--hud-glow-strong),
     0 0 calc(12px * var(--hud-glow-r)) var(--hud-glow), 0 0 calc(26px * var(--hud-glow-r)) var(--hud-glow-soft),
     0 0 calc(4px * var(--hud-glow-r)) color-mix(in srgb, currentColor min(100%, calc(45% * var(--hud-glow-k, 1) * var(--hud-glow-i, 1))), transparent) !important; }
 

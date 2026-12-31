@@ -6,54 +6,47 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.38-omega.1';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.38-omega.1';
-import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.38-omega.1';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.38-omega.1';
-import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.38-omega.1';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.38-omega.1';
-import { отложитьРисунок } from './lazy-svg.js?v=23.91.38-omega.1';
-import { длинныйСписок } from './long-list.js?v=23.91.38-omega.1';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.38-omega.1';
-import { общиеМеста } from './route-places.js?v=23.91.38-omega.1';
-import { статусРужья } from '../codes.js?v=23.91.38-omega.1';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.38-omega.1';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.38-omega.1';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.38-omega.1';
-import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.38-omega.1';
-import { дм } from './conception.js?v=23.91.38-omega.1';
-import { settings } from '../settings.js?v=23.91.38-omega.1';
-import { разобратьОбещание } from '../hud-expand.js?v=23.91.38-omega.1';
-import { фотоПоИмени } from '../avatars.js?v=23.91.38-omega.1';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.38-omega.1';
-import { событияНаШкале, чипыЭмоций } from './decor-memory.js?v=23.91.38-omega.1';
-import { безПовтора, пунктыЗнания, абзацы } from './know-lines.js?v=23.91.38-omega.1';
-import { видМираСтарины } from './medieval-views.js?v=23.91.38-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.38-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.38-omega.1';
-import { блокНедопониманий } from './misunderstandings.js?v=23.91.38-omega.1';
-import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.38-omega.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.39-omega.1';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.39-omega.1';
+import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.39-omega.1';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.39-omega.1';
+import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.39-omega.1';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.39-omega.1';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.39-omega.1';
+import { длинныйСписок } from './long-list.js?v=23.91.39-omega.1';
+import { пометка, календарь, времяСДнём } from './day-order.js?v=23.91.39-omega.1';
+import { видБлока, видМаршрута, словоТочек, видСекретов, видРужей, видВажного } from './views.js?v=23.91.39-omega.1';
+import { общиеМеста } from './route-places.js?v=23.91.39-omega.1';
+import { статусРужья } from '../codes.js?v=23.91.39-omega.1';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.39-omega.1';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.39-omega.1';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.39-omega.1';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.39-omega.1';
+import { дм } from './conception.js?v=23.91.39-omega.1';
+import { settings } from '../settings.js?v=23.91.39-omega.1';
+import { разобратьОбещание } from '../hud-expand.js?v=23.91.39-omega.1';
+import { фотоПоИмени } from '../avatars.js?v=23.91.39-omega.1';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.39-omega.1';
+import { событияНаШкале, чипыЭмоций } from './decor-memory.js?v=23.91.39-omega.1';
+import { безПовтора, пунктыЗнания, абзацы } from './know-lines.js?v=23.91.39-omega.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.39-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.39-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.39-omega.1';
+import { блокНедопониманий } from './misunderstandings.js?v=23.91.39-omega.1';
+import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.39-omega.1';
 
 function parseRoutePoint(item) {
-  // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.
-  const parts = String(item).replace(/^\s*\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?\s*,?\s*(?=\d{1,2}\s*:\s*\d{2})/, '').split(/\s*[—–]\s*|\s+-\s*|\s*-\s+|(?<=:\d\d)-/).map(s => s.trim());
-  const time = parts[0] || '';
-  const place = parts[1] || '';
-  const action = parts.slice(2).join(' — ') || '';
-  if (time.match(/^\[?[\d]{1,2}\s*:\s*\d{2}\]?$/)) return { time, place: place || String(item), action };
-  return { time: '', place: String(item), action: '' };
+  // Модель иногда ставит дату перед временем («09.11, 22:15»): она нужна, когда в списке несколько дней.
+  const м = пометка(item);
+  if (!м.время && !м.дата) return { time: '', date: '', place: String(item), action: '' };
+  const [place = '', ...дело] = м.текст.split(/\s*[—–]\s*|\s+-\s*|\s*-\s+/).map(s => s.trim());
+  return { time: м.время, date: м.дата, place: place || String(item), action: дело.join(' — ') };
 }
 
-// Минуты из «21:40» — нужны, чтобы показать, сколько заняло между точками.
-function routeMinutes(time) {
-  const m = String(time || '').match(/(\d{1,2})\s*:\s*(\d{2})/);
-  if (!m) return null;
-  return Number(m[1]) * 60 + Number(m[2]);
-}
-
-function buildRouteMapHTML(routeArr, entityLabel) {
-  if (!routeArr || routeArr.length === 0) return '';
-  const pts = routeArr.map(parseRoutePoint);
+// pts — от старых к новым; на схеме новая остановка сверху, номера прежние.
+function buildRouteMapHTML(pts, entityLabel) {
+  if (!pts || pts.length === 0) return '';
+  const дни = календарь(pts.map(p => `${p.date || ''} ${p.time}`));
   // Схема маршрута вместо кривой на сетке. Кривая была нечитаемой: длинные
   // названия не помещались и обрезались, действие показать было негде,
   // а сама линия ничего не сообщала — только «точек три». Здесь маршрут
@@ -61,40 +54,38 @@ function buildRouteMapHTML(routeArr, entityLabel) {
   // там произошло, плюс перегон с длительностью между остановками.
   const rows = pts.map((p, i) => {
     const last = i === pts.length - 1;
-    const prevMin = i > 0 ? routeMinutes(pts[i - 1].time) : null;
-    const curMin = routeMinutes(p.time);
+    const prevMin = i > 0 ? дни[i - 1].абс : null;
+    const curMin = дни[i].абс;
     let gap = '';
     if (prevMin !== null && curMin !== null) {
-      let d = curMin - prevMin;
-      if (d < 0) d += 24 * 60;               // маршрут через полночь
+      const d = curMin - prevMin;            // полночь и дни уже учтены
       if (d > 0 && d < 24 * 60) gap = d >= 60 ? `${Math.floor(d / 60)} ч ${d % 60 ? (d % 60) + ' мин' : ''}`.trim() : `${d} мин`;
     }
     const place = (p.place || '').trim() || 'Без названия';
-    const time = (p.time || '').replace(/[\[\]]/g, '').trim();
-    // Тот же адрес, что у прошлой точки, плюс уточнение («…, комната 307, у
+    // Тот же адрес, что у точки строкой выше (она позже), плюс уточнение («…, комната 307, у
     // тумбы»): общую часть не повторяем на каждой остановке — «↳ у тумбы».
-    const части = place.split(/\s*,\s*/), прошлые = i > 0 ? String(pts[i - 1].place || '').split(/\s*,\s*/) : [];
+    const части = place.split(/\s*,\s*/), прошлые = last ? [] : String(pts[i + 1].place || '').split(/\s*,\s*/);
     let общих = 0; while (общих < прошлые.length && общих < части.length - 1 && части[общих].toLowerCase() === прошлые[общих].toLowerCase()) общих++;
     const подпись = общих >= 2 ? `<span class="hud-route-same" aria-hidden="true">↳ </span>${escapeHtml(части.slice(общих).join(', '))}` : escapeHtml(place);
-    return `${i > 0 ? `<li class="hud-route-leg"><span class="hud-route-leg-line"></span>${gap ? `<span class="hud-route-leg-time">${escapeHtml(gap)}</span>` : ''}</li>` : ''}
-      <li class="hud-route-stop${last ? ' is-current' : ''}${i === 0 ? ' is-start' : ''}">
-        <span class="hud-route-time">${escapeHtml(time)}</span>
+    return `<li class="hud-route-stop${last ? ' is-current' : ''}${i === 0 ? ' is-start' : ''}">
+        <span class="hud-route-time">${времяСДнём({ время: p.time, дата: p.date, подпись: дни[i].подпись, день: дни[i].день }, escapeHtml)}</span>
         <span class="hud-route-pin"><i>${i + 1}</i></span>
         <span class="hud-route-info">
-          <b${общих >= 2 ? ` title="${escapeHtml(place)}"` : ''}>${подпись}</b>
+          <b${общих >= 2 ? ` title="${escapeHtml(place)}"` : ''}${place === 'Без названия' ? '' : ' data-i18n-skip'}>${подпись}</b>
           ${p.action ? `<small>${escapeHtml(p.action)}</small>` : ''}
         </span>
-      </li>`;
-  }).join('');
+      </li>${i > 0 ? `<li class="hud-route-leg"><span class="hud-route-leg-line"></span>${gap ? `<span class="hud-route-leg-time">${escapeHtml(gap)}</span>` : ''}</li>` : ''}`;
+  }).reverse().join('');
 
-  const first = (pts[0].time || '').replace(/[\[\]]/g, '').trim();
-  const lastT = (pts[pts.length - 1].time || '').replace(/[\[\]]/g, '').trim();
-  const span = first && lastT && first !== lastT ? `${first} — ${lastT}` : (first || lastT || '');
-  const word = pts.length === 1 ? 'точка' : (pts.length < 5 ? 'точки' : 'точек');
+  const неск = дни.some(x => x.подпись);
+  const сДатой = (p, д) => [неск && д, p.time].filter(Boolean).join(',\u00a0');
+  const first = сДатой(pts[0], дни[0].день), lastT = сДатой(pts[pts.length - 1], дни[pts.length - 1].день);
+  const span = first && lastT && first !== lastT ? `${first}\u00a0— ${lastT}` : (first || lastT || '');
+  const word = словоТочек(pts.length);
 
   return `<div class="hud-route-map" title="Маршрут за текущий отрезок истории">
     <div class="hud-route-head">
-      <span class="hud-route-name">${escapeHtml(entityLabel)}</span>
+      <span class="hud-route-name"${entityLabel === 'Персонаж' ? '' : ' data-i18n-skip'}>${escapeHtml(entityLabel)}</span>
       <span class="hud-route-span">${span ? escapeHtml(span) + ' · ' : ''}${pts.length} ${word}</span>
     </div>
     <ol class="hud-route-strip">${rows}</ol>
@@ -116,7 +107,7 @@ const СВЕЖИХ_ФАКТОВ = 30;
 const блокДавнего = (давнее) => давнее.length ? `<details class="hud-old-facts"><summary>Давнее: ${давнее.length}</summary><div class="hud-vertical-container">${давнее.map(п => `<div class="hud-detail-pill hud-lore-item"><span class="hud-lore-text">${escapeHtml(п.текст)}</span>${п.кнопка}</div>`).join('')}</div></details>` : '';
 // Карточка решения: только если HUD не понял из текста, принял игрок или нет.
 function блокПриглашений() {
-  const все = приглашенияБезОтвета();
+  const все = [...приглашенияБезОтвета()].reverse();
   if (!все.length) return '';
   const свой = видПриглашений(все, видБлока('invitesView'));
   if (свой) return `<div class="hud-row full-width" data-edit="me/inv"><span class="hud-key">✉️ Приглашения:</span> ${свой}</div>`;
@@ -252,12 +243,15 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
   // 2. МАРШРУТЫ (Связанные узлы пути)
   // Точки обоих маршрутов разбираем один раз: одна локация у героя и игрока
   // под разными подписями — одна точка на схеме (render/route-places.js).
-  const точкиИгрока = (memoryData.route && memoryData.route.user || []).map(parseRoutePoint);
-  const точкиГероя = (memoryData.route && memoryData.route.char || []).map(parseRoutePoint);
+  // Списки приходят от новых к старым (carryover.js → новыеСверху), а номера, время в пути
+  // и «сейчас здесь» считаются по порядку дня; новое вперёд ставит сам вид.
+  const поПорядку = (список) => (Array.isArray(список) ? [...список].reverse() : []);
+  const точкиИгрока = поПорядку(memoryData.route && memoryData.route.user).map(parseRoutePoint);
+  const точкиГероя = поПорядку(memoryData.route && memoryData.route.char).map(parseRoutePoint);
   const ключМеста = общиеМеста(точкиИгрока, точкиГероя);
   const buildRouteHTML = (routeArr, entityLabel, точки) => {
       if (!routeArr || routeArr.length === 0) return '';
-      return видМаршрута(точки, entityLabel, видБлока('routeView'), { ключМеста }) || buildRouteMapHTML(routeArr, entityLabel);
+      return видМаршрута(точки, entityLabel, видБлока('routeView'), { ключМеста }) || buildRouteMapHTML(точки, entityLabel);
   };
 
   // Имя персонажа для подписей. Раньше маршрут его вычислял, а блок эмоций
@@ -281,11 +275,11 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
 
   if (memoryData.mood && (memoryData.mood.user?.current || memoryData.mood.char?.current || memoryData.mood.user?.history?.length > 0)) {
     let moodHtml = видБлока('moodView') !== 'classic' ? видЭмоций([
-      { имя: getSafeUserName(), сейчас: memoryData.mood.user?.current, история: memoryData.mood.user?.history },
-      { имя: charLabel, сейчас: memoryData.mood.char?.current, история: memoryData.mood.char?.history },
+      { имя: getSafeUserName(), сейчас: memoryData.mood.user?.current, история: поПорядку(memoryData.mood.user?.history) },
+      { имя: charLabel, сейчас: memoryData.mood.char?.current, история: поПорядку(memoryData.mood.char?.history) },
     ], видБлока('moodView')) : '';
-    if (!moodHtml) moodHtml += buildMoodHTML(memoryData.mood.user?.history, memoryData.mood.user?.current, getSafeUserName());
-    if (!moodHtml.includes('hud-em ')) moodHtml += buildMoodHTML(memoryData.mood.char?.history, memoryData.mood.char?.current, charLabel);
+    if (!moodHtml) moodHtml += buildMoodHTML(поПорядку(memoryData.mood.user?.history), memoryData.mood.user?.current, getSafeUserName());
+    if (!moodHtml.includes('hud-em ')) moodHtml += buildMoodHTML(поПорядку(memoryData.mood.char?.history), memoryData.mood.char?.current, charLabel);
     html += `<div class="hud-row full-width" data-edit="me/md" style="overflow:hidden;"><span class="hud-key">🎭 Эмоции:</span> ${moodHtml}</div>`;
   }
 
@@ -393,7 +387,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
   const пунктыСекретов = (Array.isArray(memoryData.secrets) ? memoryData.secrets : []).map(с => с && с.fact);
   const удалитьСекреты = кнопкаПодсказки('secrets', пунктыСекретов) + кнопкаУдаления('secrets', пунктыСекретов);
   const секретыИначе = Array.isArray(memoryData.secrets) && memoryData.secrets.length ? видСекретов(memoryData.secrets, видБлока('secretsView'), memoryData.secrets.map(кнопкаСекрета)) : '';
-  if (секретыИначе) html += `<div class="hud-row full-width" data-edit="me/sec"><span class="hud-key">🤫 Зашифрованные данные:${удалитьСекреты}</span> ${секретыИначе}</div>`;
+  if (секретыИначе) html += `<div class="hud-row full-width" data-bp="me/sec:шифр" data-edit="me/sec"><span class="hud-key">🤫 Зашифрованные данные:${удалитьСекреты}</span> ${секретыИначе}</div>`;
   else if (Array.isArray(memoryData.secrets) && memoryData.secrets.length > 0) {
     let secHtml = memoryData.secrets.map(s => {
        let lvlStr = String(s.level || '').toLowerCase();
@@ -465,7 +459,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
           </div>
        </details>`;
     }).join('');
-    html += `<div class="hud-row full-width" data-edit="me/sec"><span class="hud-key">🤫 Зашифрованные данные:${удалитьСекреты}</span> <div class="hud-vertical-container" style="max-height: none;">${secHtml}</div></div>`;
+    html += `<div class="hud-row full-width" data-bp="me/sec:шифр" data-edit="me/sec"><span class="hud-key">🤫 Зашифрованные данные:${удалитьСекреты}</span> <div class="hud-vertical-container" style="max-height: none;">${secHtml}</div></div>`;
   }
 
   // Недопонимания: «Стена молчания» (render/misunderstandings.js).

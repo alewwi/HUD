@@ -42,7 +42,7 @@
   border-radius: 15px;
   background-image: linear-gradient(180deg, transparent 0 12%, rgba(201,162,39,.20) 12% 14%, transparent 14% 32%, rgba(201,162,39,.16) 32% 34%, transparent 34% 56%, rgba(201,162,39,.20) 56% 58%, transparent 58%);
 }
-.hud-theme-egypt :is(.hud-key, .hud-key-label)::after { content: ' \2625'; margin-left: 4px; font-size: .85em; opacity: .75; }
+.hud-theme-egypt .hud-key::after, .hud-theme-egypt .hud-key-label::after { content: ' \2625'; margin-left: 4px; font-size: .85em; opacity: .75; }
 .hud-theme-egypt .hud-world-title::after { content: ' \2600\FE0E'; }
 .hud-theme-egypt .hud-key-item { border-left-color: #c9a227; }
 .hud-theme-egypt .hud-diary-entry { border-left-color: #a07a18; }

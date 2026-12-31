@@ -125,7 +125,7 @@
 .hud-fuse-track { display: grid; grid-template-columns: 64fr 36fr; align-items: end; gap: 6px; height: 50px; margin-top: 2px; }
 @container (max-width: 230px) { .hud-fuse-track, .hud-fuse-scale { grid-template-columns: 56fr 44fr; gap: 4px; } .hud-fuse:not(.is-active) .hud-fuse-charge { --part: .44; } }
 /* В течку фитиль уже сгорел — главное заряд: ему почти всё место. */
-.hud-fuse.is-active :is(.hud-fuse-track, .hud-fuse-scale) { grid-template-columns: 30fr 70fr; }
+.hud-fuse.is-active .hud-fuse-track, .hud-fuse.is-active .hud-fuse-scale { grid-template-columns: 30fr 70fr; }
 .hud-fuse-wick { position: relative; height: 100%; min-width: 0; }
 /* Витая верёвка из трёх прядей; сгоревшая часть срезана — на её месте пепел. */
 .hud-fuse-rope { position: absolute; left: 0; bottom: 16px; width: 100%; height: 12px; overflow: visible; clip-path: inset(-6px 0 -6px var(--now)); }
@@ -403,9 +403,9 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 13.5c-2.6 0-4.2-1.8-4.2-4.2C.8 6.4 3.4 5 4 1.2c1.6 1.4 2.2 3.1 2 4.9.8-.5 1.4-1.4 1.5-2.6C8.8 4.9 9.2 6.8 9.2 9.3c0 2.4-1.6 4.2-4.2 4.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 13.5c-2.6 0-4.2-1.8-4.2-4.2C.8 6.4 3.4 5 4 1.2c1.6 1.4 2.2 3.1 2 4.9.8-.5 1.4-1.4 1.5-2.6C8.8 4.9 9.2 6.8 9.2 9.3c0 2.4-1.6 4.2-4.2 4.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.hud-cycle :is(.cyc-flame, .hud-cyc-flame) { transform-box: fill-box; transform-origin: 50% 100%; animation: hud-cyc-flick 1.5s ease-in-out infinite; animation-play-state: paused; }
-@media (hover: hover) and (pointer: fine) { .hud-cycle:hover :is(.cyc-flame, .hud-cyc-flame) { animation-play-state: running; } }
-.hud-cycle:is(.fx-tap, .fx-active) :is(.cyc-flame, .hud-cyc-flame) { animation-play-state: running; }
+.hud-cycle .cyc-flame, .hud-cycle .hud-cyc-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: hud-cyc-flick 1.5s ease-in-out infinite; animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .hud-cycle:hover .cyc-flame, .hud-cycle:hover .hud-cyc-flame { animation-play-state: running; } }
+.hud-cycle:is(.fx-tap, .fx-active) .cyc-flame, .hud-cycle:is(.fx-tap, .fx-active) .hud-cyc-flame { animation-play-state: running; }
 @keyframes hud-cyc-flick { 0%, 100% { scale: 1 1; } 35% { scale: .9 1.12; } 70% { scale: 1.06 .94; } }
 /* Кольцо и луна: огненная дуга снаружи; засечки дней течки под ней не нужны. */
 .hud-cycle .cyc-heat-arc { fill: none; stroke: var(--cyc-heat); stroke-linecap: round; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--cyc-heat) 70%, transparent)); }
@@ -461,17 +461,17 @@
 @media (min-width: 601px) { @container hud (max-width: 470px) { .hud-os-card .hud-cyc-caps.has-heat { padding-block: 7px; row-gap: 20px; } } }
 /* cq ↑ */
 /* Огоньки на псевдоэлементах (календарь, капсула) дрожат вместе с остальными. */
-.hud-cycle :is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { transform-origin: 50% 100%; animation: hud-cyc-flick 1.5s ease-in-out infinite; animation-play-state: paused; }
-@media (hover: hover) and (pointer: fine) { .hud-cycle:hover :is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { animation-play-state: running; } }
-.hud-cycle:is(.fx-tap, .fx-active) :is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { animation-play-state: running; }
-.hud-cycle :is(.hud-cyc-cal .c.heat.held, .hud-cyc-caps .hw.held)::before { animation: none; }
+.hud-cycle :where(.c):is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before, .hud-cycle :where(.hw):is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { transform-origin: 50% 100%; animation: hud-cyc-flick 1.5s ease-in-out infinite; animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .hud-cycle:hover :where(.c):is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before, .hud-cycle:hover :where(.hw):is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { animation-play-state: running; } }
+.hud-cycle:is(.fx-tap, .fx-active) :where(.c):is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before, .hud-cycle:is(.fx-tap, .fx-active) :where(.hw):is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { animation-play-state: running; }
+.hud-cycle :where(.c):is(.hud-cyc-cal .c.heat.held, .hud-cyc-caps .hw.held)::before, .hud-cycle :where(.hw):is(.hud-cyc-cal .c.heat.held, .hud-cyc-caps .hw.held)::before { animation: none; }
 /* Цветок: лепестки течки в огненном ореоле. */
 .hud-cyc-flower .f-heat { fill: color-mix(in srgb, var(--cyc-heat) 45%, transparent); stroke: var(--cyc-heat); stroke-width: 1px; }
 .hud-cyc-flower .f-heat.is-held { fill: transparent; stroke: var(--cyc-heat-held); stroke-dasharray: 2 2; }
 /* Сами лепестки течки — в тонкой огненной кайме (лепесток «сегодня» оставляет свою). */
 .hud-cyc-flower ellipse.is-heat:not(.is-today) { stroke: color-mix(in srgb, var(--cyc-heat) 85%, transparent); stroke-width: .9px; }
 .hud-cyc-flower ellipse.is-heat.is-held:not(.is-today) { stroke: var(--cyc-heat-held); }
-@media (prefers-reduced-motion: reduce) { .hud-cycle :is(.cyc-flame, .hud-cyc-flame), .hud-cycle :is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hud-cycle .cyc-flame, .hud-cycle .hud-cyc-flame, .hud-cycle :where(.c):is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before, .hud-cycle :where(.hw):is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { animation: none !important; } }
 .hud-cycle-badge.is-heat {
   background: color-mix(in oklab, var(--cyc-heat) 18%, transparent);
   border-color: color-mix(in oklab, var(--cyc-heat) 55%, transparent);
@@ -505,10 +505,10 @@
 .hud-conception.is-heat-held .hud-conception-heat { color: var(--hud-text-muted, #a8a5ad); background: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 12%, transparent); box-shadow: inset 0 0 0 1px var(--cyc-heat-held); }
 .hud-conception.is-heat-held .hud-conception-heat .hud-cyc-flame { background: var(--cyc-heat-held); animation: none; }
 .hud-conception.is-heat .hud-conception-head b { color: var(--cyc-heat-ink); }
-:root.hud-scheme-light :is(.hud-omv-kind, .hud-fuse-name) { color: color-mix(in srgb, var(--v-acc) 38%, var(--ink-hi, #1c1016)); }
-:root.hud-scheme-light :is(.hud-fuse-today, .hud-fuse-tongue.is-now small) { color: color-mix(in srgb, var(--fl) 38%, var(--ink-hi, #1c1016)); }
+:root.hud-scheme-light .hud-omv-kind, :root.hud-scheme-light .hud-fuse-name { color: color-mix(in srgb, var(--v-acc) 38%, var(--ink-hi, #1c1016)); }
+:root.hud-scheme-light :where(.hud-fuse-today):is(.hud-fuse-today, .hud-fuse-tongue.is-now small), :root.hud-scheme-light :where(small):is(.hud-fuse-today, .hud-fuse-tongue.is-now small) { color: color-mix(in srgb, var(--fl) 38%, var(--ink-hi, #1c1016)); }
 /* Светлая тема: огненные слова темнее, иначе на белом их не прочесть; огоньки и полосы остаются яркими. */
-:root.hud-scheme-light :is(.hud-cycle, .hud-conception:is(.is-heat, .is-heat-held)) { --cyc-heat-ink: color-mix(in srgb, var(--cyc-heat) 28%, var(--hud-text, #3a1a14)); }
+:root.hud-scheme-light :where(.hud-cycle):is(.hud-cycle, .hud-conception:is(.is-heat, .is-heat-held)), :root.hud-scheme-light :where(.hud-conception):is(.hud-cycle, .hud-conception:is(.is-heat, .is-heat-held)) { --cyc-heat-ink: color-mix(in srgb, var(--cyc-heat) 28%, var(--hud-text, #3a1a14)); }
 .hud-conception.is-heat .hud-conception-bar > i {
   background: linear-gradient(90deg, #c2410c, var(--cyc-heat) 35%, #ffc46b 50%, var(--cyc-heat) 65%, #c2410c) 0 0 / 200% 100%;
   box-shadow: 0 0 6px color-mix(in srgb, var(--cyc-heat) 55%, transparent);
@@ -517,11 +517,11 @@
 .hud-conception.is-heat-pre .hud-conception-bar > i { opacity: .8; }
 .hud-conception.is-heat .hud-conception-heat .hud-cyc-flame { transform-origin: 50% 100%; animation: hud-cyc-flick 1.5s ease-in-out infinite; animation-play-state: paused; }
 @media (hover: hover) and (pointer: fine) {
-  .hud-conception.is-heat:hover :is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame) { animation-play-state: running; }
+  .hud-conception.is-heat:hover :where(i):is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame), .hud-conception.is-heat:hover :where(.hud-cyc-flame):is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame) { animation-play-state: running; }
 }
-:is(.hud-cycle, .hud-row):is(.fx-tap, .fx-active) .hud-conception.is-heat :is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame) { animation-play-state: running; }
+:is(.hud-cycle, .hud-row):is(.fx-tap, .fx-active) .hud-conception.is-heat :where(i):is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame), :is(.hud-cycle, .hud-row):is(.fx-tap, .fx-active) .hud-conception.is-heat :where(.hud-cyc-flame):is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame) { animation-play-state: running; }
 @keyframes hud-conc-ember { to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .hud-conception.is-heat :is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame) { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hud-conception.is-heat :where(i):is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame), .hud-conception.is-heat :where(.hud-cyc-flame):is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame) { animation: none !important; } }
 /* Строка «Течка» под циклом: заголовок с огоньком над плашками фактов (во всю ширину —
    в колонке 118px + текст узкая карточка рвала слова по буквам). */
 .hud-cycle-row.is-heat { grid-template-columns: minmax(0, 1fr); gap: 5px; }
@@ -530,7 +530,7 @@
 .hud-cycle-row.is-heat > p { display: flex; flex-wrap: wrap; gap: 4px; }
 /* Общие строки цикла — подпись слева, значение справа (decor-body.css); у течки плашки фактов под подписью, во всю ширину. */
 .hud-cycle .hud-cycle-row.is-heat { gap: 5px; }
-.hud-cycle .hud-cycle-row.is-heat > :is(span, p) { flex: 1 1 100%; }
+.hud-cycle .hud-cycle-row.is-heat > span, .hud-cycle .hud-cycle-row.is-heat > p { flex: 1 1 100%; }
 .hud-cycle-row.is-heat > p > span {
   padding: 2px 7px; border-radius: 6px; white-space: nowrap; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35;
   background: color-mix(in srgb, var(--cyc-heat) 9%, transparent); color: var(--hud-text, #eee);
@@ -606,12 +606,12 @@
 .hud-pw-heat[data-s="w"]:not([data-l]) .hud-pw-in { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 12px; }
 .hud-pw-heat[data-s="w"]:not([data-l]) .hud-pw-head { grid-column: 1 / -1; }
 .hud-pw-heat[data-s="w"]:not([data-l]) .hud-pw-ht-now { align-self: end; }
-.hud-pw-heat[data-s="w"]:not([data-l]) :is(.hud-pw-ht-week, .hud-pw-ht-soon) { align-self: end; margin: 0; }
+.hud-pw-heat[data-s="w"]:not([data-l]) .hud-pw-ht-week, .hud-pw-heat[data-s="w"]:not([data-l]) .hud-pw-ht-soon { align-self: end; margin: 0; }
 /* Узкий широкий (карточка 215px) — колонкой, как малый: align-self: end из
    сетки в колонке уводил бы число вправо. */
 @container (max-width: 170px) {
   .hud-pw-heat[data-s="w"]:not([data-l]) .hud-pw-in { display: flex; }
-  .hud-pw-heat[data-s="w"]:not([data-l]) :is(.hud-pw-ht-now, .hud-pw-ht-soon) { align-self: stretch; }
+  .hud-pw-heat[data-s="w"]:not([data-l]) .hud-pw-ht-now, .hud-pw-heat[data-s="w"]:not([data-l]) .hud-pw-ht-soon { align-self: stretch; }
 }
 /* Меньше движения: искры стоят там, где замерли (видны, но не летят и при наведении). */
 @media (prefers-reduced-motion: reduce) { :root .hud-phone-home-screen .hud-pw.hud-pw-heat .hud-pw-ht-embers.hud-pw-ht-embers i { animation-play-state: paused !important; } }

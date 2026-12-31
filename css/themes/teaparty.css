@@ -31,7 +31,7 @@
   background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 3px, transparent 3px 16px, rgba(110,40,60,.12) 16px 19px, transparent 19px 26px), linear-gradient(180deg, var(--tp-rose), var(--tp-rose-d)) !important;
   box-shadow: inset 0 -3px 0 var(--tp-gold), inset 0 -4px 0 var(--tp-gold-d) !important; border: 0 !important; padding-bottom: 12px !important;
 }
-.hud-theme-teaparty .hud-os-topbar :is(.hud-ico, .hud-budget-chip, .hud-os-subtitle) { color: #fffdf9 !important; }
+.hud-theme-teaparty .hud-os-topbar .hud-ico, .hud-theme-teaparty .hud-os-topbar .hud-budget-chip, .hud-theme-teaparty .hud-os-topbar .hud-os-subtitle { color: #fffdf9 !important; }
 .hud-theme-teaparty .hud-os-topbar .hud-preview-tag { color: #fffdf9 !important; background: rgba(90, 30, 50, .28); }
 .hud-theme-teaparty .hud-os-topbar::after {
   inset: auto 4px 0 4px; width: auto; height: 10px; transform: none; opacity: 1;
@@ -67,7 +67,7 @@
 .hud-theme-teaparty .hud-tabs-body { padding-bottom: 20px !important; }
 .hud-theme-teaparty .hud-header, .hud-theme-teaparty .hud-body { padding-left: 26px !important; }
 /* Портрет — овальное зеркало в золотой раме, с короной. */
-.hud-theme-teaparty .hud-header:not(.has-banner) :is(.hud-avatar, .hud-avatar-placeholder) {
+.hud-theme-teaparty .hud-header:not(.has-banner) .hud-avatar, .hud-theme-teaparty .hud-header:not(.has-banner) .hud-avatar-placeholder {
   border-radius: 50% / 46% !important; box-shadow: 0 0 0 3px var(--tp-paper), 0 0 0 5px var(--tp-gold), 0 0 0 6px var(--tp-gold-d), 0 4px 10px rgba(110, 79, 99, .3) !important;
 }
 .hud-theme-teaparty .hud-header:not(.has-banner) .hud-ava-wrap { display: inline-grid; place-items: center; position: relative; flex-shrink: 0; }
@@ -88,7 +88,7 @@
 .hud-theme-teaparty .hud-os-card.fx-bg .hud-header::after { animation-play-state: running; }
 @keyframes hud-tp-swing { 0%, 100% { rotate: 6deg; } 50% { rotate: -6deg; } }
 /* Поля — карточки из кремовой бумаги с розовым пунктиром. */
-.hud-theme-teaparty .hud-body > :is(.hud-row, .hud-key-block) { border: 1px dashed rgba(209, 97, 113, .45) !important; box-shadow: 0 2px 0 var(--tp-pink-s) !important; }
+.hud-theme-teaparty .hud-body > .hud-row, .hud-theme-teaparty .hud-body > .hud-key-block { border: 1px dashed rgba(209, 97, 113, .45) !important; box-shadow: 0 2px 0 var(--tp-pink-s) !important; }
 .hud-theme-teaparty .hud-key, .hud-theme-teaparty .hud-key-label { color: var(--tp-rose-d) !important; font-variant: small-caps; letter-spacing: .05em; }
 .hud-theme-teaparty .hud-age-num { color: var(--tp-rose-d) !important; }
 /* Поворот сюжета — с биркой «Выпей меня». */

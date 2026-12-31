@@ -212,7 +212,7 @@
 [data-hud-lock-w="200"] .hud-phone-lock-time { font-weight: 200 !important; }
 [data-hud-lock-w="400"] .hud-phone-lock-time { font-weight: 400 !important; }
 [data-hud-lock-w="700"] .hud-phone-lock-time { font-weight: 700 !important; }
-[data-hud-lock-ink] :is(.hud-phone-lock-time, .hud-phone-lock-time .m, .hud-phone-lock-analog) { color: var(--hud-lock-ink) !important; }
+[data-hud-lock-ink] :where(.hud-phone-lock-time):is(.hud-phone-lock-time, .hud-phone-lock-time .m, .hud-phone-lock-analog), [data-hud-lock-ink] :where(.m):is(.hud-phone-lock-time, .hud-phone-lock-time .m, .hud-phone-lock-analog), [data-hud-lock-ink] :where(.hud-phone-lock-analog):is(.hud-phone-lock-time, .hud-phone-lock-time .m, .hud-phone-lock-analog) { color: var(--hud-lock-ink) !important; }
 [data-hud-lock-date="off"] .hud-phone-lock-day { display: none; }
 .hud-pset-mini { flex: none; padding: 3px 7px; color: inherit; font: inherit; font-size: calc(11px * var(--hud-fs, 1)); border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 7px; background: color-mix(in srgb, currentColor 8%, transparent); cursor: pointer; }
 .hud-pset-mini[disabled] { opacity: .45; cursor: default; }
