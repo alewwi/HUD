@@ -32,6 +32,8 @@ TavernOS asks the model to send a `[HUD] … [/HUD]` block with every reply — 
 - Every tab has a question mark: what it is, why it appeared and how to read it. Fields and sections inside tabs have them too.
 - Character tabs are named after the characters. Tab icons can be changed in Customization.
 - Tabs that take long to build (relationship graph, family tree, archive) are built when first opened.
+- **Clothespins** — you decide which blocks come first on a tab. Every block has a clothespin in its corner: pale means free; bright, with a frame around the block, means clipped. Press a pale one and the block moves to the top of the tab, the others follow in the usual order. Clip as many as you like; press a bright one and the block goes back.
+- **Block order** — the clothespin button in the card's top bar, on a phone at the bottom of the card. It lists the clipped blocks of the tab: move them with ↑ ↓ or by the numbered handle. Everything clipped at once: 🎨 Customization → “Clothespins”, where pale clothespins can also be shown only under the mouse and on tap. The order is shared by all chats and characters; the phone and intercepts have no clothespins.
 
 ### Card buttons
 - **🔄 Regenerate HUD only** — rewrite the HUD block of this reply without touching the reply itself.

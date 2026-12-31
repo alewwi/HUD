@@ -5,11 +5,11 @@
    Цвет типа — --dt; всё стоит столбиком, вбок ничего не листается.
    ========================================================================= */
 .hud-dv { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
-:is(.hud-dv .t-nightmare, .hud-dream-entry.t-nightmare) { --dt: #e0566b; --dt-bg: rgba(224, 86, 107, .10); }
-:is(.hud-dv .t-memory, .hud-dream-entry.t-memory) { --dt: #d4b98a; --dt-bg: rgba(212, 185, 138, .09); }
-:is(.hud-dv .t-wish, .hud-dream-entry.t-wish) { --dt: #f2cf5b; --dt-bg: rgba(242, 207, 91, .09); }
-:is(.hud-dv .t-dream, .hud-dream-entry.t-dream) { --dt: #8fb2ff; --dt-bg: rgba(143, 178, 255, .09); }
-:is(.hud-dv .t-erotic, .hud-dream-entry.t-erotic) { --dt: #dc80b3; --dt-bg: rgba(220,128,179,.12); }
+:where(.t-nightmare):is(.hud-dv .t-nightmare, .hud-dream-entry.t-nightmare), :where(.hud-dream-entry):is(.hud-dv .t-nightmare, .hud-dream-entry.t-nightmare) { --dt: #e0566b; --dt-bg: rgba(224, 86, 107, .10); }
+:where(.t-memory):is(.hud-dv .t-memory, .hud-dream-entry.t-memory), :where(.hud-dream-entry):is(.hud-dv .t-memory, .hud-dream-entry.t-memory) { --dt: #d4b98a; --dt-bg: rgba(212, 185, 138, .09); }
+:where(.t-wish):is(.hud-dv .t-wish, .hud-dream-entry.t-wish), :where(.hud-dream-entry):is(.hud-dv .t-wish, .hud-dream-entry.t-wish) { --dt: #f2cf5b; --dt-bg: rgba(242, 207, 91, .09); }
+:where(.t-dream):is(.hud-dv .t-dream, .hud-dream-entry.t-dream), :where(.hud-dream-entry):is(.hud-dv .t-dream, .hud-dream-entry.t-dream) { --dt: #8fb2ff; --dt-bg: rgba(143, 178, 255, .09); }
+:where(.t-erotic):is(.hud-dv .t-erotic, .hud-dream-entry.t-erotic), :where(.hud-dream-entry):is(.hud-dv .t-erotic, .hud-dream-entry.t-erotic) { --dt: #dc80b3; --dt-bg: rgba(220,128,179,.12); }
 /* Подложка «Снов» слушается ползунка «Плашки», как остальные; на светлой теме — прежняя. */
 :root:not(.hud-scheme-light, .hud-tavern-light) .hud-dream-container:not(.is-catcher) { --dv-a: calc(8% + var(--hud-card-inner-alpha, 15%) * .6); background: var(--glass-sheen, none), linear-gradient(135deg, color-mix(in srgb, color-mix(in srgb, var(--hud-sheet-c, #1c161b) 82%, #1a2450) var(--dv-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-sheet-c, #1c161b) 88%, #0f1636) var(--dv-a), transparent)); border-color: color-mix(in srgb, var(--hud-accent, #d96a8a) 30%, transparent); box-shadow: inset 0 0 26px color-mix(in srgb, var(--hud-accent, #d96a8a) 9%, transparent); }
 .hud-dream-container .hud-dream-entry { border-left-color: var(--dt); background: var(--dt-bg); }
@@ -169,7 +169,7 @@
 @media (hover: hover) and (pointer: fine) { .hud-dv-catch:is(:hover, .fx-hold) .hud-dv-hoop .web { animation: hud-dv-weave 4.2s cubic-bezier(.45,.05,.3,1); }
 .hud-dv-catch.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .hud-dv-hoop .web { animation-play-state: paused !important; } }
 @keyframes hud-dv-weave { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-.hud-dv-hoop :is(.bead, .knot) { transform-box: fill-box; transform-origin: center; }
+.hud-dv-hoop .bead, .hud-dv-hoop .knot { transform-box: fill-box; transform-origin: center; }
 
 /* Ветер: обруч покачивается, перья — каждое в своём ритме; у доброго сна
    бусина дышит светом, кошмар в сети дёргается. */
@@ -180,9 +180,9 @@
 /* Без «svg» в селекторе: с ним пауза была весомее правил ниже, и бусина с узелком не оживали никогда. */
 .hud-dv-catch .hud-dv-hoop .bead { animation: hud-dv-glow 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
 .hud-dv-catch .hud-dv-hoop .knot { animation: hud-dv-twitch 1.4s steps(2, jump-none) infinite; animation-play-state: paused; }
-.hud-dv-catch.fx-active :is(.hud-dv-hoop, .hud-dv-feather, .bead, .knot) { animation-play-state: running; }
+.hud-dv-catch.fx-active .hud-dv-hoop, .hud-dv-catch.fx-active .hud-dv-feather, .hud-dv-catch.fx-active .bead, .hud-dv-catch.fx-active .knot { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) {
-  .hud-dv-catch:hover :is(.hud-dv-hoop, .hud-dv-feather, .bead, .knot) { animation-play-state: running; }
+  .hud-dv-catch:hover .hud-dv-hoop, .hud-dv-catch:hover .hud-dv-feather, .hud-dv-catch:hover .bead, .hud-dv-catch:hover .knot { animation-play-state: running; }
 }
 .hud-dv-catch { cursor: pointer; }
 @keyframes hud-dv-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
@@ -261,9 +261,9 @@
 .hud-dv-cloud.t-dream .hud-dv-fx::after { content: 'Z'; right: 8%; font-size: calc(17px * var(--hud-fs, 1)); animation-delay: -1.4s; }
 @keyframes hud-dv-zz { 0% { translate: 0 8px; opacity: 0; } 25% { opacity: .9; } 100% { translate: 10px -22px; opacity: 0; } }
 
-.hud-dv-cloud.fx-active :is(.hud-dv-puff, .hud-dv-dots i), .hud-dv-cloud.fx-active .hud-dv-fx::before, .hud-dv-cloud.fx-active .hud-dv-fx::after { animation-play-state: running; }
+.hud-dv-cloud.fx-active :where(.hud-dv-puff):is(.hud-dv-puff, .hud-dv-dots i), .hud-dv-cloud.fx-active :where(i):is(.hud-dv-puff, .hud-dv-dots i), .hud-dv-cloud.fx-active .hud-dv-fx::before, .hud-dv-cloud.fx-active .hud-dv-fx::after { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) {
-  .hud-dv-cloud:hover :is(.hud-dv-puff, .hud-dv-dots i), .hud-dv-cloud:hover .hud-dv-fx::before, .hud-dv-cloud:hover .hud-dv-fx::after { animation-play-state: running; }
+  .hud-dv-cloud:hover :where(.hud-dv-puff):is(.hud-dv-puff, .hud-dv-dots i), .hud-dv-cloud:hover :where(i):is(.hud-dv-puff, .hud-dv-dots i), .hud-dv-cloud:hover .hud-dv-fx::before, .hud-dv-cloud:hover .hud-dv-fx::after { animation-play-state: running; }
 }
 
 /* --- Сонник: ленточка-закладка качается, толкование выделяют маркером,
@@ -289,10 +289,10 @@
 @keyframes hud-dv-ribbon { from { rotate: -5deg; } to { rotate: 6deg; } }
 @keyframes hud-dv-blot { 0%, 100% { scale: .85; opacity: .45; } 50% { scale: 1.3; opacity: .9; } }
 @keyframes hud-dv-rock { from { rotate: -14deg; } to { rotate: 12deg; } }
-.hud-dv-entry.fx-active :is(.hud-dv-ribbon, .hud-dv-mark) { animation-play-state: running; }
+.hud-dv-entry.fx-active .hud-dv-ribbon, .hud-dv-entry.fx-active .hud-dv-mark { animation-play-state: running; }
 .hud-dv-entry.fx-active .hud-dv-hl { background-size: 100% 100%; }
 @media (hover: hover) and (pointer: fine) {
-  .hud-dv-entry:hover :is(.hud-dv-ribbon, .hud-dv-mark) { animation-play-state: running; }
+  .hud-dv-entry:hover .hud-dv-ribbon, .hud-dv-entry:hover .hud-dv-mark { animation-play-state: running; }
   .hud-dv-entry:hover .hud-dv-hl { background-size: 100% 100%; }
 }
 
@@ -332,9 +332,9 @@
 }
 @keyframes hud-dv-drift { from { translate: -12px 0; } to { translate: 14px -6px; } }
 
-.hud-dv-sky.fx-active :is(.hud-dv-stars, .hud-dv-moon), .hud-dv-sky.fx-active .hud-dv-fx::before, .hud-dv-sky.fx-active .hud-dv-fx::after { animation-play-state: running; }
+.hud-dv-sky.fx-active .hud-dv-stars, .hud-dv-sky.fx-active .hud-dv-moon, .hud-dv-sky.fx-active .hud-dv-fx::before, .hud-dv-sky.fx-active .hud-dv-fx::after { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) {
-  .hud-dv-sky:hover :is(.hud-dv-stars, .hud-dv-moon), .hud-dv-sky:hover .hud-dv-fx::before, .hud-dv-sky:hover .hud-dv-fx::after { animation-play-state: running; }
+  .hud-dv-sky:hover .hud-dv-stars, .hud-dv-sky:hover .hud-dv-moon, .hud-dv-sky:hover .hud-dv-fx::before, .hud-dv-sky:hover .hud-dv-fx::after { animation-play-state: running; }
 }
 
 /* --- Ловец: у доброго сна по перьям стекают капли света, у кошмара сеть
@@ -358,8 +358,7 @@
 /* Без движения — по просьбе системы. */
 @media (prefers-reduced-motion: reduce) {
   .hud-dv-fog p, .hud-dv-fog-veil { transition: none; }
-  .hud-dv-catch :is(.hud-dv-hoop, .hud-dv-feather, .web, .bead, .knot), .hud-dv-feather::after, .hud-dv-puff, .hud-dv-dots i, .hud-dv-fx::before, .hud-dv-fx::after,
-  .hud-dv-ribbon, .hud-dv-mark, .hud-dv-stars, .hud-dv-moon { animation: none !important; }
+  .hud-dv-catch .hud-dv-hoop, .hud-dv-catch .hud-dv-feather, .hud-dv-catch .web, .hud-dv-catch .bead, .hud-dv-catch .knot, .hud-dv-feather::after, .hud-dv-puff, .hud-dv-dots i, .hud-dv-fx::before, .hud-dv-fx::after, .hud-dv-ribbon, .hud-dv-mark, .hud-dv-stars, .hud-dv-moon { animation: none !important; }
   .hud-dv-hl { transition: none; }
 }
 /* Небо тёмное в любой теме: имя — светлое, а не чернилами светлой темы. */
@@ -373,6 +372,6 @@
 /* === конец листов === */
 /* Сонник на светлых темах: страница светлая, в цвет темы, буквы тёмные. */
 :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-dv-book { background: color-mix(in srgb, color-mix(in srgb, #c9a870 16%, var(--hud-sheet-c)) calc(var(--hud-sheet-b) + 20%), transparent); border-color: color-mix(in srgb, var(--hud-accent, #d96a8a) 34%, transparent); }
-:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-dv-book :is(.hud-dv-tale, .hud-dv-gloss) { color: var(--hud-text, #3a2a30); }
-:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-dv-book :is(.hud-dv-meta, .hud-dv-see) { color: color-mix(in srgb, var(--hud-text, #3a2a30) 84%, var(--hud-grey, #8a8690)); }
-:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-dv-book :is(.hud-dv-word, .hud-dv-gloss b) { color: color-mix(in srgb, var(--dt) 8%, var(--hud-text, #3a2a30)); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-dv-book .hud-dv-tale, :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-dv-book .hud-dv-gloss { color: var(--hud-text, #3a2a30); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-dv-book .hud-dv-meta, :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-dv-book .hud-dv-see { color: color-mix(in srgb, var(--hud-text, #3a2a30) 84%, var(--hud-grey, #8a8690)); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-dv-book :where(.hud-dv-word):is(.hud-dv-word, .hud-dv-gloss b), :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-dv-book :where(b):is(.hud-dv-word, .hud-dv-gloss b) { color: color-mix(in srgb, var(--dt) 8%, var(--hud-text, #3a2a30)); }

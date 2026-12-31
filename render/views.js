@@ -7,22 +7,24 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.38-species.1';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.38-species.1';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.38-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.38-species.1';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.38-species.1';
-import { settings } from '../settings.js?v=23.91.38-species.1';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.38-species.1';
-import { точкиПоТексту } from './look.js?v=23.91.38-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.38-species.1';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.38-species.1';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.38-species.1';
-import { подписиСтарины } from './era-dress.js?v=23.91.38-species.1';
-import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.38-species.1';
-import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.38-species.1';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.38-species.1';
-import { разобратьМаску } from './notice-dice.js?v=23.91.38-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.39-species.1';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.39-species.1';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.39-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.39-species.1';
+import { календарь, времяСДнём } from './day-order.js?v=23.91.39-species.1';
+import { картаМаршрута } from './route-map.js?v=23.91.39-species.1';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.39-species.1';
+import { settings } from '../settings.js?v=23.91.39-species.1';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.39-species.1';
+import { точкиПоТексту } from './look.js?v=23.91.39-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.39-species.1';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.39-species.1';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.39-species.1';
+import { подписиСтарины } from './era-dress.js?v=23.91.39-species.1';
+import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.39-species.1';
+import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.39-species.1';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.39-species.1';
+import { разобратьМаску } from './notice-dice.js?v=23.91.39-species.1';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.
@@ -759,78 +761,49 @@ const ЗНАЧКИ_МЕСТ = [
 ];
 const значокМеста = (место) => (ЗНАЧКИ_МЕСТ.find(([, rx]) => rx.test(String(место || ''))) || ['target'])[0];
 
+/** «1 точка», «3 точки», «21 точка». */
+export const словоТочек = (n) => { const к = n % 100, д = n % 10; return к > 10 && к < 20 ? 'точек' : д === 1 ? 'точка' : д >= 2 && д <= 4 ? 'точки' : 'точек'; };
 // опции.ключМеста(точка) — общее имя места для маршрутов героя и игрока
 // (render/route-places.js): одна локация — одна точка на обеих схемах.
+// Точки — от старых к новым; в списках новая остановка первой, номера не меняются.
 export function видМаршрута(точки, кто, вид, опции = {}) {
   if (!Array.isArray(точки) || !точки.length) return '';
   const время = (p) => String(p.time || '').replace(/[[\]]/g, '').trim();
-  const голова = `<div class="hud-v-head"><b>${escapeHtml(кто)}</b><span>${точки.length} ${точки.length === 1 ? 'точка' : точки.length < 5 ? 'точки' : 'точек'}${время(точки[0]) && время(точки[точки.length - 1]) ? ` · ${escapeHtml(время(точки[0]))} — ${escapeHtml(время(точки[точки.length - 1]))}` : ''}</span></div>`;
+  const дни = календарь(точки.map(p => `${p.date || ''} ${время(p)}`)), неск = дни.some(x => x.подпись);
+  const часы = (p, i) => времяСДнём({ время: время(p), дата: p.date, подпись: дни[i].подпись, день: дни[i].день }, escapeHtml);
+  const сДатой = (i) => [неск && дни[i].день, время(точки[i])].filter(Boolean).join(',\u00a0');
+  const голова = `<div class="hud-v-head"><b${кто === 'Персонаж' ? '' : ' data-i18n-skip'}>${escapeHtml(кто)}</b><span>${точки.length} ${словоТочек(точки.length)}${время(точки[0]) && время(точки[точки.length - 1]) ? ` · ${escapeHtml(сДатой(0))}\u00a0— ${escapeHtml(сДатой(точки.length - 1))}` : ''}</span></div>`;
   if (вид === 'timeline') {
-    // Дорога сверху вниз: у остановки — значок места, между ними — полотно с разметкой.
+    // Дорога снизу вверх, новое — сверху: у остановки — значок места, между ними — полотно с разметкой.
     // Огонёк проходит участки по очереди (--i) и вспыхивает на последней остановке.
     const шаг = точки.length > 8 ? .6 : .9;
     // У точки одно состояние: уход, в пути, на месте, сейчас здесь. Свои слова модели — целиком, строкой ниже.
     return `<div class="hud-v hud-v-route is-timeline" style="--n:${точки.length};--step:${шаг}s">${голова}<ol>${точки.map((p, i) => {
       const с = состояниеТочки(p.action, i === точки.length - 1);
-      return `<li style="--i:${i}" class="st-${с.вид}${i === точки.length - 1 && с.вид !== 'gone' ? ' is-now' : ''}"><span class="t">${escapeHtml(время(p))}</span><i class="dot" aria-hidden="true">${ико(значокМеста(p.place))}</i>`
-        + `<span class="hud-v-card"><b>${escapeHtml(p.place || 'Без названия')}</b><span class="state"${с.было ? ` title="${escapeHtml(с.было)}"` : ''}>${с.знак}${с.слово}</span>${с.своё ? `<small>${escapeHtml(с.своё)}</small>` : ''}</span></li>`;
-    }).join('')}</ol></div>`;
+      return `<li style="--i:${Math.max(0, i - 1)}" class="st-${с.вид}${i === точки.length - 1 && с.вид !== 'gone' ? ' is-now' : ''}"><span class="t">${часы(p, i)}</span><i class="dot" aria-hidden="true">${ико(значокМеста(p.place))}</i>`
+        + `<span class="hud-v-card"><b${p.place ? ' data-i18n-skip' : ''}>${escapeHtml(p.place || 'Без названия')}</b><span class="state"${с.было ? ` title="${escapeHtml(с.было)}"` : ''}>${с.знак}${с.слово}</span>${с.своё ? `<small>${escapeHtml(с.своё)}</small>` : ''}</span></li>`;
+    }).reverse().join('')}</ol></div>`;
   }
   if (вид === 'map') {
-    // Места на схеме — по хэшу названия: одно и то же место всегда в одной
-    // точке. Настоящих координат нет, это набросок пути.
-    const W = 320, H = 170, П = 24;
-    // Русло — кривая Безье (как в рисунке ниже); y реки над точкой x.
-    const РЕКА = [[-10, H * .72], [W * .25, H * .55], [W * .45, H * .95], [W + 10, H * .62]];
-    const рекаY = (x) => {
-      let лучше = РЕКА[0][1], ошибка = Infinity;
-      for (let i = 0; i <= 60; i++) {
-        const t = i / 60, u = 1 - t, k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-        const bx = k.reduce((с, в, j) => с + в * РЕКА[j][0], 0), by = k.reduce((с, в, j) => с + в * РЕКА[j][1], 0);
-        if (Math.abs(bx - x) < ошибка) { ошибка = Math.abs(bx - x); лучше = by; }
-      }
-      return лучше;
-    };
-    const места = [];
-    const позиции = точки.map(p => {
-      const имя = (typeof опции.ключМеста === 'function' ? опции.ключМеста(p) : (p.place || '')).trim().toLowerCase();
-      const было = места.find(м => м.имя === имя);
-      if (было) return было;
-      const h = hudHashSeed(имя || String(места.length));
-      const x = П + (h % 1000) / 1000 * (W - 2 * П);
-      let y = П + 8 + ((h >> 10) % 1000) / 1000 * (H - 2 * П - 8);
-      // На реку места не ставим: отодвигаем на берег — туда, где больше места.
-      const р = рекаY(x);
-      if (Math.abs(y - р) < 20) y = р - П - 8 > 20 + П ? р - 22 : р + 22;
-      const м = { имя, x, y: огр(y, П + 8, H - 10), n: места.length + 1 };
-      места.push(м);
-      return м;
-    });
-    // XOR возвращает знаковое число: без >>> 0 доля бывает отрицательной, и кварталы выходят с минусовым размером.
-    const r = (seed) => { let x = Math.imul(seed + 7, 2654435761) >>> 0; x = (x ^ (x >>> 15)) >>> 0; return (x % 1000) / 1000; };
-    const кварталы = Array.from({ length: 14 }, (_, i) => `<rect class="block" x="${(r(i) * (W - 40)).toFixed(0)}" y="${(r(i + 50) * (H - 30)).toFixed(0)}" width="${(22 + r(i + 90) * 36).toFixed(0)}" height="${(14 + r(i + 130) * 22).toFixed(0)}" rx="3"/>`).join('');
-    const путь = позиции.map((м, i) => (i ? 'L' : 'M') + м.x.toFixed(1) + ' ' + м.y.toFixed(1)).join(' ');
-    const пины = места.map(м => { const сейчас = м === позиции[позиции.length - 1]; return `<g class="pin${сейчас ? ' is-now' : ''}" transform="translate(${м.x.toFixed(1)} ${м.y.toFixed(1)})">${сейчас ? '<circle class="pulse" r="9"/>' : ''}<path class="drop" d="M0 0c-5.5-6-8-9.6-8-13a8 8 0 0 1 16 0c0 3.4-2.5 7-8 13Z"/><text y="-10.4">${м.n}</text></g>`; }).join('');
-    return `<div class="hud-v hud-v-route is-map">${голова}<svg class="hud-v-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Маршрут на схеме">`
-      + `<path class="river" d="M-10 ${H * .72} C ${W * .25} ${H * .55}, ${W * .45} ${H * .95}, ${W + 10} ${H * .62}"/>`
-      + `<path class="road" d="M0 ${H * .35}H${W}M${W * .38} 0V${H}M${W * .72} 0 ${W * .66} ${H}"/>${кварталы}`
-      + `<circle class="park" cx="${W * .15}" cy="${H * .22}" r="16"/>`
-      + `<path class="trail-glow" d="${путь}"/><path class="trail" d="${путь}"/>${пины}</svg>`
-      + `<ol class="hud-v-map-legend">${точки.map((p, i) => `<li class="${i === точки.length - 1 ? 'is-now' : ''}"><i>${позиции[i].n}</i><span class="t">${escapeHtml(время(p))}</span><b>${escapeHtml(p.place || '')}</b>${p.action ? `<small>${escapeHtml(p.action)}</small>` : ''}</li>`).join('')}</ol></div>`;
+    // Лист карты и номера мест — render/route-map.js.
+    const { лист, номера } = картаМаршрута(точки, опции.ключМеста, новыйId('mp'), { значок: значокМеста, старина: эпохаСтарины() });
+    return `<div class="hud-v hud-v-route is-map">${голова}${лист}<ol class="hud-v-map-legend">${точки.map((p, i) => `<li class="${i === точки.length - 1 ? 'is-now' : ''}"><i>${номера[i]}</i><span class="t">${часы(p, i)}</span><b data-i18n-skip>${escapeHtml(p.place || '')}</b>${p.action ? `<small>${escapeHtml(p.action)}</small>` : ''}</li>`).reverse().join('')}</ol></div>`;
   }
   if (вид === 'tickets') {
     // Билеты: каждый переход — корешок со временем и билет «откуда → куда»,
-    // по линии отрыва — перфорация. Последний — «сейчас здесь».
+    // по линии отрыва — перфорация. Последний — «сейчас здесь», он сверху.
     const переходы = точки.length > 1 ? точки.slice(1).map((p, i) => [точки[i], p]) : [[null, точки[0]]];
     return `<div class="hud-v hud-v-route is-tickets">${голова}<div class="hud-v-tickets">${переходы.map(([от, к], i) => `<div class="hud-v-ticket${i === переходы.length - 1 ? ' is-now' : ''}" style="--r:${((hudHashSeed((к.place || '') + i) % 5) - 2) * .5}deg">`
-      + `<div class="stub"><small>${от ? escapeHtml(время(от)) : 'старт'}</small>${ико('target')}<b>${escapeHtml(время(к)) || '—'}</b></div>`
-      + `<div class="main"><span class="no">${ико('star')} № ${String(i + 1).padStart(2, '0')}</span><div class="way">${от ? `<span>${escapeHtml(от.place || '—')}</span><i class="arrow" aria-hidden="true"></i>` : ''}<b>${escapeHtml(к.place || 'Без названия')}</b></div>`
-      + `${к.action ? `<small>${escapeHtml(к.action)}</small>` : ''}${i === переходы.length - 1 ? '<em class="punch">сейчас здесь</em>' : ''}</div></div>`).join('')}</div></div>`;
+      + `<div class="stub"><small>${от ? escapeHtml(время(от)) : 'старт'}</small>${ико('target')}<b>${часы(к, точки.indexOf(к)) || '—'}</b></div>`
+      + `<div class="main"><span class="no">${ико('star')} № ${String(i + 1).padStart(2, '0')}</span><div class="way">${от ? `<span data-i18n-skip>${escapeHtml(от.place || '—')}</span><i class="arrow" aria-hidden="true"></i>` : ''}<b${к.place ? ' data-i18n-skip' : ''}>${escapeHtml(к.place || 'Без названия')}</b></div>`
+      + `${к.action ? `<small>${escapeHtml(к.action)}</small>` : ''}${i === переходы.length - 1 ? '<em class="punch">сейчас здесь</em>' : ''}</div></div>`).reverse().join('')}</div></div>`;
   }
   if (вид === 'footsteps') {
-    const след = '<svg viewBox="0 0 20 28" aria-hidden="true"><ellipse cx="10" cy="17" rx="5.5" ry="8"/><circle cx="4.5" cy="5.5" r="1.6"/><circle cx="8.3" cy="3.4" r="1.7"/><circle cx="12.4" cy="3.6" r="1.6"/><circle cx="15.6" cy="6" r="1.4"/></svg>';
-    const шаги = `<span class="hud-v-steps" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i % 2 ? 'r' : 'l'}" style="--i:${i}">${след}</i>`).join('')}</span>`;
-    return `<div class="hud-v hud-v-route is-footsteps">${голова}<div class="hud-v-trail">${точки.map((p, i) => `${i ? шаги : ''}<span class="hud-v-stop${i === точки.length - 1 ? ' is-now' : ''}" title="${escapeHtml(p.action || '')}"><small>${escapeHtml(время(p))}</small><b>${escapeHtml(p.place || 'Без названия')}</b>${p.action ? `<em>${escapeHtml(p.action)}</em>` : ''}</span>`).join('')}</div></div>`;
+    // Босая стопа: пятка, свод и пять пальцев; левая — зеркалом.
+    const след = '<svg viewBox="0 0 20 30" aria-hidden="true"><path d="M9 8.6c3.6-.8 6.6 1.5 6.4 5-.2 2.8-1.9 4.3-1.8 7.2.1 3.7-1.2 6.9-3.9 7.1-2.8.2-4.4-2.3-4-5.4.4-3-1.6-4.7-2-7.7C3.3 11.5 5.7 9.3 9 8.6Z"/><circle cx="4.2" cy="7" r="2.3"/><circle cx="8.6" cy="4.6" r="1.9"/><circle cx="12.3" cy="4.7" r="1.6"/><circle cx="15.3" cy="6.2" r="1.4"/><circle cx="17.4" cy="8.7" r="1.2"/></svg>';
+    // Следы ведут снизу вверх, к новой остановке; --r — ряд тропинки на широкой карточке.
+    const шаги = (ряд) => `<span class="hud-v-steps" style="--r:${ряд}" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i % 2 ? 'r' : 'l'}" style="--i:${3 - i}">${след}</i>`).join('')}</span>`;
+    return `<div class="hud-v hud-v-route is-footsteps">${голова}<div class="hud-v-trail">${точки.map((p, i) => `<span class="hud-v-stop${i === точки.length - 1 ? ' is-now' : ''}" style="--r:${точки.length - i}" title="${escapeHtml(p.action || '')}"><small>${часы(p, i)}</small><b${p.place ? ' data-i18n-skip' : ''}>${escapeHtml(p.place || 'Без названия')}</b>${p.action ? `<em>${escapeHtml(p.action)}</em>` : ''}</span>`).reverse().reduce((h, x, i) => h + шаги(i) + x)}</div></div>`;
   }
   return '';
 }

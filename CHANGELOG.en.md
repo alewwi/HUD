@@ -4,6 +4,32 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.39-species.1 — 2026-12-31
+
+- New: clothespins. Every block now has a clothespin in its corner: pale means free; bright, with a frame around the block, means clipped. Press a pale one and the block moves to the top of the tab, the others follow. Clip as many as you like. Press a bright one and the block goes back to its place.
+- New: “Block order” — the clothespin button in the card's top bar, on a phone at the bottom of the card. Reorder the clipped blocks with arrows or by dragging. Everything clipped at once is in Customization → “Clothespins”, where pale clothespins can also be shown only under the mouse and on tap. One order for all chats; the phone and intercepts have no clothespins.
+- New: Memory goes from new to old. Routes, emotions, promises, invitations and shared memories work this way now, in every view and together with entries from earlier turns. “Music staff”, “Storyboard” and “Day ruler” start with the newest event too.
+- New: the HUD understands dates and relative days in words, in Russian and English: “October 16”, “16.10.2024”, “yesterday”, “the day before yesterday”, “3 days ago”, “Monday”. “Yesterday” is counted from the scene date of the reply where it was written. When a list has several days, they are labelled.
+- Redrawn: the “Map” route is a folded city sheet with houses, a river, bridges and parks. Every place has its own drawing, the road has arrows, and neighbouring numbers no longer cover each other.
+- Redrawn: the “Ship's log” timeline. The cover shows the sea with a sailing ship and a lighthouse, and the sky follows the hour of the last entry: dawn, day, sunset or night. A new day is marked with a date flag.
+- Redrawn: the “Stained glass” and “Palette” emotions. The glass has a stone arch, a flower window made of moods, candles and coloured light on the floor. On the palette the paint lies in dollops and the entries are brush strokes; this view never moved before, now it comes alive on hover or tap.
+- Redrawn: the “Traces” route has even cards and prints that look like real feet; on a wide screen the cards stand on both sides of the path.
+- Faster: the HUD loads as one file instead of more than three hundred. Most noticeable on a phone connected to the computer over the network.
+- Faster: long chats open and scroll more easily, the browser spends less effort on HUD styles. Daily life and the count after every reply are about a third quicker.
+- Changed: the “The HUD was not built” notice can be swiped away sideways or upwards, or closed with a cross. The panel under the message can be swiped sideways too, without flipping to another reply.
+- Changed: the “Diagram”, “Feed”, “Map” and “Traces” routes and the “Gradient” emotions fold: three recent entries are visible, the rest is under “More”.
+- Fixed: if a message is open for editing when a new HUD arrives, saving no longer brings the old one back. The new HUD goes straight into the edit box and your text stays as it is. If you edited the HUD itself, yours stays and the new one is under “↶”.
+- Fixed: the HUD no longer closes an open edit box together with unsaved text, and HUD code no longer shows up under it. If you start editing a fresh reply right away, the separate HUD request waits until you finish.
+- Fixed: deleting an earlier message while the HUD is being made no longer throws the finished HUD away.
+- Fixed: the “The HUD was not built” notice came back on every chat redraw, piled up and stayed far longer than ten seconds.
+- Fixed: yesterday's dinner no longer counts as today's in Daily life. The same thing on different days makes two entries, while one event with its date written differently no longer doubles. An entry deleted with ✎ does not come back from earlier turns.
+- Fixed: a stop the model inserted between earlier ones stays where the model put it instead of going to the end of the route.
+- Fixed: in the “Contents” and “Lockets” relationship views a folded list shows three people for the whole list, not for every group.
+- Fixed: on a wide card blocks no longer overlap when the tab reaches its maximum height. It was most visible with the group dividers on.
+- Fixed: headlines, rumours, thoughts and lines no longer lose their last quotation mark when the phrase ends with a quoted name.
+- Fixed: with the English interface the route no longer translates names of people and places with the dictionary.
+- Fixed on phones: the icon in the “Line” timeline covered the date, the time in “Gradient” broke into two lines, the “Ship's log” ran off the right edge, and the letters on the “More” button were too small.
+
 ## 23.91.38-species.1 — 2026-12-31
 
 - New: the assistant draws styled blocks and puts them into the chat in full. Ask for a letter, a poster or a diary page in HTML and CSS: the card shows how it will look in the chat, with the “Add” button below. Styles and drawings used to vanish silently on insertion.

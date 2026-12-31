@@ -29,7 +29,7 @@
 .hud-pa-find .hud-pa-ico { width: 15px; height: 15px; opacity: .6; }
 
 /* Аватарки: фото или буква на градиенте (render/phone-extra.js, лицо()). */
-:is(.hud-pc-ava, .hud-pc-me-ava, .hud-pc-fav-ava) {
+.hud-pc-ava, .hud-pc-me-ava, .hud-pc-fav-ava {
   flex: none; display: flex; align-items: center; justify-content: center;
   border-radius: 50%; color: #fff; font-weight: 700; line-height: 1;
   background-size: cover; background-position: center;
@@ -38,7 +38,7 @@
 }
 :is(.hud-pc-ava, .hud-pc-me-ava, .hud-pc-fav-ava).has-img { color: transparent; text-shadow: none; }
 /* Буква — <i>: мимо цвета курсива Таверны (.mes_text i, 0,1,1); .has-img (0,2,0) сильнее. */
-:is(em, i):is(.hud-pc-ava, .hud-pc-me-ava, .hud-pc-fav-ava), :is(em, i).hud-pcl-ava { color: #fff; }
+em:is(.hud-pc-ava, .hud-pc-me-ava, .hud-pc-fav-ava), i:is(.hud-pc-ava, .hud-pc-me-ava, .hud-pc-fav-ava), :is(em, i).hud-pcl-ava { color: #fff; }
 
 /* ============================== Контакты ============================== */
 .hud-pc { container: hud-pc / inline-size; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
@@ -106,7 +106,7 @@
 /* Всплывающие строки: контакт и запрос поиска. Касание переключает fx-tap
    (events.js, как у пилюль в карточке): строка поднимается, получает свою
    подложку и тень, заметка видна целиком. Второе касание — обратно. */
-:is(.hud-pc-row, .hud-ps-row) {
+.hud-pc-row, .hud-ps-row {
   position: relative; margin: 0; border-radius: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: transform .45s cubic-bezier(.22,.8,.26,1), background-color .3s ease, box-shadow .45s cubic-bezier(.22,.8,.26,1);
 }
@@ -118,13 +118,13 @@
 }
 :root.hud-scheme-light:not(.hud-phone-dark) :is(.hud-pc-row, .hud-ps-row).fx-tap:where(:not([data-hud-phone-tone] *)),
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) :is(.hud-pc-row, .hud-ps-row).fx-tap { box-shadow: 0 10px 20px -10px rgba(0,0,0,.3), 0 0 0 1px color-mix(in srgb, var(--hud-phone-accent) 45%, transparent); }
-:is(.hud-pc-row, .hud-ps-row).fx-tap::before, :is(.hud-pc-row, .hud-ps-row).fx-tap + :is(.hud-pc-row, .hud-ps-row)::before { opacity: 0; }
+:is(.hud-pc-row, .hud-ps-row).fx-tap::before, :is(.hud-pc-row, .hud-ps-row).fx-tap + .hud-pc-row::before, :is(.hud-pc-row, .hud-ps-row).fx-tap + .hud-ps-row::before { opacity: 0; }
 .hud-pc-row.fx-tap .hud-pc-sub { -webkit-line-clamp: unset; opacity: .8; }
 .hud-pc-row.fx-tap .hud-pc-ava { box-shadow: 0 0 0 2px var(--hud-phone-accent), 0 4px 10px rgba(0,0,0,.3); }
 .hud-ps-row.fx-tap .hud-ps-clock { color: var(--hud-phone-accent); background: color-mix(in srgb, var(--hud-phone-accent) 24%, transparent); }
 .hud-ps-row.fx-tap .hud-ps-fill { opacity: .9; color: var(--hud-phone-accent); }
 @media (hover: hover) and (pointer: fine) {
-  :is(.hud-pc-row, .hud-ps-row):hover:not(.fx-tap) { transform: translateY(-2px); background-color: color-mix(in srgb, currentColor 6%, var(--pa-surf, #0b0c12)); box-shadow: 0 8px 16px -10px rgba(0,0,0,.5); z-index: 1; }
+  .hud-pc-row:hover:not(.fx-tap), .hud-ps-row:hover:not(.fx-tap) { transform: translateY(-2px); background-color: color-mix(in srgb, currentColor 6%, var(--pa-surf, #0b0c12)); box-shadow: 0 8px 16px -10px rgba(0,0,0,.5); z-index: 1; }
 }
 
 .hud-pc-total { text-align: center; font-size: calc(11px * var(--hud-fs, 1)); opacity: .42; padding: 2px 0; }
@@ -367,7 +367,7 @@ html:not(.hud-phone-noglow) .hud-phone-emulator .hud-pm-canvas {
 
 /* Кнопочный аппарат: всё прямоугольное и моноширинное (phone-skins.css) —
    убираем то, что без скруглений выглядит лишним. */
-[data-hud-phone="keypad"] :is(.hud-pa-find, .hud-ps-tiles, .hud-pm-ctl, .hud-pm-grip, .hud-pc-fav-dot) { display: none; }
+[data-hud-phone="keypad"] .hud-pa-find, [data-hud-phone="keypad"] .hud-ps-tiles, [data-hud-phone="keypad"] .hud-pm-ctl, [data-hud-phone="keypad"] .hud-pm-grip, [data-hud-phone="keypad"] .hud-pc-fav-dot { display: none; }
 [data-hud-phone="keypad"] .hud-ps-bar { height: 30px; background: none; border: 1px solid currentColor; box-shadow: none; }
 [data-hud-phone="keypad"] .hud-pm-sheet { margin-top: 0; box-shadow: none; }
 
@@ -413,7 +413,7 @@ html:not(.hud-phone-noglow) .hud-phone-emulator .hud-pm-canvas {
   content: ''; position: absolute; left: 18%; right: 18%; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0;
   background: var(--rm-acc); transform: scaleX(0); transition: transform .28s cubic-bezier(.22,.8,.3,1);
 }
-.hud-rumors-tabs :is(.hud-rumors-l, .hud-rumors-s) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-rumors-tabs .hud-rumors-l, .hud-rumors-tabs .hud-rumors-s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-rumors-tabs .hud-rumors-s { display: none; }
 .hud-rumors-tabs .hud-rumors-n { flex: none; min-width: 17px; padding: 1px 5px; border-radius: 9px; text-align: center; font-size: calc(10px * var(--hud-fs, 1)); font-weight: 700; background: color-mix(in srgb, currentColor 13%, transparent); }
 .hud-rumors-in.is-say:checked ~ .hud-rumors-tabs .t-say,
@@ -429,7 +429,7 @@ html:not(.hud-phone-noglow) .hud-phone-emulator .hud-pm-canvas {
 .hud-rumors-title { display: flex; align-items: center; gap: 6px; margin: 0 2px; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .hud-rumors-title > span { opacity: .7; }
 .hud-rumors-title .hud-g-ico { color: var(--rm-acc); }
-.hud-rf :is(.hud-rumors-say, .hud-rumors-net) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hud-rf .hud-rumors-say, .hud-rf .hud-rumors-net { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 
 /* «Говорят»: цветные карточки с голосом справа. */
 .hud-rf .hud-rumors-say { gap: 9px; }
@@ -464,7 +464,7 @@ html:not(.hud-phone-noglow) .hud-phone-emulator .hud-pm-canvas {
 .hud-rf-vote .u:focus-visible ~ label[for$="u"], .hud-rf-vote .d:focus-visible ~ label[for$="d"] { outline: 2px solid #fff; outline-offset: -2px; }
 .hud-rf-score { font-size: calc(12px * var(--hud-fs, 1)); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .hud-rf-score > b { font-weight: inherit; }
-.hud-rf-score > :is(.s1, .s2) { display: none; }
+.hud-rf-score > .s1, .hud-rf-score > .s2 { display: none; }
 .hud-rf-vote :is(.u, .d):checked ~ .hud-rf-score > .s0 { display: none; }
 .hud-rf-vote .u:checked ~ .hud-rf-score > .s1, .hud-rf-vote .d:checked ~ .hud-rf-score > .s2 { display: inline; }
 
@@ -518,7 +518,7 @@ b.hud-rumor-author { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   .hud-rf-live > span, .hud-rf-in:checked + .hud-rf-like .hud-rf-ico { animation: none; }
 }
-[data-hud-phone="keypad"] :is(.hud-rf-logo, .hud-rf-live) { display: none; }
+[data-hud-phone="keypad"] .hud-rf-logo, [data-hud-phone="keypad"] .hud-rf-live { display: none; }
 [data-hud-phone="keypad"] .hud-rf-card { background: none; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
 
 /* Самый узкий телефон (карточка ~215px, экран ~150px): меньше отступов,
@@ -541,7 +541,7 @@ b.hud-rumor-author { font-weight: 700; }
   .hud-pc-row { gap: 8px; padding: 7px 8px 7px 6px; }
   .hud-pc-go { width: 26px; height: 26px; }
 }
-.hud-pm-txt > :is(b, span) { overflow-wrap: break-word; }
+.hud-pm-txt > b, .hud-pm-txt > span { overflow-wrap: break-word; }
 @container hud-pm (max-width: 190px) {
   .hud-pm-sheet { padding: 7px 6px 5px; }
   .hud-pm-here { gap: 8px; padding: 7px 8px; }
@@ -582,7 +582,7 @@ b.hud-rumor-author { font-weight: 700; }
 /* Чекбоксы Таверны (input[type=checkbox]) сильнее одного класса: без этого
    галочка встаёт в кнопку рядом со значком и выталкивает его. */
 input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; display: block !important; width: 1px !important; height: 1px !important; min-width: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; opacity: 0 !important; pointer-events: none; -webkit-appearance: none; appearance: none; }
-:is(.hud-pm-chip, .hud-pm-ctl > label, .hud-rf-sort label, .hud-rf-rp) { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+:where(.hud-pm-chip):is(.hud-pm-chip, .hud-pm-ctl > label, .hud-rf-sort label, .hud-rf-rp), :where(label):is(.hud-pm-chip, .hud-pm-ctl > label, .hud-rf-sort label, .hud-rf-rp), :where(.hud-rf-rp):is(.hud-pm-chip, .hud-pm-ctl > label, .hud-rf-sort label, .hud-rf-rp) { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
 .hud-pm-go { appearance: none; margin: 0; border: 0; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .hud-pm-chips { position: absolute; top: 44px; left: 8px; right: 42px; display: flex; flex-wrap: wrap; gap: 5px; max-height: 24px; overflow: hidden; }
 .hud-pm-chip {
@@ -600,16 +600,7 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 .hud-pm-chip:has(:checked)::before { background: #fff; }
 .hud-pm-chip:has(:focus-visible) { outline: 2px solid var(--pc0); outline-offset: 1px; }
 .hud-pm-pin, .hud-pm-row { transition: opacity .25s ease, background .2s ease; }
-.hud-pm:has(.hud-pm-chip[data-t="home"] :checked) :is(.hud-pm-pin, .hud-pm-row):not([data-t="home"]),
-.hud-pm:has(.hud-pm-chip[data-t="bar"] :checked) :is(.hud-pm-pin, .hud-pm-row):not([data-t="bar"]),
-.hud-pm:has(.hud-pm-chip[data-t="food"] :checked) :is(.hud-pm-pin, .hud-pm-row):not([data-t="food"]),
-.hud-pm:has(.hud-pm-chip[data-t="health"] :checked) :is(.hud-pm-pin, .hud-pm-row):not([data-t="health"]),
-.hud-pm:has(.hud-pm-chip[data-t="study"] :checked) :is(.hud-pm-pin, .hud-pm-row):not([data-t="study"]),
-.hud-pm:has(.hud-pm-chip[data-t="park"] :checked) :is(.hud-pm-pin, .hud-pm-row):not([data-t="park"]),
-.hud-pm:has(.hud-pm-chip[data-t="shop"] :checked) :is(.hud-pm-pin, .hud-pm-row):not([data-t="shop"]),
-.hud-pm:has(.hud-pm-chip[data-t="transit"] :checked) :is(.hud-pm-pin, .hud-pm-row):not([data-t="transit"]),
-.hud-pm:has(.hud-pm-chip[data-t="work"] :checked) :is(.hud-pm-pin, .hud-pm-row):not([data-t="work"]),
-.hud-pm:has(.hud-pm-chip[data-t="star"] :checked) :is(.hud-pm-pin, .hud-pm-row):not([data-t="star"]) { opacity: .28; }
+.hud-pm:has(.hud-pm-chip[data-t="home"] :checked) .hud-pm-pin:not([data-t="home"]), .hud-pm:has(.hud-pm-chip[data-t="home"] :checked) .hud-pm-row:not([data-t="home"]), .hud-pm:has(.hud-pm-chip[data-t="bar"] :checked) .hud-pm-pin:not([data-t="bar"]), .hud-pm:has(.hud-pm-chip[data-t="bar"] :checked) .hud-pm-row:not([data-t="bar"]), .hud-pm:has(.hud-pm-chip[data-t="food"] :checked) .hud-pm-pin:not([data-t="food"]), .hud-pm:has(.hud-pm-chip[data-t="food"] :checked) .hud-pm-row:not([data-t="food"]), .hud-pm:has(.hud-pm-chip[data-t="health"] :checked) .hud-pm-pin:not([data-t="health"]), .hud-pm:has(.hud-pm-chip[data-t="health"] :checked) .hud-pm-row:not([data-t="health"]), .hud-pm:has(.hud-pm-chip[data-t="study"] :checked) .hud-pm-pin:not([data-t="study"]), .hud-pm:has(.hud-pm-chip[data-t="study"] :checked) .hud-pm-row:not([data-t="study"]), .hud-pm:has(.hud-pm-chip[data-t="park"] :checked) .hud-pm-pin:not([data-t="park"]), .hud-pm:has(.hud-pm-chip[data-t="park"] :checked) .hud-pm-row:not([data-t="park"]), .hud-pm:has(.hud-pm-chip[data-t="shop"] :checked) .hud-pm-pin:not([data-t="shop"]), .hud-pm:has(.hud-pm-chip[data-t="shop"] :checked) .hud-pm-row:not([data-t="shop"]), .hud-pm:has(.hud-pm-chip[data-t="transit"] :checked) .hud-pm-pin:not([data-t="transit"]), .hud-pm:has(.hud-pm-chip[data-t="transit"] :checked) .hud-pm-row:not([data-t="transit"]), .hud-pm:has(.hud-pm-chip[data-t="work"] :checked) .hud-pm-pin:not([data-t="work"]), .hud-pm:has(.hud-pm-chip[data-t="work"] :checked) .hud-pm-row:not([data-t="work"]), .hud-pm:has(.hud-pm-chip[data-t="star"] :checked) .hud-pm-pin:not([data-t="star"]), .hud-pm:has(.hud-pm-chip[data-t="star"] :checked) .hud-pm-row:not([data-t="star"]) { opacity: .28; }
 .hud-pm-ctl > label { transition: background .2s ease, color .2s ease, transform .15s ease; }
 .hud-pm-ctl > label:active { transform: scale(.88); }
 .hud-pm-layers:has(:checked) { color: #fff; background: var(--hud-phone-accent); }
@@ -646,7 +637,7 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 .hud-rf-sort label:has(:checked) { opacity: 1; color: var(--rm-acc); background: color-mix(in srgb, var(--rm-acc) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rm-acc) 35%, transparent); }
 .hud-rf-sort label:has(.hud-rf-hot:checked) { color: #f0703c; background: color-mix(in srgb, #f0703c 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #f0703c 35%, transparent); }
 .hud-rf-sort label:has(:focus-visible) { outline: 2px solid var(--rm-acc); outline-offset: 1px; }
-.hud-rf:has(.hud-rf-hot:checked) :is(.hud-rf-card, .hud-rf-post) { order: var(--hot, 0); }
+.hud-rf:has(.hud-rf-hot:checked) .hud-rf-card, .hud-rf:has(.hud-rf-hot:checked) .hud-rf-post { order: var(--hot, 0); }
 .hud-rf-rp { display: flex; align-items: center; gap: 4px; padding: 3px 7px; margin: -3px -7px; border-radius: 99px; opacity: .7; transition: color .2s ease, background .2s ease, opacity .2s ease; }
 .hud-rf-rp .hud-rf-score { font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 700; }
 .hud-rf-rp .s1 { display: none; }
@@ -669,7 +660,7 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
    Классы: .hud-pcl-* звонки, .hud-pwx-* погода, .hud-phl-* здоровье,
    .hud-pgl-* галерея, .hud-pnt-* заметки. */
 
-:is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list) {
+.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list {
   border-radius: 16px;
   background: color-mix(in srgb, currentColor 6%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent);
@@ -751,9 +742,7 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
   .hud-pcl-ava { width: 28px; height: 28px; font-size: calc(12px * var(--hud-fs, 1)); }
 }
 /* Фильтр: прячем чужие строки и дни, где нужного вида нет. */
-.hud-pcl-in.is-miss:checked ~ .hud-pcl-list :is(.hud-pcl-call:not(.kind-miss), .hud-pcl-day:not(.has-miss)),
-.hud-pcl-in.is-out:checked ~ .hud-pcl-list :is(.hud-pcl-call:not(.kind-out), .hud-pcl-day:not(.has-out)),
-.hud-pcl-in.is-in:checked ~ .hud-pcl-list :is(.hud-pcl-call:not(.kind-in), .hud-pcl-day:not(.has-in)) { display: none; }
+.hud-pcl-in.is-miss:checked ~ .hud-pcl-list :where(.hud-pcl-call):is(.hud-pcl-call:not(.kind-miss), .hud-pcl-day:not(.has-miss)), .hud-pcl-in.is-miss:checked ~ .hud-pcl-list :where(.hud-pcl-day):is(.hud-pcl-call:not(.kind-miss), .hud-pcl-day:not(.has-miss)), .hud-pcl-in.is-out:checked ~ .hud-pcl-list :where(.hud-pcl-call):is(.hud-pcl-call:not(.kind-out), .hud-pcl-day:not(.has-out)), .hud-pcl-in.is-out:checked ~ .hud-pcl-list :where(.hud-pcl-day):is(.hud-pcl-call:not(.kind-out), .hud-pcl-day:not(.has-out)), .hud-pcl-in.is-in:checked ~ .hud-pcl-list :where(.hud-pcl-call):is(.hud-pcl-call:not(.kind-in), .hud-pcl-day:not(.has-in)), .hud-pcl-in.is-in:checked ~ .hud-pcl-list :where(.hud-pcl-day):is(.hud-pcl-call:not(.kind-in), .hud-pcl-day:not(.has-in)) { display: none; }
 .hud-pcl-none { display: none; text-align: center; font-size: calc(11.5px * var(--hud-fs, 1)); opacity: .55; padding: 18px 0; }
 .hud-pcl.none-miss > .hud-pcl-in.is-miss:checked ~ .hud-pcl-list .hud-pcl-none,
 .hud-pcl.none-out > .hud-pcl-in.is-out:checked ~ .hud-pcl-list .hud-pcl-none,
@@ -835,10 +824,8 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-clear { --wx: #e0981a; }
 :root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-partly:where(:not([data-hud-phone-tone] *)),
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-partly { --wx: #7a8494; --wx-sun: #e0981a; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card :is(.w-cloudy, .w-overcast):where(:not([data-hud-phone-tone] *)),
-:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card :is(.w-cloudy, .w-overcast) { --wx: #7a8494; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card :is(.w-rain, .w-drizzle, .w-shower):where(:not([data-hud-phone-tone] *)),
-:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card :is(.w-rain, .w-drizzle, .w-shower) { --wx: #2f7fd0; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-cloudy:where(:not([data-hud-phone-tone] *)), :root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-overcast:where(:not([data-hud-phone-tone] *)), :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-cloudy, :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-overcast { --wx: #7a8494; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-rain:where(:not([data-hud-phone-tone] *)), :root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-drizzle:where(:not([data-hud-phone-tone] *)), :root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-shower:where(:not([data-hud-phone-tone] *)), :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-rain, :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-drizzle, :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-shower { --wx: #2f7fd0; }
 :root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-storm:where(:not([data-hud-phone-tone] *)),
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-storm { --wx: #7b52d6; }
 :root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-snow:where(:not([data-hud-phone-tone] *)),
@@ -849,7 +836,7 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-wind { --wx: #23a07f; }
 :root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-moon:where(:not([data-hud-phone-tone] *)),
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-moon { --wx: #6267bd; }
-:is(.hud-pwx-ci, .hud-pwx-ri) { color: var(--wx, currentColor); }
+.hud-pwx-ci, .hud-pwx-ri { color: var(--wx, currentColor); }
 .hud-pwx .w-clear .ic-sun, .hud-pwx .w-moon .ic-moon { fill: currentColor; }
 
 .hud-pwx-card { padding: 8px 12px 2px; }
@@ -1168,20 +1155,20 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 /* --- Пилюли живые: по каждой карточке раз в несколько секунд проходит мягкий
    блик (у каждой со своей задержкой), строки отвечают на нажатие и наведение.
    Блик в первом кадре за краем — на паузе карточка просто без него. */
-:is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list) { position: relative; overflow: hidden; isolation: isolate; }
-:is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list)::after {
+.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list { position: relative; overflow: hidden; isolation: isolate; }
+.hud-pcl-group::after, .hud-pwx-card::after, .hud-pwx-tile::after, .hud-phl-card::after, .hud-pnt-list::after {
   content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
   background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, currentColor 9%, transparent) 48%, color-mix(in srgb, #fff 6%, transparent) 52%, transparent 65%);
   transform: translateX(-110%); animation: hud-pa-sheen 7.5s ease-in-out infinite;
 }
-:is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list):nth-child(2n)::after { animation-delay: -2.4s; animation-duration: 8.5s; }
-:is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list):nth-child(3n)::after { animation-delay: -5s; animation-duration: 9.5s; }
+.hud-pcl-group:nth-child(2n)::after, .hud-pwx-card:nth-child(2n)::after, .hud-pwx-tile:nth-child(2n)::after, .hud-phl-card:nth-child(2n)::after, .hud-pnt-list:nth-child(2n)::after { animation-delay: -2.4s; animation-duration: 8.5s; }
+.hud-pcl-group:nth-child(3n)::after, .hud-pwx-card:nth-child(3n)::after, .hud-pwx-tile:nth-child(3n)::after, .hud-phl-card:nth-child(3n)::after, .hud-pnt-list:nth-child(3n)::after { animation-delay: -5s; animation-duration: 9.5s; }
 @keyframes hud-pa-sheen { 0%, 70% { transform: translateX(-110%); } 100% { transform: translateX(110%); } }
-:is(.hud-pcl-call, .hud-pwx-row, .hud-pnt-row, .hud-phl-card, .hud-pwx-tile) { transition: transform .18s ease, background-color .2s ease; }
-:is(.hud-pcl-call, .hud-pwx-row, .hud-pnt-row):active { transform: scale(.985); }
-:is(.hud-phl-card, .hud-pwx-tile):active { transform: scale(.98); }
+.hud-pcl-call, .hud-pwx-row, .hud-pnt-row, .hud-phl-card, .hud-pwx-tile { transition: transform .18s ease, background-color .2s ease; }
+.hud-pcl-call:active, .hud-pwx-row:active, .hud-pnt-row:active { transform: scale(.985); }
+.hud-phl-card:active, .hud-pwx-tile:active { transform: scale(.98); }
 @media (hover: hover) and (pointer: fine) {
-  :is(.hud-pcl-call, .hud-pwx-row, .hud-pnt-row):hover { background-color: color-mix(in srgb, currentColor 5%, transparent); }
+  .hud-pcl-call:hover, .hud-pwx-row:hover, .hud-pnt-row:hover { background-color: color-mix(in srgb, currentColor 5%, transparent); }
 }
 /* Значки строк прогноза чуть покачиваются; точка «сейчас» на полоске дышит. */
 .hud-pwx-ri { display: inline-flex; animation: hud-pa-bob 4.2s ease-in-out infinite; }
@@ -1191,7 +1178,7 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 .hud-pwx-bar i { animation: hud-pa-dot 2.4s ease-in-out infinite; }
 @keyframes hud-pa-dot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
 @media (prefers-reduced-motion: reduce) {
-  :is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list)::after, .hud-pwx-ri, .hud-pwx-bar i { animation: none !important; }
+  .hud-pcl-group::after, .hud-pwx-card::after, .hud-pwx-tile::after, .hud-phl-card::after, .hud-pnt-list::after, .hud-pwx-ri, .hud-pwx-bar i { animation: none !important; }
 }
 
 /* --- Движение по требованию: в покое всё стоит (готовый рисунок); на компьютере
@@ -1202,19 +1189,13 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
    элемента страницы (сотни тысяч проверок на пересчёт стилей); с классом
    корпуса браузер сразу отбрасывает всё вне телефона. Блоки — только в нём.
    */
-.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list),
-.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *::before, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *::after,
-.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list)::before,
-.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list)::after { animation-play-state: paused !important; }
+.hud-phone-emulator .hud-pwx-hero, .hud-phone-emulator .hud-pwx-card, .hud-phone-emulator .hud-pwx-tile, .hud-phone-emulator .hud-phl-card, .hud-phone-emulator .hud-pcl-group, .hud-phone-emulator .hud-pcl-seg, .hud-phone-emulator .hud-pgl-item, .hud-phone-emulator .hud-pnt-list, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *::before, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *::after, .hud-phone-emulator .hud-pwx-hero::before, .hud-phone-emulator .hud-pwx-card::before, .hud-phone-emulator .hud-pwx-tile::before, .hud-phone-emulator .hud-phl-card::before, .hud-phone-emulator .hud-pcl-group::before, .hud-phone-emulator .hud-pcl-seg::before, .hud-phone-emulator .hud-pgl-item::before, .hud-phone-emulator .hud-pnt-list::before, .hud-phone-emulator .hud-pwx-hero::after, .hud-phone-emulator .hud-pwx-card::after, .hud-phone-emulator .hud-pwx-tile::after, .hud-phone-emulator .hud-phl-card::after, .hud-phone-emulator .hud-pcl-group::after, .hud-phone-emulator .hud-pcl-seg::after, .hud-phone-emulator .hud-pgl-item::after, .hud-phone-emulator .hud-pnt-list::after { animation-play-state: paused !important; }
 .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run,
 .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *::before, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *::after,
 .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run::before,
 .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run::after { animation-play-state: running !important; }
 @media (hover: hover) and (pointer: fine) {
-  .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop),
-  .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *::before, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *::after,
-  .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop)::before,
-  .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop)::after { animation-play-state: running !important; }
+  .hud-phone-emulator .hud-pwx-hero:hover:not(.fx-stop), .hud-phone-emulator .hud-pwx-card:hover:not(.fx-stop), .hud-phone-emulator .hud-pwx-tile:hover:not(.fx-stop), .hud-phone-emulator .hud-phl-card:hover:not(.fx-stop), .hud-phone-emulator .hud-pcl-group:hover:not(.fx-stop), .hud-phone-emulator .hud-pcl-seg:hover:not(.fx-stop), .hud-phone-emulator .hud-pgl-item:hover:not(.fx-stop), .hud-phone-emulator .hud-pnt-list:hover:not(.fx-stop), .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *::before, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *::after, .hud-phone-emulator .hud-pwx-hero:hover:not(.fx-stop)::before, .hud-phone-emulator .hud-pwx-card:hover:not(.fx-stop)::before, .hud-phone-emulator .hud-pwx-tile:hover:not(.fx-stop)::before, .hud-phone-emulator .hud-phl-card:hover:not(.fx-stop)::before, .hud-phone-emulator .hud-pcl-group:hover:not(.fx-stop)::before, .hud-phone-emulator .hud-pcl-seg:hover:not(.fx-stop)::before, .hud-phone-emulator .hud-pgl-item:hover:not(.fx-stop)::before, .hud-phone-emulator .hud-pnt-list:hover:not(.fx-stop)::before, .hud-phone-emulator .hud-pwx-hero:hover:not(.fx-stop)::after, .hud-phone-emulator .hud-pwx-card:hover:not(.fx-stop)::after, .hud-phone-emulator .hud-pwx-tile:hover:not(.fx-stop)::after, .hud-phone-emulator .hud-phl-card:hover:not(.fx-stop)::after, .hud-phone-emulator .hud-pcl-group:hover:not(.fx-stop)::after, .hud-phone-emulator .hud-pcl-seg:hover:not(.fx-stop)::after, .hud-phone-emulator .hud-pgl-item:hover:not(.fx-stop)::after, .hud-phone-emulator .hud-pnt-list:hover:not(.fx-stop)::after { animation-play-state: running !important; }
 }
 
 /* ======================= Сообщения: список и шапка ======================= */

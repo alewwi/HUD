@@ -9,7 +9,8 @@
 @property --ww { syntax: "*"; inherits: false; }
 .hud-os-card .hud-wide.hud-wide {
   display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
-  grid-template-rows: none; grid-auto-rows: auto; grid-auto-flow: row; gap: 0 !important; align-items: start; align-content: start;
+  /* max-content, а не auto: у вкладки предел высоты, и ряд ужимался до полей плашек с overflow: hidden — следующий ряд наезжал. */
+  grid-template-rows: none; grid-auto-rows: max-content; grid-auto-flow: row; gap: 0 !important; align-items: start; align-content: start;
 }
 .hud-os-card .hud-wide.hud-wide > * {
   --ww: calc((100% + 12px) / var(--wn, 1));
@@ -17,7 +18,7 @@
   width: calc(var(--ww) - 12px) !important; min-width: 0; max-width: 100%; height: auto; margin-block-end: 0 !important;
   box-sizing: border-box;
 }
-.hud-os-card .hud-wide.hud-wide > :is(.hud-wide-top, .hud-wide-end) { width: 100% !important; margin-inline: 0 !important; }
+.hud-os-card .hud-wide.hud-wide > .hud-wide-top, .hud-os-card .hud-wide.hud-wide > .hud-wide-end { width: 100% !important; margin-inline: 0 !important; }
 .hud-os-card .hud-wide.hud-wide > .hud-wide-top { margin-block: 0 12px !important; }
 .hud-os-card .hud-wide.hud-wide > .hud-wide-end { margin-block: 12px 0 !important; }
 .hud-os-card .hud-wide.hud-wide > :is(.hud-cap-more, .hud-memback).hud-wide-end { width: auto !important; justify-self: center; }
@@ -39,7 +40,7 @@
 .hud-os-card .hud-wide > .hud-life-timers.hud-wide-top > * { width: 100% !important; min-width: 0; max-width: none !important; flex: none; }
 /* Гардероб — по человеку в колонке, подсказки по погоде — над своими людьми. */
 .hud-os-card .hud-wide > .hud-life-sec.hud-wide-end { grid-template-columns: repeat(auto-fit, minmax(max(400px, 30%), 1fr)); gap: 12px 16px; align-items: start; }
-.hud-os-card .hud-wide > .hud-life-sec.hud-wide-end > :is(.hud-v-head, .hud-cap-more) { grid-column: 1 / -1; }
+.hud-os-card .hud-wide > .hud-life-sec.hud-wide-end > .hud-v-head, .hud-os-card .hud-wide > .hud-life-sec.hud-wide-end > .hud-cap-more { grid-column: 1 / -1; }
 .hud-os-card .hud-wide > .hud-life-sec.hud-wide-end > .hud-life-hint { margin: 0; align-self: stretch; }
 .hud-os-card .hud-wide > .hud-life-sec.hud-wide-end > .hud-life-wardrobe { border-top: 0; padding-top: 0; min-width: 0; container: hud / inline-size; }
 .hud-os-card .hud-wide > .hud-life-sec.hud-wide-end > :nth-child(1 of .hud-life-wardrobe) { grid-column-start: 1; }
@@ -50,7 +51,7 @@
 .hud-os-card .hud-wide .hud-v-webs.is-rows.is-rows { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)) !important; gap: 12px; align-items: start; }
 .hud-os-card .hud-wide .hud-life-items.is-rows.is-rows { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px; align-items: start; }
 /* Подписи под столбиками тела и бирки бусин: слово переносится по слогам. */
-.hud-os-card .hud-wide :is(.hud-bs-cell em, .hud-ob-beads .hud-lore-text) { hyphens: auto; }
+.hud-os-card .hud-wide :where(em):is(.hud-bs-cell em, .hud-ob-beads .hud-lore-text), .hud-os-card .hud-wide :where(.hud-lore-text):is(.hud-bs-cell em, .hud-ob-beads .hud-lore-text) { hyphens: auto; }
 
 /* Столбики «Тела» в узкой колонке — по два в ряд: подпись не рвётся посреди слова. */
 @container hud (max-width: 470px) {
@@ -65,7 +66,7 @@
 
 /* Окно вкладки: на широкой карточке — по высоте экрана, а не 300px. Своё число
    в настройке «Максимальная высота вкладок» (метка data-hud-tab-h) главнее. */
-:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide :is(.hud-tab-content, .hud-body, .hud-user-body, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard, .hud-memory-scroll, .hud-phone-mockup, .hud-phone-subbody) { --hud-tab-max-height: max(380px, 62vh); }
+:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-tab-content, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-body, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-user-body, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-world-container, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-dream-container, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-diary-container, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-intercepts-alt, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-kids, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-cask, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-overheard, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-memory-scroll, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-phone-mockup, :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide .hud-phone-subbody { --hud-tab-max-height: max(380px, 62vh); }
 :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card.hud-card-wide .hud-phone-mockup.intercept-mode { height: auto; max-height: var(--hud-tab-full); }
 :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card.hud-card-wide .hud-phone-mockup.intercept-mode .hud-phone-subbody { height: auto; min-height: 0; max-height: calc(var(--hud-tab-full) - 35px); }
 
@@ -77,7 +78,7 @@
    настройка phoneCardWidth). Отступы — у сообщения, их меряет модуль. */
 :root.hud-mes-full-on #chat .mes.hud-mes-full > .mes_block { min-width: 0; overflow: visible !important; }
 :root.hud-mes-full-on #chat .mes.hud-mes-full > .mes_block > .mes_text { overflow: visible !important; }
-:root.hud-mes-full-on #chat .mes.hud-mes-full :is(.hud-os-card:not(.hud-side-stub), .hud-evicted) {
+:root.hud-mes-full-on #chat .mes.hud-mes-full :where(.hud-os-card):is(.hud-os-card:not(.hud-side-stub), .hud-evicted), :root.hud-mes-full-on #chat .mes.hud-mes-full :where(.hud-evicted):is(.hud-os-card:not(.hud-side-stub), .hud-evicted) {
   width: auto; max-width: none;
   margin: calc(12px + var(--hud-mf-t, 0px)) var(--hud-mf-r, 0px) calc(12px + var(--hud-mf-b, 0px)) var(--hud-mf-l, 0px);
 }

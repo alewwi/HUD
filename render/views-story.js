@@ -17,13 +17,14 @@
 // Конечный вид рисуется сразу: анимации HUD держит на паузе, пока на вид не
 // навели мышь или не нажали (css/views.css), — петли и на паузе законченны.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.38-species.1';
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.38-species.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.38-species.1';
-import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.38-species.1';
-import { normalizeDiaryMood } from './diary.js?v=23.91.38-species.1';
-import { relationVisualMeta, classifyRelationVisual, parseRelationList, списокСемьи } from './relations-graph.js?v=23.91.38-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.38-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.39-species.1';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.39-species.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.39-species.1';
+import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.39-species.1';
+import { normalizeDiaryMood } from './diary.js?v=23.91.39-species.1';
+import { пометка, календарь, времяСДнём } from './day-order.js?v=23.91.39-species.1';
+import { relationVisualMeta, classifyRelationVisual, parseRelationList, списокСемьи } from './relations-graph.js?v=23.91.39-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.39-species.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);
@@ -34,13 +35,14 @@ const первое = (s) => имяДляВкладки(имя(s)) || '';
 // Слова модели и имена — мимо английского словаря (i18n.js).
 const свои = (s) => `<span data-i18n-skip>${э(s)}</span>`;
 const склон = (n, a, b, c) => { const k = Math.abs(n) % 100, d = k % 10; return k > 10 && k < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
-const ВРЕМЯ = /^\[?(\d{1,2}\s*:\s*\d{2})\]?\s*[-—–:]?\s*(.*)$/;
+const времяЕ = (е, пусто = '') => времяСДнём(е, э, пусто);
+const скольких = (с) => { календарь(с.map(е => `${е.дата} ${е.время}`)).forEach((к, i) => Object.assign(с[i], к)); return с; };
 
-/** «08:35 текст» → { время, текст }. Пустые и «empty» — мимо. */
+/** «16.10, 08:35 текст» → { дата, время, текст }. Пустые и «empty» — мимо. */
 export function разобратьСобытия(список) {
   return (Array.isArray(список) ? список : []).map(x => String(x ?? '').trim().replace(/\.$/, '')).filter(x => x && !/^(empty|none)$/i.test(x)).map(x => {
-    const м = x.match(ВРЕМЯ);
-    return м ? { время: м[1].replace(/\s+/g, ''), текст: м[2] } : { время: '', текст: x };
+    const { дата, время, текст, часть, голый } = пометка(x);
+    return { дата, время, текст, часть, голый: голый ?? текст };
   });
 }
 
@@ -54,24 +56,51 @@ function розаВетров() {
     const a = i * 22.5, длин = i % 4 === 0 ? 44 : i % 2 === 0 ? 30 : 22, ш = i % 4 === 0 ? 7 : 4.5;
     return `<path class="${i % 2 ? 'r2' : 'r1'}${i % 4 === 0 ? ' main' : ''}" transform="rotate(${a} 50 50)" d="M50 ${50 - длин}L${50 + ш} 50 50 54 ${50 - ш} 50Z"/>`;
   }).join('');
-  return `<svg class="rose" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="47"/><circle class="ring2" cx="50" cy="50" r="40"/>`
+  return `<svg class="rose" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="47"/><circle class="lip" cx="50" cy="50" r="49.200"/><circle class="ring2" cx="50" cy="50" r="40"/>`
     + `<g class="ticks">${Array.from({ length: 32 }, (_, i) => `<path transform="rotate(${i * 11.25} 50 50)" d="M50 4v${i % 2 ? 3 : 6}"/>`).join('')}</g>${лучи}`
     + `<g class="needle"><path class="n" d="M50 14 54 50H46Z"/><path class="s" d="M50 86 54 50H46Z"/><circle class="hub" cx="50" cy="50" r="3.6"/></g>`
-    + `<text x="50" y="13">N</text></svg>`;
+    + `<path class="glass" d="M14 40A38 38 0 0 1 60 13.5 46 46 0 0 0 14 40Z"/></svg>`;
 }
 // Склянки: вахта по четыре часа, склянка — каждые полчаса.
 const склянки = (время) => { const м = String(время).match(/(\d{1,2}):(\d{2})/); if (!м) return 0; const мин = (+м[1] % 4) * 60 + +м[2]; return Math.max(1, Math.min(8, Math.floor(мин / 30) || 8)); };
-/** Вахтенный журнал: обложка с латунной розой ветров и иглой компаса, страница
- *  в верёвочной раме, графы «склянки · время · запись»; каждая запись
- *  отмечена склянками своей вахты, текущая — якорем. */
+// Час последней записи решает, что на небе обложки: рассвет, день, закат или ночь. Часов нет — смотрим на слово («поздно ночью»).
+const небоЖурнала = (время) => { const м = String(время).match(/(\d{1,2}):\d{2}/); if (!м) return /ноч|night/i.test(время) ? 'night' : /утр|рассвет|morning|dawn/i.test(время) ? 'dawn' : /вечер|закат|сумер|evening|dusk|sunset/i.test(время) ? 'dusk' : 'noon'; const ч = +м[1] % 24; return ч < 5 || ч >= 22 ? 'night' : ч < 9 ? 'dawn' : ч < 18 ? 'noon' : 'dusk'; };
+const ПАРУС = (x, y, ш, в) => `M${x - ш / 2} ${y}Q${x} ${y + 2.5} ${x + ш / 2} ${y}q${ш * .2} ${в / 2} ${ш * .06} ${в}Q${x + ш * .06} ${y + в + 3} ${x - ш * .56} ${y + в}q${ш * .16}-${в / 2} ${ш * .06}-${в}Z`;
+/** Море на обложке: парусник, маяк, остров, чайки и три ряда волн. Полоса
+ *  длиннее карточки, парусник в середине, — виден при любой ширине. */
+function мореЖурнала(время) {
+  const небо = небоЖурнала(время), ночь = небо === 'night';
+  const волна = (y, h) => `M-60 ${y}` + `q10-${h} 20 0t20 0`.repeat(21) + 'V100H-60Z';
+  const звёзды = [[36, 14], [92, 30], [150, 10], [214, 24], [262, 9], [288, 33], [342, 12], [398, 8], [452, 22], [486, 9], [560, 28], [604, 11], [668, 24]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? .8 : 1.3}"/>`).join('');
+  const облако = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M0 0q1-6 7-5 3-6 10-4 6-4 10 2 7-1 8 7z"/>`;
+  const чайка = (x, y, k) => `<path class="gull" transform="translate(${x} ${y}) scale(${k})" d="M-6-2q4-2 6 2 2-4 6-2"/>`;
+  return `<svg class="sea is-${небо}" viewBox="0 0 720 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`
+    + (ночь ? `<g class="stars">${звёзды}</g>` : '')
+    + `<circle class="glow" cx="300" cy="${небо === 'noon' ? 24 : ночь ? 24 : 50}" r="25"/>`
+    + (ночь ? '<path class="lum" d="M304 12a13 13 0 1 0 9 19 11 11 0 0 1-9-19Z"/>' : `<circle class="lum" cx="300" cy="${небо === 'noon' ? 24 : 50}" r="12"/>`)
+    + облако(226, 26, 1) + облако(420, 22, .9) + облако(520, 34, 1.2) + облако(96, 30, 1.3) + облако(630, 24, 1)
+    + `<path class="isle" d="M150 66q14-14 28-11 8-12 20-4 16-3 30 15ZM600 66q18-10 34-7 14-9 30 7Z"/><path class="palm" d="M186 52q2-9 6-13M192 39q-7-3-10 2M192 39q-3-6-9-5M192 39q6-4 10 0M192 39q2-5 8-4"/>`
+    + `<g class="light-house"><path class="rock" d="M478 68q8-10 20-9 14-3 22 9Z"/><path class="tower" d="M493 60l3-26h8l3 26z"/><path class="band" d="M495 43h10l.7 6h-11.4ZM493.7 54h12.6l.7 6h-14Z"/><path class="cap" d="M494 34h12v-2h-2v-6l-4-4-4 4v6h-2Z"/><path class="lamp" d="M497.5 26h5v6h-5z"/>${ночь || небо === 'dusk' ? '<path class="beam" d="M500 29 560 14v26ZM500 29 440 18v20Z"/>' : ''}</g>`
+    + чайка(334, 20, 1) + чайка(347, 27, .7) + чайка(452, 40, .8) + чайка(248, 42, .7)
+    + `<path class="wave w3" d="${волна(64, 5)}"/>`
+    + `<g class="ship"><path class="rig" d="M344 60 326 52M364 62V20M384 62V14M403 62V24M326 52 364 20 384 14 403 24 416 54M344 60 364 24M403 28 384 44"/>`
+    + `<path class="sail back" d="${ПАРУС(364, 23, 15, 11)}${ПАРУС(364, 37, 21, 13)}"/><path class="sail back" d="${ПАРУС(403, 27, 13, 9)}${ПАРУС(403, 39, 18, 12)}"/><path class="sail" d="${ПАРУС(384, 17, 16, 11)}${ПАРУС(384, 31, 23, 17)}"/><path class="sail" d="M328 51 360 24q-7 14-5 26-14-3-27 1Z"/>`
+    + `<path class="flag" d="M384 14V7q6-2 9 0t7 0v5q-4 2-7 0t-9 0ZM364 20v-5q4-1 6 0t5 0v3q-3 2-5 1t-6 0Z"/>`
+    + `<path class="hull" d="M340 57q7 3 14 3h42l5-4h17l-4 13q-2 5-8 5h-52q-9 0-12-8Z"/><path class="rail" d="M341 60q7 3 14 3h42l5-4h14M345 67h68"/><path class="port" d="M358 64h3v2h-3zM368 64h3v2h-3zM378 64h3v2h-3zM388 64h3v2h-3zM404 61.5h4v2.5h-4z"/></g>`
+    + `<path class="wave w2" d="${волна(73, 6)}"/><path class="wave w1" d="${волна(82, 7)}"/></svg>`;
+}
+/** Вахтенный журнал: на обложке — море того часа, когда сделана последняя
+ *  запись, и латунная роза ветров с иглой; ниже — разлинованная страница,
+ *  графы «склянки · время · запись»; каждая запись отмечена склянками своей
+ *  вахты, новый день — флажком с датой, текущая запись — печатью с якорем. */
 function таймлайнЖурнал(с) {
   const строки = с.map((е, i) => {
     const б = склянки(е.время);
     const колокол = б ? `<span class="bells" aria-hidden="true">${Array.from({ length: б }, (_, k) => `<i class="${k % 2 ? 'b2' : ''}"></i>`).join('')}</span>` : '<span class="bells"></span>';
-    return `<li class="${i === 0 ? 'is-now' : ''}">${колокол}<time data-i18n-skip>${э(е.время || '—')}</time><p data-i18n-skip>${applyTooltips(е.текст)}</p>`
+    return `<li class="${i === 0 ? 'is-now' : ''}${е.подпись ? ' is-day' : ''}">${колокол}<time data-i18n-skip>${времяЕ(е, '—')}</time><p data-i18n-skip>${applyTooltips(е.текст)}</p>`
       + (i === 0 ? `<svg class="anchor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7v14M7 11h10M4 15c1 4 4 6 8 6s7-2 8-6"/></svg>` : '') + `</li>`;
   }).join('');
-  return `<div class="hud-v hud-tl hud-tl-log"><div class="frame"><header class="cover">${розаВетров()}<div class="title"><small>вахтенный журнал</small><b>записей: ${с.length}</b></div></header>`
+  return `<div class="hud-v hud-tl hud-tl-log"><div class="frame">${мореЖурнала((с[0] || {}).время || (с[0] || {}).часть || '')}<header class="cover">${розаВетров()}<div class="title"><small>вахтенный журнал</small><b>записей: ${с.length}</b></div></header>`
     + `<div class="cols" aria-hidden="true"><span>склянки</span><span>время</span><span>запись</span></div><ol class="page">${строки}</ol></div></div>`;
 }
 
@@ -80,7 +109,8 @@ const КЛЮЧ = 'M20 62c-5 1-9-2-8-6 1-4 7-5 9-1 2 3-1 6-4 5M18 56c8-2 12-8 10-
 const ТЕМП = (n) => n <= 3 ? 'Adagio' : n <= 6 ? 'Andante' : n <= 9 ? 'Moderato' : 'Allegro';
 /** Нотный стан: страница партитуры — заголовок, темп, ключ и размер;
  *  события — ноты, чем позже час, тем выше; соседние ноты связаны ребром
- *  и лигой, последняя — под ферматой. Под станом — сноски-«слова». */
+ *  и лигой, последняя — под ферматой. Под станом — сноски-«слова»,
+ *  новые первыми; номера те же, что под нотами. */
 function таймлайнНоты(с) {
   const до = с.slice(-12), сдвиг = с.length - до.length;
   const W = 300, x0 = 58, шаг = (W - x0 - 12) / Math.max(1, до.length);
@@ -100,25 +130,25 @@ function таймлайнНоты(с) {
   return `<div class="hud-v hud-tl hud-tl-staff"><header class="opus"><b>Opus · <span>день</span></b><i>${ТЕМП(с.length)}</i></header><svg class="hud-tl-st-svg" viewBox="0 0 ${W} 92" aria-hidden="true">`
     + [20, 28, 36, 44, 52].map(y => `<path class="line" d="M6 ${y}H${W - 4}"/>`).join('') + `<path class="clef" d="${КЛЮЧ}"/><text class="meter" x="38" y="34">4</text><text class="meter" x="38" y="50">4</text>${такты}<path class="end" d="M${W - 7} 20V52M${W - 11} 20V52"/>`
     + `<rect class="play" x="${x0}" y="14" width="2" height="44"/>${рёбра}${лиги}${ноты}${фермата}</svg>`
-    + `<ol class="hud-tl-st-list">` + с.map((е, i) => `<li class="${i < сдвиг ? 'is-early' : ''}"><sup class="no">${i + 1}</sup><time data-i18n-skip>${э(е.время)}</time><p data-i18n-skip>${applyTooltips(е.текст)}</p></li>`).join('') + `</ol></div>`;
+    + `<ol class="hud-tl-st-list">` + с.map((е, i) => `<li class="${i < сдвиг ? 'is-early' : ''}"><sup class="no">${i + 1}</sup><time data-i18n-skip>${времяЕ(е)}</time><p data-i18n-skip>${applyTooltips(е.текст)}</p></li>`).reverse().join('') + `</ol></div>`;
 }
 
 const ЗВУКИ = ['БАМ!', 'ХЛОП!', 'ДЗЫНЬ!', 'ВЖУХ!', 'ТУК-ТУК', 'БУМ!'];
 /** Раскадровка: страница комикса — заголовок главы, кадры с толстой рамкой
  *  и растровой заливкой своего цвета; время — в плашке рассказчика, текст —
- *  в облачке с хвостиком; в паре кадров — звук; последний кадр с линиями
+ *  в облачке с хвостиком; в паре кадров — звук; новый кадр — первым, с линиями
  *  движения и пометкой «продолжение следует». */
 function таймлайнКадры(с) {
   const r = сид(с.map(x => x.время).join(''));
   return `<div class="hud-v hud-tl hud-tl-board"><header class="chapter"><b>Глава: <span>этот день</span></b><small>кадров: ${с.length}</small></header><div class="strip">`
     + с.map((е, i) => { const звук = i % 3 === 1 ? `<i class="sfx" style="--r:${ф(-12 + r() * 24)}deg" aria-hidden="true">${ЗВУКИ[i % ЗВУКИ.length]}</i>` : '';
-      return `<figure class="hud-tl-bd-panel s${i % 4} h${i % 5}${i === с.length - 1 ? ' is-now' : ''}"><span class="no">${i + 1}</span>${е.время ? `<span class="cap" data-i18n-skip>${э(е.время)}</span>` : ''}${звук}`
-        + `<p class="bubble" data-i18n-skip>${applyTooltips(е.текст)}</p>${i === с.length - 1 ? '<small class="tbc">продолжение следует…</small>' : ''}</figure>`; }).join('') + `</div></div>`;
+      return `<figure class="hud-tl-bd-panel s${i % 4} h${i % 5}${i === с.length - 1 ? ' is-now' : ''}"><span class="no">${i + 1}</span>${е.время || е.дата ? `<span class="cap" data-i18n-skip>${времяЕ(е)}</span>` : ''}${звук}`
+        + `<p class="bubble" data-i18n-skip>${applyTooltips(е.текст)}</p>${i === с.length - 1 ? '<small class="tbc">продолжение следует…</small>' : ''}</figure>`; }).reverse().join('') + `</div></div>`;
 }
 
 const срокСлов = (м) => { const ч = Math.floor(м / 60), мин = м % 60; return ч && мин ? `${ч} ч ${мин} мин` : ч ? `${ч} ч` : `${мин} мин`; };
 /** Линейка: день, измеренный рулеткой. Сверху — линейка суток 0–24 с ночью
- *  и отмеренным отрезком. Ниже — вытянутая лента: события на ней стоят
+ *  и отмеренным отрезком. Ниже — вытянутая лента, новое сверху: события на ней стоят
  *  плашками времени, между ними — деления по четверти часа (часовые
  *  длиннее), и рядом подписано, сколько прошло; долгий промежуток показан
  *  разрывом. Внизу корпус рулетки с длиной всего дня. Нажатие на событие
@@ -126,13 +156,8 @@ const срокСлов = (м) => { const ч = Math.floor(м / 60), мин = м %
  *  (действиеЛинейки, events.js). Без времени — засечек нет. */
 function таймлайнЛинейка(с) {
   const минуты = (вр) => { const м = /(\d{1,2}):(\d{2})/.exec(вр || ''); return м ? (+м[1] % 24) * 60 + +м[2] : null; };
-  // После полуночи счёт идёт дальше, а не назад; мелкий сбой порядка — не новые сутки.
-  let сутки = 0, прежняя = null;
-  const строки = с.map((е, i) => {
-    let м = минуты(е.время); const час = м;
-    if (м !== null) { м += сутки; if (прежняя !== null && прежняя - м > 360) { сутки += 1440; м += 1440; } прежняя = м; }
-    return { ...е, i, м, час };
-  });
+  // Полночь и даты уже учтены (day-order.js → календарь).
+  const строки = с.map((е, i) => ({ ...е, i, м: е.абс, час: минуты(е.время) }));
   const мерные = строки.filter(е => е.м !== null);
   const засечки = мерные.map(е => `<i class="mk" style="left:${ф(е.час / 14.4)}%;--i:${е.i}" data-tr="${е.i}"></i>`).join('');
   const первая = мерные[0], последняя = мерные[мерные.length - 1];
@@ -140,15 +165,15 @@ function таймлайнЛинейка(с) {
   const отрезок = всего > 0 && всего < 1440 ? (последняя.час >= первая.час ? [[первая.час, последняя.час]] : [[первая.час, 1440], [0, последняя.час]])
     .map(([а, б]) => `<i class="run" style="left:${ф(а / 14.4)}%;width:${ф((б - а) / 14.4)}%"></i>`).join('') : '';
   const промежуток = (е, к) => {
-    const сл = строки[к + 1], д = сл && сл.м !== null && е.м !== null ? сл.м - е.м : 0;
+    const пр = строки[к - 1], д = пр && пр.м !== null && е.м !== null ? е.м - пр.м : 0;
     if (д <= 0) return '';
     const долго = д > 180, деления = долго ? 12 : Math.max(1, Math.round(д / 15));
-    return `<span class="gap${долго ? ' is-cut' : ''}" style="--q:${деления};--h:${((60 - е.м % 60) % 60 / 15).toFixed(2)}"><i class="ticks" aria-hidden="true"></i><small>${срокСлов(д)}</small></span>`;
+    return `<span class="gap${долго ? ' is-cut' : ''}" style="--q:${деления};--h:${(е.час % 60 / 15).toFixed(2)}"><i class="ticks" aria-hidden="true"></i><small>${срокСлов(д)}</small></span>`;
   };
   return `<div class="hud-v hud-tl hud-tl-ruler"><div class="day" aria-hidden="true"><div class="scale">${отрезок}${засечки}</div><div class="nums"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div></div>`
     + (мерные.length > 1 ? '<p class="hint">Нажмите на событие — отсчёт пойдёт от него</p>' : '')
-    + `<ol>${строки.map((е, к) => `<li style="--i:${е.i}" data-tr="${е.i}"${е.м !== null && мерные.length > 1 ? ` data-m="${е.м}" role="button" tabindex="0" aria-pressed="false"` : ''}>${е.время ? `<time data-i18n-skip>${э(е.время)}</time>` : '<time>—</time>'}`
-      + `<div class="ev"><small class="rel" hidden></small><p data-i18n-skip>${applyTooltips(е.текст)}</p></div>${промежуток(е, к)}</li>`).join('')}</ol>`
+    + `<ol>${строки.map((е, к) => `<li style="--i:${е.i}" data-tr="${е.i}"${е.м !== null && мерные.length > 1 ? ` data-m="${е.м}" role="button" tabindex="0" aria-pressed="false"` : ''}><time data-i18n-skip>${времяЕ(е, '—')}</time>`
+      + `<div class="ev"><small class="rel" hidden></small><p data-i18n-skip>${applyTooltips(е.текст)}</p></div>${промежуток(е, к)}</li>`).reverse().join('')}</ol>`
     + (всего > 0 ? `<div class="case"><i aria-hidden="true"></i><span><small>от первого до последнего</small><b>${срокСлов(всего)}</b></span></div>` : '') + `</div>`;
 }
 /** Нажатие на событие линейки: отсчёт от него, второе нажатие — обратно. */
@@ -172,13 +197,13 @@ export function действиеЛинейки(e) {
   return true;
 }
 
-// список — от свежих к старым (carryover.js → новыеСверху). Журнал так и
-// пишется — свежая запись сверху, под якорем. Стан, раскадровка и линейка —
-// ось времени слева направо: им события в порядке суток, старые первыми.
+// список — от свежих к старым (carryover.js → новыеСверху), и так же идут
+// записи в каждом виде. Номера, промежутки и ноты считаются по порядку суток —
+// для этого стану, раскадровке и линейке события отдаются старыми вперёд.
 export function видТаймлайна(список, вид) {
   const с = разобратьСобытия(список);
   if (!с.length) return '';
-  const поСуткам = () => [...с].reverse();
+  const сутки = скольких([...с].reverse()), поСуткам = () => сутки;
   if (вид === 'log') return таймлайнЖурнал(с);
   if (вид === 'staff') return таймлайнНоты(поСуткам());
   if (вид === 'board') return таймлайнКадры(поСуткам());
@@ -187,97 +212,100 @@ export function видТаймлайна(список, вид) {
 }
 
 // ============================================================================
-// ЭМОЦИИ — люди [{ имя, сейчас, история: [строки «08:35 настроение»] }]
+// ЭМОЦИИ — люди [{ имя, сейчас, история: [строки «08:35 настроение»] }], история —
+// от старых к новым; виды показывают новое первым.
 // Цвет настроения — тот же, что у темы листа дневника (--dm у .hud-diary-mood-*).
 // ============================================================================
 
 const настроение = (текст) => normalizeDiaryMood(String(текст || ''));
 function человекЭмоций(ч) {
-  const история = разобратьСобытия(ч.история).map(е => ({ ...е, ключ: настроение(е.текст) }));
-  return { имя: ч.имя, сейчас: String(ч.сейчас || '').trim(), ключ: настроение(ч.сейчас || (история[история.length - 1] || {}).текст), история };
+  const история = скольких(разобратьСобытия(ч.история).map(е => ({ дата: е.дата, время: е.время || е.часть, текст: е.голый }))).map(е => ({ ...е, ключ: настроение(е.текст) })).reverse();
+  return { имя: ч.имя, сейчас: String(ч.сейчас || '').trim(), ключ: настроение(ч.сейчас || (история[0] || {}).текст), история };
 }
 const строкиЭмоций = (история, класс) => `<ol class="${класс}">` + история.map(е => `<li class="hud-diary-mood-${е.ключ}"><i class="chip" aria-hidden="true"></i>`
-  + (е.время ? `<time data-i18n-skip>${э(е.время)}</time>` : '') + `<p data-i18n-skip>${э(е.текст)}</p></li>`).join('') + `</ol>`;
+  + (е.время || е.дата ? `<time data-i18n-skip>${времяЕ(е)}</time>` : '') + `<p data-i18n-skip>${э(е.текст)}</p></li>`).join('') + `</ol>`;
 
-/** Витраж: стрельчатое окно собора. Каменная арка со швами кладки, по бокам
- *  колонны с капителями, сверху навершие-крестоцвет; под сводом трилистник,
- *  в центре окно-роза — каждое настроение дня своим стеклом, нынешнее в
- *  середине; ниже два стрельчатых ланцета — два последних настроения. По
- *  стеклу — свинцовые переплёты и кракелюр, по розе ходит свет, на пол
- *  падают цветные лучи. Рядом — те же стёкла строками. */
+let счётРисунков = 0;
+const свойId = (п) => `hud-${п}-${(++счётРисунков).toString(36)}`;
+/** Витраж: стрельчатое окно собора. Арка сложена из клинчатых камней с
+ *  замковым, по бокам башенки с крестоцветами; в центре окно-роза — каждое
+ *  настроение дня своим лепестком, нынешнее в середине; ниже три ланцета с
+ *  ромбами свинца: нынешнее и два прошлых. По розе ходит свет, на пол падают
+ *  цветные лучи, на подоконнике горят свечи. Рядом — те же стёкла строками. */
 function эмоцииВитраж(люди) {
+  const безье = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
+  // Клинья свода: между наружной и внутренней дугой, левая половина и её отражение.
+  const снаружи = (t) => [безье(4, 4, 28, 60, t), безье(72, 36, 10, 2, t)], внутри = (t) => [безье(14, 14, 33, 60, t), безье(73, 44, 21, 13, t)];
+  const свод = Array.from({ length: 6 }, (_, k) => {
+    const т = [снаружи(k / 6.4), снаружи((k + 1) / 6.4), внутри((k + 1) / 6.4), внутри(k / 6.4)];
+    const путь = (зеркало) => 'M' + т.map(([x, y]) => ф(зеркало ? 120 - x : x) + ' ' + ф(y)).join('L') + 'Z';
+    return `<path class="block b${k % 2}" d="${путь(false)}${путь(true)}"/>`;
+  }).join('') + Array.from({ length: 6 }, (_, k) => `<path class="block b${(k + 1) % 2}" d="M4 ${ф(72 + k * 15)}h10v15H4zM106 ${ф(72 + k * 15)}h10v15h-10z"/>`).join('');
   return `<div class="hud-v hud-em hud-em-glass">` + люди.map(ч => {
-    const стёкла = ч.история.slice(-12);
-    const n = Math.max(6, стёкла.length);
-    const CX = 60, CY = 70;
-    const клин = (i, r1, r2) => {
-      const a1 = (i / n) * Math.PI * 2 - Math.PI / 2, a2 = ((i + 1) / n) * Math.PI * 2 - Math.PI / 2;
-      const т = (r, a) => ф(CX + Math.cos(a) * r) + ' ' + ф(CY + Math.sin(a) * r);
-      return `M${т(r1, a1)} L${т(r2, a1)} A${r2} ${r2} 0 0 1 ${т(r2, a2)} L${т(r1, a2)} A${r1} ${r1} 0 0 0 ${т(r1, a1)} Z`;
-    };
+    const стёкла = ч.история.slice(0, 12), n = Math.max(6, стёкла.length), CX = 60, CY = 66, id = свойId('gl');
     const м = (е) => е ? 'hud-diary-mood-' + е.ключ : 'is-clear';
-    const кольцо = Array.from({ length: n }, (_, i) => `<path class="g ${м(стёкла[i])}" d="${клин(i, 18, 38)}"/>`).join('');
-    const лепестки = Array.from({ length: n }, (_, i) => { const a = ((i + .5) / n) * Math.PI * 2 - Math.PI / 2; return `<circle class="g petal ${м(стёкла[i])}" cx="${ф(CX + Math.cos(a) * 43)}" cy="${ф(CY + Math.sin(a) * 43)}" r="4"/>`; }).join('');
-    // Швы кладки по своду и колоннам.
-    const швы = Array.from({ length: 9 }, (_, k) => { const a = Math.PI + (k + 1) / 10 * Math.PI; return `M${ф(CX + Math.cos(a) * 49)} ${ф(CY + 2 + Math.sin(a) * 53)}L${ф(CX + Math.cos(a) * 56)} ${ф(CY + 2 + Math.sin(a) * 62)}`; }).join('');
-    const последние = стёкла.slice(-2), л1 = последние[0] || стёкла[0], л2 = последние[1] || л1;
-    const ланцет = (x, е) => `<path class="g lancet ${м(е)}" d="M${x - 9} 154V132c0-7 4-12 9-15 5 3 9 8 9 15v22Z"/><path class="lead" d="M${x - 9} 140h18M${x} 117v37"/>`;
-    const лучи = стёкла.slice(-5).map((е, i) => `<i class="hud-diary-mood-${е.ключ}" style="--i:${i}"></i>`).join('');
-    return `<section class="hud-em-gl-win hud-diary-mood-${ч.ключ}"><div class="arch"><svg class="rose" viewBox="0 -10 120 170" aria-hidden="true">`
-      + `<circle class="halo" cx="${CX}" cy="${CY}" r="58"/>`
-      + `<path class="finial" d="M60-9v10M55-4h10M60 1c-3 0-5 3-5 5h10c0-2-2-5-5-5Z"/>`
-      + `<path class="stone" d="M4 158V72C4 36 28 10 60 2c32 8 56 34 56 70v86Z"/>`
-      + `<path class="joints" d="${швы}M4 96h8M4 120h8M4 144h8M108 96h8M108 120h8M108 144h8"/>`
-      + `<path class="stone-in" d="M12 158V73C12 42 32 19 60 11c28 8 48 31 48 62v85Z"/>`
-      + `<rect class="column" x="4" y="98" width="8" height="60"/><rect class="column" x="108" y="98" width="8" height="60"/><path class="capital" d="M2 98h12l-2-5H4ZM106 98h12l-2-5h-8Z"/>`
-      + `<g class="trefoil"><circle class="g ${м(стёкла[стёкла.length - 1])}" cx="60" cy="22" r="4"/><circle class="g ${м(стёкла[стёкла.length - 2])}" cx="55" cy="28" r="4"/><circle class="g ${м(стёкла[стёкла.length - 3])}" cx="65" cy="28" r="4"/></g>`
-      + `<circle class="lead-ring" cx="${CX}" cy="${CY}" r="48"/>${лепестки}${кольцо}<circle class="g hud-diary-mood-${ч.ключ} core" cx="${CX}" cy="${CY}" r="15"/>`
-      + `<path class="star" d="M60 60l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L60 74.3l-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.5Z"/>`
-      + `<circle class="lead" cx="${CX}" cy="${CY}" r="15"/><circle class="lead" cx="${CX}" cy="${CY}" r="38"/>`
-      + `<path class="crackle" d="M30 52l8 5 3 9M84 46l-6 8 2 7M40 92l9-3 5 6M78 90l-7-4-6 5M60 34v6M24 72h7M89 72h7"/>`
-      + ланцет(40, л1) + ланцет(80, л2)
-      + `<path class="sill" d="M14 154h92v6H14z"/>`
-      + `<circle class="light" cx="${CX}" cy="${CY}" r="38"/></svg><div class="rays" aria-hidden="true">${лучи}</div></div>`
+    const т = (r, a) => ф(CX + Math.cos(a) * r) + ' ' + ф(CY + Math.sin(a) * r), угол = (i) => (i / n) * Math.PI * 2 - Math.PI / 2;
+    // Лепесток розы: от сердцевины до стрельчатой вершины; между вершинами — круглое стёклышко.
+    const лепестки = Array.from({ length: n }, (_, i) => { const a1 = угол(i), a2 = угол(i + 1), с = (a1 + a2) / 2, ш = (a2 - a1) * .12;
+      return `<path class="g ${м(стёкла[i])}" d="M${т(17, a1)}L${т(27, a1)}Q${т(36, a1 + ш)} ${т(39, с)}Q${т(36, a2 - ш)} ${т(27, a2)}L${т(17, a2)}A17 17 0 0 0 ${т(17, a1)}Z"/><path class="vein" d="M${т(20, с)}L${т(34, с)}"/>`; }).join('');
+    const глазки = Array.from({ length: n }, (_, i) => { const a = угол(i); return `<circle class="g eye ${м(стёкла[i])}" cx="${ф(CX + Math.cos(a) * 37)}" cy="${ф(CY + Math.sin(a) * 37)}" r="${n > 9 ? 2.6 : 3.4}"/>`; }).join('');
+    const ланцет = (x, верх, е) => `<path class="g ${м(е)}" d="M${x - 9} 158V${верх + 14}q1-9 9-14 8 5 9 14V158Z"/><path class="quarry" d="M${x - 9} ${верх + 14}l18 14M${x - 9} ${верх + 28}l18 14M${x + 9} ${верх + 14}l-18 14M${x + 9} ${верх + 28}l-18 14"/>`;
+    const башня = (x) => `<path class="block b0" d="M${x - 5} 162V64h10v98z"/><path class="block b1" d="M${x - 6} 118h12v5h-12zM${x - 6} 64h12v5h-12zM${x - 5} 64 ${x} 38 ${x + 5} 64z"/><path class="slit" d="M${x - 1.5} 92v-9q1.5-4 3 0v9zM${x - 1.5} 148v-9q1.5-4 3 0v9z"/><path class="finial" d="M${x} 38v-7M${x - 3} 34h6"/>`;
+    const свеча = (x, h) => `<path class="wax" d="M${x - 2.5} 162v-${h}q2.5-2 5 0v${h}z"/><g class="flame"><path class="f1" d="M${x} ${162 - h - 11}q4.5 6 0 10-4.5-4 0-10Z"/><path class="f2" d="M${x} ${162 - h - 6}q2 3 0 5-2-2 0-5Z"/></g>`;
+    const луч = (x, е, i) => `<path class="ray ${м(е)}" style="--i:${i}" d="M${x - 8} 171h16l${ф((x + 8 - 60) * .5)} 20h-${ф(16 + 8)}z"/>`;
+    const сейчас = { ключ: ч.ключ };
+    return `<section class="hud-em-gl-win${первое(ч.имя).length > 7 ? ' is-long' : ''} hud-diary-mood-${ч.ключ}"><div class="arch"><svg class="rose" viewBox="-12 -16 144 208" aria-hidden="true">`
+      + `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".55" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`
+      + `<circle class="halo" cx="${CX}" cy="${CY}" r="62"/>${луч(38, стёкла[1] || сейчас, 0)}${луч(60, сейчас, 1)}${луч(82, стёкла[2] || стёкла[0] || сейчас, 2)}`
+      + башня(-2) + башня(122)
+      + `<path class="finial" d="M60-13V2M55-8h10M60-1q-5 0-6 4h12q-1-4-6-4Z"/>`
+      + `<path class="stone-in" d="M14 162V73C14 44 33 21 60 13c27 8 46 31 46 60v89Z"/>${свод}<path class="key" d="M54 .5h12l-2.5 15h-7z"/>`
+      + `<path class="lead" d="M14 162V73C14 44 33 21 60 13c27 8 46 31 46 60v89"/>`
+      + `<g class="trefoil"><circle class="g eye ${м(стёкла[2])}" cx="24" cy="106" r="5"/><circle class="g eye ${м(стёкла[1])}" cx="96" cy="106" r="5"/></g>`
+      + `<circle class="bed" cx="${CX}" cy="${CY}" r="42"/>${лепестки}${глазки}<circle class="g hud-diary-mood-${ч.ключ}" cx="${CX}" cy="${CY}" r="16"/>`
+      + `<path class="star" d="M60 53l3 8.5 9-1.5-6 7 6 7-9-1.5-3 8.5-3-8.5-9 1.5 6-7-6-7 9 1.5Z"/><circle class="lead" cx="${CX}" cy="${CY}" r="16"/><circle class="lead" cx="${CX}" cy="${CY}" r="42"/>`
+      + ланцет(38, 116, стёкла[1] || сейчас) + ланцет(60, 111, сейчас) + ланцет(82, 116, стёкла[2] || стёкла[0] || сейчас)
+      + `<circle cx="${CX}" cy="${CY}" r="42" fill="url(#${id})"/><ellipse cx="60" cy="134" rx="34" ry="28" fill="url(#${id})" fill-opacity=".55"/><path class="gleam" d="M30 52Q36 36 52 30M33 60Q35 54 37 50M32 126v18M54 122v22M76 126v18"/>`
+      + `<circle class="light" cx="${CX}" cy="${CY}" r="29"/>`
+      + `<path class="block b0" d="M-8 162h136v5H-8z"/><path class="block b1" d="M-11 167h142v5H-11z"/>${свеча(9, 9)}${свеча(17, 5)}${свеча(111, 8)}</svg></div>`
       + `<header class="hud-diary-mood-${ч.ключ}"><b data-i18n-skip>${э(первое(ч.имя))}</b>${ч.сейчас ? `<span data-i18n-skip>${э(ч.сейчас)}</span>` : ''}</header>`
       + строкиЭмоций(ч.история, 'hud-em-gl-list') + `</section>`;
   }).join('') + `</div>`;
 }
 
-/** Палитра: мастерская художника на холсте. Деревянная палитра с
- *  прожилками и тенью, отверстие под палец; краски дня — глянцевыми каплями
- *  с подтёком к середине, где они смешиваются; рядом банка с кистями (одна
- *  обмакнута в нынешнее настроение) и мастихин. Ниже — тюбики с цветной
- *  этикеткой: время и слова настроения лежат на мазке той же краски. */
+/** Палитра: мастерская художника. Толстая деревянная палитра с прожилками и
+ *  лаком, отверстие под палец; краски дня лежат пастозными завитками, каждая
+ *  тянется к середине, где они смешиваются в нынешнюю; рядом банка с кистями,
+ *  обмакнутыми в последние настроения, и мастихин с краской. Ниже — тюбики,
+ *  из которых выдавлена краска: время и слова настроения — на её мазке. */
 function эмоцииПалитра(люди) {
-  const МЕСТА = [[34, 40], [52, 26], [74, 22], [96, 26], [114, 38], [120, 58], [108, 76], [28, 62]];
+  const МЕСТА = [[30, 38], [49, 23], [72, 18], [95, 21], [115, 33], [122, 54], [108, 73], [24, 60]];
   return `<div class="hud-v hud-em hud-em-palette">` + люди.map(ч => {
-    const мазки = ч.история.slice(-8);
-    const r = сид(ч.имя);
+    const мазки = ч.история.slice(0, 8), r = сид(ч.имя), id = свойId('pl');
+    const краска = (i) => 'hud-diary-mood-' + ((мазки[i] || мазки[0] || {}).ключ || ч.ключ);
+    const подтёки = мазки.map((е, i) => { const [x, y] = МЕСТА[i], mx = x + (74 - x) * .62, my = y + (50 - y) * .62; return `<path class="smear hud-diary-mood-${е.ключ}" d="M${x} ${y}Q${ф((x + mx) / 2 + 4)} ${ф((y + my) / 2 - 4)} ${ф(mx)} ${ф(my)}"/>`; }).join('');
     const капли = мазки.map((е, i) => {
-      const [x, y] = МЕСТА[i];
-      const точки = Array.from({ length: 9 }, (_, k) => { const a = k / 9 * Math.PI * 2, d = 7 + r() * 3; return ф(x + Math.cos(a) * d) + ' ' + ф(y + Math.sin(a) * d * .82); });
-      // Подтёк к середине палитры — там краски смешиваются.
-      const mx = x + (74 - x) * .45, my = y + (52 - y) * .45;
-      return `<path class="smear hud-diary-mood-${е.ключ}" d="M${x} ${y}Q${ф((x + mx) / 2 + 3)} ${ф((y + my) / 2 - 3)} ${ф(mx)} ${ф(my)}"/>`
-        + `<path class="paint hud-diary-mood-${е.ключ}" d="M${точки.join(' L')}Z"/><ellipse class="gloss" cx="${x - 2.5}" cy="${y - 3}" rx="2.8" ry="1.6"/><circle class="gloss2" cx="${x + 3}" cy="${y + 2.5}" r=".9"/>`;
+      const [x, y] = МЕСТА[i], поворот = Math.round(r() * 90 - 45);
+      return `<g class="dollop hud-diary-mood-${е.ключ}" transform="translate(${x} ${y}) rotate(${поворот})"><path class="under" d="M-10 2q-2-8 5-10 7-4 12 1 6 4 3 10 1 6-7 6-8 3-11-1-3-2-2-6Z"/><path class="paint" d="M-9 0q-1-8 6-9 7-3 11 2 5 4 2 9 0 5-7 5-7 2-10-2-3-1-2-5Z"/><path class="swirl" d="M5 1q-1 4-6 3-5-2-3-6 3-4 7-2 3 2 1 4-2 2-4 0"/><path class="gloss" d="M-5-5q3-3 7-2-4 0-5 3-2 1-2-1Z"/></g>`;
     }).join('');
-    return `<section class="hud-em-pl-card hud-diary-mood-${ч.ключ}"><svg class="board" viewBox="0 0 172 110" aria-hidden="true">`
-      + `<defs><linearGradient id="hud-em-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8955a"/><stop offset=".55" stop-color="#a87442"/><stop offset="1" stop-color="#7e5230"/></linearGradient></defs>`
-      + `<ellipse class="shadow" cx="72" cy="98" rx="62" ry="7"/>`
-      + `<path class="wood" d="M74 6C116 6 140 28 138 52c-2 22-22 22-30 32-8 10-24 12-40 10C34 92 8 78 8 52 8 24 34 6 74 6Z"/>`
-      + `<path class="grain" d="M20 40c20-10 52-14 92-6M16 56c30 4 62 4 100-4M32 78c20 4 42 4 62 0M44 18c18-4 40-4 60 2"/>`
-      + `<path class="edge" d="M74 9C113 9 135 29 134 51"/>`
-      + `<ellipse class="hole" cx="42" cy="74" rx="9" ry="7"/><ellipse class="hole-rim" cx="42" cy="73" rx="9" ry="7"/>`
-      + `<ellipse class="mix hud-diary-mood-${ч.ключ}" cx="74" cy="54" rx="11" ry="7"/>`
+    const кисть = (x1, y1, x2, y2, кл, w) => { const п = 2 + w / 2; return `<path class="stick" d="M${x1} ${y1}L${x2} ${y2}"/><g transform="translate(${x2} ${y2}) rotate(${ф(Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI + 90)})"><path class="ferrule" d="M-2 1h4l${w / 2}-7h-${4 + w}z"/><path class="hair ${кл}" d="M-${п}-6h${4 + w}q1.5-6-${п}-13-${п + 1.5} 7-${п} 13Z"/></g>`; };
+    return `<section class="hud-em-pl-card hud-diary-mood-${ч.ключ}"><svg class="board" viewBox="0 0 176 114" aria-hidden="true">`
+      + `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcae74"/><stop offset=".5" stop-color="#b98149"/><stop offset="1" stop-color="#875632"/></linearGradient></defs>`
+      + `<ellipse class="shadow" cx="76" cy="103" rx="66" ry="7"/>`
+      + `<path class="rim" d="M74 9C120 9 144 31 142 55c-2 21-22 21-30 31-8 11-24 13-40 11C34 95 6 81 6 55 6 27 34 9 74 9Z"/>`
+      + `<path class="wood" fill="url(#${id})" d="M74 5C120 5 144 27 142 51c-2 21-22 21-30 31-8 11-24 13-40 11C34 91 6 77 6 51 6 23 34 5 74 5Z"/>`
+      + `<path class="grain" d="M17 38c24-12 58-15 116-5M10 50c34 4 74 3 131-3M14 62c30 6 60 6 116-1M30 78c22 6 46 6 76-1M40 15c20-4 46-5 74 3M50 86c12 3 28 3 44-1"/><path class="grain" d="M112 60q8-3 14 0-4 5-14 0ZM116 60q4-1 7 0"/>`
+      + `<path class="edge" d="M12 44C16 22 42 9 74 9c36 0 60 15 64 34"/>`
+      + `<path class="hole" d="M32 77q-1-8 10-8 11 1 10 8-1 7-10 7-9-1-10-7Z"/><path class="hole-rim" d="M33 75q1-6 9-6 10 0 10 7"/>`
+      + подтёки
+      + `<g class="mix"><path class="hud-diary-mood-${ч.ключ}" d="M58 52q0-9 14-9 17-1 18 7 2 9-13 10-18 1-19-8Z"/><path class="streak ${краска(0)}" d="M63 50q8-6 20-2"/><path class="streak ${краска(1)}" d="M64 55q11 3 21-2"/><path class="streak lit" d="M70 52q6-2 10 0"/></g>`
       + капли
-      + `<g class="knife"><path class="blade" d="M58 92 92 70l3 2-30 26z"/><path class="handle" d="M50 98 60 91"/></g>`
-      + `<g class="jar"><path class="jar-glass" d="M146 62h20v40c0 3-2 5-5 5h-10c-3 0-5-2-5-5Z"/><path class="water" d="M147 80h18v22c0 2-2 4-4 4h-10c-2 0-4-2-4-4Z"/>`
-      + `<path class="stick" d="M150 64 145 18"/><path class="stick" d="M156 64 158 22"/><path class="stick" d="M162 64 168 30"/>`
-      + `<path class="tip t1" d="M143.6 16c-1-5 0-9 1-10 1 1 3 5 2.4 9.6Z"/><path class="tip hud-diary-mood-${ч.ключ}" d="M156.8 20c0-5 .8-9 1.6-10 1 1 2.4 5 1.4 10Z"/><path class="tip t3" d="M167.2 28c0-4 1-7 2-8 .8 1 1.6 4 .4 8Z"/>`
-      + `<path class="jar-shine" d="M149 66v32"/></g></svg>`
+      + `<g class="knife"><path class="handle" d="M46 104 60 95"/><path class="ferrule" d="M58 94l3 4 6-4-3-3z"/><path class="blade" d="M63 92 96 70q6-2 6 2L68 96z"/><path class="dab ${краска(0)}" d="M88 76q8-8 14-6 3 3-4 7-6 4-9 4-3-2-1-5Z"/></g>`
+      + `<g class="jar">${кисть(157, 74, 149, 26, краска(0), 1)}${кисть(161, 74, 162, 18, 'hud-diary-mood-' + ч.ключ, 2.5)}${кисть(165, 74, 172, 32, краска(1), 0)}`
+      + `<path class="jar-glass" d="M149 64h24l-1.5 36q0 6-6 6h-9q-6 0-6-6Z"/><path class="water" d="M150 80q6 2 11 0t11 0l-1 20q0 5-5 5h-10q-5 0-5-5Z"/><path class="cloud" d="M155 88q4-5 8 0 5 2 1 6-6 4-9 0-3-3 0-6Z"/><ellipse class="jar-lip" cx="161" cy="64" rx="12" ry="2.500"/><path class="jar-shine" d="M153 69l1 28"/></g></svg>`
       + `<header class="hud-diary-mood-${ч.ключ}"><b data-i18n-skip>${э(первое(ч.имя))}</b>${ч.сейчас ? `<span data-i18n-skip>${э(ч.сейчас)}</span>` : ''}</header>`
-      + `<ol class="hud-em-pl-list">` + ч.история.map(е => `<li class="hud-diary-mood-${е.ключ}"><svg class="tube" viewBox="0 0 44 16" aria-hidden="true"><path class="crimp" d="M1 3h6v10H1z"/><path class="crimp-lines" d="M2 5h4M2 8h4M2 11h4"/><path class="body" d="M7 2h24l6 3v6l-6 3H7z"/><path class="label" d="M12 2h13v12H12z"/><path class="shine" d="M8 4h22"/><path class="cap" d="M37 5h6v6h-6z"/></svg>`
-        + (е.время ? `<time data-i18n-skip>${э(е.время)}</time>` : '<time></time>') + `<p class="stroke" data-i18n-skip>${э(е.текст)}</p></li>`).join('') + `</ol></section>`;
+      + `<ol class="hud-em-pl-list">` + ч.история.map(е => `<li class="hud-diary-mood-${е.ключ}"><svg class="tube" viewBox="0 0 52 18" aria-hidden="true"><path class="crimp" d="M1 2h5v14H1z"/><path class="crimp-lines" d="M2 4.5h3M2 7h3M2 9.5h3M2 12h3"/><path class="body" d="M6 2q14 2 24 1l5 4v4l-5 4q-10-1-24 1z"/><path class="label" d="M11 2.6q8 .9 13 .7v11.4q-6-.2-13 .7z"/><path class="tag" d="M13.5 7h8M13.5 10h5"/><path class="shine" d="M7 4.5q12 1.7 23 .7"/><path class="cap" d="M35 6h4v6h-4z"/><path class="worm" d="M39 7q4-2 6 0 5 0 4 4 2 4-3 4-5 1-5-3-2 0-2-1Z"/><path class="worm-lit" d="M41 8.5q3-1 4 1"/></svg>`
+        + `<time data-i18n-skip>${е.время || е.дата ? времяЕ(е) : ''}</time>` + `<p class="stroke" data-i18n-skip>${э(е.текст)}</p></li>`).join('') + `</ol></section>`;
   }).join('') + `</div>`;
 }
 
@@ -287,12 +315,12 @@ function эмоцииВыкраски(люди) {
   const код = (s) => { const h = hudHashSeed(String(s)) >>> 0; return `${11 + h % 9}-${String(1000 + h % 9000)} ${['TCX', 'TPG', 'C'][h % 3]}`; };
   return `<div class="hud-v hud-em hud-em-swatch">` + люди.map(ч => `<section class="hud-em-sw-set"><header><i class="rivet" aria-hidden="true"></i><b data-i18n-skip>${э(первое(ч.имя))}</b><small>TOS color guide</small></header>`
     + (ч.сейчас ? `<div class="sw is-now hud-diary-mood-${ч.ключ}"><i class="col" aria-hidden="true"><small>сейчас</small></i><div class="lbl"><em>TOS COLOR</em><b data-i18n-skip>${код(ч.ключ + ч.имя)}</b><p data-i18n-skip>${э(ч.сейчас)}</p></div></div>` : '')
-    + `<div class="fan">` + ч.история.slice().reverse().map((е, i) => `<div class="sw hud-diary-mood-${е.ключ}" style="--r:${ф((i % 2 ? 1 : -1) * (1 + (i % 3) * .5))}deg;--i:${i}"><i class="col" aria-hidden="true"></i><div class="lbl"><em>TOS COLOR</em><b data-i18n-skip>${код(е.текст)}</b>${е.время ? `<time data-i18n-skip>${э(е.время)}</time>` : ''}<p data-i18n-skip>${э(е.текст)}</p></div></div>`).join('')
+    + `<div class="fan">` + ч.история.map((е, i) => `<div class="sw hud-diary-mood-${е.ключ}" style="--r:${ф((i % 2 ? 1 : -1) * (1 + (i % 3) * .5))}deg;--i:${i}"><i class="col" aria-hidden="true"></i><div class="lbl"><em>TOS COLOR</em><b data-i18n-skip>${код(е.текст)}</b>${е.время || е.дата ? `<time data-i18n-skip>${времяЕ(е)}</time>` : ''}<p data-i18n-skip>${э(е.текст)}</p></div></div>`).join('')
     + `</div></section>`).join('') + `</div>`;
 }
 
-/** Градиент: у каждого — полоса, перетекающая цветами настроений дня слева
- *  направо, и слово «сейчас». По полосе идёт мягкая волна, на ней поплавками
+/** Градиент: у каждого — полоса, перетекающая цветами настроений дня от
+ *  нового слева к давним справа, и слово «сейчас». По полосе идёт мягкая волна, на ней поплавками
  *  стоят сами настроения — каждое над своим цветом, нынешнее крупнее; под
  *  полосой — отметки времени с настроением. */
 // Два периода по 60 точек: сдвиг на период — и волна сходится сама с собой.
@@ -305,10 +333,10 @@ function эмоцииГрадиент(люди) {
     const место = (i) => (n > 1 ? i / (n - 1) : .5).toFixed(3);
     const точки = шаги.map((е, i) => `<i class="hud-diary-mood-${е.ключ}" style="--x:${место(i)}"></i>`).join('')
       + `<svg class="waves" viewBox="0 0 480 28" preserveAspectRatio="none"><path class="back" d="${ВОЛНА_ГРАД(12, 7)}V0H0Z"/><path class="front" d="${ВОЛНА_ГРАД(15, 9)}V0H0Z"/></svg>`
-      + шаги.map((е, i) => `<b class="hud-diary-mood-${е.ключ}${i === n - 1 ? ' is-last' : ''}" style="--x:${место(i)};--i:${i}"></b>`).join('');
+      + шаги.map((е, i) => `<b class="hud-diary-mood-${е.ключ}${i === 0 ? ' is-last' : ''}" style="--x:${место(i)};--i:${i}"></b>`).join('');
     return `<section><header><b data-i18n-skip>${э(первое(ч.имя))}</b>${ч.сейчас ? `<span class="now hud-diary-mood-${ч.ключ}" data-i18n-skip>${э(ч.сейчас)}</span>` : ''}</header>`
       + `<div class="band" style="--n:${n}" aria-hidden="true">${точки}</div>`
-      + `<ol>${шаги.filter(е => е.текст).map(е => `<li class="hud-diary-mood-${е.ключ}">${е.время ? `<time data-i18n-skip>${э(е.время)}</time>` : ''}<span data-i18n-skip>${э(е.текст)}</span></li>`).join('')}</ol></section>`;
+      + `<ol>${шаги.filter(е => е.текст).map(е => `<li class="hud-diary-mood-${е.ключ}">${е.время || е.дата ? `<time data-i18n-skip>${времяЕ(е)}</time>` : ''}<span data-i18n-skip>${э(е.текст)}</span></li>`).join('')}</ol></section>`;
   }).join('') + `</div>`;
 }
 
@@ -396,11 +424,11 @@ const РИМСКИЕ = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 function отношенияОглавление(связи) {
   const части = new Map();
   связи.forEach(с => { if (!части.has(с.группа)) части.set(с.группа, []); части.get(с.группа).push(с); });
-  return `<div class="hud-v hud-rl hud-rl-toc"><div class="page${связи.length > 2 && части.size > 1 ? ' is-spread' : ''}">` + [...части].map(([г, люди], i) => `<section class="g-${г}"><h4><i aria-hidden="true">${РИМСКИЕ[i] || i + 1}</i><span>${ГРУППЫ_ПОДПИСИ[г]}</span></h4><ol>`
+  return `<div class="hud-v hud-rl hud-rl-toc"><div class="page${связи.length > 2 && части.size > 1 ? ' is-spread' : ''}"><div class="parts">` + [...части].map(([г, люди], i) => `<section class="g-${г}"><h4><i aria-hidden="true">${РИМСКИЕ[i] || i + 1}</i><span>${ГРУППЫ_ПОДПИСИ[г]}</span></h4><ol>`
     + люди.map(с => {
       const строка = `<i class="rib" aria-hidden="true"></i><i class="cap" aria-hidden="true" data-i18n-skip>${э(([...имя(с.кто).trim()][0] || '').toUpperCase())}</i>${лицо(с.кто, 'hud-v-face hud-rl-cap')}<span class="row"><b data-i18n-skip>${э(имя(с.кто))}</b>${с.тип === 'other' ? '' : `<span class="to"><em>${э(с.метка)}</em></span>`}</span>`;
       return `<li>` + (с.что ? `<details><summary>${строка}<span class="txt"><span data-i18n-skip>${э(с.что)}</span></span></summary></details>` : `<div class="flat">${строка}</div>`) + `</li>`;
-    }).join('') + `</ol></section>`).join('') + `</div></div>`;
+    }).join('') + `</ol></section>`).join('') + `</div></div></div>`;
 }
 
 export function видОтношений(значение, вид, чья = '') {

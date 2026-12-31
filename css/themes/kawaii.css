@@ -55,7 +55,7 @@
   color: #ff7fb6; font-size: .95em; line-height: 1.4;
 }
 .hud-theme-kawaii .hud-os-wrapper::after { display: none; }
-.hud-theme-kawaii :is(.hud-key, .hud-key-label) { letter-spacing: .04em; }
+.hud-theme-kawaii .hud-key, .hud-theme-kawaii .hud-key-label { letter-spacing: .04em; }
 .hud-theme-kawaii .hud-world-empty::after { content: var(--th-empty-world, 'Записей пока нет.'); }
 .hud-theme-kawaii .hud-diary-empty::after { content: var(--th-empty-diary, 'Записей пока нет.'); }
 .hud-theme-kawaii {

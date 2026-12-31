@@ -63,12 +63,21 @@ export function безТекста(сообщение) {
 const экран = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const ФАЙЛ = new RegExp(экран(ОСНОВА) + '([\\w./-]+\\.m?js)(?:\\?[^:\\s)]*)?(?::(\\d+))?', 'g');
 const имяФайла = (s) => { const м = [...String(s || '').matchAll(ФАЙЛ)][0]; return м ? м[1] : ''; };
+// HUD одним файлом (build.mjs): по номеру строки в сборке — исходный файл и строка в нём.
+function изСборки(файл, строка) {
+  const карта = файл.startsWith('build/') && globalThis.__hudLines?.[файл.slice(6)];
+  if (!карта || !строка) return [файл, строка];
+  let было = null;
+  for (const к of карта) { if (к[0] > строка) break; было = к; }
+  return было && было[1] ? [было[1], строка - было[0] + 1] : [файл, строка];
+}
 /** Места в коде HUD из стека: «settings-ui.js:2207». Чужие адреса не берём. */
 export function местаКода(стек, сколько = 3) {
   const out = [];
   for (const м of String(стек || '').matchAll(ФАЙЛ)) {
-    const место = м[1] + (м[2] ? ':' + м[2] : '');
-    if (!м[1].endsWith('hud-errors.js') && !out.includes(место)) out.push(место);
+    const [файл, строка] = изСборки(м[1], Number(м[2]) || 0);
+    const место = файл + (строка ? ':' + строка : '');
+    if (!файл.endsWith('hud-errors.js') && !out.includes(место)) out.push(место);
     if (out.length >= сколько) break;
   }
   return out;

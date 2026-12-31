@@ -14,36 +14,38 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.91.38-species.1';
-import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.91.38-species.1';
-import { normalizeJSONData } from '../schema.js?v=23.91.38-species.1';
-import { наборАватарок, settings } from '../settings.js?v=23.91.38-species.1';
-import { статусРужья } from '../codes.js?v=23.91.38-species.1';
-import { extractHudBlock } from '../hud-block.js?v=23.91.38-species.1';
-import { развернутьHUD, ждётБлоков } from '../offload.js?v=23.91.38-species.1';
-import { естьЗаглушкаHUD } from '../hud-block.js?v=23.91.38-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.38-species.1';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.91.38-species.1';
-import { readParsed, writeParsed } from '../store.js?v=23.91.38-species.1';
-import { разобратьПричину, сдвигиЧата, снятьШрамыНаугад, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.91.38-species.1';
-import { ключСлуха } from './rumor-times.js?v=23.91.38-species.1';
-import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки, сведенияДля, разобратьСтроку, забытьЧужиеШаги, починитьДоверие } from './trust-stages.js?v=23.91.38-species.1';
-import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.91.38-species.1';
-import { родствоИз } from './family-tree.js?v=23.91.38-species.1';
-import { другДоЧата } from './old-friends.js?v=23.91.38-species.1';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.91.38-species.1';
-import { сPhoneST } from '../phone-st-link.js?v=23.91.38-species.1';
-import { телефоныБезЧужого } from '../phone-foreign.js?v=23.91.38-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.38-species.1';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.91.38-species.1';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.91.38-species.1';
-import { платежиДоставки } from './delivery.js?v=23.91.38-species.1';
-import { подписьПеревода } from './msg-parts.js?v=23.91.38-species.1';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.91.38-species.1';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.38-species.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.91.39-species.1';
+import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.91.39-species.1';
+import { отСтарых, одинДень, новоеВпереди, привязать, точкаСцены, безЗнака, разъять, сДнёмОт, датаЧислом, пометка } from './day-order.js?v=23.91.39-species.1';
+import { normalizeJSONData } from '../schema.js?v=23.91.39-species.1';
+import { наборАватарок, settings } from '../settings.js?v=23.91.39-species.1';
+import { статусРужья } from '../codes.js?v=23.91.39-species.1';
+import { extractHudBlock } from '../hud-block.js?v=23.91.39-species.1';
+import { развернутьHUD, ждётБлоков } from '../offload.js?v=23.91.39-species.1';
+import { естьЗаглушкаHUD } from '../hud-block.js?v=23.91.39-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.39-species.1';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.91.39-species.1';
+import { readParsed, writeParsed } from '../store.js?v=23.91.39-species.1';
+import { разобратьПричину, сдвигиЧата, снятьШрамыНаугад, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.91.39-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.39-species.1';
+import { ключСлуха } from './rumor-times.js?v=23.91.39-species.1';
+import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки, сведенияДля, разобратьСтроку, забытьЧужиеШаги, починитьДоверие } from './trust-stages.js?v=23.91.39-species.1';
+import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.91.39-species.1';
+import { родствоИз } from './family-tree.js?v=23.91.39-species.1';
+import { другДоЧата } from './old-friends.js?v=23.91.39-species.1';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.91.39-species.1';
+import { сPhoneST } from '../phone-st-link.js?v=23.91.39-species.1';
+import { телефоныБезЧужого } from '../phone-foreign.js?v=23.91.39-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.39-species.1';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.91.39-species.1';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.91.39-species.1';
+import { платежиДоставки } from './delivery.js?v=23.91.39-species.1';
+import { подписьПеревода } from './msg-parts.js?v=23.91.39-species.1';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.91.39-species.1';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.39-species.1';
 // Правка игрока в ✎ главнее склейки ходов (player-edits.js).
-import { правкиПрефикса } from '../player-edits.js?v=23.91.38-species.1';
-import { убранноеИзЗаживления } from '../turn-notes.js?v=23.91.38-species.1';
+import { правкиПрефикса } from '../player-edits.js?v=23.91.39-species.1';
+import { убранноеИзЗаживления } from '../turn-notes.js?v=23.91.39-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 // Поле, которое модель записала объектом («"Mns": {"phs": "paused"}»), — строкой
@@ -125,7 +127,7 @@ function отпечаток() {
   отпечатокКогда = t;
   return отпечатокБыл;
 }
-const ключХода = (raw, fp) => fp + ':' + raw.length + ':' + хэшСтроки(raw);
+const ключХода = (raw, fp, хэш = хэшСтроки(raw)) => fp + ':' + raw.length + ':' + хэш;
 
 // Разобранное в главном потоке тоже уходит в базу — пачкой, когда отрисовка
 // закончилась.
@@ -166,8 +168,9 @@ function ключСообщения(mes, raw) {
   const fp = отпечаток();
   const з = mes && typeof mes === 'object' ? ключиСообщений.get(mes) : null;
   if (з && з.raw === raw && з.fp === fp) return з.k;
-  const k = ключХода(raw, fp);
-  if (mes && typeof mes === 'object') ключиСообщений.set(mes, { raw, fp, k });
+  // Сменились только настройки — текст тот же, хэш заново не считаем.
+  const хэш = з && з.raw === raw ? з.хэш : хэшСтроки(raw), k = ключХода(raw, fp, хэш);
+  if (mes && typeof mes === 'object') ключиСообщений.set(mes, { raw, fp, k, хэш });
   return k;
 }
 function разобратьХод(mes) {
@@ -327,52 +330,93 @@ async function прогреть(chat) {
 // Дата необязательна: модель чаще пишет одно время («01:05 - …»), и такие
 // пересказы раньше не склеивались вовсе — в таймлайне стояли два «01:05»
 // об одном и том же поцелуе другими словами.
-const МЕТКА_ВРЕМЕНИ = /^\s*((?:\d{1,2}\.\d{1,2}(?:\.\d{2,4})?\s+)?\d{1,2}:\d{2})\s*[-—–:]?\s*/;
+// День берётся из даты сцены того хода, где строка написана (day-order.js):
+// «вчера, 21:40» и просто «21:40» в разных ходах — разные дни. числом — дату
+// числом написала сама модель: ей и верим.
+function разобратьПометку(s, сырая = null) {
+  const п = пометка(s), своя = сырая ?? (разъять(s) || { строка: s }).строка;
+  const час = п.мин === null ? '' : п.время.padStart(5, '0');
+  return { s, k: ключ(своя), полная: ключ(s), день: п.д ? п.дата : '', час, числом: датаЧислом(своя), сегодня: !!п.д && (п.слабая || пометка(своя).сдвиг === 0), суть: ключ(п.д || час ? п.текст : своя) };
+}
+const сценаХода = (ход) => { const с = (ход && ход.scene) || {}, д = с['Дата'] || с.Dt || ''; return д ? точкаСцены(parseSceneDate(д), д, с['Время'] || с.T) : null; };
 const значимые = (s) => new Set(ключ(s).replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(w => w.length > 3));
 // Пересказ той же минуты переписан почти целиком: общих слов меньше половины,
 // но для одной минуты и десятка значимых слов это всё ещё одно событие.
 const ДОЛЯ_ТОЙ_ЖЕ_МИНУТЫ = .4;
 const минуты = (метка) => { const m = String(метка || '').match(/(\d{1,2}):(\d{2})$/); return m ? +m[1] * 60 + +m[2] : null; };
 const СЛУХОВ_В_ТЕЛЕФОНЕ = 10;
+// Списки, собранные из нескольких ходов: «вчера» без даты сцены в них у каждого хода своё.
+const склеенные = new WeakSet();
 // игрок — ключи строк, которые игрок вписал в ✎ на ходу «новое» (строкиПравок):
 // такая строка побеждает совпавшую старую, даже если та длиннее.
-function склеитьСтроки(старое, новое, предел, { поВремени = false, игрок = null } = {}) {
+// сцена — дата и часы сцены хода «новое» (точкаСцены): от них дни его строк.
+// прошлый — ключи строк предыдущего хода: «08:00 - завтрак» на другой день, если
+// модель не списала его из прошлого HUD, — новый завтрак, а не тот же.
+function склеитьСтроки(старое, новое, предел, { поВремени = false, игрок = null, сцена = null, прошлый = null } = {}) {
   const out = [];
-  const изСтарого = (старое || []).length;
-  for (const [n, v] of [...(старое || []), ...(новое || [])].entries()) {
+  const изСтарого = (старое || []).length, сырые = [...(старое || []), ...(новое || [])];
+  const все = (поВремени ? [...(старое || []), ...(сцена ? привязать(новое || [], сцена) : новое || [])] : сырые).map((v, n) => {
     const s = текст(v);
-    if (!s) continue;
-    const k = ключ(s);
-    const своё = !!игрок && n >= изСтарого && игрок.has(k);
-    const метка = поВремени ? (s.match(МЕТКА_ВРЕМЕНИ) || [])[1] : '';
-    const суть = метка ? ключ(s.replace(МЕТКА_ВРЕМЕНИ, '')) : k;
-    const i = out.findIndex(o => {
-      if (o.k === k) return true;
-      if (метка && o.метка !== метка) return false;
-      const короче = o.суть.length < суть.length ? o.суть : суть, длиннее = короче === суть ? o.суть : суть;
-      if (короче.length >= 15 && длиннее.startsWith(короче)) return true;
-      if (!метка) return false;
-      const A = значимые(o.суть), B = значимые(суть);
-      if (!A.size || !B.size) return false;
-      let общих = 0; for (const w of A) if (B.has(w)) общих++;
-      const доля = общих / Math.min(A.size, B.size);
-      return доля >= .75 || (доля >= ДОЛЯ_ТОЙ_ЖЕ_МИНУТЫ && Math.min(A.size, B.size) >= 6);
-    });
-    if (i === -1) { out.push({ s, k, метка, суть }); continue; }
+    if (!s) return null;
+    return поВремени ? разобратьПометку(s, n >= изСтарого ? текст(сырые[n]) : null) : { s, k: ключ(s), полная: ключ(s), день: '', час: '', числом: false, суть: ключ(s) };
+  });
+  const найти = (н) => out.findIndex(o => {
+    if (прошлый && н.сегодня && одинДень(o.день, н.день) === false && !прошлый.has(н.k) && o.суть === н.суть) return false;
+    if (o.k === н.k || o.полная === н.полная) return true;
+    if (н.час && o.час !== н.час) return false;
+    const день = одинДень(o.день, н.день);
+    // Разные даты, обе написаны числом, — разные события.
+    if (день === false && o.числом && н.числом) return false;
+    const короче = o.суть.length < н.суть.length ? o.суть : н.суть, длиннее = короче === н.суть ? o.суть : н.суть;
+    if (короче.length >= 15 && длиннее.startsWith(короче)) return true;
+    // День одной из них неизвестен или посчитан: повтор — только слово в слово.
+    if (!н.час || день !== true) return поВремени && o.час === н.час && o.суть === н.суть;
+    const A = значимые(o.суть), B = значимые(н.суть);
+    if (!A.size || !B.size) return false;
+    let общих = 0; for (const w of A) if (B.has(w)) общих++;
+    const доля = общих / Math.min(A.size, B.size);
+    return доля >= .75 || (доля >= ДОЛЯ_ТОЙ_ЖЕ_МИНУТЫ && Math.min(A.size, B.size) >= 6);
+  });
+  // Новая точка между прежними («09:00, 12:00, 17:00», где 17:00 уже было) встаёт
+  // перед той, перед которой её поставила модель, а не в конец списка.
+  const место = (n, н) => {
+    for (const м of все.slice(n + 1)) {
+      if (!м || !м.час) continue;
+      const i = найти(м);
+      if (i < 0) continue;
+      return минуты(н.час) <= минуты(м.час) && одинДень(н.день, out[i].день) ? i : out.length;
+    }
+    return out.length;
+  };
+  for (const [n, н] of все.entries()) {
+    if (!н) continue;
+    const своё = !!игрок && n >= изСтарого && игрок.has(н.k);
+    const i = найти(н);
+    if (i === -1) { out.splice(n >= изСтарого && н.час ? место(n, н) : out.length, 0, н); continue; }
     // Полнее — та, что длиннее; при равной — свежая. Строка игрока — всегда его.
-    if (своё || суть.length >= out[i].суть.length) out[i] = { s, k, метка, суть };
+    // День — из первого хода с этой записью: он ближе к событию. Дату числом не меняем.
+    const o = out[i], новая = своё || н.суть.length >= o.суть.length;
+    // «21:40» прошлого хода — «вчера, 21:40» в новом: слово модели вернее дня, найденного нами.
+    const деньНовой = н.числом || !o.день || (н.день && !разъять(н.s) && !!разъять(o.s));
+    const s = новая ? (деньНовой ? н.s : сДнёмОт(o.s, н.s)) : (деньНовой && н.день ? сДнёмОт(н.s, o.s) : o.s);
+    if (новая || s !== o.s) out[i] = поВремени ? { ...разобратьПометку(s), k: новая ? н.k : o.k } : н;
   }
   // Событие, дописанное задним числом («00:48» после «01:07»), встаёт на своё
   // место — но только среди близких по времени соседей: разница больше трёх
   // часов — это уже переход через полночь или другой день, порядок ходов вернее.
   if (поВремени) for (let i = 1; i < out.length; i++) {
     for (let j = i; j > 0; j--) {
-      const a = минуты(out[j - 1].метка), b = минуты(out[j].метка);
-      if (a === null || b === null || !(a > b && a - b <= 180)) break;
+      const a = минуты(out[j - 1].час), b = минуты(out[j].час);
+      if (a === null || b === null || !(a > b && a - b <= 180) || !одинДень(out[j - 1].день, out[j].день)) break;
       [out[j - 1], out[j]] = [out[j], out[j - 1]];
     }
   }
-  return out.slice(-предел).map(o => o.s);
+  // Строки с датой — по датам: в хвосте нового хода лежат и прошлые дни.
+  const строки = out.map(o => o.s);
+  if (!поВремени) return строки.slice(-предел);
+  const итог = отСтарых(строки, false).slice(-предел);
+  склеенные.add(итог);
+  return итог;
 }
 
 // Разбор строки сообщения на суть: кто, кому, что и когда. Формат строки —
@@ -715,7 +759,8 @@ function наложить(накоплено, ход, предел, предел
   out.intercepts = склеитьПерехваты(out.intercepts, перехваты, предел, пределСообщений, правки ? сообщенияПравок(правки, 'tp') : null);
 
   const пам = ход.memory || {};
-  out.memory.timeline = склеитьСтроки(out.memory.timeline, пам.timeline, предел, { поВремени: true, игрок: строкиПравок(правки, 'me.lg') });
+  out.memory.timeline = склеитьСтроки(out.memory.timeline, пам.timeline, предел, { поВремени: true, сцена: сценаХода(ход), прошлый: out.строкиХода, игрок: строкиПравок(правки, 'me.lg') });
+  if (Array.isArray(пам.timeline)) out.строкиХода = new Set(пам.timeline.map(x => ключ(текст(x))));
   out.memory.important = склеитьСтроки(out.memory.important, пам.important, предел, { игрок: строкиПравок(правки, 'me.fct') });
   out.memory.secrets = склеитьОбъекты(out.memory.secrets, пам.secrets, s => s.fact, предел);
   out.memory.guns = склеитьРужья(out.memory.guns, пам.guns, предел);
@@ -812,6 +857,10 @@ export function новыеСверху(data) {
   if (!data || typeof data !== 'object' || упорядочены.has(data)) return data;
   const сцена = (data.scene && (data.scene['Дата'] || data.scene.Dt)) || '';
   const обратно = (x) => (Array.isArray(x) ? [...x].reverse() : x);
+  // Таймлайн, маршрут и эмоции: сначала по датам — у первого хода склейки не было, и
+  // дни его строк находим здесь. Уже найденные при склейке остаются.
+  const этаСцена = сценаХода(data);
+  const поДням = (x) => новоеВпереди(безЗнака(отСтарых(привязать(x, этаСцена), !склеенные.has(x)).reverse()));
   const поВремени = (x) => (Array.isArray(x) ? сначалаНовые(x, з => текст(з && typeof з === 'object' ? з.time : ''), сцена) : x);
   const сменить = (объект, поля) => {
     if (!объект || typeof объект !== 'object' || Array.isArray(объект)) return объект;
@@ -823,7 +872,13 @@ export function новыеСверху(data) {
   };
   const телефон = (тел) => сменить(тел, { notes: поВремени, gallery: поВремени, maps: обратно, search: обратно, rumors: обратно, cityTalk: обратно });
   const итог = сменить(data, { intercepts: обратно, letters: обратно, overheard: обратно });
-  if (data.memory) итог.memory = сменить(data.memory, { timeline: обратно, important: обратно, secrets: обратно, guns: обратно });
+  if (data.memory) {
+    const м = итог.memory = сменить(data.memory, { timeline: поДням, important: обратно, secrets: обратно, guns: обратно, promises: обратно });
+    if (м && м.route) м.route = сменить(м.route, { user: поДням, char: поДням });
+    if (м && м.mood && typeof м.mood === 'object') м.mood = { ...м.mood, ...Object.fromEntries(['user', 'char'].filter(к => м.mood[к]).map(к => [к, сменить(м.mood[к], { history: поДням })])) };
+  }
+  // Общие воспоминания — одной строкой через «;».
+  if (Array.isArray(data.characters)) итог.characters = data.characters.map(c => { const мм = c && c['Общие воспоминания']; return typeof мм === 'string' && мм.includes(';') ? { ...c, 'Общие воспоминания': мм.split(';').map(s => s.trim()).filter(Boolean).reverse().join('; ') } : c; });
   if (data.phone) итог.phone = телефон(data.phone);
   if (data.phone2 && typeof data.phone2 === 'object' && data.phone2.phone) { итог.phone2 = сменить(data.phone2, {}); итог.phone2.phone = телефон(data.phone2.phone); }
   if (data.satchel) итог.satchel = сменить(data.satchel, { notes: обратно, maps: обратно, documents: обратно, keepsakes: обратно });
@@ -832,7 +887,7 @@ export function новыеСверху(data) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.91.38-species.1';
+export { возрастКДате } from '../age-check.js?v=23.91.39-species.1';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:
@@ -957,9 +1012,9 @@ function переносХодов(data, messageElement) {
     for (const кто of ['user', 'char']) {
       const код = кто === 'user' ? 'us' : 'chr';
       const путь = пам.route && пам.route[кто];
-      if (Array.isArray(путь)) день.route[кто] = склеитьСтроки(день.route[кто], путь, МАРШРУТ, { поВремени: true, игрок: строкиПравок(правки, 'me.rt.' + код) });
+      if (Array.isArray(путь)) день.route[кто] = склеитьСтроки(день.route[кто], путь, МАРШРУТ, { поВремени: true, сцена: сценаХода(ход), игрок: строкиПравок(правки, 'me.rt.' + код) });
       const ист = пам.mood && пам.mood[кто] && пам.mood[кто].history;
-      if (Array.isArray(ист)) день.mood[кто] = склеитьСтроки(день.mood[кто], ист, НАСТРОЕНИЙ, { поВремени: true, игрок: строкиПравок(правки, 'me.md.' + код + '.hs') });
+      if (Array.isArray(ист)) день.mood[кто] = склеитьСтроки(день.mood[кто], ист, НАСТРОЕНИЙ, { поВремени: true, сцена: сценаХода(ход), игрок: строкиПравок(правки, 'me.md.' + код + '.hs') });
     }
   };
   // Слухи и комментарии: ход, где каждый появился впервые, — от него время

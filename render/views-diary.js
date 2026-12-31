@@ -17,14 +17,14 @@
 // Конечный вид рисуется сразу, без анимации появления: HUD держит анимации
 // на паузе, пока на вид не навели мышь или не нажали (css/views.css).
 
-import { settings } from '../settings.js?v=23.91.38-species.1';
-import { имяДляВкладки } from '../utils.js?v=23.91.38-species.1';
-import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки, безБуквицы } from '../utils.js?v=23.91.38-species.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.38-species.1';
-import { кружокФото } from '../avatars.js?v=23.91.38-species.1';
-import { ико } from './view-icons.js?v=23.91.38-species.1';
-import { градусы } from '../units.js?v=23.91.38-species.1';
-import { ЗАМОК, ЧЕРНОВИК, ЧЕРТА_ПЕРА, раздача, ЗАПАС_НАСТРОЕНИЙ } from './decor-life.js?v=23.91.38-species.1';
+import { settings } from '../settings.js?v=23.91.39-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.39-species.1';
+import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки, безБуквицы, ключАвтора } from '../utils.js?v=23.91.39-species.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.39-species.1';
+import { кружокФото } from '../avatars.js?v=23.91.39-species.1';
+import { ико } from './view-icons.js?v=23.91.39-species.1';
+import { градусы } from '../units.js?v=23.91.39-species.1';
+import { ЗАМОК, ЧЕРНОВИК, ЧЕРТА_ПЕРА, раздача, ЗАПАС_НАСТРОЕНИЙ } from './decor-life.js?v=23.91.39-species.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -117,7 +117,7 @@ function дневникРазворот(записи, подпись) {
     const моно = инициалыИмени(з.автор || '?', 2) || '·';
     const уголок = з.оНей ? `<div class="hud-jv-bk-fold hud-sv is-closed" role="button" tabindex="0" aria-expanded="false"><i class="corner" aria-hidden="true"></i>`
       + `<small class="lbl">${ико('book')}<span>${escapeHtml(подпись.toLowerCase())}</span></small><div class="txt hud-jv-mtext" data-i18n-skip>${з.оНей}</div><span class="hint">загнутый уголок — отогни</span></div>` : '';
-    return `<article class="hud-jv-bk-page hud-diary-mood-${з.ключ} is-m-${семья}" style="--jv-h:${оттенокНастроения(з.ключ)}">`
+    return `<article${ключАвтора(з.автор)} class="hud-jv-bk-page hud-diary-mood-${з.ключ} is-m-${семья}" style="--jv-h:${оттенокНастроения(з.ключ)}">`
       + `<i class="hud-jv-bk-spine" aria-hidden="true"></i><i class="hud-jv-bk-edge" aria-hidden="true"></i>`
       + `<span class="hud-jv-bk-wm" aria-hidden="true">${ико(з.значок || 'heart')}</span>${приметыСтраницы(семья, r, з.ключ)}`
       + `<i class="hud-jv-bk-ribbon" aria-hidden="true"></i>`
@@ -143,7 +143,7 @@ function дневникБлог(записи, подпись) {
     const семья = семьяНастроения(з.ключ);
     const скрытый = з.оНей ? `<div class="hud-jv-bl-hidden hud-sv is-closed" role="button" tabindex="0" aria-expanded="false"><div class="bar">${ЗАМОК}<b>скрытая запись</b><small>${escapeHtml(подпись.toLowerCase())}</small></div>`
       + `<div class="txt hud-jv-mtext" data-i18n-skip>${з.оНей}</div><span class="hint">нажми, чтобы показать</span></div>` : '';
-    return `<article class="hud-jv-bl-post hud-diary-mood-${з.ключ} is-m-${семья}" style="--jv-h:${запас ? `${запас[1]};--dm:hsl(${запас[1]} 34% 72%)` : оттенокНастроения(з.ключ)}">`
+    return `<article${ключАвтора(з.автор)} class="hud-jv-bl-post hud-diary-mood-${з.ключ} is-m-${семья}" style="--jv-h:${запас ? `${запас[1]};--dm:hsl(${запас[1]} 34% 72%)` : оттенокНастроения(з.ключ)}">`
       + `<i class="hud-jv-bl-fx" aria-hidden="true">${Array.from({ length: 7 }, (_, k) => `<b style="--k:${k}"></b>`).join('')}</i>`
       + `<header class="hud-jv-bl-head"><span class="hud-jv-bl-ava">${з.автор ? лицо(з.автор) : `<i class="hud-v-face" aria-hidden="true">?</i>`}<span class="badge" aria-hidden="true">${ико(з.значок || 'heart')}</span></span>`
       + `<div class="who">${з.автор ? `<b data-i18n-skip>${э(имя(з.автор))}</b>` : '<b>Без имени</b>'}<small><time data-i18n-skip>${э(з.время)}</time></small></div>`
@@ -169,7 +169,7 @@ function дневникМашинка(записи, подпись) {
     const приметы = семья === 'shame' ? [0, 1].map(k => `<i class="wo" style="--x:${Math.round(k ? 66 + r() * 12 : 8 + r() * 14)}%;--w:${Math.round(22 + r() * 18)}px" aria-hidden="true"></i>`).join('')
       : семья === 'anger' ? `<i class="holes" aria-hidden="true"></i>`
       : з.ключ === 'longing' ? `<i class="unsent" aria-hidden="true">не отправлено</i>` : '';
-    return `<article class="hud-jv-tp-sheet hud-diary-mood-${з.ключ} is-m-${семья}" style="--tilt:${ф((r() - .5) * (семья === 'fear' ? 2.6 : 1.4))}deg;--jv-h:${оттенокНастроения(з.ключ)}">`
+    return `<article${ключАвтора(з.автор)} class="hud-jv-tp-sheet hud-diary-mood-${з.ключ} is-m-${семья}" style="--tilt:${ф((r() - .5) * (семья === 'fear' ? 2.6 : 1.4))}deg;--jv-h:${оттенокНастроения(з.ключ)}">`
       + `<div class="hud-jv-tp-platen" aria-hidden="true"><i class="knob"></i><i class="roll"></i><i class="knob"></i><i class="bail"></i></div>`
       + `<div class="hud-jv-tp-paper">${приметы}<span class="hud-jv-tp-stamp" style="--sr:${ф(-18 + r() * 14)}deg" aria-hidden="true">${ико(з.значок || 'heart')}</span><p class="head" data-i18n-skip>${э(з.время)}${з.автор ? ` — ${э(имя(з.автор)).toUpperCase()}` : ''}</p>`
       + (з.слово ? `<p class="red">[<span>настроение</span>: ${свои(з.слово)}]</p>` : '')
@@ -200,7 +200,7 @@ function телоШёлк(записи) {
   return `<div class="hud-v hud-jv hud-jv-silk">` + записи.map((з) => {
     const н = НАКАЛ[з.накал] || 1;
     const жемчуг = [1, 2, 3, 4].map(k => `<i class="${k <= н ? 'on' : ''}"></i>`).join('');
-    return `<article class="hud-jv-sk-card is-${з.накал || 'calm'}">`
+    return `<article${ключАвтора(з.автор)} class="hud-jv-sk-card is-${з.накал || 'calm'}">`
       + `<i class="hud-jv-sk-lace top" aria-hidden="true"></i><i class="hud-jv-sk-sheen" aria-hidden="true"></i>`
       + `<svg class="hud-jv-sk-bow" viewBox="0 0 64 40" aria-hidden="true"><path class="loop" d="M32 20C24 6 6 4 6 16s16 10 26 4Z"/><path class="loop" d="M32 20C40 6 58 4 58 16s-16 10-26 4Z"/>`
       + `<path class="tail" d="M31 21 22 38l6-2 3 3 1-18Z"/><path class="tail" d="M33 21l9 17-6-2-3 3-1-18Z"/><ellipse class="knot" cx="32" cy="20" rx="4.5" ry="5"/>`
@@ -225,7 +225,7 @@ function телоПоцелуй(записи) {
     const r = сид(з.текст, i);
     const след = (класс, наклон) => `<svg class="hud-jv-ks-lips ${класс}" viewBox="0 0 58 42" style="--r:${наклон}deg" aria-hidden="true">${ГУБЫ}</svg>`;
     const второй = з.накал === 'peak' || з.накал === 'after' ? след('is-smudge', ф(-30 + r() * 20)) : '';
-    return `<article class="hud-jv-ks-note is-${з.накал || 'calm'}">${след('is-main', ф(10 + r() * 16))}${второй}`
+    return `<article${ключАвтора(з.автор)} class="hud-jv-ks-note is-${з.накал || 'calm'}">${след('is-main', ф(10 + r() * 16))}${второй}`
       + `<header class="hud-jv-ks-head">${з.автор ? `<b data-i18n-skip>${э(имя(з.автор))}</b>` : ''}${з.время ? `<time data-i18n-skip>${э(з.время)}</time>` : ''}</header>`
       + `<div class="hud-jv-ks-text" data-i18n-skip>${з.текст}</div>`
       + (з.настроение ? `<p class="hud-jv-ks-scrawl">${э(з.настроение)}</p>` : '') + `</article>`;
@@ -244,7 +244,7 @@ function телоТермограмма(записи) {
     const t = ГРАДУСЫ[з.накал] || 36.6;
     const пятна = Array.from({ length: 3 + Math.min(2, н - 1) }, (_, k) => `<i style="--x:${Math.round(10 + r() * 80)}%;--y:${Math.round(10 + r() * 70)}%;--s:${Math.round(42 + r() * 40 + н * 10)}%;--d:${ф(k * 1.7)}s"></i>`).join('');
     const метка = огр(((t - 35.5) / 3.5) * 100, 4, 96);
-    return `<article class="hud-jv-th-frame lvl-${н}">`
+    return `<article${ключАвтора(з.автор)} class="hud-jv-th-frame lvl-${н}">`
       + `<div class="hud-jv-th-heat" aria-hidden="true">${пятна}</div><i class="hud-jv-th-scan" aria-hidden="true"></i>`
       + `<i class="hud-jv-th-cross" aria-hidden="true"></i>`
       + `<header class="hud-jv-th-head"><span class="rec" aria-hidden="true"></span>${з.автор ? `<b data-i18n-skip>${э(имя(з.автор))}</b>` : '<b>объект</b>'}${з.время ? `<time data-i18n-skip>${э(з.время)}</time>` : ''}`

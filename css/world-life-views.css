@@ -34,25 +34,25 @@
   text-shadow: none; }
 .hud-mv .wl-sheet *, .hud-mv .wl-sheet *::before, .hud-mv .wl-sheet *::after { box-sizing: border-box; }
 /* Таверна и карточка красят заголовки, абзацы, цитаты и кнопки по-своему — внутри вида всё своё. */
-.hud-mv .wl-sheet :is(h3, h4, p, dl, dd, blockquote, figure) { margin: 0; padding: 0; border: 0; background: none; color: inherit; text-shadow: none; }
+.hud-mv .wl-sheet h3, .hud-mv .wl-sheet h4, .hud-mv .wl-sheet p, .hud-mv .wl-sheet dl, .hud-mv .wl-sheet dd, .hud-mv .wl-sheet blockquote, .hud-mv .wl-sheet figure { margin: 0; padding: 0; border: 0; background: none; color: inherit; text-shadow: none; }
 /* Буквы — как у остальной старины (css/medieval-views.css): текст — Georgia, заголовки —
    Cormorant Garamond, подписи и ярлыки — капитель Cormorant SC, состояния — курсивом.
    У Cormorant глазок мельче, чем у Georgia, — font-size-adjust выравнивает их на тех же размерах. */
 .hud-mv .wl-sheet { --wl-f-head: var(--mv-f-head, 'Cormorant Garamond', Georgia, serif); --wl-f-caps: var(--mv-f-caps, 'Cormorant SC', Georgia, serif); }
-.hud-mv .wl-sheet :is(p, dd, blockquote, footer) { text-wrap: pretty; hyphens: auto; }
-.hud-mv .wl-sheet :is(h3, h4) { font-family: var(--wl-f-head); font-size-adjust: .47; letter-spacing: .006em; }
+.hud-mv .wl-sheet p, .hud-mv .wl-sheet dd, .hud-mv .wl-sheet blockquote, .hud-mv .wl-sheet footer { text-wrap: pretty; hyphens: auto; }
+.hud-mv .wl-sheet h3, .hud-mv .wl-sheet h4 { font-family: var(--wl-f-head); font-size-adjust: .47; letter-spacing: .006em; }
 .hud-mv .wl-sheet blockquote { font-family: var(--mv-f-body, Georgia, serif); }
 .hud-mv .wl-sheet svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 .hud-mv .wl-sheet h3 { font-size: calc(clamp(19px, 5cqi, 32px) * var(--hud-fs, 1)); line-height: 1.12; font-weight: 600; }
 .hud-mv .wl-sheet h4 { font-size: calc(clamp(16px, 3.8cqi, 23px) * var(--hud-fs, 1)); line-height: 1.18; font-weight: 700; }
 .hud-mv .wl-sheet p { margin-top: 5px; }
-.hud-mv .wl-sheet :is(small, dt, summary, figcaption) { font-family: var(--wl-f-caps); font-size-adjust: .5; font-weight: 600; letter-spacing: .045em; }
-.hud-mv .wl-sheet :is(small, dt) { font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; }
+.hud-mv .wl-sheet small, .hud-mv .wl-sheet dt, .hud-mv .wl-sheet summary, .hud-mv .wl-sheet figcaption { font-family: var(--wl-f-caps); font-size-adjust: .5; font-weight: 600; letter-spacing: .045em; }
+.hud-mv .wl-sheet small, .hud-mv .wl-sheet dt { font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; }
 .hud-mv .wl-sheet small { display: block; color: var(--detail); }
 /* Состояние под именем («строга в вере», «шёпот») — курсивная антиква, как подпись в книге. */
-.hud-mv .wl-sheet h3 + :is(strong, em) { display: block; margin-top: 4px; font: italic 600 calc(17px * var(--hud-fs, 1))/1.25 var(--wl-f-head); font-size-adjust: .47; }
+.hud-mv .wl-sheet h3 + strong, .hud-mv .wl-sheet h3 + em { display: block; margin-top: 4px; font: italic 600 calc(17px * var(--hud-fs, 1))/1.25 var(--wl-f-head); font-size-adjust: .47; }
 .hud-mv .wl-sheet [hidden] { display: none !important; }
-.hud-mv .wl-sheet :where(button, summary) { cursor: pointer; }
+.hud-mv .wl-sheet :where(button):where(button, summary), .hud-mv .wl-sheet :where(summary):where(button, summary) { cursor: pointer; }
 .hud-mv .wl-sheet button { font: inherit; margin: 0; }
 .hud-mv .wl-sheet summary { font-size: calc(14px * var(--hud-fs, 1)); }
 .hud-mv .wl-sheet .authority { padding: 14px var(--gutter) 16px; }
@@ -65,7 +65,7 @@
 /* Кнопки места: забыть место и узнать заново — как у прежней карточки. */
 .hud-mv .wl-sheet .wl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 9px var(--gutter) 12px; border-top: 1px dashed var(--line); font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-mv .wl-sheet .wl-place-name { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 8px; border: 1px solid var(--line); border-radius: 4px; font-weight: 600; }
-.hud-mv .wl-sheet .wl-foot :is(.hud-plc-del, .hud-plc-gen) { padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: color-mix(in srgb, var(--sheet) 70%, transparent); color: inherit; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; }
+.hud-mv .wl-sheet .wl-foot .hud-plc-del, .hud-mv .wl-sheet .wl-foot .hud-plc-gen { padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: color-mix(in srgb, var(--sheet) 70%, transparent); color: inherit; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; }
 .hud-mv .wl-sheet .wl-foot .hud-plc-del { border: 0; background: none; padding: 0 3px; opacity: 1; }
 .hud-mv .wl-sheet .wl-foot .hud-plc-gen { margin-inline-start: auto; }
 
@@ -242,7 +242,7 @@
 .hud-mv .wl-wax .intention + .intention { border-top: 1px dotted #b19280; }
 .hud-mv .wl-wax .intention small { color: #e4c5a0; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-mv .wl-wax .intention h3 { color: var(--hud-text-on-dark, #fff0d7); font-size: calc(clamp(18px, 3.6cqi, 24px) * var(--hud-fs, 1)); margin-top: 3px; }
-.hud-mv .wl-wax .intention :is(em, i) { display: inline-block; color: #ffcd88; font: italic 600 calc(18px * var(--hud-fs, 1))/1.3 var(--wl-f-head); font-size-adjust: .47; }
+.hud-mv .wl-wax .intention em, .hud-mv .wl-wax .intention i { display: inline-block; color: #ffcd88; font: italic 600 calc(18px * var(--hud-fs, 1))/1.3 var(--wl-f-head); font-size-adjust: .47; }
 .hud-mv .wl-wax .intention .rumour { color: #ffabb2; }
 
 /* --- Связка ключницы: бирки на крючках, верность — отдельной эмалью ----------------------------------- */
@@ -297,11 +297,11 @@
 .hud-mv .wl-court .tribunal article + article { border-top: 3px double var(--line); }
 .hud-mv .wl-court .hearing { display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 7px 14px; justify-content: space-between; }
 .hud-mv .wl-court .hearing h3 { order: -1; font-size: calc(clamp(20px, 4.7cqi, 30px) * var(--hud-fs, 1)); }
-.hud-mv .wl-sheet :is(.hearing small, .stage) { display: inline-block; padding: 3px 7px; border: 1px solid currentColor; color: var(--blue); font: 700 calc(12.5px * var(--hud-fs, 1))/1.3 var(--wl-f-caps); font-size-adjust: .5; letter-spacing: .05em; }
+.hud-mv .wl-sheet :where(small):is(.hearing small, .stage), .hud-mv .wl-sheet :where(.stage):is(.hearing small, .stage) { display: inline-block; padding: 3px 7px; border: 1px solid currentColor; color: var(--blue); font: 700 calc(12.5px * var(--hud-fs, 1))/1.3 var(--wl-f-caps); font-size-adjust: .5; letter-spacing: .05em; }
 .hud-mv .wl-court .decided .hearing small { color: var(--danger); border-style: double; border-width: 3px; }
 .hud-mv .wl-court .tribunal dl { margin: 10px 0; }
 .hud-mv .wl-court .tribunal dl > div { display: grid; grid-template-columns: minmax(65px, 22%) minmax(0, 1fr); align-items: baseline; gap: 8px; margin: 3px 0; }
-.hud-mv .wl-court .tribunal :is(dt, dd) { font-size: calc(14px * var(--hud-fs, 1)); }
+.hud-mv .wl-court .tribunal dt, .hud-mv .wl-court .tribunal dd { font-size: calc(14px * var(--hud-fs, 1)); }
 .hud-mv .wl-court .tribunal dt { font-size: calc(13.5px * var(--hud-fs, 1)); }
 .hud-mv .wl-court .ruling { padding: 10px 12px; border-left: 5px solid #39808f;
   background: light-dark(color-mix(in srgb, #d7e9e6 85%, transparent), color-mix(in srgb, #203f48 85%, transparent)); color: light-dark(#193c41, #e1f5ed); }
@@ -450,7 +450,7 @@
     .hud-mv .wl-sheet .reserve[open]::details-content { block-size: auto; }
   }
   .hud-mv .wl-sheet .reserve summary::before { transition: transform .23s var(--hud-ease-out, ease-out); }
-  .hud-mv .wl-sheet :is(.map-dot, .map-tab, .reserve summary) { transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, filter .16s; }
+  .hud-mv .wl-sheet :where(.map-dot):is(.map-dot, .map-tab, .reserve summary), .hud-mv .wl-sheet :where(.map-tab):is(.map-dot, .map-tab, .reserve summary), .hud-mv .wl-sheet :where(summary):is(.map-dot, .map-tab, .reserve summary) { transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, filter .16s; }
   .hud-mv .wl-sheet .needle { animation: wl-compass-settle 4.2s ease-in-out infinite; }
   .hud-mv .wl-sheet .billboard .broadside { transform-origin: 50% 8px; animation: wl-paper-edge 3.8s ease-in-out infinite; }
   .hud-mv .wl-sheet .billboard .broadside:nth-child(2) { animation-direction: reverse; }
@@ -464,7 +464,7 @@
   .hud-mv .wl-sheet .pot-steam { animation: wl-steam-rise 2.3s ease-in-out infinite; }
   .hud-mv .wl-sheet .quill { animation: wl-quill-write 2s ease-in-out infinite; }
   .hud-mv .wl-sheet .pan { animation: wl-pan-level 3.6s ease-in-out infinite; }
-  .hud-mv .wl-sheet :is(.hearing small, .stage) { animation: wl-seal-ink 3.4s ease-in-out infinite; }
+  .hud-mv .wl-sheet :where(small):is(.hearing small, .stage), .hud-mv .wl-sheet :where(.stage):is(.hearing small, .stage) { animation: wl-seal-ink 3.4s ease-in-out infinite; }
   .hud-mv .wl-sheet .flag { animation: wl-pennant 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: left; }
   .hud-mv .wl-sheet .sails { animation: wl-mill-turn 18s linear infinite; }
   .hud-mv .wl-sheet .water { animation: wl-ripple 4s ease-in-out infinite; }
@@ -487,12 +487,12 @@
   .hud-mv .wl-sheet .wax-bead { transform-box: fill-box; transform-origin: top; animation: wl-wax-drop 4.5s ease-in infinite; }
   .hud-mv .wl-sheet .altar svg:nth-child(2) .wax-bead { animation-delay: -1.7s; }
   .hud-mv .wl-sheet .altar svg:nth-child(3) .wax-bead { animation-delay: -3s; }
-  .hud-mv .wl-sheet :is(.polished-key, .balance-rim, .hoop-light, .helm-light) { animation: wl-metal-polish 3.6s ease-in-out infinite; }
+  .hud-mv .wl-sheet .polished-key, .hud-mv .wl-sheet .balance-rim, .hud-mv .wl-sheet .hoop-light, .hud-mv .wl-sheet .helm-light { animation: wl-metal-polish 3.6s ease-in-out infinite; }
   .hud-mv .wl-sheet .balance > g:nth-child(3) .balance-rim { animation-delay: -1.8s; }
   .hud-mv .wl-sheet .tally-notch { animation: wl-count-cuts 3.2s ease-in-out infinite; animation-delay: calc(var(--notch) * .16s); }
   .hud-mv .wl-sheet .groom-stroke { transform-origin: 73px 49px; animation: wl-curry-coat 2.9s ease-in-out infinite; }
   .hud-mv .wl-sheet .horse-ear { transform-origin: 121px 22px; animation: wl-horse-listens 4.8s ease-in-out infinite; }
-  .hud-mv .wl-sheet :is(.horse-eye, .horse-nostril) { transform-box: fill-box; transform-origin: center; }
+  .hud-mv .wl-sheet .horse-eye, .hud-mv .wl-sheet .horse-nostril { transform-box: fill-box; transform-origin: center; }
   .hud-mv .wl-sheet .horse-eye { animation: wl-horse-blinks 4.7s linear infinite; }
   .hud-mv .wl-sheet .horse-nostril { animation: wl-horse-breathes 2.8s ease-in-out infinite; }
   .hud-mv .wl-sheet .pot-bubbles { transform-box: fill-box; transform-origin: center bottom; animation: wl-quiet-boil 1.55s ease-in-out infinite; }
@@ -500,21 +500,20 @@
   .hud-mv .wl-sheet .linen-fold { animation: wl-fold-linen 3.3s ease-in-out infinite; }
   .hud-mv .wl-sheet .ledger-ink { stroke-dasharray: 1; animation: wl-write-ink 2s ease-out infinite; }
   .hud-mv .wl-sheet .window-bird { animation: wl-bird-at-window 4.2s ease-in-out infinite; }
-  .hud-mv .wl-sheet :is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record) {
+  .hud-mv .wl-sheet :where(.broadside):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record), .hud-mv .wl-sheet :where(.blazon-text):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record), .hud-mv .wl-sheet :where(blockquote):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record), .hud-mv .wl-sheet :where(article):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record), .hud-mv .wl-sheet :where(.intention):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record), .hud-mv .wl-sheet :where(.key-card):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record), .hud-mv .wl-sheet :where(.occupant):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record), .hud-mv .wl-sheet :where(.ruling):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record), .hud-mv .wl-sheet :where(section):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record), .hud-mv .wl-sheet :where(div):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record), .hud-mv .wl-sheet :where(.map-record):is(.broadside, .blazon-text, .testimony blockquote, .chapel article, .intention, .key-card, .occupant, .ruling, .split-stick section, .authority dl > div, .map-record) {
     transition: box-shadow .2s var(--hud-ease-out, ease-out), background-color .2s var(--hud-ease-out, ease-out); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .hud-mv .wl-sheet :is(.map-dot, .map-tab, .reserve summary):hover { filter: brightness(1.08); box-shadow: inset 0 -2px color-mix(in srgb, currentColor 40%, transparent); }
+  .hud-mv .wl-sheet :where(.map-dot):is(.map-dot, .map-tab, .reserve summary):hover, .hud-mv .wl-sheet :where(.map-tab):is(.map-dot, .map-tab, .reserve summary):hover, .hud-mv .wl-sheet :where(summary):is(.map-dot, .map-tab, .reserve summary):hover { filter: brightness(1.08); box-shadow: inset 0 -2px color-mix(in srgb, currentColor 40%, transparent); }
   .hud-mv [data-wl-item]:hover .wl-chev { opacity: .85; }
-  .hud-mv .wl-sheet :is(.map-record, .authority dl > div):hover { box-shadow: inset 2px 0 color-mix(in srgb, currentColor 30%, transparent); }
+  .hud-mv .wl-sheet :where(.map-record):is(.map-record, .authority dl > div):hover, .hud-mv .wl-sheet :where(div):is(.map-record, .authority dl > div):hover { box-shadow: inset 2px 0 color-mix(in srgb, currentColor 30%, transparent); }
   .hud-mv .wl-sheet .standard:hover .judgement, .hud-mv .wl-sheet .testimony figure:hover blockquote { box-shadow: inset 0 -2px currentColor; }
-  .hud-mv .wl-sheet :is(.chapel article, .intention):hover { box-shadow: inset 0 -2px var(--jewel, #dab782); }
+  .hud-mv .wl-sheet :where(article):is(.chapel article, .intention):hover, .hud-mv .wl-sheet :where(.intention):is(.chapel article, .intention):hover { box-shadow: inset 0 -2px var(--jewel, #dab782); }
   .hud-mv .wl-sheet .key-tag:hover .key-card, .hud-mv .wl-sheet .room:hover .occupant { box-shadow: inset 0 -3px var(--trust, var(--metal)); }
   .hud-mv .wl-sheet .tribunal article:hover .ruling, .hud-mv .wl-sheet .tallies article:hover .split-stick section:last-child { box-shadow: inset 0 -2px currentColor; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hud-mv .wl-sheet *, .hud-mv .wl-sheet *::before, .hud-mv .wl-sheet *::after, .hud-mv .wl-sheet .reserve::details-content,
-  .hud-mv :is(.wl-more, .wl-chev, blockquote[data-clamp] > p), .hud-mv .tavern-notice::details-content { transition: none !important; animation: none !important; }
+  .hud-mv .wl-sheet *, .hud-mv .wl-sheet *::before, .hud-mv .wl-sheet *::after, .hud-mv .wl-sheet .reserve::details-content, .hud-mv :where(.wl-more):is(.wl-more, .wl-chev, blockquote[data-clamp] > p), .hud-mv :where(.wl-chev):is(.wl-more, .wl-chev, blockquote[data-clamp] > p), .hud-mv :where(p):is(.wl-more, .wl-chev, blockquote[data-clamp] > p), .hud-mv .tavern-notice::details-content { transition: none !important; animation: none !important; }
 }
 
 /* === Листы видов — стекло на тёмных темах ===
@@ -545,14 +544,14 @@
 
 /* ── Светлые темы: доски — светлое стекло с тёмными буквами, прозрачность как на тёмных ── */
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv.hud-wl { --plate: var(--mv-alpha); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.wl-bell, .wl-glass, .wl-wax, .wl-keys, .wl-tally, .wl-house) { --hud-text-on-dark: var(--mv-lite-ink); color: var(--mv-lite-ink); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-glass, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-wax, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-keys, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-tally, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-house { --hud-text-on-dark: var(--mv-lite-ink); color: var(--mv-lite-ink); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell { border-color: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 40%, #b0807a) var(--plate), transparent);
   background: repeating-linear-gradient(0deg, #ffffff30 0 2px, transparent 2px 4px), color-mix(in srgb, color-mix(in srgb, var(--board) 20%, #fff3ea) var(--plate), transparent); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell .belfry { background: linear-gradient(110deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 46%, #f3cfc0) 82%, transparent), color-mix(in srgb, #f3cf9c 82%, transparent)); color: #5f2a12; border-color: #a9713a; --sheet: #ffe9c6; --metal: #c98a2c; --wash: #e2b26a; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell .belfry small { color: #5f2a12; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell .broadside.broadside { --bs-lay: linear-gradient(150deg, color-mix(in srgb, color-mix(in srgb, var(--q) 30%, #fffaf3) calc(40% + var(--plate) * .5), transparent), color-mix(in srgb, color-mix(in srgb, var(--q) 15%, #fffaf3) calc(40% + var(--plate) * .5), transparent)); color: var(--mv-lite-ink); box-shadow: inset 0 0 0 3px #fffaf380, inset 0 0 0 4px color-mix(in srgb, var(--q) 60%, #bc9e68), 0 3px 8px #6b45602e; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell .broadside small { color: color-mix(in srgb, var(--mv-lite-ink) 82%, var(--q)); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell :is(.bell-quiet, .reserve) { color: var(--mv-lite-ink); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell .bell-quiet, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell .reserve { color: var(--mv-lite-ink); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell .authority { background: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 14%, #fff3ea) calc(var(--plate) * .7), transparent); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell .authority h4 { color: var(--rubric-ink); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-bell .authority dt { color: color-mix(in srgb, var(--kc) 82%, #1c0f16); background: color-mix(in srgb, var(--kc) 15%, #fffaf3); }
@@ -565,5 +564,5 @@
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-tally .tallies article { background: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 12%, #f3e2cd) var(--plate), transparent); box-shadow: inset 0 0 0 3px #a4825b26; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-house .manor { background: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 14%, #d9bda3) var(--plate), transparent); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-wax .intention small { color: color-mix(in srgb, var(--mv-lite-ink) 84%, var(--hud-accent)); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-wax .intention :is(em, i) { color: #7a3f0c; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-wax .intention em, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-wax .intention i { color: #7a3f0c; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .wl-wax .intention .rumour { color: #8c2338; }

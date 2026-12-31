@@ -53,18 +53,18 @@
 .hud-theme-bujo .hud-tab { background: transparent !important; border: 1.5px dashed var(--bj-line) !important; border-radius: 3px !important; box-shadow: none !important; }
 .hud-theme-bujo .hud-tab.active { background: var(--bj-tag) !important; color: var(--bj-tag-ink) !important; border: 0 !important; rotate: -1.5deg; box-shadow: 2px 2px 0 rgba(0, 0, 0, .25) !important; }
 .hud-theme-bujo .hud-header, .hud-theme-bujo .hud-body { padding-left: 20px !important; padding-right: 30px !important; }
-.hud-theme-bujo .hud-body > :is(.hud-row, .hud-key-block) { background: transparent !important; border: 1.5px dashed var(--bj-line) !important; box-shadow: none !important; }
+.hud-theme-bujo .hud-body > .hud-row, .hud-theme-bujo .hud-body > .hud-key-block { background: transparent !important; border: 1.5px dashed var(--bj-line) !important; box-shadow: none !important; }
 .hud-theme-bujo .hud-body > .hud-row::before { opacity: .35; }
 .hud-theme-bujo .hud-age-num { border: 1.5px solid currentColor; padding: 0 6px; border-radius: 50%; }
 /* Поворот сюжета — пунктиром по странице, ярлык — наклейкой. */
 .hud-theme-bujo .hud-twist { background: transparent !important; border: 1.5px dashed var(--bj-line) !important; box-shadow: none !important; color: var(--hud-text) !important; }
-.hud-theme-bujo .hud-twist :is(h5, b, strong) { color: var(--hud-text) !important; }
-.hud-theme-bujo .hud-twist :is(p, span, small, li) { color: var(--hud-text-muted) !important; }
+.hud-theme-bujo .hud-twist h5, .hud-theme-bujo .hud-twist b, .hud-theme-bujo .hud-twist strong { color: var(--hud-text) !important; }
+.hud-theme-bujo .hud-twist p, .hud-theme-bujo .hud-twist span, .hud-theme-bujo .hud-twist small, .hud-theme-bujo .hud-twist li { color: var(--hud-text-muted) !important; }
 .hud-theme-bujo .hud-twist .hud-twist-rib { background: var(--bj-tag) !important; color: var(--bj-tag-ink) !important; }
 /* Имя — наклейка, портрет — фото с белым полем. */
 .hud-theme-bujo .hud-header-text { flex: 0 1 auto !important; }
 .hud-theme-bujo .hud-title { display: inline-block; width: fit-content; max-width: 100%; background: var(--bj-tag); color: var(--bj-tag-ink) !important; padding: 2px 12px; rotate: -1.5deg; box-shadow: 2px 2px 0 rgba(0, 0, 0, .25); text-shadow: none !important; }
-.hud-theme-bujo .hud-header:not(.has-banner) :is(.hud-avatar, .hud-avatar-placeholder) { border-radius: 2px !important; rotate: -4deg; background-color: #fff; padding: 3px 3px 9px !important; box-shadow: 1px 3px 6px rgba(0, 0, 0, .35) !important; }
+.hud-theme-bujo .hud-header:not(.has-banner) .hud-avatar, .hud-theme-bujo .hud-header:not(.has-banner) .hud-avatar-placeholder { border-radius: 2px !important; rotate: -4deg; background-color: #fff; padding: 3px 3px 9px !important; box-shadow: 1px 3px 6px rgba(0, 0, 0, .35) !important; }
 /* Дата хода — рамкой, как в ежедневном логе (вместо значка шапки). */
 .hud-theme-bujo .hud-header::after {
   content: var(--hud-dateline, ''); width: auto; height: auto; right: 38px; opacity: .85; background: none; rotate: 2deg;

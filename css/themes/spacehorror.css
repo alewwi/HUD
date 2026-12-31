@@ -33,7 +33,7 @@
   animation: hud-th-alarm 3.4s ease-in-out infinite alternate;
   animation-play-state: paused;
 }
-.hud-theme-spacehorror :is(.hud-key, .hud-key-label)::after { content: ' \26A0\FE0E'; margin-left: 4px; font-size: .8em; opacity: .8; }
+.hud-theme-spacehorror .hud-key::after, .hud-theme-spacehorror .hud-key-label::after { content: ' \26A0\FE0E'; margin-left: 4px; font-size: .8em; opacity: .8; }
 .hud-theme-spacehorror .hud-world-title::after { content: ' \26A0\FE0E'; }
 .hud-theme-spacehorror .hud-key-item { border-left-color: #e03a3a; }
 .hud-theme-spacehorror .hud-diary-entry { border-left-color: #7a1414; }

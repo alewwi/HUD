@@ -259,7 +259,7 @@
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle at 10% 20%, rgba(120,200,232,.16), transparent 14%), radial-gradient(circle at 84% 70%, rgba(120,200,232,.12), transparent 16%), linear-gradient(0deg, rgba(74,152,191,.10), transparent 40%);
 }
-.hud-diary-entry.hud-diary-mood-sad :is(.hud-diary-text, .hud-diary-about-user) { text-shadow: 0 0 .5px rgba(255,255,255,.22); }
+.hud-diary-entry.hud-diary-mood-sad .hud-diary-text, .hud-diary-entry.hud-diary-mood-sad .hud-diary-about-user { text-shadow: 0 0 .5px rgba(255,255,255,.22); }
 .hud-diary-entry.hud-diary-mood-sad .hud-diary-sticker { background: color-mix(in oklab, rgb(176 220 240) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Вина: застиранный голубой лист. Кто-то стирает ластиком одно и то же
@@ -274,7 +274,7 @@
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse 70px 16px at 74% 62%, rgba(170,212,232,.14), transparent 70%), radial-gradient(ellipse 46px 11px at 28% 80%, rgba(170,212,232,.10), transparent 70%), radial-gradient(ellipse 30px 9px at 52% 30%, rgba(170,212,232,.08), transparent 70%);
 }
-.hud-diary-entry.hud-diary-mood-guilt :is(.hud-diary-text, .hud-diary-about-user) { opacity: .9; }
+.hud-diary-entry.hud-diary-mood-guilt .hud-diary-text, .hud-diary-entry.hud-diary-mood-guilt .hud-diary-about-user { opacity: .9; }
 .hud-diary-entry.hud-diary-mood-guilt .hud-diary-sticker { background: color-mix(in oklab, rgb(200 226 238) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-mood-guilt .hud-diary-fx::before {
   content: ''; inset: 0; opacity: .35;
@@ -315,7 +315,7 @@
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(225deg, transparent 17px, #c4b452 17px 18.5px, rgba(182,100,138,.34) 18.5px 22px, transparent 22px) top right / 48px 48px no-repeat;
 }
-.hud-diary-entry.hud-diary-mood-contempt :is(.hud-diary-text, .hud-diary-about-user) { color: rgba(242,228,236,.93); }
+.hud-diary-entry.hud-diary-mood-contempt .hud-diary-text, .hud-diary-entry.hud-diary-mood-contempt .hud-diary-about-user { color: rgba(242,228,236,.93); }
 /* Слово настроения: сливовый --dm на сливовом листе читался плохо (3.6:1). */
 .hud-diary-entry.hud-diary-mood-contempt .hud-diary-stamp { color: color-mix(in srgb, #b6648a 52%, #fff); }
 .hud-diary-entry.hud-diary-mood-contempt .hud-diary-sticker { background: color-mix(in oklab, rgb(238 214 226) var(--hud-paper-tint), var(--hud-paper)); }
@@ -432,7 +432,7 @@
 }
 .hud-diary-entry.hud-diary-mood-control::before { background: rgba(58,208,122,.7); }
 .hud-diary-entry.hud-diary-mood-control::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); }
-.hud-diary-entry.hud-diary-mood-control :is(.hud-diary-text, .hud-diary-about-user) { text-shadow: 0 0 5px rgba(58,208,122,.28); }
+.hud-diary-entry.hud-diary-mood-control .hud-diary-text, .hud-diary-entry.hud-diary-mood-control .hud-diary-about-user { text-shadow: 0 0 5px rgba(58,208,122,.28); }
 .hud-diary-entry.hud-diary-mood-control .hud-diary-sticker { background: color-mix(in oklab, rgb(196 240 212) var(--hud-paper-tint), var(--hud-paper)); border-radius: 1px; }
 
 /* Решимость: кобальтовая сталь с заклёпками на срезанных углах. */
@@ -509,7 +509,7 @@
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse 18% 22% at 18% 58%, rgba(255,90,70,.12), transparent 70%), radial-gradient(ellipse 18% 22% at 82% 58%, rgba(255,90,70,.12), transparent 70%);
 }
-.hud-diary-entry.hud-diary-mood-shame :is(.hud-diary-text, .hud-diary-about-user) { opacity: .93; }
+.hud-diary-entry.hud-diary-mood-shame .hud-diary-text, .hud-diary-entry.hud-diary-mood-shame .hud-diary-about-user { opacity: .93; }
 .hud-diary-entry.hud-diary-mood-shame .hud-diary-sticker { background: color-mix(in oklab, rgb(255 232 150) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-mood-shame .hud-diary-fx::before {
   content: ''; inset: 0; opacity: .3;
@@ -612,10 +612,10 @@
 @keyframes hud-dmf-impact { 0% { scale: .2; opacity: 0; } 8% { opacity: 1; } 70% { scale: 5; opacity: 0; } 100% { scale: 5; opacity: 0; } }
 
 /* Пауза до касания, ход — под курсором или после нажатия. */
-.hud-diary-entry.fx-active :is(.hud-dp, .hud-diary-text) { animation-play-state: running; }
+.hud-diary-entry.fx-active .hud-dp, .hud-diary-entry.fx-active .hud-diary-text { animation-play-state: running; }
 .hud-diary-entry.fx-active .hud-diary-fx::before, .hud-diary-entry.fx-active .hud-diary-fx::after { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) {
-  .hud-diary-entry:hover :is(.hud-dp, .hud-diary-text) { animation-play-state: running; }
+  .hud-diary-entry:hover .hud-dp, .hud-diary-entry:hover .hud-diary-text { animation-play-state: running; }
   .hud-diary-entry:hover .hud-diary-fx::before, .hud-diary-entry:hover .hud-diary-fx::after { animation-play-state: running; }
 }
 
@@ -659,53 +659,40 @@
    стоит посередине между ровным размером и точным выравниванием, чтобы текст
    не мельчал. */
 :root { --hud-dm-gate: ; }
-.hud-diary-entry[class*="hud-diary-mood-"] :is(.hud-diary-text, .hud-diary-about-user) {
+.hud-diary-entry[class*="hud-diary-mood-"] .hud-diary-text, .hud-diary-entry[class*="hud-diary-mood-"] .hud-diary-about-user {
   font-family: var(--hud-dm-font, var(--hud-font-diary)) !important;
   font-size: calc(var(--hud-font-size-diary, 16px) * var(--hud-dm-k, 1)) !important;
 }
-.hud-diary-mood-love :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Marck Script', 'Caveat', cursive; --hud-dm-k: var(--hud-dm-gate) .95; font-style: normal; }
-.hud-diary-mood-cozy :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Neucha', 'Caveat', cursive; --hud-dm-k: var(--hud-dm-gate) .84; font-style: normal; }
-.hud-diary-mood-panic :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-.hud-diary-mood-madness :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Pangolin', 'Caveat', cursive; --hud-dm-k: var(--hud-dm-gate) .82; font-style: normal; }
-.hud-diary-mood-madness :is(.hud-diary-text, .hud-jv-mtext) { word-spacing: .12em; }
-.hud-diary-mood-calc :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Cascadia Mono', Consolas, 'SF Mono', Menlo, 'Roboto Mono', 'Droid Sans Mono', monospace; --hud-dm-k: var(--hud-dm-gate) .87; font-style: normal; letter-spacing: -.01em; }
-.hud-diary-mood-control :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Exo 2', sans-serif; --hud-dm-k: var(--hud-dm-gate) .87; font-style: normal; letter-spacing: .01em; }
-.hud-diary-mood-contempt :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Cormorant Garamond', 'Lora', serif; --hud-dm-k: var(--hud-dm-gate) .96; font-style: normal; letter-spacing: .02em; }
-.hud-diary-mood-resolve :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Oswald', sans-serif; --hud-dm-k: var(--hud-dm-gate) .81; font-style: normal; letter-spacing: .01em; }
-.hud-diary-mood-stress :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Oswald', sans-serif; --hud-dm-k: var(--hud-dm-gate) .81; font-style: normal; letter-spacing: -.01em; }
-.hud-diary-mood-cold :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Jura', sans-serif; --hud-dm-k: var(--hud-dm-gate) .86; font-style: normal; letter-spacing: .03em; }
+.hud-diary-mood-love .hud-diary-text, .hud-diary-mood-love .hud-diary-about-user, .hud-diary-mood-love .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Marck Script', 'Caveat', cursive; --hud-dm-k: var(--hud-dm-gate) .95; font-style: normal; }
+.hud-diary-mood-cozy .hud-diary-text, .hud-diary-mood-cozy .hud-diary-about-user, .hud-diary-mood-cozy .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Neucha', 'Caveat', cursive; --hud-dm-k: var(--hud-dm-gate) .84; font-style: normal; }
+.hud-diary-mood-panic .hud-diary-text, .hud-diary-mood-panic .hud-diary-about-user, .hud-diary-mood-panic .hud-jv-mtext, .hud-diary-mood-madness .hud-diary-text, .hud-diary-mood-madness .hud-diary-about-user, .hud-diary-mood-madness .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Pangolin', 'Caveat', cursive; --hud-dm-k: var(--hud-dm-gate) .82; font-style: normal; }
+.hud-diary-mood-madness .hud-diary-text, .hud-diary-mood-madness .hud-jv-mtext { word-spacing: .12em; }
+.hud-diary-mood-calc .hud-diary-text, .hud-diary-mood-calc .hud-diary-about-user, .hud-diary-mood-calc .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Cascadia Mono', Consolas, 'SF Mono', Menlo, 'Roboto Mono', 'Droid Sans Mono', monospace; --hud-dm-k: var(--hud-dm-gate) .87; font-style: normal; letter-spacing: -.01em; }
+.hud-diary-mood-control .hud-diary-text, .hud-diary-mood-control .hud-diary-about-user, .hud-diary-mood-control .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Exo 2', sans-serif; --hud-dm-k: var(--hud-dm-gate) .87; font-style: normal; letter-spacing: .01em; }
+.hud-diary-mood-contempt .hud-diary-text, .hud-diary-mood-contempt .hud-diary-about-user, .hud-diary-mood-contempt .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Cormorant Garamond', 'Lora', serif; --hud-dm-k: var(--hud-dm-gate) .96; font-style: normal; letter-spacing: .02em; }
+.hud-diary-mood-resolve .hud-diary-text, .hud-diary-mood-resolve .hud-diary-about-user, .hud-diary-mood-resolve .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Oswald', sans-serif; --hud-dm-k: var(--hud-dm-gate) .81; font-style: normal; letter-spacing: .01em; }
+.hud-diary-mood-stress .hud-diary-text, .hud-diary-mood-stress .hud-diary-about-user, .hud-diary-mood-stress .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Oswald', sans-serif; --hud-dm-k: var(--hud-dm-gate) .81; font-style: normal; letter-spacing: -.01em; }
+.hud-diary-mood-cold .hud-diary-text, .hud-diary-mood-cold .hud-diary-about-user, .hud-diary-mood-cold .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Jura', sans-serif; --hud-dm-k: var(--hud-dm-gate) .86; font-style: normal; letter-spacing: .03em; }
 /* Азарт — беглая рука, быстрее мысли. Comfortaa был округлым шрифтом интерфейса, а не почерком. */
-.hud-diary-mood-thrill :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Caveat', cursive; --hud-dm-k: var(--hud-dm-gate) 1.04; }
-.hud-diary-mood-respect :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-.hud-diary-mood-devotion :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Lora', Georgia, serif; --hud-dm-k: var(--hud-dm-gate) .86; }
+.hud-diary-mood-thrill .hud-diary-text, .hud-diary-mood-thrill .hud-diary-about-user, .hud-diary-mood-thrill .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Caveat', cursive; --hud-dm-k: var(--hud-dm-gate) 1.04; }
+.hud-diary-mood-respect .hud-diary-text, .hud-diary-mood-respect .hud-diary-about-user, .hud-diary-mood-respect .hud-jv-mtext, .hud-diary-mood-devotion .hud-diary-text, .hud-diary-mood-devotion .hud-diary-about-user, .hud-diary-mood-devotion .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Lora', Georgia, serif; --hud-dm-k: var(--hud-dm-gate) .86; }
 /* Сильное желание — курсив с наклоном вперёд и крупной рубиновой буквицей. */
-.hud-diary-mood-craving :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Cormorant Garamond', 'Lora', serif; --hud-dm-k: var(--hud-dm-gate) .98; font-style: italic; }
-.hud-diary-mood-craving :is(.hud-diary-text, .hud-jv-mtext)::first-letter { font-family: 'Cormorant Garamond', 'Lora', serif; font-size: 2.6em; line-height: .7; }
+.hud-diary-mood-craving .hud-diary-text, .hud-diary-mood-craving .hud-diary-about-user, .hud-diary-mood-craving .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Cormorant Garamond', 'Lora', serif; --hud-dm-k: var(--hud-dm-gate) .98; font-style: italic; }
+.hud-diary-mood-craving .hud-diary-text::first-letter, .hud-diary-mood-craving .hud-jv-mtext::first-letter { font-family: 'Cormorant Garamond', 'Lora', serif; font-size: 2.6em; line-height: .7; }
 /* Томление — письмо от руки, которое так и не отправят: Bad Script. */
-.hud-diary-mood-longing :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Bad Script', 'Marck Script', cursive; --hud-dm-k: var(--hud-dm-gate) .92; font-style: normal; }
-.hud-diary-mood-respect :is(.hud-diary-text, .hud-jv-mtext)::first-letter,
-.hud-diary-mood-devotion :is(.hud-diary-text, .hud-jv-mtext)::first-letter { font-family: 'Cormorant Garamond', 'Lora', serif; font-size: 2.7em; line-height: .7; }
-.hud-diary-mood-irony :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Philosopher', sans-serif; --hud-dm-k: var(--hud-dm-gate) .89; }
-.hud-diary-mood-bored :is(.hud-diary-text, .hud-jv-mtext) { letter-spacing: .06em; word-spacing: .2em; }
-.hud-diary-mood-apathy :is(.hud-diary-text, .hud-jv-mtext) { font-weight: 300; }
+.hud-diary-mood-longing .hud-diary-text, .hud-diary-mood-longing .hud-diary-about-user, .hud-diary-mood-longing .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Bad Script', 'Marck Script', cursive; --hud-dm-k: var(--hud-dm-gate) .92; font-style: normal; }
+.hud-diary-mood-respect .hud-diary-text::first-letter, .hud-diary-mood-respect .hud-jv-mtext::first-letter, .hud-diary-mood-devotion .hud-diary-text::first-letter, .hud-diary-mood-devotion .hud-jv-mtext::first-letter { font-family: 'Cormorant Garamond', 'Lora', serif; font-size: 2.7em; line-height: .7; }
+.hud-diary-mood-irony .hud-diary-text, .hud-diary-mood-irony .hud-diary-about-user, .hud-diary-mood-irony .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) 'Philosopher', sans-serif; --hud-dm-k: var(--hud-dm-gate) .89; }
+.hud-diary-mood-bored .hud-diary-text, .hud-diary-mood-bored .hud-jv-mtext { letter-spacing: .06em; word-spacing: .2em; }
+.hud-diary-mood-apathy .hud-diary-text, .hud-diary-mood-apathy .hud-jv-mtext { font-weight: 300; }
 /* Каждая строка придавлена пером — одержимость возвращается к одному. */
-.hud-diary-mood-obsession :is(.hud-diary-text, .hud-jv-mtext) { text-decoration: underline; text-decoration-color: rgba(143,77,255,.5); text-underline-offset: 5px; }
+.hud-diary-mood-obsession .hud-diary-text, .hud-diary-mood-obsession .hud-jv-mtext { text-decoration: underline; text-decoration-color: rgba(143,77,255,.5); text-underline-offset: 5px; }
 /* Стыд прячется: без буквицы. */
-.hud-diary-mood-shame :is(.hud-diary-text, .hud-jv-mtext)::first-letter { float: none; font-size: 1em; margin: 0; line-height: inherit; }
+.hud-diary-mood-shame .hud-diary-text::first-letter, .hud-diary-mood-shame .hud-jv-mtext::first-letter { float: none; font-size: 1em; margin: 0; line-height: inherit; }
 
 /* Почерк совпал с основным шрифтом карточки (index.js, data-hud-main-font) — его не
    отличить от подписей вокруг, будто почерка нет. Тогда запись пишется шрифтом дневника. */
-:root[data-hud-main-font="Marck Script"] .hud-diary-mood-love :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-:root[data-hud-main-font="Neucha"] .hud-diary-mood-cozy :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-:root[data-hud-main-font="Pangolin"] :is(.hud-diary-mood-panic, .hud-diary-mood-madness) :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-:root[data-hud-main-font="Exo 2"] .hud-diary-mood-control :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-:root[data-hud-main-font="Cormorant Garamond"] :is(.hud-diary-mood-contempt, .hud-diary-mood-craving) :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-:root[data-hud-main-font="Oswald"] :is(.hud-diary-mood-resolve, .hud-diary-mood-stress) :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-:root[data-hud-main-font="Jura"] .hud-diary-mood-cold :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-:root[data-hud-main-font="Caveat"] .hud-diary-mood-thrill :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-:root[data-hud-main-font="Lora"] :is(.hud-diary-mood-respect, .hud-diary-mood-devotion) :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-:root[data-hud-main-font="Bad Script"] .hud-diary-mood-longing :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
-:root[data-hud-main-font="Philosopher"] .hud-diary-mood-irony :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) var(--hud-font-diary, 'Caveat', cursive); --hud-dm-k: var(--hud-dm-gate) 1; }
+:root[data-hud-main-font="Marck Script"] .hud-diary-mood-love .hud-diary-text, :root[data-hud-main-font="Marck Script"] .hud-diary-mood-love .hud-diary-about-user, :root[data-hud-main-font="Marck Script"] .hud-diary-mood-love .hud-jv-mtext, :root[data-hud-main-font="Neucha"] .hud-diary-mood-cozy .hud-diary-text, :root[data-hud-main-font="Neucha"] .hud-diary-mood-cozy .hud-diary-about-user, :root[data-hud-main-font="Neucha"] .hud-diary-mood-cozy .hud-jv-mtext, :root[data-hud-main-font="Pangolin"] :is(.hud-diary-mood-panic, .hud-diary-mood-madness) .hud-diary-text, :root[data-hud-main-font="Pangolin"] :is(.hud-diary-mood-panic, .hud-diary-mood-madness) .hud-diary-about-user, :root[data-hud-main-font="Pangolin"] :is(.hud-diary-mood-panic, .hud-diary-mood-madness) .hud-jv-mtext, :root[data-hud-main-font="Exo 2"] .hud-diary-mood-control .hud-diary-text, :root[data-hud-main-font="Exo 2"] .hud-diary-mood-control .hud-diary-about-user, :root[data-hud-main-font="Exo 2"] .hud-diary-mood-control .hud-jv-mtext, :root[data-hud-main-font="Cormorant Garamond"] :is(.hud-diary-mood-contempt, .hud-diary-mood-craving) .hud-diary-text, :root[data-hud-main-font="Cormorant Garamond"] :is(.hud-diary-mood-contempt, .hud-diary-mood-craving) .hud-diary-about-user, :root[data-hud-main-font="Cormorant Garamond"] :is(.hud-diary-mood-contempt, .hud-diary-mood-craving) .hud-jv-mtext, :root[data-hud-main-font="Oswald"] :is(.hud-diary-mood-resolve, .hud-diary-mood-stress) .hud-diary-text, :root[data-hud-main-font="Oswald"] :is(.hud-diary-mood-resolve, .hud-diary-mood-stress) .hud-diary-about-user, :root[data-hud-main-font="Oswald"] :is(.hud-diary-mood-resolve, .hud-diary-mood-stress) .hud-jv-mtext, :root[data-hud-main-font="Jura"] .hud-diary-mood-cold .hud-diary-text, :root[data-hud-main-font="Jura"] .hud-diary-mood-cold .hud-diary-about-user, :root[data-hud-main-font="Jura"] .hud-diary-mood-cold .hud-jv-mtext, :root[data-hud-main-font="Caveat"] .hud-diary-mood-thrill .hud-diary-text, :root[data-hud-main-font="Caveat"] .hud-diary-mood-thrill .hud-diary-about-user, :root[data-hud-main-font="Caveat"] .hud-diary-mood-thrill .hud-jv-mtext, :root[data-hud-main-font="Lora"] :is(.hud-diary-mood-respect, .hud-diary-mood-devotion) .hud-diary-text, :root[data-hud-main-font="Lora"] :is(.hud-diary-mood-respect, .hud-diary-mood-devotion) .hud-diary-about-user, :root[data-hud-main-font="Lora"] :is(.hud-diary-mood-respect, .hud-diary-mood-devotion) .hud-jv-mtext, :root[data-hud-main-font="Bad Script"] .hud-diary-mood-longing .hud-diary-text, :root[data-hud-main-font="Bad Script"] .hud-diary-mood-longing .hud-diary-about-user, :root[data-hud-main-font="Bad Script"] .hud-diary-mood-longing .hud-jv-mtext, :root[data-hud-main-font="Philosopher"] .hud-diary-mood-irony .hud-diary-text, :root[data-hud-main-font="Philosopher"] .hud-diary-mood-irony .hud-diary-about-user, :root[data-hud-main-font="Philosopher"] .hud-diary-mood-irony .hud-jv-mtext { --hud-dm-font: var(--hud-dm-gate) var(--hud-font-diary, 'Caveat', cursive); --hud-dm-k: var(--hud-dm-gate) 1; }
 
 /* --- Появление ---------------------------------------------------------------
    Играет, когда вкладка становится видимой, — один раз, без заливки после

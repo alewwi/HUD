@@ -397,7 +397,7 @@
    ========================================================================= */
 
 /* --- Стиль секций: двойная тонкая рамка («束素亭亭玉殿春») --------------- */
-:root.hud-skin-double .hud-os-card :is(.hud-body > .hud-row, .hud-body > .hud-key-block, .hud-twist), :root.hud-skin-double .hud-os-card :is(.hud-body > .hud-key-block, .hud-body > .hud-key-block, .hud-twist) {
+:root.hud-skin-double .hud-os-card :where(.hud-row):is(.hud-body > .hud-row, .hud-body > .hud-key-block, .hud-twist), :root.hud-skin-double .hud-os-card :where(.hud-key-block):is(.hud-body > .hud-row, .hud-body > .hud-key-block, .hud-twist), :root.hud-skin-double .hud-os-card :where(.hud-twist):is(.hud-body > .hud-row, .hud-body > .hud-key-block, .hud-twist), :root.hud-skin-double .hud-os-card :where(.hud-key-block):is(.hud-body > .hud-key-block, .hud-body > .hud-key-block, .hud-twist), :root.hud-skin-double .hud-os-card :where(.hud-twist):is(.hud-body > .hud-key-block, .hud-body > .hud-key-block, .hud-twist) {
   border: 1px solid color-mix(in srgb, var(--hud-accent) 55%, transparent) !important;
   box-shadow: 0 0 0 2px transparent, 0 0 0 3px color-mix(in srgb, var(--hud-accent) 40%, transparent), 0 1px 5px rgba(0,0,0,.22), var(--glass-plate) !important;
   border-radius: 2px !important;
@@ -526,7 +526,8 @@
 
 /* --- Светлее тёмные заголовки на тёмных темах («束素亭亭玉殿春») --------- */
 :root.hud-light-heads:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light))
-  .hud-os-card :is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label) {
+  .hud-os-card :where(.hud-key):is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label), :root.hud-light-heads:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light))
+  .hud-os-card :where(.hud-key-label):is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label) {
   color: oklch(from var(--kind-ink, var(--hud-accent)) max(l, 0.82) c h) !important;
   /* Красные и багровые не светлим: поднятый до 0,82 багровый глаз видит
      розовым. Порог светлоты опускается только у настоящего красного
@@ -540,7 +541,8 @@
 }
 /* Тонированное стекло светлит саму плашку: подписи поднимаем выше, и красные почти наравне с остальными. */
 :root.hud-glass-tinted.hud-light-heads:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light))
-  .hud-os-card :is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label) {
+  .hud-os-card :where(.hud-key):is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label), :root.hud-glass-tinted.hud-light-heads:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light))
+  .hud-os-card :where(.hud-key-label):is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label) {
   color: oklch(from var(--kind-ink, var(--hud-accent)) max(l, calc(0.87 - 0.08 * pow(max(0, cos(calc((h - 22) * 1deg))), 12) * min(1, c / 0.08))) c h) !important;
 }
 
@@ -552,7 +554,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root.hud-name-outline .hud-os-card :is(.hud-header .hud-title, .hud-key-block > .hud-key-label), :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-thoughts, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-lines, :root.hud-crt .hud-os-card .hud-deep::after { animation: none !important; }
+  :root.hud-name-outline .hud-os-card :where(.hud-title):is(.hud-header .hud-title, .hud-key-block > .hud-key-label), :root.hud-name-outline .hud-os-card :where(.hud-key-label):is(.hud-header .hud-title, .hud-key-block > .hud-key-label), :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-thoughts, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-lines, :root.hud-crt .hud-os-card .hud-deep::after { animation: none !important; }
 }
 
 /* =========================================================================
@@ -666,11 +668,11 @@
    Со скобками 「」 открывающая скобка — в обтекании (float): браузер её пропускает,
    и первой остаётся буква. Виды «Мыслей» — в конце файла. */
 :root.hud-drop-cap.hud-drop-cap .hud-os-card .hud-row.ff-thoughts .hud-value { display: block; }
-:root.hud-drop-cap .hud-os-card :is(.hud-row.ff-thoughts .hud-value, .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::first-letter {
+:root.hud-drop-cap .hud-os-card :where(.hud-value):is(.hud-row.ff-thoughts .hud-value, .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::first-letter, :root.hud-drop-cap .hud-os-card :where(p):is(.hud-row.ff-thoughts .hud-value, .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::first-letter {
   float: left; font: 400 2.6em/.9 Georgia, 'Times New Roman', serif; margin: 2px 5px 0 0; font-style: normal;
   color: var(--hud-accent-text, var(--hud-accent)); text-shadow: none;
 }
-:root.hud-drop-cap.hud-brackets .hud-os-card :is(.hud-row.ff-thoughts .hud-value, .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before { float: left; }
+:root.hud-drop-cap.hud-brackets .hud-os-card :where(.hud-value):is(.hud-row.ff-thoughts .hud-value, .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before, :root.hud-drop-cap.hud-brackets .hud-os-card :where(p):is(.hud-row.ff-thoughts .hud-value, .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before { float: left; }
 
 /* --- Ноты у реплик («秦素-情诗») — цвета темы ---------------------------- */
 :root.hud-line-notes.hud-line-notes.hud-line-notes .hud-os-card .hud-row.ff-lines::after {
@@ -871,7 +873,7 @@
 }
 :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) .hud-value, :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) .hud-key-item { color: #111 !important; }
 /* Свечение текста тёмных тем на белой этикетке размывало буквы. */
-:root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) :is(.hud-value, .hud-key-item, p, span, b, small, em) { text-shadow: none !important; }
+:root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) :where(.hud-value):is(.hud-value, .hud-key-item, p, span, b, small, em), :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) :where(.hud-key-item):is(.hud-value, .hud-key-item, p, span, b, small, em), :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) :where(p):is(.hud-value, .hud-key-item, p, span, b, small, em), :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) :where(span):is(.hud-value, .hud-key-item, p, span, b, small, em), :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) :where(b):is(.hud-value, .hud-key-item, p, span, b, small, em), :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) :where(small):is(.hud-value, .hud-key-item, p, span, b, small, em), :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) :where(em):is(.hud-value, .hud-key-item, p, span, b, small, em) { text-shadow: none !important; }
 :root.hud-skin-label .hud-os-card .hud-row.ff-phys { overflow: visible !important; }
 /* Ярлык и наклейка — картинки: при «Без картинок» (hud-skin-noimg) их нет. */
 :root.hud-skin-label:not(.hud-skin-noimg) .hud-os-card .hud-row.ff-phys::after {
@@ -964,9 +966,9 @@
    Раскладка «как на телефоне» включалась только по ширине окна, и плашки
    погоды справа уезжали за край. Теперь — по ширине самой сцены. */
 @container (max-width: 480px) {
-  .hud-scene-widget:not(.is-compact) :is(.hud-scene-top, .hud-scene-top:has(> .hud-moonchip)) { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .hud-scene-widget:not(.is-compact) :where(.hud-scene-top):is(.hud-scene-top, .hud-scene-top:has(> .hud-moonchip)) { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .hud-scene-widget:not(.is-compact) .hud-scene-time-group { align-items: center; width: auto; justify-self: auto; }
-  .hud-scene-widget:not(.is-compact) :is(.hud-scene-weather-group, .hud-scene-top:has(> .hud-moonchip) > .hud-scene-weather-group) {
+  .hud-scene-widget:not(.is-compact) :where(.hud-scene-weather-group):is(.hud-scene-weather-group, .hud-scene-top:has(> .hud-moonchip) > .hud-scene-weather-group) {
     display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; width: 100%; max-width: 100%; gap: 6px; text-align: center; justify-self: auto;
   }
   .hud-scene-widget:not(.is-compact) .hud-weather-item, .hud-scene-widget:not(.is-compact) .hud-mood-item { white-space: normal; word-wrap: break-word; text-align: center; }
@@ -990,23 +992,22 @@
 /* --- «Реплики» и «Мысли» в новых видах ------------------------------------
    Текст фразы: «Цитаты» — blockquote, «Голосовые» — расшифровка .bub > p,
    «Субтитры» — .subs span. Текст мысли: «Эхо», «Фонарь», «Стекло». */
-:root.hud-line-wave .hud-os-card .hud-f-lines :is(blockquote, .bub > p, .subs > p > span) {
+:root.hud-line-wave .hud-os-card .hud-f-lines :where(blockquote):is(blockquote, .bub > p, .subs > p > span), :root.hud-line-wave .hud-os-card .hud-f-lines :where(p):is(blockquote, .bub > p, .subs > p > span), :root.hud-line-wave .hud-os-card .hud-f-lines :where(span):is(blockquote, .bub > p, .subs > p > span) {
   text-decoration: underline wavy color-mix(in srgb, var(--hud-accent) 85%, #fff) 1.5px; text-underline-offset: 5px; text-decoration-skip-ink: none;
 }
-:root.hud-line-notes .hud-os-card .hud-f-lines :is(blockquote, .bub > p, .subs > p > span)::before { content: '♪ '; }
-:root.hud-brackets .hud-os-card :is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p)) { font-style: normal; }
-:root.hud-brackets .hud-os-card :is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before { content: '「'; margin-right: .15em; }
-:root.hud-brackets .hud-os-card :is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::after { content: '」'; margin-left: .15em; }
-:root.hud-brackets.hud-line-notes .hud-os-card .hud-f-lines :is(blockquote, .bub > p, .subs > p > span)::after { content: '」♪'; }
-:root:is(.hud-brackets, .hud-line-notes) .hud-os-card :is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before,
-:root:is(.hud-brackets, .hud-line-notes) .hud-os-card :is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::after {
+:root.hud-line-notes .hud-os-card .hud-f-lines :where(blockquote):is(blockquote, .bub > p, .subs > p > span)::before, :root.hud-line-notes .hud-os-card .hud-f-lines :where(p):is(blockquote, .bub > p, .subs > p > span)::before, :root.hud-line-notes .hud-os-card .hud-f-lines :where(span):is(blockquote, .bub > p, .subs > p > span)::before { content: '♪ '; }
+:root.hud-brackets .hud-os-card :where(blockquote):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p)), :root.hud-brackets .hud-os-card :where(p):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p)), :root.hud-brackets .hud-os-card :where(span):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p)) { font-style: normal; }
+:root.hud-brackets .hud-os-card :where(blockquote):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before, :root.hud-brackets .hud-os-card :where(p):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before, :root.hud-brackets .hud-os-card :where(span):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before { content: '「'; margin-right: .15em; }
+:root.hud-brackets .hud-os-card :where(blockquote):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::after, :root.hud-brackets .hud-os-card :where(p):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::after, :root.hud-brackets .hud-os-card :where(span):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::after { content: '」'; margin-left: .15em; }
+:root.hud-brackets.hud-line-notes .hud-os-card .hud-f-lines :where(blockquote):is(blockquote, .bub > p, .subs > p > span)::after, :root.hud-brackets.hud-line-notes .hud-os-card .hud-f-lines :where(p):is(blockquote, .bub > p, .subs > p > span)::after, :root.hud-brackets.hud-line-notes .hud-os-card .hud-f-lines :where(span):is(blockquote, .bub > p, .subs > p > span)::after { content: '」♪'; }
+:root:is(.hud-brackets, .hud-line-notes) .hud-os-card :where(blockquote):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before, :root:is(.hud-brackets, .hud-line-notes) .hud-os-card :where(p):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before, :root:is(.hud-brackets, .hud-line-notes) .hud-os-card :where(span):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before, :root:is(.hud-brackets, .hud-line-notes) .hud-os-card :where(blockquote):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::after, :root:is(.hud-brackets, .hud-line-notes) .hud-os-card :where(p):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::after, :root:is(.hud-brackets, .hud-line-notes) .hud-os-card :where(span):is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::after {
   color: var(--hud-accent-text, var(--hud-accent)); font-weight: 700; font-style: normal;
 }
-:root.hud-drop-cap.hud-drop-cap .hud-os-card .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p) { display: block; }
+:root.hud-drop-cap.hud-drop-cap .hud-os-card .hud-f-thoughts :where(p):is(.layers > p, .dark > p, .glass > p) { display: block; }
 
 /* Волна занимает место под строкой: строки длинной фразы расходятся, чтобы она не
    задевала слова ниже. */
-:root.hud-line-wave.hud-line-wave .hud-os-card :is(.hud-row.ff-lines .hud-line-quote, .hud-f-lines :is(blockquote, .bub > p, .subs > p, .subs > p > span)) { line-height: 2; }
+:root.hud-line-wave.hud-line-wave .hud-os-card :where(.hud-line-quote):is(.hud-row.ff-lines .hud-line-quote, .hud-f-lines :is(blockquote, .bub > p, .subs > p, .subs > p > span)), :root.hud-line-wave.hud-line-wave .hud-os-card :where(blockquote):is(.hud-row.ff-lines .hud-line-quote, .hud-f-lines :is(blockquote, .bub > p, .subs > p, .subs > p > span)), :root.hud-line-wave.hud-line-wave .hud-os-card :where(p):is(.hud-row.ff-lines .hud-line-quote, .hud-f-lines :is(blockquote, .bub > p, .subs > p, .subs > p > span)), :root.hud-line-wave.hud-line-wave .hud-os-card :where(span):is(.hud-row.ff-lines .hud-line-quote, .hud-f-lines :is(blockquote, .bub > p, .subs > p, .subs > p > span)) { line-height: 2; }
 
 /* Нотка у фразы и вместе со скобками 「」: место слева занято скобкой — нота за ней, справа. */
 :root.hud-line-notes.hud-brackets .hud-os-card .hud-q-end::after {
@@ -1015,20 +1016,20 @@
 }
 
 /* Полосы старого экрана поверх новых видов: у них свой рисунок, фон строки под ним не виден. */
-:root.hud-crt .hud-os-card :is(.hud-f-lines, .hud-f-thoughts, .hud-f-subtext) { position: relative; }
-:root.hud-crt .hud-os-card :is(.hud-f-lines, .hud-f-thoughts, .hud-f-subtext)::after {
+:root.hud-crt .hud-os-card .hud-f-lines, :root.hud-crt .hud-os-card .hud-f-thoughts, :root.hud-crt .hud-os-card .hud-f-subtext { position: relative; }
+:root.hud-crt .hud-os-card .hud-f-lines::after, :root.hud-crt .hud-os-card .hud-f-thoughts::after, :root.hud-crt .hud-os-card .hud-f-subtext::after {
   content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
   background: repeating-linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--hud-accent) 24%, transparent) 1px, transparent 2px, transparent 4px) 0 0 / 100% 48px;
   animation: hud-crt-scan 3s linear infinite; animation-play-state: paused;
 }
 :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-subtext:not(.fx-tap) { animation-play-state: paused !important; }
-:root.hud-crt .hud-os-card .hud-row:is(.fx-tap) :is(.hud-f-lines, .hud-f-thoughts, .hud-f-subtext)::after { animation-play-state: running; }
+:root.hud-crt .hud-os-card .hud-row:is(.fx-tap) .hud-f-lines::after, :root.hud-crt .hud-os-card .hud-row:is(.fx-tap) .hud-f-thoughts::after, :root.hud-crt .hud-os-card .hud-row:is(.fx-tap) .hud-f-subtext::after { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) {
-  :root.hud-crt .hud-os-card .hud-row:hover :is(.hud-f-lines, .hud-f-thoughts, .hud-f-subtext)::after { animation-play-state: running; }
+  :root.hud-crt .hud-os-card .hud-row:hover .hud-f-lines::after, :root.hud-crt .hud-os-card .hud-row:hover .hud-f-thoughts::after, :root.hud-crt .hud-os-card .hud-row:hover .hud-f-subtext::after { animation-play-state: running; }
   :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-subtext:hover { animation-play-state: running !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root.hud-crt .hud-os-card :is(.hud-f-lines, .hud-f-thoughts, .hud-f-subtext)::after, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-subtext { animation: none !important; }
+  :root.hud-crt .hud-os-card .hud-f-lines::after, :root.hud-crt .hud-os-card .hud-f-thoughts::after, :root.hud-crt .hud-os-card .hud-f-subtext::after, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-subtext { animation: none !important; }
 }
 
 /* --- «Стикеры» на тёмных темах --------------------------------------------
@@ -1037,16 +1038,16 @@
 :root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card {
   --st-base: color-mix(in srgb, var(--hud-card-solid, #17151b) 88%, #fff); --st-b: color-mix(in srgb, var(--hud-accent) 62%, #0c0a10);
 }
-:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > :is(.hud-row, .hud-key-block)::before { display: none !important; }
+:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-row::before, :root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-key-block::before { display: none !important; }
 :root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light), .hud-line-notes, .hud-plaster) .hud-os-card .hud-body > .hud-row::after { display: none !important; }
-:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) {
+:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-row, :root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-key-block {
   border: 2px solid var(--st-b) !important; border-radius: 12px !important; box-shadow: 4px 4px 0 var(--st-b) !important; background-color: color-mix(in srgb, var(--hud-accent) 9%, var(--st-base)) !important; margin: 0 4px 4px 0;
 }
 :root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-row > .hud-key {
   display: inline-block; padding: 3px 10px !important; margin: 0 0 8px; border: 2px solid var(--st-b); border-radius: 8px 8px 8px 0;
   background: color-mix(in srgb, var(--hud-accent) 26%, var(--st-base)); box-shadow: 2px 2px 0 var(--st-b); text-shadow: none !important;
 }
-:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-row :is(.hud-detail-pill, .hud-v-card, .hud-v-chip) {
+:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-row .hud-detail-pill, :root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-row .hud-v-card, :root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-row .hud-v-chip {
   border: 1.5px dashed var(--st-b) !important; box-shadow: 2px 2px 0 var(--st-b) !important; border-radius: 8px !important; background: color-mix(in srgb, var(--hud-accent) 5%, var(--st-base)) !important;
 }
 :root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-header { border-bottom: 2px dashed var(--st-b) !important; }
@@ -1054,7 +1055,7 @@
 /* --- Читаемые заголовки на светлых темах -----------------------------------
    На тёмных тёмные подписи светлеют (правило выше), на светлых бледные темнеют.
    Когда выбрано «Да» руками или стекло тонированное; иначе «Авто» оставляет светлые темы как есть. */
-:root.hud-light-heads-own:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card :is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label) {
+:root.hud-light-heads-own:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card :where(.hud-key):is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label), :root.hud-light-heads-own:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card :where(.hud-key-label):is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label) {
   color: oklch(from var(--kind-ink, var(--hud-accent)) min(l, .4) c h) !important;
 }
 
@@ -1097,8 +1098,8 @@
 /* Размытие, выставленное ползунком, главнее галочки Таверны «Без размытия»
    (body.no-blur * сбрасывает его с !important). */
 :root.hud-blur-own-memory .hud-memory-body.hud-memory-scroll { -webkit-backdrop-filter: blur(var(--hud-memory-blur)) !important; backdrop-filter: blur(var(--hud-memory-blur)) !important; }
-:root.hud-blur-own-phone .hud-phone-emulator :is(.hud-phone-lock-notice, .hud-phone-app > span, .hud-phone-bottom-bar, .hud-phone-notif) { -webkit-backdrop-filter: blur(var(--hud-phone-blur)) !important; backdrop-filter: blur(var(--hud-phone-blur)) !important; }
-:root.hud-blur-own-scene :is(.hud-scene-time-group, .hud-weather-item, .hud-mood-item) { -webkit-backdrop-filter: blur(var(--hud-weather-blur, 6px)) !important; backdrop-filter: blur(var(--hud-weather-blur, 6px)) !important; }
+:root.hud-blur-own-phone .hud-phone-emulator :where(.hud-phone-lock-notice):is(.hud-phone-lock-notice, .hud-phone-app > span, .hud-phone-bottom-bar, .hud-phone-notif), :root.hud-blur-own-phone .hud-phone-emulator :where(span):is(.hud-phone-lock-notice, .hud-phone-app > span, .hud-phone-bottom-bar, .hud-phone-notif), :root.hud-blur-own-phone .hud-phone-emulator :where(.hud-phone-bottom-bar):is(.hud-phone-lock-notice, .hud-phone-app > span, .hud-phone-bottom-bar, .hud-phone-notif), :root.hud-blur-own-phone .hud-phone-emulator :where(.hud-phone-notif):is(.hud-phone-lock-notice, .hud-phone-app > span, .hud-phone-bottom-bar, .hud-phone-notif) { -webkit-backdrop-filter: blur(var(--hud-phone-blur)) !important; backdrop-filter: blur(var(--hud-phone-blur)) !important; }
+:root.hud-blur-own-scene .hud-scene-time-group, :root.hud-blur-own-scene .hud-weather-item, :root.hud-blur-own-scene .hud-mood-item { -webkit-backdrop-filter: blur(var(--hud-weather-blur, 6px)) !important; backdrop-filter: blur(var(--hud-weather-blur, 6px)) !important; }
 @supports (color: oklch(from red l c h)) {
   :root .hud-os-card .hud-memory-body .hud-row > .hud-key { color: oklch(from var(--hud-memory-accent) max(l, .78) c h); }
   :root.hud-scheme-light .hud-os-card .hud-memory-body .hud-row > .hud-key { color: oklch(from var(--hud-memory-accent) min(l, .42) c h); }

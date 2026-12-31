@@ -38,7 +38,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' fill='%238fe36a' fill-opacity='.30'%3E%3Cpath d='M0 0h120v6c-8 0-8 9-14 9s-6-6-12-6-5 13-11 13-6-13-12-13-7 8-13 8-6-8-12-8-7 5-13 5-6-5-12-5-6 4-9 4z'/%3E%3C/svg%3E");
   background-repeat: repeat-x; background-size: 120px 34px;
 }
-.hud-theme-biopunk :is(.hud-key, .hud-key-label)::after { content: ' \274B'; margin-left: 4px; font-size: .8em; opacity: .75; }
+.hud-theme-biopunk .hud-key::after, .hud-theme-biopunk .hud-key-label::after { content: ' \274B'; margin-left: 4px; font-size: .8em; opacity: .75; }
 .hud-theme-biopunk .hud-world-title::after { content: ' \2609'; }
 .hud-theme-biopunk .hud-key-item { border-left-color: #8fe36a; }
 .hud-theme-biopunk .hud-diary-entry { border-left-color: #3c7a2a; }

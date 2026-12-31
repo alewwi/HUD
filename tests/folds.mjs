@@ -38,6 +38,12 @@ for (const с of ['hud-vp-redact', 'hud-vp-blind', 'hud-vp-puzzle', 'hud-ob-bead
 for (const с of ['hud-list-clothes', 'hud-status-tags', 'wardrobe', 'is-sketch', 'hud-f-body', 'is-crumbs', 'about', 'board', 'era-seal', 'era-leech', 'is-target', 'is-readout', 'is-sensors', 'is-bubbles', 'hud-mis-list', 'hud-life-pills', 'hud-life-dreams', 'hud-ledger', 'fx-ledger', 'hud-map-list', 'hud-plc-rules', 'hud-life-wardrobe'])
   проверить(`${с}: перечень с длинными записями сворачивается`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
 for (const с of ['hud-v-kgs', 'hud-life-meals', 'hud-weight', 'hud-sgrid']) проверить(`${с}: длинный перечень из живой игры сворачивается`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
+// Люди в связях: трое на весь вид, а не на каждую часть («Любовь», «Дружба»…) и не три ряда медальонов.
+{
+  const запись = (список) => ЗАПИСИ.find(([с]) => с === список)?.[1];
+  проверить('оглавление сворачивается по людям, а не по частям', запись('.hud-rl-toc .parts') === 'li' && !события.includes('.hud-rl-toc ol'));
+  проверить('медальоны сворачиваются по людям, а не по рядам', запись('.hud-rl-locket') === ':scope > .hud-rl-lk' && !/const СЕТКИ = [^\n]*hud-rl-locket/.test(события));
+}
 // Лента вбок, которую стили разложили рядами, ничего не прячет: такие списки обязаны стоять в ЗАПИСИ.
 const стили = ['views', 'misc', 'views-plus', 'views-fields', 'compact'].map(ф => читать(`css/${ф}.css`)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 for (const [, селектор] of стили.matchAll(/([^{}]*\.is-capped-x\s*)\{[^}]*overflow: visible !important[^}]*\}/g)) for (const с of селектор.match(/\.hud-(?!os-card|trustmap|row)[\w-]+(?:\.is-(?!capped)[\w-]+)?/g) || [])

@@ -42,7 +42,7 @@
   background-image: repeating-linear-gradient(58deg, rgba(176,106,44,.42) 0 3px, rgba(176,106,44,.10) 3px 7px);
   opacity: .55;
 }
-.hud-theme-western :is(.hud-key, .hud-key-label)::after { content: ' \2736'; margin-left: 4px; font-size: .8em; opacity: .75; }
+.hud-theme-western .hud-key::after, .hud-theme-western .hud-key-label::after { content: ' \2736'; margin-left: 4px; font-size: .8em; opacity: .75; }
 .hud-theme-western .hud-world-title::after { content: ' \2736'; }
 .hud-theme-western .hud-key-item { border-left-color: #b06a2c; }
 .hud-theme-western .hud-diary-entry { border-left-color: #8a4f1c; }

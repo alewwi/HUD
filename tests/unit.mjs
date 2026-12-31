@@ -3206,7 +3206,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
   const табл = {};
   for (const m of css.matchAll(/([^{}]+)\{/g)) {
     const t = m[1].trim(); if (t.startsWith('@') || /^(from|to|\d)/.test(t)) continue;
-    for (const p of части(t)) for (const x of p.matchAll(/hud-s([thnabc])-(?!(?:on|img)\b)([a-z0-9]+)/g)) {
+    for (const p of части(t).map(ч => ч.trim())) for (const x of p.matchAll(/hud-s([thnabc])-(?!(?:on|img)\b)([a-z0-9]+)/g)) {
       const [, м, id] = x;
       let г = 0, к = 0; for (; к < p.length; к++) { const c = p[к]; if (c === '(') г++; else if (c === ')') г--; else if (c === ' ' && !г) break; }
       const корень = p.trim().slice(0, к), прямо = корень.replace(/:is\([^)]*\)/g, '');

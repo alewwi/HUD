@@ -12,12 +12,13 @@
 // значение, сообщение и путь; как найти блок по тексту на экране. Окно —
 // block-edit-ui.js, запись в чат — index.js.
 
-import { КАТАЛОГ } from './deep-fields.js?v=23.91.38-species.1';
-import { разобратьАдресСообщения, mapKey, имяБезПриставки } from './utils.js?v=23.91.38-species.1';
-import { раныВкл, гуморыВкл, вестиВНовостяхВкл, вераМираНастройка } from './render/medieval-life.js?v=23.91.38-species.1';
-import { namesLikelySame } from './names.js?v=23.91.38-species.1';
-import { схемаБиологии } from './species-edit.js?v=23.91.38-species.1';
-import { схемаСписка, схемаПоля } from './edit-choices.js?v=23.91.38-species.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.91.39-species.1';
+import { разобратьАдресСообщения, mapKey, имяБезПриставки } from './utils.js?v=23.91.39-species.1';
+import { раныВкл, гуморыВкл, вестиВНовостяхВкл, вераМираНастройка } from './render/medieval-life.js?v=23.91.39-species.1';
+import { меткаСтроки, одинДень } from './render/day-order.js?v=23.91.39-species.1';
+import { namesLikelySame } from './names.js?v=23.91.39-species.1';
+import { схемаБиологии } from './species-edit.js?v=23.91.39-species.1';
+import { схемаСписка, схемаПоля } from './edit-choices.js?v=23.91.39-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const ПУСТО = /^(?:|empty|none|null|n\/a|нет|-|—)$/i;
@@ -637,17 +638,17 @@ export function соседиБлока(hud, путь) {
 // Здесь — что именно ушло из списка и как убрать то же из другого хода.
 const нормаКлюча = (v) => String(v ?? '').trim().toLowerCase().replace(/ё/g, 'е').replace(/[«»"'`.,;:!?()[\]]/g, '').replace(/\s+/g, ' ');
 const поле = (з, ...коды) => { for (const к of коды) { const v = объект(з) ? з[к] : undefined; if (typeof v === 'string' && !пусто(v)) return v; } return ''; };
-const МЕТКА_ВРЕМЕНИ_СТРОКИ = /^\s*((?:\d{1,2}\.\d{1,2}(?:\.\d{2,4})?\s+)?\d{1,2}:\d{2})\s*[-—–:]?\s*/;
 // Строки — как склеитьСтроки: тот же текст или начало от 15 знаков; у
 // «Событий дня» с разным временем — разные записи.
 function теЖеСтроки(а, б, поВремени = false) {
   const x = нормаКлюча(а), y = нормаКлюча(б);
   if (!x || !y) return false;
   if (x === y) return true;
-  const ма = поВремени ? (String(а).match(МЕТКА_ВРЕМЕНИ_СТРОКИ) || [])[1] : '', мб = поВремени ? (String(б).match(МЕТКА_ВРЕМЕНИ_СТРОКИ) || [])[1] : '';
-  if (ма && мб && ма !== мб) return false;
-  const су = (s, м) => (м ? нормаКлюча(String(s).replace(МЕТКА_ВРЕМЕНИ_СТРОКИ, '')) : нормаКлюча(s));
-  const п = су(а, ма), в = су(б, мб);
+  const ма = поВремени ? меткаСтроки(а) : null, мб = поВремени ? меткаСтроки(б) : null;
+  // «вчера, 21:40» в одном ходе и «16.10, 21:40» в другом — может быть одна запись; решает текст.
+  if (ма && мб && (ма.час !== мб.час || одинДень(ма.день, мб.день) === false)) return false;
+  const п = нормаКлюча(ма ? ма.текст : а), в = нормаКлюча(мб ? мб.текст : б);
+  if (ма && мб && п && п === в) return true;
   const [короче, длиннее] = п.length < в.length ? [п, в] : [в, п];
   return короче.length >= 15 && длиннее.startsWith(короче);
 }

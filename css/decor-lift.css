@@ -25,7 +25,7 @@
 /* В листаемом списке обводке снаружи нет места. */
 .is-lift.is-lift.is-bare.is-tight { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lift-c) 70%, transparent); }
 /* Свёрнутый список режет по краю: пока плашка поднята, отпускаем верх и бока, низ по-прежнему тает. */
-.hud-os-card :is(.has-lift .is-capped.is-cap-more, .is-capped.is-cap-more.has-lift):not(.is-cap-open) {
+.hud-os-card :where(.is-capped):is(.has-lift .is-capped.is-cap-more, .is-capped.is-cap-more.has-lift):not(.is-cap-open) {
   overflow: clip !important; overflow-clip-margin: 14px;
   -webkit-mask-position: -14px -14px; mask-position: -14px -14px; -webkit-mask-size: calc(100% + 28px) calc(100% + 14px); mask-size: calc(100% + 28px) calc(100% + 14px);
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; mask-clip: no-clip;
@@ -48,7 +48,7 @@
 
 @media (prefers-reduced-motion: reduce) { .fx-lift.fx-lift { transition: none; } .is-lift.is-lift.is-lift { translate: none; scale: none; } .is-behind.is-behind.is-behind { scale: none; } }
 /* Лёгкий вид и «без эффектов»: подъём без фильтров — их браузер пересчитывает на каждом кадре. */
-:root:is(.hud-lite, .hud-no-fx):is(.hud-lite, .hud-no-fx) :is(.is-lift.is-lift.is-lift, .is-behind.is-behind.is-behind) { filter: none; }
+:root:is(.hud-lite, .hud-no-fx):is(.hud-lite, .hud-no-fx) .is-lift.is-lift.is-lift, :root:is(.hud-lite, .hud-no-fx):is(.hud-lite, .hud-no-fx) .is-behind.is-behind.is-behind { filter: none; }
 :root:is(.hud-lite, .hud-no-fx) .is-lift.is-lift.is-lift { outline: 1px solid color-mix(in srgb, var(--lift-c) 75%, transparent); outline-offset: 2px; }
 /* Заодно без масок на целых листах: внутри них движутся рисунки. */
 :root.hud-lite .dw.dw.dw.is-front, :root.hud-lite .hud-sti-slip.dce-slip { -webkit-mask: none; mask: none; }

@@ -3,9 +3,9 @@
 // Мелкие утилиты, общие для всех доменов HUD (дневник, мир, сны, телефон,
 // граф отношений, память). Вынесено из index.js без изменения поведения.
 
-import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.91.38-species.1';
-import { МЕТКИ } from './codes.js?v=23.91.38-species.1';
-import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.38-species.1';
+import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.91.39-species.1';
+import { МЕТКИ } from './codes.js?v=23.91.39-species.1';
+import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.39-species.1';
 
 // Замеры по шагам для поиска узких мест: включаются только объектом
 // window.__hudProf = {} в консоли, копят { шаг: [мс, …] }. Без него — прямой вызов.
@@ -74,8 +74,21 @@ const ЗАГЛУШКА_МЕТКИ = /^\s*(?:fear|name|item|thing|limit|activity|
 // Граница слова — просмотром назад по буквам, а не \b: без флага u кириллица
 // для \b не буква, и «сила:» не находилась никогда.
 const ЗАГЛУШКА_ЗНАЧЕНИЯ = /\s*(?:[—–-]\s*|,\s*|\(\s*)?(?<![\p{L}\p{N}_])(?:strength|condition|attitude|role|reason|number|value|effect|сила)\s*[:：]\s*/giu;
+// Одни и те же поля прошлых ходов читают после каждого ответа заново (журнал быта —
+// тысячи раз), а ответ зависит только от текста: помним его.
+const безЗаглушек = new Map();
 export function снятьЗаглушки(value) {
   const s = value === null || value === undefined ? '' : String(value);
+  if (s.length < 4) return s;
+  let итог = безЗаглушек.get(s);
+  if (итог === undefined) {
+    итог = снятьИзТекста(s);
+    if (безЗаглушек.size >= 6000) безЗаглушек.clear();
+    безЗаглушек.set(s, итог);
+  }
+  return итог;
+}
+function снятьИзТекста(s) {
   if (!/(?<![\p{L}\p{N}_])(?:fear|name|item|thing|limit|activity|zone|label|code|strength|condition|attitude|role|reason|number|value|effect|страх|предмет|метка|сила)\s*[:：]/iu.test(s)) return s;
   return s.split(/(\s*[;\n]\s*)/).map(кусок => {
     if (/^\s*[;\n]\s*$/.test(кусок)) return кусок;
@@ -221,6 +234,9 @@ export function адресДляCss(url) {
  * крупной вставала одна цифра, и «11:15» читалось как «1 1:15».
  */
 export const безБуквицы = (т) => /^(?:\s|<[^>]*>|[«"'„“([—–-])*\d[\d:.,%\u2060]/.test(String(т ?? '')) ? ' hud-no-cap' : '';
+/** Ключ плашки для прищепки (block-pins.js): запись дневника, сон — по тому, чьи они. */
+export const ключАвтора = (кто) => { const и = String(кто || '').trim(); return и && !/^(?:none|empty)$/i.test(и) ? ` data-bp="кто:${escapeHtml(и)}"` : ''; };
+
 export function escapeHtml(str) { if (!str) return ''; return String(typeof str === 'object' ? flattenFieldValue(str) : str).replace(/[&<>"']/g, з => СУЩНОСТИ[з]); }
 
 // Схема ждёт строку «Метка: значение; ...», но модель нередко отдаёт объект
@@ -277,6 +293,33 @@ export function hudFilled(v) {
   return v !== null && v !== undefined && String(v).trim() !== '' && !/^(empty|none)$/i.test(String(v).trim());
 }
 
+const ОТКРЫВАЕТ = '«“„', ЗАКРЫВАЕТ = '»”', ПРЯМЫЕ = '"\'`';
+/**
+ * Убирает кавычки, в которые модель взяла фразу целиком, и одинокую кавычку без пары. Кавычки
+ * названия внутри остаются: у «Юбилей мастерской «Корешок»» пропадала последняя.
+ */
+export function снятьКавычки(s) {
+  let т = String(s ?? '').trim();
+  for (let шаг = 0; шаг < 4 && т; шаг++) {
+    // Пары: где закрывается каждая открытая. „…“ закрывается той же, что открывает “…”.
+    const стек = [], пара = new Map();
+    [...т].forEach((з, i, все) => {
+      const прямая = ПРЯМЫЕ.includes(з);
+      // Апостроф внутри слова — не кавычка.
+      if (прямая && з !== '"' && /[\p{L}\p{N}]/u.test(все[i - 1] || '') && /[\p{L}\p{N}]/u.test(все[i + 1] || '')) return;
+      const открыта = стек.at(-1);
+      const закрывает = открыта && (прямая ? открыта.з === з : з === '»' ? открыта.з === '«' : з === '”' ? '“„'.includes(открыта.з) : з === '“' && открыта.з === '„');
+      if (закрывает) { пара.set(открыта.i, i); пара.set(i, открыта.i); стек.pop(); }
+      else if (прямая || ОТКРЫВАЕТ.includes(з)) стек.push({ з, i });
+    });
+    const б = [...т], n = б.length - 1, кавычка = (з) => (ОТКРЫВАЕТ + ЗАКРЫВАЕТ + ПРЯМЫЕ).includes(з);
+    if (n > 0 && пара.get(0) === n) т = б.slice(1, -1).join('').trim();
+    else if (кавычка(б[0]) && !пара.has(0)) т = б.slice(1).join('').trim();
+    else if (кавычка(б[n]) && !пара.has(n)) т = б.slice(0, -1).join('').trim();
+    else break;
+  }
+  return т;
+}
 export function hudHashSeed(str) {
   let h = 0;
   const s = String(str || '');

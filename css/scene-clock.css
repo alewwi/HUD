@@ -57,7 +57,7 @@
 .hud-sclock-notes { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: calc(11px * var(--hud-fs, 1)); color: var(--hud-text-muted, #a8a5ad); }
 .hud-sclock-notes .is-missed { color: #f08a8a; } .hud-sclock-notes .is-late { color: #f0c27a; } .hud-sclock-notes .is-wait { color: #a8c8f0; }
 /* Значки — цветным шрифтом эмодзи: шрифт темы иначе подменяет их глифами. */
-.hud-sclock :is(.hud-sclock-dur i, .hud-sclock-chip i, .hud-sclock-pin i) { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
+.hud-sclock :where(i):is(.hud-sclock-dur i, .hud-sclock-chip i, .hud-sclock-pin i) { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
 
 /* Оформление — языком видов блоков (css/views.css): медальон часов,
    линейные значки исходов, плашки со стеклом. */

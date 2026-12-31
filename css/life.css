@@ -154,7 +154,7 @@
 .hud-life-day-row.is-sleep .hud-life-day-dot { color: #dfe9ff; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--life-sleep) 50%, #1a2040), color-mix(in srgb, var(--life-sleep) 22%, #0c1022)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px color-mix(in srgb, var(--life-sleep) 45%, transparent); }
 .hud-life-day-row-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px; min-height: 22px; align-content: center; }
 .hud-life-day-row-head time { font-weight: 700; white-space: nowrap; color: var(--hud-text, #e6e6ee); font-variant-numeric: tabular-nums; }
-.hud-life .hud-life-day-row-head > :is(em, small) { font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; color: var(--v-ink-soft); }
+.hud-life .hud-life-day-row-head > em, .hud-life .hud-life-day-row-head > small { font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; color: var(--v-ink-soft); }
 .hud-life .hud-life-day-row-head > em + em::before { content: '·'; margin-right: 7px; opacity: .6; }
 .hud-life .hud-life-day-row-head > small { text-transform: none; letter-spacing: 0; font-size: calc(10px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 .hud-life-day-chev { flex: none; align-self: center; width: 6px; height: 6px; margin-left: auto; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .45; color: var(--v-ink-soft); }
@@ -193,7 +193,7 @@
 @media (hover: hover) and (pointer: fine) { .hud-life-day-older:hover { background: color-mix(in srgb, var(--v-acc) 20%, transparent); } }
 @media (prefers-reduced-motion: no-preference) {
   .hud-life-day-short, .hud-life-day-more { transition: grid-template-rows .32s cubic-bezier(.22, .8, .28, 1), opacity .22s ease, visibility 0s linear .32s; }
-  .hud-life-day-row.is-on :is(.hud-life-day-short, .hud-life-day-more) { transition: grid-template-rows .32s cubic-bezier(.22, .8, .28, 1), opacity .26s ease .04s, visibility 0s; }
+  .hud-life-day-row.is-on .hud-life-day-short, .hud-life-day-row.is-on .hud-life-day-more { transition: grid-template-rows .32s cubic-bezier(.22, .8, .28, 1), opacity .26s ease .04s, visibility 0s; }
   .hud-life-day-chev, .hud-life-day-older::after { transition: transform .28s cubic-bezier(.22, .8, .28, 1); }
   .hud-life-day-row, .hud-life-day-ev { transition: background-color .15s ease, box-shadow .15s ease; }
 }
@@ -393,8 +393,8 @@
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-life {
   --life-sleep: #3f6fb0; --life-warn: #b56a1c;
 }
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-life :is(.hud-life-item, .hud-life-wlist li:nth-child(odd)) { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-life :is(.hud-life-alert, .hud-life-alert.is-cold, .hud-life-night small) { color: inherit; }
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-life :where(.hud-life-item):is(.hud-life-item, .hud-life-wlist li:nth-child(odd)), :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-life :where(li):is(.hud-life-item, .hud-life-wlist li:nth-child(odd)) { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-life :where(.hud-life-alert):is(.hud-life-alert, .hud-life-alert.is-cold, .hud-life-night small), :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-life :where(small):is(.hud-life-alert, .hud-life-alert.is-cold, .hud-life-night small) { color: inherit; }
 
 /* Телефон: четыре кольца в ряд поменьше; в плашке суток — один значок и счётчик. */
 @container (max-width: 460px) {

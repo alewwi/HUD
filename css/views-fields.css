@@ -153,11 +153,11 @@
   box-shadow: inset 0 0 0 5px var(--wd-frame), inset 0 0 0 6px rgba(255,255,255,.16), 0 1px 0 rgba(255,255,255,.12), var(--f-shadow), var(--glass-plate, 0 0 0 0 transparent);
 }
 .hud-f-clothes.is-hanger .wardrobe::before { content: ''; position: absolute; left: 14px; right: 14px; top: 5px; height: 3px; border-radius: 0 0 3px 3px; background: #ffe9c9; box-shadow: 0 1px 9px 1px rgba(255,216,160,.75); }
-.hud-f-clothes.is-hanger :is(.rail, .shelf) { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); row-gap: 16px; min-width: 0; padding: 15px 0 12px; }
+.hud-f-clothes.is-hanger .rail, .hud-f-clothes.is-hanger .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); row-gap: 16px; min-width: 0; padding: 15px 0 12px; }
 .hud-f-clothes.is-hanger .rail { flex: var(--r) 1 min(100%, var(--r) * 112px); }
 .hud-f-clothes.is-hanger .shelf { flex: var(--s) 1 min(100%, var(--s) * 112px); }
 @container (min-width: 480px) { .hud-f-clothes.is-hanger .is-side .shelf { border-left: 5px solid var(--wd-frame); } }
-.hud-f-clothes.is-hanger :is(.rail, .shelf) { overflow-x: clip; }
+.hud-f-clothes.is-hanger .rail, .hud-f-clothes.is-hanger .shelf { overflow-x: clip; }
 .hud-f-clothes.is-hanger .hang { position: relative; min-width: 0; padding: 0 6px; display: grid; grid-template: 134px 1fr / minmax(0, 1fr); justify-items: center; align-items: start; }
 .hud-f-clothes.is-hanger .hang::before { content: ''; position: absolute; left: 0; right: -1px; top: 3px; height: 7px; box-shadow: 0 5px 5px -1px var(--wd-cast);
   background: linear-gradient(180deg, color-mix(in srgb, var(--t-acc) 12%, #f1eef0), color-mix(in srgb, var(--t-acc) 14%, #94909a) 50%, color-mix(in srgb, var(--t-acc) 14%, #4a474f)); }
@@ -183,10 +183,10 @@
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .clip { fill: #c89a66; stroke: #6f4a2c; stroke-width: .7; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .clip-hi { stroke: #f0d3a8; stroke-width: 1.2; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .btn { fill: #f3ead9; stroke: rgba(0,0,0,.45); stroke-width: .5; }
-:is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) :is(.rib, .ribs, .cord, .fringe, .laces) { stroke: color-mix(in srgb, var(--cl) 60%, #000); stroke-width: 1.1; }
+:is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .rib, :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .ribs, :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .cord, :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .fringe, :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .laces { stroke: color-mix(in srgb, var(--cl) 60%, #000); stroke-width: 1.1; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .rib { stroke-width: 2.4; stroke: color-mix(in srgb, var(--cl) 78%, #000); }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .rib.w { stroke-width: 4.5; }
-:is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) :is(.cord, .laces) { stroke: #f4efe9; stroke-width: 1.4; }
+:is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .cord, :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .laces { stroke: #f4efe9; stroke-width: 1.4; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .fringe { stroke: var(--cl); stroke-width: 1.6; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .belt { fill: color-mix(in srgb, var(--cl) 48%, #000); }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .sheer { opacity: .8; }
@@ -194,7 +194,7 @@
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .sole { fill: none; stroke: color-mix(in srgb, var(--cl) 35%, #000); stroke-width: 2.4; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .white { fill: #f1eef0; stroke: rgba(0,0,0,.35); stroke-width: .6; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .handle { stroke: color-mix(in srgb, var(--cl) 72%, #000); stroke-width: 4; }
-:is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) :is(.metal, .puller) { fill: var(--metal, #d9b566); stroke: var(--metal-dk, #7a5a24); stroke-width: .8; }
+:is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .metal, :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .puller { fill: var(--metal, #d9b566); stroke: var(--metal-dk, #7a5a24); stroke-width: .8; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .buckle { stroke: var(--metal, #d9b566); stroke-width: 2.6; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .holes { stroke: #1a1216; stroke-width: 2.6; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .zip { stroke: #d5d2da; stroke-width: 1.8; stroke-dasharray: 1.4 1.6; stroke-linecap: butt; }
@@ -214,12 +214,12 @@
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .goldline { stroke: var(--metal, #dcb765); stroke-width: 2; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .metalline { stroke: #a9afbc; stroke-width: 2.2; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .steel { fill: color-mix(in srgb, var(--metal, #c2c8d3) 30%, #b4bbc8); stroke: #5d6472; stroke-width: 1; }
-:is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) :is(.tie, .bow) { fill: #a3344a; stroke: rgb(0 0 0 / .4); stroke-width: .8; }
+:is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .tie, :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .bow { fill: #a3344a; stroke: rgb(0 0 0 / .4); stroke-width: .8; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .bow { fill: #24212a; stroke: rgb(255 255 255 / .35); }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .star { fill: color-mix(in srgb, var(--cl) 30%, #fff); stroke: rgb(0 0 0 / .3); stroke-width: .6; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .fur { stroke: color-mix(in srgb, var(--cl) 62%, #000); stroke-width: 1.4; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .pink { fill: #e9a9b6; }
-:is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) :is(.gold, .hoop) { stroke: var(--metal, #d9b566); }
+:is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .gold, :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .hoop { stroke: var(--metal, #d9b566); }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .hoop { stroke-width: 7; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .hoop:is(.is-dark, .is-cloth) { stroke: color-mix(in srgb, var(--cl) 60%, #000); }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .hoop.is-cloth { stroke: var(--cl); }
@@ -231,7 +231,7 @@
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear) .strings { stroke: var(--cl); stroke-width: 2; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear):is(.a-apron) .strings { stroke-width: 3; }
 :is(.hud-f-clothes.is-hanger .art, .hud-ob-wear).a-pearls .f { stroke: color-mix(in srgb, var(--cl) 68%, #000); }
-.hud-ob-wear { --cl: var(--c, color-mix(in oklab, var(--v-acc) 40%, #8b8390)); fill: none; stroke-linecap: round; stroke-linejoin: round; } .hud-ob-wear :is(.hook, .wood, .wood-hi, .bar, .clip, .clip-hi) { display: none; }
+.hud-ob-wear { --cl: var(--c, color-mix(in oklab, var(--v-acc) 40%, #8b8390)); fill: none; stroke-linecap: round; stroke-linejoin: round; } .hud-ob-wear .hook, .hud-ob-wear .wood, .hud-ob-wear .wood-hi, .hud-ob-wear .bar, .hud-ob-wear .clip, .hud-ob-wear .clip-hi { display: none; }
 /* Бирка: срезанные углы, люверс, верёвочка; вещь — крупнее и курсивом. */
 .hud-f-clothes.is-hanger .swing { isolation: isolate; }
 .hud-f-clothes.is-hanger .swing::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: -13px; width: 1px; height: 70px; background: color-mix(in srgb, var(--t-acc) 25%, #cdbfae); }
@@ -248,7 +248,7 @@
 .hud-f-clothes.is-hanger .eyelet { position: absolute; left: 50%; top: 4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--wd-2); box-shadow: inset 0 0 0 1.500px #c9a868; }
 /* Узкая карточка: каждая вещь на своей штанге; короткие — парой. */
 @container (max-width: 399.900px) {
-  .hud-f-clothes.is-hanger :is(.rail, .shelf) { flex: 1 1 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 12px; padding: 13px 0 8px; }
+  .hud-f-clothes.is-hanger .rail, .hud-f-clothes.is-hanger .shelf { flex: 1 1 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 12px; padding: 13px 0 8px; }
   .hud-f-clothes.is-hanger .shelf { padding-top: 2px; }
   .hud-f-clothes.is-hanger .hang { padding: 0 5px; }
   .hud-f-clothes.is-hanger .hang:not(.is-pair) { grid-column: 1 / -1; }
@@ -541,7 +541,7 @@
 :root.hud-scheme-light .hud-f-phys.is-sensors .txt b { color: color-mix(in srgb, var(--t-acc) 22%, #1c1418); }
 :root.hud-scheme-light .hud-f-phys.is-sensors .txt small { color: color-mix(in srgb, var(--lamp) 40%, #1a1216); }
 /* Циферблат и экран прозрачные: на светлой карточке — светлое стекло и тёмные риски. */
-:root.hud-scheme-light .hud-f-phys.is-sensors :is(.ic, .ticks) { stroke: color-mix(in srgb, var(--t-acc) 40%, #1c1418); }
+:root.hud-scheme-light .hud-f-phys.is-sensors .ic, :root.hud-scheme-light .hud-f-phys.is-sensors .ticks { stroke: color-mix(in srgb, var(--t-acc) 40%, #1c1418); }
 :root.hud-scheme-light .hud-f-phys.is-sensors .gauge .dial { fill: color-mix(in srgb, #fff var(--hud-card-inner-alpha, 15%), transparent); stroke: color-mix(in srgb, var(--t-acc) 45%, #6b6470); }
 :root.hud-scheme-light .hud-f-phys.is-sensors .ndl { fill: color-mix(in srgb, var(--lamp) 45%, #1a1216); }
 :root.hud-scheme-light .hud-f-phys.is-sensors .line { background: linear-gradient(rgba(0,0,0,.07) 1px, transparent 1px) 0 6px / 8px 8px, linear-gradient(90deg, rgba(0,0,0,.07) 1px, transparent 1px) 0 0 / 8px 8px, color-mix(in srgb, #fff var(--hud-card-inner-alpha, 15%), transparent); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
@@ -559,7 +559,7 @@
 .hud-f-phys.is-bubbles .b { fill: rgba(255,255,255,.85); }
 .hud-f-phys.is-bubbles .glass .top { fill: color-mix(in srgb, var(--t-acc) 34%, #fff0cf); stroke: rgba(255,255,255,.75); stroke-width: .8; }
 .hud-f-phys.is-bubbles .foam { fill: rgba(255,255,255,.55); stroke: #fff; stroke-width: .6; }
-.hud-f-phys.is-bubbles :is(.stem, .foot, .knot) { fill: color-mix(in srgb, var(--film-ink) 20%, transparent); stroke: color-mix(in srgb, var(--film-ink) 62%, transparent); stroke-width: 1; }
+.hud-f-phys.is-bubbles .stem, .hud-f-phys.is-bubbles .foot, .hud-f-phys.is-bubbles .knot { fill: color-mix(in srgb, var(--film-ink) 20%, transparent); stroke: color-mix(in srgb, var(--film-ink) 62%, transparent); stroke-width: 1; }
 .hud-f-phys.is-bubbles .rim { stroke: color-mix(in srgb, var(--film-ink) 82%, transparent); stroke-width: 1.4; }
 .hud-f-phys.is-bubbles .gl { stroke: rgba(255,255,255,.85); stroke-width: 1.8; }
 .hud-f-phys.is-bubbles .b2 { fill: rgba(255,255,255,.14); stroke: color-mix(in srgb, var(--film-ink) 80%, transparent); stroke-width: 1; }
@@ -633,7 +633,7 @@
 /* На светлой карточке экран тоже светлый: на сером стекле голубые подписи терялись. */
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-phys.is-readout .cam { background: var(--glass-sheen), color-mix(in srgb, #e6ebf8 var(--th-a), transparent); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-phys.is-readout .cam::after { background: repeating-linear-gradient(0deg, rgba(34,56,168,.09) 0 1px, transparent 1px 3px); }
-:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-phys.is-readout :is(.rec, .scale s) { color: #26367a; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-phys.is-readout :where(.rec):is(.rec, .scale s), :root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-phys.is-readout :where(s):is(.rec, .scale s) { color: #26367a; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-phys.is-readout .hud-corner { border-color: rgba(38,54,122,.6); }
 .hud-f-phys.is-readout .reads { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
 /* Каждое ощущение — пилюля, нагретая по силе: тепло идёт от левого края и гаснет. Фон — стекло по ползунку, текст плотный. */
@@ -836,7 +836,7 @@
 .hud-f-key.is-headlines .paper path { fill: none; stroke: var(--f-paper-ink); stroke-width: 2.6; }
 .hud-f-key.is-headlines .key { position: relative; flex: none; width: 72px; height: 40px; }
 .hud-f-key.is-headlines .key .base { fill: color-mix(in srgb, var(--t-acc) 20%, #6b4630); }
-.hud-f-key.is-headlines .key :is(.arm, .post2) { fill: #d6ab5c; stroke: #7d5a24; stroke-width: .7; }
+.hud-f-key.is-headlines .key .arm, .hud-f-key.is-headlines .key .post2 { fill: #d6ab5c; stroke: #7d5a24; stroke-width: .7; }
 .hud-f-key.is-headlines .key .knob { fill: #2a2229; stroke: rgba(255,255,255,.4); stroke-width: .7; }
 .hud-f-key.is-headlines .key .pin { fill: #f3dba6; stroke: #7d5a24; stroke-width: .8; }
 .hud-f-key.is-headlines .lever { transform-origin: 47px 20px; }
@@ -879,7 +879,7 @@
 .hud-f-exp.is-split .real p { font-weight: 600; }
 .hud-f-exp.is-split .real small { color: color-mix(in srgb, var(--t-acc) 45%, #fff); opacity: 1; }
 .hud-f-exp.is-split .sp i { position: absolute; left: var(--x); top: var(--y); width: 6px; height: 6px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: .8; }
-.hud-f-exp.is-split .sp { opacity: .5; } .hud-f-exp.is-split .dream > :is(small, p) { position: relative; z-index: 1; }
+.hud-f-exp.is-split .sp { opacity: .5; } .hud-f-exp.is-split .dream > small, .hud-f-exp.is-split .dream > p { position: relative; z-index: 1; }
 :root.hud-scheme-light .hud-f-exp.is-split .dream { color: color-mix(in srgb, var(--t-acc) 40%, #2a1f30);
   background: var(--glass-sheen, none), radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.85), transparent 55%), linear-gradient(135deg, color-mix(in srgb, var(--t-acc) 28%, #fff0f8), color-mix(in srgb, hsl(from var(--t-acc) calc(h + 60) s l) 22%, #eef0ff)); }
 /* Половинам тесно рядом (меньше двух по 190px) — одна над другой. */
@@ -891,7 +891,7 @@
   .hud-f-exp.is-split .real { margin: -12px 0 0; padding: 31px 14px 14px; border-radius: 0 0 14px 14px; transform: rotate(1deg) translateX(2px); transform-origin: 0 0;
     clip-path: polygon(0 11px, 7% 4px, 14% 17px, 24% 6px, 31% 14px, 40% 1px, 47% 13px, 55% 5px, 63% 18px, 71% 7px, 78% 15px, 87% 3px, 93% 12px, 100% 6px, 100% 100%, 0 100%); }
   /* Белая кромка рваной бумаги — та же линия шириной 3px. */
-  .hud-f-exp.is-split :is(.dream, .real)::after { content: ''; position: absolute; left: 0; right: 0; height: 24px; pointer-events: none; background: rgba(255,255,255,.82); }
+  .hud-f-exp.is-split .dream::after, .hud-f-exp.is-split .real::after { content: ''; position: absolute; left: 0; right: 0; height: 24px; pointer-events: none; background: rgba(255,255,255,.82); }
   .hud-f-exp.is-split .dream::after { bottom: 0; clip-path: polygon(100% 6px, 100% 10px, 93% 16px, 87% 7px, 78% 19px, 71% 11px, 63% 22px, 55% 9px, 47% 17px, 40% 5px, 31% 18px, 24% 10px, 14% 21px, 7% 8px, 0 15px, 0 11.500px, 7% 5px, 14% 18px, 24% 7px, 31% 15px, 40% 1.500px, 47% 14px, 55% 6px, 63% 18.500px, 71% 8px, 78% 16px, 87% 3.500px, 93% 13px); }
   .hud-f-exp.is-split .real::after { top: 0; clip-path: polygon(0 11px, 7% 4px, 14% 17px, 24% 6px, 31% 14px, 40% 1px, 47% 13px, 55% 5px, 63% 18px, 71% 7px, 78% 15px, 87% 3px, 93% 12px, 100% 6px, 100% 9px, 93% 14.500px, 87% 6px, 78% 18px, 71% 9.500px, 63% 21px, 55% 8px, 47% 15.500px, 40% 4px, 31% 17px, 24% 8.500px, 14% 20px, 7% 7px, 0 13.500px); opacity: .75; }
   /* Небо половин — тонированное стекло; на светлых темах — в css/themes/light.css. */
@@ -952,7 +952,7 @@
    Цвет оперения (--pero) общий у стрелы и её строки в списке. */
 .hud-f-goals.is-target .in { display: flex; align-items: center; gap: 18px; }
 .hud-f-goals.is-target .board { flex: none; width: 236px; height: auto; filter: drop-shadow(0 7px 8px rgba(0,0,0,.4)); }
-.hud-f-goals.is-target :is(.dart, li) { --pero: hsl(calc(150 + var(--i) * 67) 62% 66%); }
+.hud-f-goals.is-target :where(.dart):is(.dart, li), .hud-f-goals.is-target :where(li):is(.dart, li) { --pero: hsl(calc(150 + var(--i) * 67) 62% 66%); }
 .hud-f-goals.is-target .d0 { --pero: #ffd25a; } .hud-f-goals.is-target .d1 { --pero: #6fd0c0; } .hud-f-goals.is-target .d2 { --pero: #c59cf2; } .hud-f-goals.is-target .d3 { --pero: #ff9d6e; } .hud-f-goals.is-target .d4 { --pero: #8fb8ff; }
 .hud-f-goals.is-target .leg { fill: none; stroke: color-mix(in srgb, var(--t-acc) 14%, #6a4a30); stroke-width: 8; stroke-linecap: round; }
 .hud-f-goals.is-target .butt { fill: #a37a3e; stroke: #5f4320; stroke-width: 1.6; }
@@ -964,7 +964,7 @@
 .hud-f-goals.is-target .ring.b { fill: #3f86b8; } .hud-f-goals.is-target .ring.r { fill: #cf4552; } .hud-f-goals.is-target .ring.g { fill: #f4c542; }
 .hud-f-goals.is-target .x10 { fill: none; stroke: rgba(80,50,0,.6); stroke-width: .9; }
 .hud-f-goals.is-target .board text { text-anchor: middle; font-family: var(--f-serif); font-weight: 700; }
-.hud-f-goals.is-target .pts { font-size: min(calc(9.5px * var(--hud-fs, 1)), 12.5px); fill: #fff; } .hud-f-goals.is-target :is(.p-w, .p-g) { fill: #2c2430; }
+.hud-f-goals.is-target .pts { font-size: min(calc(9.5px * var(--hud-fs, 1)), 12.5px); fill: #fff; } .hud-f-goals.is-target .p-w, .hud-f-goals.is-target .p-g { fill: #2c2430; }
 .hud-f-goals.is-target .nail { stroke: #4a3420; stroke-width: 4.5; stroke-linecap: round; }
 .hud-f-goals.is-target .cast path { stroke: rgba(0,0,0,.42); stroke-width: 4; stroke-linecap: round; }
 .hud-f-goals.is-target .hole { fill: rgba(20,10,10,.75); }
@@ -985,7 +985,7 @@
 .hud-f-goals.is-target .say { grid-column: 2; min-width: 0; margin-top: 2px; line-height: 1.42; overflow-wrap: break-word; color: var(--f-paper-ink); transition: translate .25s ease-out; }
 .hud-f-goals.is-target li:not(.is-closed) .say { translate: 4px 0; }
 .hud-f-goals.is-target .in:has(li:not(.is-closed)) .dart { opacity: .3; }
-.hud-f-goals.is-target :is(.in:has(li.d0:not(.is-closed)) .dart.d0, .in:has(li.d1:not(.is-closed)) .dart.d1, .in:has(li.d2:not(.is-closed)) .dart.d2, .in:has(li.d3:not(.is-closed)) .dart.d3, .in:has(li.d4:not(.is-closed)) .dart.d4) { opacity: 1; filter: drop-shadow(0 0 5px var(--pero)); }
+.hud-f-goals.is-target :where(.dart):is(.in:has(li.d0:not(.is-closed)) .dart.d0, .in:has(li.d1:not(.is-closed)) .dart.d1, .in:has(li.d2:not(.is-closed)) .dart.d2, .in:has(li.d3:not(.is-closed)) .dart.d3, .in:has(li.d4:not(.is-closed)) .dart.d4) { opacity: 1; filter: drop-shadow(0 0 5px var(--pero)); }
 /* Узко: мишень сверху по центру, цели под ней на всю ширину. */
 @container (max-width: 479.900px) {
   .hud-f-goals.is-target .in { flex-direction: column; align-items: stretch; gap: 12px; }
@@ -1027,7 +1027,7 @@
 .hud-f-sched.is-calendar .big small { margin-left: .4em; font-size: .46em; letter-spacing: 0; color: var(--f-paper-soft); }
 .hud-f-sched.is-calendar .big.is-word { max-width: 100%; box-sizing: border-box; padding: 0 9px; font-size: 1.4em; line-height: 1.15; letter-spacing: 0; overflow-wrap: break-word; }
 .hud-f-sched.is-calendar .what { margin-top: 4px; font-size: max(calc(11px * var(--hud-fs, 1)), .8em); line-height: 1.3; color: var(--f-paper-soft); }
-.hud-f-sched.is-calendar :is(.day, .what) { max-width: 100%; box-sizing: border-box; padding: 0 9px; hyphens: auto; overflow-wrap: break-word; }
+.hud-f-sched.is-calendar .day, .hud-f-sched.is-calendar .what { max-width: 100%; box-sizing: border-box; padding: 0 9px; hyphens: auto; overflow-wrap: break-word; }
 /* Стопка листов под верхним: край каждого виден полоской. */
 .hud-f-sched.is-calendar .stack { --p: var(--f-glass-2); --e: color-mix(in srgb, var(--t-acc) 34%, #0c090d); position: absolute; left: 3px; right: 3px; top: 14px; bottom: -3px; border-radius: 0 0 3px 3px;
   box-shadow: 0 1px 0 var(--e), 1px 3px 0 var(--p), 1px 4px 0 var(--e), -1px 6px 0 var(--p), -1px 7px 0 var(--e), 0 9px 0 var(--p), 0 16px 14px -10px rgba(0,0,0,.85); }
@@ -1286,18 +1286,18 @@
 /* Отступ по бокам — под пунктирное кольцо значка (inset: -4px): при нуле
    карточка с overflow: hidden срезала его левый край. */
 /* Линейки — под каждой строкой текста (1lh), а не сеткой по листу: та шла прямо по буквам. */
-.hud-hv-chart :is(.hud-health-note, .hud-ill-row p, .hud-mark-look, .hud-scar-body > p) { justify-self: stretch; padding-bottom: 1px; background: repeating-linear-gradient(transparent 0 calc(1lh - 1px), var(--ln) calc(1lh - 1px) 1lh); }
+.hud-hv-chart :where(.hud-health-note):is(.hud-health-note, .hud-ill-row p, .hud-mark-look, .hud-scar-body > p), .hud-hv-chart :where(p):is(.hud-health-note, .hud-ill-row p, .hud-mark-look, .hud-scar-body > p), .hud-hv-chart :where(.hud-mark-look):is(.hud-health-note, .hud-ill-row p, .hud-mark-look, .hud-scar-body > p) { justify-self: stretch; padding-bottom: 1px; background: repeating-linear-gradient(transparent 0 calc(1lh - 1px), var(--ln) calc(1lh - 1px) 1lh); }
 /* Название — на своей линейке. */
-.hud-hv-chart :is(.hud-ill-head, .hud-mark-head) { padding-bottom: 5px; background: linear-gradient(var(--ln), var(--ln)) 0 100% / 100% 1px no-repeat; }
+.hud-hv-chart .hud-ill-head, .hud-hv-chart .hud-mark-head { padding-bottom: 5px; background: linear-gradient(var(--ln), var(--ln)) 0 100% / 100% 1px no-repeat; }
 .hud-hv-chart .hud-ill-stage { transform: rotate(-3deg); font-weight: 800; }
 
 /* Кардиограмма: плашки с линией пульса, всё видно. --run — движется ли карточка:
    только под мышью или после касания, иначе замирает на том же кадре. */
-.hud-hv-compact :is(.hud-ill, .hud-mark) { --run: paused; container: hud-hvc / inline-size; position: relative; padding: 9px 14px 10px !important; border-radius: 14px !important; overflow: hidden; hyphens: auto;
+.hud-hv-compact .hud-ill, .hud-hv-compact .hud-mark { --run: paused; container: hud-hvc / inline-size; position: relative; padding: 9px 14px 10px !important; border-radius: 14px !important; overflow: hidden; hyphens: auto;
   background: linear-gradient(180deg, rgba(255,255,255,.05), transparent 40%), var(--f-inset) !important;
   border: 1px solid var(--f-inset-line) !important; box-shadow: inset 3px 0 0 var(--t-acc), inset 0 1px 0 rgba(255,255,255,.08) !important; }
-.hud-hv-compact:is(.fx-active, .fx-tap) :is(.hud-ill, .hud-mark), .hud-hv-compact :is(.hud-ill, .hud-mark):is(.fx-active, .fx-tap) { --run: running; }
-@media (hover: hover) and (pointer: fine) { .hud-hv-compact :is(.hud-ill, .hud-mark):hover { --run: running; } }
+.hud-hv-compact:is(.fx-active, .fx-tap) .hud-ill, .hud-hv-compact:is(.fx-active, .fx-tap) .hud-mark, .hud-hv-compact .hud-ill:is(.fx-active, .fx-tap), .hud-hv-compact .hud-mark:is(.fx-active, .fx-tap) { --run: running; }
+@media (hover: hover) and (pointer: fine) { .hud-hv-compact .hud-ill:hover, .hud-hv-compact .hud-mark:hover { --run: running; } }
 .hud-hv-compact .hud-ill-row, .hud-hv-compact .hud-mark-rows { font-size: .9em; }
 /* Полоска заживления: пройденная часть пульса горит, остальная — бледная.
    Процент — в подсказке полоски. */
@@ -1323,7 +1323,7 @@
   box-shadow: 0 2px 4px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.14); }
 .hud-hv-compact .hud-ill.is-wound .hud-ill-svg { width: 24px; height: 24px; stroke-width: 2; }
 .hud-hv-compact .hud-ill.is-wound .hud-ill-head > b { flex: 0 1 auto; min-width: min(100%, 108px); max-width: 100%; }
-.hud-hv-compact :is(.hud-ill, .hud-mark) { hyphenate-limit-chars: 12 5 4; }
+.hud-hv-compact .hud-ill, .hud-hv-compact .hud-mark { hyphenate-limit-chars: 12 5 4; }
 @media (prefers-reduced-motion: no-preference) {
   .hud-hv-compact .hud-ill-meter::before, .hud-hv-compact .hud-ill:not(:has(> .hud-ill-meter))::after { animation: hud-f-pulse 2.2s linear infinite; animation-play-state: var(--run); }
   .hud-hv-compact .hud-ill.is-wound .hud-ill-ico { animation: hud-f-peel 2.4s ease-in-out infinite; animation-play-state: var(--run); }
@@ -1382,7 +1382,7 @@
 @media (prefers-reduced-motion: reduce) { .hud-kit-case, .hud-kit-case .cross { transition: none; } .hud-kit-case[open] > .hud-health { animation: none; } }
 .hud-hv-kit .hud-health :where(:not(.hud-kp)) { color: inherit; }
 /* В аптечке карточки уже: стадия обычными буквами, чтобы пилюля не вылезала за край. */
-.hud-hv-kit :is(.hud-ill-stage, .hud-mark-stage) { text-transform: none; letter-spacing: .02em; }
+.hud-hv-kit .hud-ill-stage, .hud-hv-kit .hud-mark-stage { text-transform: none; letter-spacing: .02em; }
 .hud-hv-kit .hud-ill, .hud-hv-kit .hud-mark { background: var(--f-inset) !important; border: 0 !important; border-radius: 6px !important; box-shadow: inset 0 4px 0 color-mix(in srgb, var(--t-acc) 40%, #d0313a), inset 0 0 0 1px var(--f-inset-line) !important; padding-top: 12px !important; }
 
 /* «Навсегда» (шрамы, тату, пирсинг) — в каждом виде своим языком: в медкарте —
@@ -1428,7 +1428,7 @@
 .hud-mkv-compact .hud-mark-ico::after { inset: 1px -5px -6px 5px; border-radius: 38% 62% 47% 53% / 60% 40% 60% 40%; opacity: calc(.7 * var(--left));
   background: radial-gradient(circle at 74% 74%, var(--blot) 1.300px, transparent 1.900px), radial-gradient(circle at 86% 52%, var(--blot) 1px, transparent 1.600px), radial-gradient(circle at 52% 90%, var(--blot) 1px, transparent 1.600px), radial-gradient(closest-side at 60% 62%, color-mix(in srgb, var(--blot) 60%, transparent), transparent); }
 .hud-mkv-compact .hud-marks .hud-mark::after { right: 10px; font-size: calc(54px * var(--hud-fs, 1)); opacity: calc(.03 + .07 * var(--left)); }
-.hud-mkv-compact .hud-mark > :is(.hud-mark-body, .hud-mark-timer) { position: relative; z-index: 1; }
+.hud-mkv-compact .hud-mark > .hud-mark-body, .hud-mkv-compact .hud-mark > .hud-mark-timer { position: relative; z-index: 1; }
 @container hud-mkc (max-width: 380px) {
   .hud-mkv-compact .hud-marks .hud-mark.hud-mark { grid-template-columns: 42px minmax(0, 1fr) !important; }
   .hud-mkv-compact .hud-marks .hud-mark > .hud-mark-timer { grid-column: 1 / -1; justify-content: flex-start; }
@@ -1493,7 +1493,7 @@
   .hud-f-phys.is-readout .cross { animation: hud-f-aim 3s ease-in-out infinite; }
   .hud-f-place.is-pin .tag { animation: hud-f-swing 3.4s ease-in-out infinite; transform-origin: 0 50%; }
   .hud-f-place.is-sign .stamp { animation: hud-f-float 3s ease-in-out infinite; }
-  .hud-f-status.is-badge :is(.on, .who em i) { animation: hud-f-online 1.6s ease-out infinite; }
+  .hud-f-status.is-badge :where(.on):is(.on, .who em i), .hud-f-status.is-badge :where(i):is(.on, .who em i) { animation: hud-f-online 1.6s ease-out infinite; }
   .hud-f-status.is-badge .halo { animation: hud-f-turn 5s linear infinite; }
   .hud-f-status.is-badge .cover path { animation: hud-f-silk 9s linear infinite; }
   .hud-f-status.is-badge .cover .w1 { animation-duration: 13s; animation-direction: reverse; } .hud-f-status.is-badge .cover .w0 { animation-duration: 17s; }
@@ -1516,7 +1516,7 @@
   .hud-f-goals.is-ladder .flag .cloth { animation: hud-f-flag 1.2s ease-in-out infinite alternate; }
   .hud-f-goals.is-target .dart { animation: hud-f-quiver 2.4s ease-out infinite; animation-delay: calc(var(--i) * .5s); }
   /* Нажатая цель: её стрела вздрагивает один раз, и без наведения. */
-  .hud-f-goals.is-target :is(.in:has(li.d0:not(.is-closed)) .dart.d0, .in:has(li.d1:not(.is-closed)) .dart.d1, .in:has(li.d2:not(.is-closed)) .dart.d2, .in:has(li.d3:not(.is-closed)) .dart.d3, .in:has(li.d4:not(.is-closed)) .dart.d4) { animation: hud-f-twang .9s ease-out 1; animation-play-state: running !important; }
+  .hud-f-goals.is-target :where(.dart):is(.in:has(li.d0:not(.is-closed)) .dart.d0, .in:has(li.d1:not(.is-closed)) .dart.d1, .in:has(li.d2:not(.is-closed)) .dart.d2, .in:has(li.d3:not(.is-closed)) .dart.d3, .in:has(li.d4:not(.is-closed)) .dart.d4) { animation: hud-f-twang .9s ease-out 1; animation-play-state: running !important; }
   .hud-f-goals.is-road .mid { animation: hud-f-run 1.2s linear infinite; }
   .hud-f-sched.is-planner .ribbon { animation: hud-f-sway 3s ease-in-out infinite; }
   .hud-f-conflict.is-stages .needle { animation: hud-f-bob 1.4s ease-in-out infinite; }
@@ -1663,7 +1663,7 @@
 }
 
 /* Тушь (scenes.css) — и по тексту новых видов «Мыслей». */
-:root.hud-ink-wash .hud-os-card .hud-f-thoughts :is(.e1, .dark > p, .glass > p) {
+:root.hud-ink-wash .hud-os-card .hud-f-thoughts :where(.e1):is(.e1, .dark > p, .glass > p), :root.hud-ink-wash .hud-os-card .hud-f-thoughts :where(p):is(.e1, .dark > p, .glass > p) {
   display: inline; color: var(--hud-text-on-dark, #fbf7ee) !important; padding: 2px 14px; line-height: 2; text-shadow: none;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--hud-accent) 55%, #10141c) 12%, color-mix(in srgb, var(--hud-accent) 55%, #10141c) 88%, transparent);
@@ -1710,7 +1710,7 @@
 .hud-f-subtext.is-ink .candle .shine { stroke: rgba(255,255,255,.7); stroke-width: 1.2; stroke-linecap: round; }
 .hud-f-subtext.is-ink .candle .dish { fill: #a07a3c; stroke: #6e5022; stroke-width: .7; }
 .hud-f-subtext.is-ink .candle .ring { fill: none; stroke: #6e5022; stroke-width: 1.4; stroke-linecap: round; }
-.hud-f-subtext.is-ink:not(.is-closed) .candle :is(.flame, .core) { opacity: 1; }
+.hud-f-subtext.is-ink:not(.is-closed) .candle .flame, .hud-f-subtext.is-ink:not(.is-closed) .candle .core { opacity: 1; }
 .hud-f-subtext.is-ink:not(.is-closed) .candle .halo { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .hud-f-subtext.is-ink .candle .fire { animation: hud-f-fire 1.4s ease-in-out infinite; }
@@ -1760,7 +1760,7 @@
 /* Движение остальных видов «Мыслей» и «Подтекста» — при наведении или нажатии. */
 @media (prefers-reduced-motion: no-preference) {
   /* Повторы по очереди отзываются вспышкой, звуковые кольца уходят вглубь. */
-  .hud-f-thoughts.is-echo :is(em, .e2, .e3, .e4) { animation: hud-f-echo 3.2s ease-out infinite; }
+  .hud-f-thoughts.is-echo :where(em):is(em, .e2, .e3, .e4), .hud-f-thoughts.is-echo :where(.e2):is(em, .e2, .e3, .e4), .hud-f-thoughts.is-echo :where(.e3):is(em, .e2, .e3, .e4), .hud-f-thoughts.is-echo :where(.e4):is(em, .e2, .e3, .e4) { animation: hud-f-echo 3.2s ease-out infinite; }
   .hud-f-thoughts.is-echo .e2 { animation-delay: .35s; }
   .hud-f-thoughts.is-echo .e3 { animation-delay: .75s; }
   .hud-f-thoughts.is-echo .e4 { animation-delay: 1.15s; }

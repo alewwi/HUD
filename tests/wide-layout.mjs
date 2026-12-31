@@ -67,6 +67,8 @@ for (let проба = 0; проба < 300 && !случайные; проба++) 
 const события = читать('events.js');
 проверить('в колонке списки сворачиваются вниз, в широком блоке стоят рядами', /широкий: широкий && !вКолонке\(с\)/.test(события) && /classList\.toggle\('is-rows', п\.ряды\)/.test(события) && /\.is-rows\.is-rows \{ display: grid/.test(читать('css/wide.css')));
 проверить('прокрутки внутри блоков на ПК нет', !/\[data-hud-list\]\.is-capped[^{]*\{ overflow-y: auto/.test(читать('css/compact.css')) && /\.hud-vertical-container:not\(\.is-capped, \.is-capped-x\)[^{]*\{ max-height: none/.test(читать('css/misc.css')));
+// auto при пределе высоты ужимал ряд до полей плашек с overflow: hidden, и следующий ряд на них наезжал.
+проверить('ряд раздела не ниже своих плашек', /grid-auto-rows: max-content/.test(читать('css/wide.css')));
 проверить('блок в колонке — контейнер', /container: hud \/ inline-size/.test(читать('css/wide.css')));
 
 // Часы: ползунок двигает и свёрнутую полосу.

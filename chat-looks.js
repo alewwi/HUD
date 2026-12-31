@@ -27,13 +27,13 @@
 //
 // Картинка фона в снимок не входит: она тяжёлая (до 3 МБ) и общая.
 
-import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.91.38-species.1';
-import { КЛЮЧИ_ВИДА } from './themes.js?v=23.91.38-species.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.38-species.1';
-import { КЛЮЧИ_ПАНЕЛИ, забытьШагиВида } from './events.js?v=23.91.38-species.1';
-import { ОБЩИЕ_КЛЮЧИ } from './theme-file.js?v=23.91.38-species.1';
-import { escapeHtml } from './utils.js?v=23.91.38-species.1';
-import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.91.38-species.1';
+import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.91.39-species.1';
+import { КЛЮЧИ_ВИДА } from './themes.js?v=23.91.39-species.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.39-species.1';
+import { КЛЮЧИ_ПАНЕЛИ, забытьШагиВида } from './events.js?v=23.91.39-species.1';
+import { ОБЩИЕ_КЛЮЧИ } from './theme-file.js?v=23.91.39-species.1';
+import { escapeHtml } from './utils.js?v=23.91.39-species.1';
+import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.91.39-species.1';
 
 // Эпоха — тоже вид истории: в средневековом чате нет телефона.
 const ЭПОХА = ['era', 'fantasyMagic', 'magicPresence', 'techLevel', 'modernComms', 'eraModern', 'eraMagic'];
@@ -45,7 +45,7 @@ const ЕЩЁ = ['themePreset', 'themePalette', 'tavernThemeVars', 'tavernAuto', 
   // Тема из файла, загруженная в этом чате: «★» его ряда тем. Своя тема игрока (customTheme) — общая.
   'customThemeFile'];
 // Не вид или не для снимка: картинки тяжёлые, остальное — поведение окна.
-const НЕ_В_СНИМОК = new Set(['bgImage', 'customDetailMode', 'customClickNav', 'tokenBudget', 'containerQueries', 'wideLayout', 'startingStyle', 'themeSwitchFade', 'secretsAutoRaise']);
+const НЕ_В_СНИМОК = new Set(['bgImage', 'customDetailMode', 'customClickNav', 'tokenBudget', 'containerQueries', 'wideLayout', 'blockPinHint', 'startingStyle', 'themeSwitchFade', 'secretsAutoRaise']);
 
 let ключи = null;
 /** Ключи, которые чат помнит сам (сОбщими — и те, что бывают его под темой из файла). Список собирается один раз. */

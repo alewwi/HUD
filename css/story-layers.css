@@ -289,7 +289,7 @@
 .hud-holgen-tokens-max { margin-top: 3px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
 .hud-holgen-row:where(.is-3) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); }
 .hud-holgen-field { display: flex; flex-direction: column; min-width: 0; }
-.hud-holgen-field :is(select, input, textarea) {
+.hud-holgen-field select, .hud-holgen-field input, .hud-holgen-field textarea {
   width: 100%; box-sizing: border-box; padding: 6px 9px; border-radius: 9px; font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); color: inherit;
   background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .14);
 }
@@ -432,7 +432,7 @@
    по тону, как у щитов: свои — зелёный, враги — красный.
    ========================================================================= */
 :is(.hud-rep-council, .hud-rep-garden) .is-good { --rep: #4fbf7a; } :is(.hud-rep-council, .hud-rep-garden) .is-warm { --rep: #9ccf6a; }
-:is(.hud-rep-council, .hud-rep-garden) :is(.is-even, .is-none) { --rep: #9fb0c4; } :is(.hud-rep-council, .hud-rep-garden) .is-cold { --rep: #e0a050; }
+:is(.hud-rep-council, .hud-rep-garden) .is-even, :is(.hud-rep-council, .hud-rep-garden) .is-none { --rep: #9fb0c4; } :is(.hud-rep-council, .hud-rep-garden) .is-cold { --rep: #e0a050; }
 :is(.hud-rep-council, .hud-rep-garden) .is-bad { --rep: #e05a50; }
 .hud-rep.is-council .hud-rep-list, .hud-rep.is-garden .hud-rep-list { gap: 0; }
 :is(.hud-rep-legend, .hud-rep-garden) .step { white-space: nowrap; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 999px; }
@@ -539,10 +539,10 @@
   .hud-rep-plant .sway { animation: hud-rep-sway 3.6s ease-in-out infinite alternate; animation-play-state: paused; }
   .hud-rep-plant:nth-child(2n) .sway { animation-duration: 4.4s; animation-direction: alternate-reverse; }
   .hud-rep-plant .halo { animation: hud-rep-glow 3s ease-in-out infinite; animation-play-state: paused; }
-  :is(.hud-rep-council, .hud-rep-greenhouse).fx-tap :is(.hud-rep-hemi .trail, .hud-rep-plant .sway, .hud-rep-plant .halo) { animation-play-state: running; }
+  :is(.hud-rep-council, .hud-rep-greenhouse).fx-tap :where(.trail):is(.hud-rep-hemi .trail, .hud-rep-plant .sway, .hud-rep-plant .halo), :is(.hud-rep-council, .hud-rep-greenhouse).fx-tap :where(.sway):is(.hud-rep-hemi .trail, .hud-rep-plant .sway, .hud-rep-plant .halo), :is(.hud-rep-council, .hud-rep-greenhouse).fx-tap :where(.halo):is(.hud-rep-hemi .trail, .hud-rep-plant .sway, .hud-rep-plant .halo) { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .hud-rep-council:hover .trail, .hud-rep-greenhouse:hover :is(.sway, .halo) { animation-play-state: running; }
+  .hud-rep-council:hover .trail, .hud-rep-greenhouse:hover .sway, .hud-rep-greenhouse:hover .halo { animation-play-state: running; }
 }
 /* Узкая карточка: оранжерея в два горшка в ряд. */
 @container (max-width: 300px) {
@@ -550,13 +550,13 @@
   .hud-rep-plant .t b { font-size: calc(11.5px * var(--hud-fs, 1)); }
 }
 /* Подписи обоих видов — не мельче 11px, слова переносятся целиком. */
-:is(.hud-rep-legend, .hud-rep-garden) :is(.step, .t em, .hud-rep-hist > .hud-fold-head small) { font-size: calc(11px * var(--hud-fs, 1)); overflow-wrap: break-word; }
+:is(.hud-rep-legend, .hud-rep-garden) :where(.step):is(.step, .t em, .hud-rep-hist > .hud-fold-head small), :is(.hud-rep-legend, .hud-rep-garden) :where(em):is(.step, .t em, .hud-rep-hist > .hud-fold-head small), :is(.hud-rep-legend, .hud-rep-garden) :where(small):is(.step, .t em, .hud-rep-hist > .hud-fold-head small) { font-size: calc(11px * var(--hud-fs, 1)); overflow-wrap: break-word; }
 :is(.hud-rep-legend, .hud-rep-garden) .hud-rep-hist > .hud-fold-head small { white-space: normal; letter-spacing: .02em; text-transform: none; opacity: 1; }
 :is(.hud-rep-legend, .hud-rep-garden) .t b { overflow-wrap: break-word; }
 .hud-rep-plant .rp-tag-n { font-size: calc(8.4px * var(--hud-fs, 1)); }
 /* Зал совета: крупные цифры на дуге; на телефоне имя и подписи — под номером
    и числом, во всю ширину строки. */
-.hud-rep-hemi .tick-l { font-size: calc(8.5px * var(--hud-fs, 1)); } .hud-rep-hemi :is(.side-l, .podium-l) { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .06em; }
+.hud-rep-hemi .tick-l { font-size: calc(8.5px * var(--hud-fs, 1)); } .hud-rep-hemi .side-l, .hud-rep-hemi .podium-l { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .06em; }
 @container (max-width: 300px) {
   .hud-rep-hemi .tick-l { font-size: calc(13px * var(--hud-fs, 1)); }
   .hud-rep-hemi .side-l { font-size: calc(14px * var(--hud-fs, 1)); letter-spacing: 0; }
@@ -568,7 +568,7 @@
 }
 @container (max-width: 180px) {
   .hud-rep-hemi { margin-bottom: 10px; }
-  .hud-rep-hemi :is(.tick-l, .podium-l) { display: none; }
+  .hud-rep-hemi .tick-l, .hud-rep-hemi .podium-l { display: none; }
   .hud-rep-hemi .side-l { font-size: calc(22px * var(--hud-fs, 1)); translate: 0 14px; }
   .hud-rep-hemi .seat circle { r: 13px; } .hud-rep-hemi .seat text { font-size: calc(20px * var(--hud-fs, 1)); translate: 0 3.5px; }
 }
@@ -583,25 +583,25 @@
   .hud-rep-plant .spot { grid-row: 1 / span 3; align-self: start; }
   .hud-rep-plant .t { align-self: center; justify-content: flex-start; }
   .hud-rep-plant .t b { font-size: calc(12.5px * var(--hud-fs, 1)); }
-  .hud-rep-plant > :is(.why, .hud-rep-hist) { grid-column: 2; }
+  .hud-rep-plant > .why, .hud-rep-plant > .hud-rep-hist { grid-column: 2; }
 }
 @container (max-width: 200px) {
   .hud-rep-plant { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
   .hud-rep-plant .spot { grid-row: auto; }
   .hud-rep-plant .t { justify-content: center; }
-  .hud-rep-plant > :is(.why, .hud-rep-hist) { grid-column: 1; }
+  .hud-rep-plant > .why, .hud-rep-plant > .hud-rep-hist { grid-column: 1; }
 }
 /* Светлая карточка: зал — светлый мрамор, оранжерея — день за стеклом. */
 :root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-good { --rep: #1f6b3c; }
 :root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-warm { --rep: #44691a; }
-:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) :is(.is-even, .is-none) { --rep: #56677c; }
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-even, :root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-none { --rep: #56677c; }
 :root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-cold { --rep: #87530f; }
 :root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-bad { --rep: #b8322a; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-council { background: radial-gradient(70% 60% at 50% 70%, rgba(168,129,31,.14), transparent 70%), linear-gradient(180deg, #fbf6ea, #efe5cf); box-shadow: inset 0 0 0 1px rgba(168,129,31,.4), 0 8px 16px -12px rgba(60,40,10,.5); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-council::before { border-color: rgba(168,129,31,.25); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-hemi { color: #2b2218; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-hemi .chair { opacity: .38; }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-hemi :is(.tick-l, .podium-l) { fill: #5a4418; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-hemi .tick-l, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-hemi .podium-l { fill: #5a4418; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-hemi .tick { stroke: #a8811f; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-hemi .trail { stroke: #6b5530; } :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-hemi .arw { fill: #6b5530; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-hemi .podium { fill: rgba(168,129,31,.16); stroke: #a8811f; }

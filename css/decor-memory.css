@@ -5,7 +5,7 @@
    под мышью или после касания (css/views.css), поэтому первый кадр каждой петли — покой. */
 
 /* Свои ореолы (нынешнее событие, чувство, накал, лампа) слушаются силы свечения: 0 — их нет. */
-:is(.mz-tl, .mz-mood, .hud-duel.is-tug, .hud-f-conflict.is-counter) { --mz-g: min(1, var(--hud-glow-k, 1) * var(--hud-glow-i, 1)); }
+:where(.mz-tl):is(.mz-tl, .mz-mood, .hud-duel.is-tug, .hud-f-conflict.is-counter), :where(.mz-mood):is(.mz-tl, .mz-mood, .hud-duel.is-tug, .hud-f-conflict.is-counter), :where(.hud-duel):is(.mz-tl, .mz-mood, .hud-duel.is-tug, .hud-f-conflict.is-counter), :where(.hud-f-conflict):is(.mz-tl, .mz-mood, .hud-duel.is-tug, .hud-f-conflict.is-counter) { --mz-g: min(1, var(--hud-glow-k, 1) * var(--hud-glow-i, 1)); }
 
 /* Запасной рисунок (render/decor-memory.js, ЗАПАСНЫЕ): линия и заливка вполсилы. */
 .mz-any .f { fill: color-mix(in srgb, currentColor 32%, transparent); stroke: none; }
@@ -19,7 +19,7 @@
 .mz-tl .mz-ev { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 11px; padding-bottom: 14px; min-width: 0; }
 .mz-tl .mz-ev:last-child { padding-bottom: 2px; }
 .mz-tl .mz-dial { grid-column: 1; grid-row: 1 / span 2; position: relative; z-index: 2; width: 38px; height: 38px; display: block; }
-.mz-tl .mz-ev > :is(.hud-timeline-time, .hud-timeline-content) { grid-column: 2; }
+.mz-tl .mz-ev > .hud-timeline-time, .mz-tl .mz-ev > .hud-timeline-content { grid-column: 2; }
 /* Шкала до следующего события: ровная линия с минутными делениями, цвет перетекает в его время суток. */
 .mz-tl .mz-ev::before { left: 18px; top: 36px; bottom: -3px; width: 9px; height: auto; border: 0; border-radius: 0; z-index: 1;
   background: linear-gradient(180deg, var(--tod), var(--tod2)) 0 0 / 2px 100% no-repeat, repeating-linear-gradient(180deg, transparent 0 5px, color-mix(in srgb, var(--tod) 55%, var(--hud-grey, #8a8690)) 5px 6px) 2px 0 / 4px 100% no-repeat, repeating-linear-gradient(180deg, transparent 0 23px, color-mix(in srgb, var(--tod) 80%, var(--hud-text)) 23px 24px) 2px 0 / 7px 100% no-repeat; }
@@ -29,12 +29,12 @@
 .mz-dial .rim { fill: color-mix(in srgb, var(--tod) 78%, #1a1620); stroke: color-mix(in srgb, var(--tod) 55%, #fff); stroke-width: 1; }
 .mz-dial .face { fill: color-mix(in srgb, color-mix(in srgb, var(--tod) 34%, var(--hud-card-inner-color, #1c161b)) calc(18% + var(--hud-card-inner-alpha, 15%) * .4), transparent); }
 .mz-dial .tick { fill: none; stroke: color-mix(in srgb, var(--tod) 45%, #fff); stroke-width: 2.6; stroke-dasharray: .8 3.2; stroke-dashoffset: .4; }
-.mz-dial :is(.hour, .min, .sec) { fill: none; stroke: #fff; stroke-width: 2.3; stroke-linecap: round; }
+.mz-dial .hour, .mz-dial .min, .mz-dial .sec { fill: none; stroke: #fff; stroke-width: 2.3; stroke-linecap: round; }
 .mz-dial .min { stroke-width: 1.5; } .mz-dial .sec { stroke: var(--tod); stroke-width: .9; transform-origin: 20px 20px; }
 .mz-dial .hub { fill: #fff; } .mz-dial .gloss { fill: none; stroke: rgba(255,255,255,.4); stroke-width: 1.6; stroke-linecap: round; }
 .mz-dial .facet { fill: color-mix(in srgb, var(--tod) 50%, #fff); } .mz-dial .edge { fill: none; stroke: color-mix(in srgb, var(--tod) 45%, #1a1620); stroke-width: 1; }
 :root.hud-scheme-light .mz-dial .face { fill: color-mix(in srgb, var(--tod) 9%, #fff); }
-:root.hud-scheme-light .mz-dial :is(.hour, .min) { stroke: #2b2630; } :root.hud-scheme-light .mz-dial .hub { fill: #2b2630; }
+:root.hud-scheme-light .mz-dial .hour, :root.hud-scheme-light .mz-dial .min { stroke: #2b2630; } :root.hud-scheme-light .mz-dial .hub { fill: #2b2630; }
 :root.hud-scheme-light .mz-dial .tick { stroke: color-mix(in srgb, var(--tod) 75%, #2b2630); }
 /* Время: шрифт часов, небо этой поры, дата — штампиком. */
 .mz-tl .hud-timeline-time { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-height: 22px; margin: 0 0 4px; font: 700 calc(14px * var(--hud-fs, 1))/1.2 var(--hud-font-clock); font-variant-numeric: tabular-nums; white-space: nowrap; color: color-mix(in srgb, var(--tod) 62%, var(--hud-text)); }
@@ -60,7 +60,7 @@
   .mz-tl .mz-dial { width: 30px; height: 30px; }
   .mz-tl .mz-ev::before { left: 14px; top: 28px; } .mz-tl .mz-ev::after { left: 11px; top: 28px; }
   /* Знак — на строке времени справа: тексту вся ширина карточки. */
-  .mz-tl .hud-timeline-content { display: block; padding: 7px 8px; font-size: calc(12.5px * var(--hud-fs, 1)); hyphens: auto; hyphenate-limit-chars: 11 5 4; } .mz-tl .mz-stamp { position: absolute; right: 0; bottom: calc(100% + 4px); }
+  .mz-tl .hud-timeline-content { display: block; padding: 7px 8px; font-size: calc(12.5px * var(--hud-fs, 1)); hyphens: auto; hyphenate-limit-chars: 11 5 4; } .mz-tl .mz-stamp { position: absolute; right: 0; bottom: calc(100% + 4px); } .mz-tl .hud-timeline-time { padding-right: 28px; }
   /* Времени нет — строки над плашкой тоже нет: знак внутри, текст обтекает. */
   .mz-tl .no-time .hud-timeline-content { display: flow-root; } .mz-tl .no-time .mz-stamp { position: static; float: right; margin: 0 0 3px 6px; }
   .mz-tl .hud-timeline-content::before { left: -5px; top: 8px; width: 5px; height: 11px; }
@@ -87,7 +87,7 @@
 .mz-who { min-width: 0; line-height: 1.3; overflow-wrap: break-word; }
 .mz-mood .hud-mood-now { font-weight: 700; color: color-mix(in srgb, var(--dc) 58%, var(--hud-text)); }
 .hud-mood-group.mz-mood .hud-mood-history { gap: 22px; padding: 3px 3px 9px; }
-/* До восьми чувств — рядами: нынешнее, последнее, всегда на виду. Дальше — лента вбок. */
+/* До восьми чувств — рядами. Дальше — лента вбок; нынешнее, первое, всегда на виду. */
 @container mzmood (min-width: 421px) { .hud-mood-group.mz-mood .hud-mood-history.is-wrap { flex-wrap: wrap; row-gap: 12px; overflow: hidden; } }
 .hud-mood-group.mz-mood .hud-mood-chip.mz-em { position: relative; isolation: isolate; flex: 1 0 auto; min-width: 92px; max-width: 200px; padding: 9px 14px 8px; gap: 2px; border: 0; border-radius: 0; background: none !important; }
 /* Чувства нет в словаре: оттенок темы, у каждого запасного знака — свой. */
@@ -105,15 +105,16 @@
 .mz-mood .is-e-any::before { border-radius: 9px 20px; border-style: double; border-width: 3px; }
 .mz-mood .is-e-dark::before { border: 0; clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px); }
 .mz-mood .is-e-anger::before { border: 0; clip-path: polygon(0 4px, 12% 0, 24% 5px, 38% 0, 52% 4px, 66% 0, 80% 5px, 91% 0, 100% 5px, calc(100% - 4px) 32%, 100% 55%, calc(100% - 5px) 76%, 100% 100%, 86% calc(100% - 5px), 72% 100%, 56% calc(100% - 4px), 40% 100%, 26% calc(100% - 5px), 12% 100%, 0 calc(100% - 4px), 5px 70%, 0 46%, 4px 22%); }
-.mz-mood :is(.is-e-dark, .is-e-anger)::before { background: linear-gradient(170deg, color-mix(in srgb, var(--dc) 40%, transparent), color-mix(in srgb, var(--dc) 18%, transparent)), var(--hud-nest, transparent); }
+.mz-mood .is-e-dark::before, .mz-mood .is-e-anger::before { background: linear-gradient(170deg, color-mix(in srgb, var(--dc) 40%, transparent), color-mix(in srgb, var(--dc) 18%, transparent)), var(--hud-nest, transparent); }
 :is(em, i).mz-sign { display: grid; place-items: center; font-style: normal; color: color-mix(in srgb, var(--dc) 74%, var(--hud-text)); }
 .mz-sign .hud-v-ico { width: 21px; height: 21px; }
 .mz-mood .hud-mood-chip.mz-em .hud-mood-chip-time { margin: 0; font: 600 calc(11px * var(--hud-fs, 1))/1.3 var(--hud-font-clock); font-variant-numeric: tabular-nums; white-space: nowrap; color: color-mix(in srgb, var(--hud-text) 78%, var(--hud-grey, #8a8690)); }
 .mz-mood .hud-mood-chip.mz-em .hud-mood-chip-val { font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.25; word-break: normal; overflow-wrap: break-word; color: var(--hud-text); }
-/* Одно чувство переходит в другое, как мысль в облачке: малый пузырёк — цвета прошлого, большой — следующего. */
+/* Одно чувство переходит в другое, как мысль в облачке: малый пузырёк — цвета прошлого, большой — следующего.
+   Новое чувство стоит первым, поэтому пузырьки идут от давнего к нему — влево, на телефоне вверх. */
 .mz-flow { position: absolute; z-index: -1; left: -21px; top: 50%; width: 20px; height: 10px; margin-top: -5px; }
 .mz-flow b { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--dc) 55%, #fff), var(--dc) 65%); }
-.mz-flow b:first-child { left: 1px; top: 4px; width: 5px; height: 5px; } .mz-flow b:last-child { left: 9px; top: 0; width: 8px; height: 8px; }
+.mz-flow b:first-child { left: 14px; top: 4px; width: 5px; height: 5px; } .mz-flow b:last-child { left: 3px; top: 0; width: 8px; height: 8px; }
 /* Нынешнее чувство — самое живое. */
 .mz-mood .mz-em.is-now::before { border-color: color-mix(in srgb, var(--dc) 85%, transparent); background: radial-gradient(90% 90% at 50% 0%, color-mix(in srgb, var(--dc) 52%, transparent), color-mix(in srgb, var(--dc) 17%, transparent)), var(--hud-nest, transparent); box-shadow: 0 0 calc(16px * var(--mz-g, 1)) -5px var(--dc); }
 .mz-mood .mz-em.is-now .mz-sign { color: color-mix(in srgb, var(--dc) 45%, var(--hud-text)); }
@@ -127,13 +128,22 @@
   .mz-mood .mz-em.is-now::before { box-shadow: 0 0 calc(5px * var(--mz-g, 1)) -1px var(--dc); }
   .hud-mood-group.mz-mood .hud-mood-history { gap: 13px; }
   .mz-flow { left: 24px; top: -12px; width: 18px; height: 11px; margin: 0; }
-  .mz-flow b:first-child { left: 0; top: 0; width: 4px; height: 4px; } .mz-flow b:last-child { left: 6px; top: 3px; width: 7px; height: 7px; }
+  .mz-flow b:first-child { left: 0; top: 7px; width: 4px; height: 4px; } .mz-flow b:last-child { left: 6px; top: 1px; width: 7px; height: 7px; }
   .mz-mood .is-e-love::before { border-radius: 17px 17px 17px 5px; } .mz-mood .is-e-sad::before { border-radius: 4px 4px 17px 17px; } .mz-mood .is-e-shame::before { border-radius: 17px 3px 17px 3px; }
 }
 @container mzmood (max-width: 200px) {
   .hud-mood-group.mz-mood .hud-mood-history > .hud-mood-chip.mz-em { grid-template-columns: 20px minmax(0, 1fr); row-gap: 0; }
   .mz-mood .mz-sign { grid-row: 1 / span 2; } .mz-mood .mz-em .hud-mood-chip-time { grid-area: 2 / 2; }
 }
+/* День над временем, когда в маршруте, таймлайне или эмоциях их несколько (render/day-order.js). */
+.hud-daymark { display: block; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.25; letter-spacing: 0; white-space: normal; font-variant-numeric: tabular-nums; }
+/* Год прошлых лет в узком столбике часов — строкой ниже. */
+:is(.hud-tl-st-list, .hud-tl-ruler, .is-tickets) .hud-day-year { display: block; }
+:is(.hud-tl-ruler, .is-tickets) .hud-daymark { overflow-wrap: anywhere; hyphens: auto; }
+/* У плашки кадра высота в одну строку: день — перед временем. */
+.hud-tl-bd-panel .cap .hud-daymark.hud-daymark { display: inline; margin-right: 5px; color: inherit !important; }
+/* Свёрнутая схема: ореол нынешней остановки не срезан краем. */
+.hud-os-card .hud-route-strip.is-capped { margin: -5px -5px 0; padding: 5px 5px 0; }
 /* Прежний подъём чипов начинался с невидимого кадра: на паузе чипы пропадали. */
 .hud-mood-group.mz-mood.mz-mood.mz-mood .hud-mood-history > .hud-mood-chip.mz-em, .hud-mood-group.mz-mood.mz-mood .hud-mood-current { animation: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -167,7 +177,7 @@
 .hud-vp-engr.mz-card .hud-vp-inv-face { position: relative; margin: 0; }
 .hud-vp-engr.mz-card .hud-vp-inv-face .hud-v-face { width: 50px; height: 50px; font-size: calc(17px * var(--hud-fs, 1)); box-shadow: 0 0 0 2px var(--hud-card-solid, #1b1620), 0 0 0 4px var(--foil), 0 0 0 7px color-mix(in srgb, var(--v-acc) 55%, #1a1420), 0 4px 9px 5px rgba(0,0,0,.35); }
 .mz-text { min-width: 0; padding: 14px 10px 4px; text-align: center; }
-.mz-vign { display: block; width: 104px; height: 23px; margin: 0 auto; } .mz-vign .ln { fill: none; stroke: var(--foil); stroke-width: 1.3; stroke-linecap: round; } .mz-vign :is(.lf, .bud) { fill: var(--foil); }
+.mz-vign { display: block; width: 104px; height: 23px; margin: 0 auto; } .mz-vign .ln { fill: none; stroke: var(--foil); stroke-width: 1.3; stroke-linecap: round; } .mz-vign .lf, .mz-vign .bud { fill: var(--foil); }
 .mz-card .hud-vp-engr-eye { margin-top: 5px; font: 700 calc(11px * var(--hud-fs, 1))/1.3 var(--hud-font-headers); letter-spacing: .16em; text-indent: .16em; color: var(--foil-ink); }
 .mz-card .hud-vp-engr-who { margin-top: 5px; font: 600 calc(22px * var(--hud-fs, 1))/1.2 var(--hud-font-diary); color: var(--hud-text); overflow-wrap: break-word; }
 .mz-card .hud-vp-engr-ask { margin-top: 2px; font-size: calc(12px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--hud-text) 78%, var(--hud-grey, #8a8690)); }
@@ -265,7 +275,7 @@
 /* Людей много: секрет — строкой над клетками. Рядом с десятью лицами ему оставался
    столбик по слову, а таблица уходила за край карточки. */
 .mz-grid:not(.is-few) .hud-sgrid { grid-template-columns: minmax(0, 1fr); }
-.mz-grid:not(.is-few) :is(.hud-sgrid-top, .hud-sgrid-row > summary) { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.mz-grid:not(.is-few) :where(.hud-sgrid-top):is(.hud-sgrid-top, .hud-sgrid-row > summary), .mz-grid:not(.is-few) :where(summary):is(.hud-sgrid-top, .hud-sgrid-row > summary) { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
 .mz-grid:not(.is-few) :is(.hud-sgrid-top, .hud-sgrid-row > summary) > :first-child { grid-column: 1 / -1; }
 .mz-grid:not(.is-few) .hud-sgrid-head small { max-width: 100%; }
 .mz-grid .hud-sgrid-head small { font-size: calc(11px * var(--hud-fs, 1)); max-width: calc(var(--face) + 4px); }
@@ -283,7 +293,7 @@
 .mz-grid .hud-sgrid-legend { gap: 6px 11px; padding-top: 9px; color: var(--hud-text); } .mz-grid .hud-sgrid-legend .hud-sgrid-cell { width: 24px; height: 22px; border-radius: 7px; } .mz-grid .hud-sgrid-legend .hud-sgrid-cell .hud-v-ico { width: 14px; height: 14px; }
 @media (hover: hover) and (pointer: fine) {
   .mz-grid .hud-sgrid-row > summary:hover { background: color-mix(in srgb, var(--lvl) 22%, transparent); } .mz-grid .hud-sgrid-row > summary .hud-sgrid-cell:hover { transform: scale(1.12); }
-  .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(2):hover) :is(.hud-sgrid-cell, .hud-sgrid-head):nth-child(2), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(3):hover) :is(.hud-sgrid-cell, .hud-sgrid-head):nth-child(3), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(4):hover) :is(.hud-sgrid-cell, .hud-sgrid-head):nth-child(4), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(5):hover) :is(.hud-sgrid-cell, .hud-sgrid-head):nth-child(5), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(6):hover) :is(.hud-sgrid-cell, .hud-sgrid-head):nth-child(6), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(7):hover) :is(.hud-sgrid-cell, .hud-sgrid-head):nth-child(7), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(8):hover) :is(.hud-sgrid-cell, .hud-sgrid-head):nth-child(8) { border-radius: 9px; background-color: color-mix(in srgb, var(--v-acc) 26%, transparent); }
+  .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(2):hover) .hud-sgrid-cell:nth-child(2), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(2):hover) .hud-sgrid-head:nth-child(2), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(3):hover) .hud-sgrid-cell:nth-child(3), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(3):hover) .hud-sgrid-head:nth-child(3), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(4):hover) .hud-sgrid-cell:nth-child(4), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(4):hover) .hud-sgrid-head:nth-child(4), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(5):hover) .hud-sgrid-cell:nth-child(5), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(5):hover) .hud-sgrid-head:nth-child(5), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(6):hover) .hud-sgrid-cell:nth-child(6), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(6):hover) .hud-sgrid-head:nth-child(6), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(7):hover) .hud-sgrid-cell:nth-child(7), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(7):hover) .hud-sgrid-head:nth-child(7), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(8):hover) .hud-sgrid-cell:nth-child(8), .mz-grid .hud-sgrid:has(.hud-sgrid-cell:nth-child(8):hover) .hud-sgrid-head:nth-child(8) { border-radius: 9px; background-color: color-mix(in srgb, var(--v-acc) 26%, transparent); }
 }
 @container (max-width: 300px) { .mz-grid .hud-sgrid-warn .hud-v-medal { display: none; } }
 /* По людям: доли — жетонами-знаками. */
@@ -394,16 +404,16 @@
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) { .mz-rope .reel { transform-box: fill-box; transform-origin: 0 50%; transform: scale(.66); } .mz-rope .reel.is-them { transform-origin: 100% 50%; } } }
 /* cq ↑ */
-@media (max-width: 600px) { .hud-f-conflict.is-counter { align-items: stretch; } .hud-f-conflict.is-counter :is(.flip, .info) { flex: none; } }
+@media (max-width: 600px) { .hud-f-conflict.is-counter { align-items: stretch; } .hud-f-conflict.is-counter .flip, .hud-f-conflict.is-counter .info { flex: none; } }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
-@media (min-width: 601px) { @container hud (max-width: 470px) { .hud-f-conflict.is-counter { align-items: stretch; } .hud-f-conflict.is-counter :is(.flip, .info) { flex: none; } } }
+@media (min-width: 601px) { @container hud (max-width: 470px) { .hud-f-conflict.is-counter { align-items: stretch; } .hud-f-conflict.is-counter .flip, .hud-f-conflict.is-counter .info { flex: none; } } }
 /* cq ↑ */
-@container hud (max-width: 470px) { .hud-f-conflict.is-counter { align-items: stretch; } .hud-f-conflict.is-counter :is(.flip, .info) { flex: none; } }
+@container hud (max-width: 470px) { .hud-f-conflict.is-counter { align-items: stretch; } .hud-f-conflict.is-counter .flip, .hud-f-conflict.is-counter .info { flex: none; } }
 @media (prefers-reduced-motion: no-preference) { .mz-lamps .is-lit { animation: mz-lamp 1.4s ease-in-out infinite; } }
 @keyframes mz-lamp { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
 /* Узкая карточка и крупный шрифт: длинное слово переносится по слогам, а не рвётся. */
-:is(.mz-mood .mz-who, .mz-mood .hud-mood-chip-val, .mz-text, .mz-what, .mz-why p) { hyphens: auto; hyphenate-limit-chars: 11 5 4; }
-@container (max-width: 300px) { .mz-grid :is(.hud-sgrid-title, .hud-sgrid-warn, .hud-sgrid-raise, .hud-sgrid-person) { hyphens: auto; hyphenate-limit-chars: 11 5 4; } }
+:where(.mz-who):is(.mz-mood .mz-who, .mz-mood .hud-mood-chip-val, .mz-text, .mz-what, .mz-why p), :where(.hud-mood-chip-val):is(.mz-mood .mz-who, .mz-mood .hud-mood-chip-val, .mz-text, .mz-what, .mz-why p), :where(.mz-text):is(.mz-mood .mz-who, .mz-mood .hud-mood-chip-val, .mz-text, .mz-what, .mz-why p), :where(.mz-what):is(.mz-mood .mz-who, .mz-mood .hud-mood-chip-val, .mz-text, .mz-what, .mz-why p), :where(p):is(.mz-mood .mz-who, .mz-mood .hud-mood-chip-val, .mz-text, .mz-what, .mz-why p) { hyphens: auto; hyphenate-limit-chars: 11 5 4; }
+@container (max-width: 300px) { .mz-grid .hud-sgrid-title, .mz-grid .hud-sgrid-warn, .mz-grid .hud-sgrid-raise, .mz-grid .hud-sgrid-person { hyphens: auto; hyphenate-limit-chars: 11 5 4; } }
 /* «Двери», «Допуск», «Сцена»: колонка не шире карточки, иначе на телефоне срезан правый край. */
 .hud-sgrid-wrap.is-view { grid-template-columns: minmax(0, 1fr); }

@@ -272,7 +272,7 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
 .spe-sec-head > .spe-q { margin-top: 2px; }
 /* Отступы между строками раздела и группы — полями соседей, а не gap сетки:
    закрытое пояснение (высота 0) тогда не добавляет пустой промежуток. */
-.spe-form :is(.spe-sec, .spe-sec-body, .spe-group) { row-gap: 0; }
+.spe-form .spe-sec, .spe-form .spe-sec-body, .spe-form .spe-group { row-gap: 0; }
 .spe-form :is(.spe-sec, .spe-sec-body) > * + * { margin-top: 12px; }
 .spe-form .spe-group > * + * { margin-top: 10px; }
 .spe-form :is(.spe-sec, .spe-sec-body, .spe-group) > .spe-hint { margin-top: 0; }
@@ -296,14 +296,14 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
 .spe-ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin: 3px 0 3px auto; }
 .spe-u { font-size: calc(13px * var(--hud-fs, 1)); font-weight: 500; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); white-space: nowrap; }
 .spe-field.is-check .spe-lab { align-items: flex-start; font-weight: 500; }
-.spe-form :is(input[type="text"], input[type="number"], textarea, select) { box-sizing: border-box; min-width: 0; margin: 0; font-size: calc(14px * var(--hud-fs, 1)); letter-spacing: normal; word-spacing: normal; }
+.spe-form :where([type="text"]):is(input[type="text"], input[type="number"], textarea, select), .spe-form :where([type="number"]):is(input[type="text"], input[type="number"], textarea, select), .spe-form :where(textarea):is(input[type="text"], input[type="number"], textarea, select), .spe-form :where(select):is(input[type="text"], input[type="number"], textarea, select) { box-sizing: border-box; min-width: 0; margin: 0; font-size: calc(14px * var(--hud-fs, 1)); letter-spacing: normal; word-spacing: normal; }
 /* Светлая тема HUD поверх тёмной Таверны: поля Таверны остаются тёмными и полупрозрачными,
    светлый текст на розовом не читается — даём полям светлый лист и цвет текста анкеты. */
-:root.hud-scheme-light .spe-form :is(input[type="text"], input[type="number"], textarea, select) {
+:root.hud-scheme-light .spe-form :where([type="text"]):is(input[type="text"], input[type="number"], textarea, select), :root.hud-scheme-light .spe-form :where([type="number"]):is(input[type="text"], input[type="number"], textarea, select), :root.hud-scheme-light .spe-form :where(textarea):is(input[type="text"], input[type="number"], textarea, select), :root.hud-scheme-light .spe-form :where(select):is(input[type="text"], input[type="number"], textarea, select) {
   color: inherit; background-color: color-mix(in srgb, var(--spe-acc) 6%, rgba(255, 255, 255, .8)); border-color: rgba(0, 0, 0, .16);
 }
-:root.hud-scheme-light .spe-form :is(input, textarea)::placeholder { color: inherit; opacity: .55; }
-.spe-field > :is(input, select, textarea), .spe-sec-body > textarea { width: 100%; max-width: none; }
+:root.hud-scheme-light .spe-form input::placeholder, :root.hud-scheme-light .spe-form textarea::placeholder { color: inherit; opacity: .55; }
+.spe-field > input, .spe-field > select, .spe-field > textarea, .spe-sec-body > textarea { width: 100%; max-width: none; }
 /* Списки по ширине текста: общий потолок HUD в 140px резал «только при условии». */
 /* Стрелка списка, как у селектов Таверны: класс темы HUD сносит её шортхендом background. */
 .spe-form select { max-width: 100%; padding-right: 20px; background-image: url('/img/down-arrow.svg'); background-repeat: no-repeat; background-position: right 6px center; background-size: 8px 5px; }
@@ -393,7 +393,7 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
 .spe-mini:disabled { opacity: .35; cursor: default; }
 .spe-wide { display: grid; gap: 4px; min-width: 0; font-size: calc(13.5px * var(--hud-fs, 1)); }
 .spe-wide[hidden] { display: none; }
-.spe-wide > :is(input[type="text"], textarea) { width: 100%; max-width: none; }
+.spe-wide > :where([type="text"]):is(input[type="text"], textarea), .spe-wide > :where(textarea):is(input[type="text"], textarea) { width: 100%; max-width: none; }
 .spe-path { display: grid; gap: 8px; padding: 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
 .spe-path-top { display: flex; gap: 6px; align-items: center; }
 .spe-path-top > input { flex: 1 1 auto; font-weight: 600; }
@@ -508,8 +508,8 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
 }
 /* Светлая тема: цветные слова темнее, иначе на белом их не прочесть. */
 :root.hud-scheme-light .hud-spc { --spc-ink: color-mix(in srgb, var(--v-acc) 34%, var(--ink-hi, #1c1016)); }
-:root.hud-scheme-light .hud-spc :is(.spc-phase.is-hot, .spc-flag.is-hot, .hud-conception-heat) { color: color-mix(in srgb, var(--spc-hot) 30%, var(--ink-hi, #1c1016)); }
-:root.hud-scheme-light .hud-spc :is(.spc-phase.is-bleed, .spc-flag.is-bleed) { color: color-mix(in srgb, var(--spc-bleed) 36%, var(--ink-hi, #1c1016)); }
+:root.hud-scheme-light .hud-spc :where(.spc-phase):is(.spc-phase.is-hot, .spc-flag.is-hot, .hud-conception-heat), :root.hud-scheme-light .hud-spc :where(.spc-flag):is(.spc-phase.is-hot, .spc-flag.is-hot, .hud-conception-heat), :root.hud-scheme-light .hud-spc :where(.hud-conception-heat):is(.spc-phase.is-hot, .spc-flag.is-hot, .hud-conception-heat) { color: color-mix(in srgb, var(--spc-hot) 30%, var(--ink-hi, #1c1016)); }
+:root.hud-scheme-light .hud-spc .spc-phase.is-bleed, :root.hud-scheme-light .hud-spc .spc-flag.is-bleed { color: color-mix(in srgb, var(--spc-bleed) 36%, var(--ink-hi, #1c1016)); }
 :root.hud-scheme-light .hud-spc .hud-v-tag { color: color-mix(in srgb, var(--v-acc) 34%, var(--ink-hi, #1c1016)); }
 :root.hud-scheme-light .hud-spc .spc-phase.is-out { color: color-mix(in srgb, var(--spc-out) 30%, var(--ink-hi, #1c1016)); }
 :root.hud-scheme-light .hud-spc .spc-flag.is-temp { color: color-mix(in srgb, #ff9a5a 30%, var(--ink-hi, #1c1016)); }
@@ -530,7 +530,7 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
   .hud-spc .hud-conception.is-heat .hud-conception-title { flex-wrap: wrap; justify-content: flex-start; row-gap: 3px; }
   .hud-spc .hud-conception-head { flex-wrap: wrap; row-gap: 0; }
   .hud-spc .hud-conception-head > :first-child { min-width: 0; }
-  .hud-spc .hud-conception :is(button, summary) { min-width: 0; max-width: 100%; }
+  .hud-spc .hud-conception button, .hud-spc .hud-conception summary { min-width: 0; max-width: 100%; }
   .hud-spc .spc-chip { gap: 4px; padding-inline: 6px 7px; letter-spacing: -.015em; }
   .hud-spc .spc-next { display: block; }
   .hud-spc .spc-next > i { display: inline-block; margin-inline-end: 6px; }
@@ -541,7 +541,7 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
   .hud-spc .hud-conception.is-heat .hud-conception-title { flex-wrap: wrap; justify-content: flex-start; row-gap: 3px; }
   .hud-spc .hud-conception-head { flex-wrap: wrap; row-gap: 0; }
   .hud-spc .hud-conception-head > :first-child { min-width: 0; }
-  .hud-spc .hud-conception :is(button, summary) { min-width: 0; max-width: 100%; }
+  .hud-spc .hud-conception button, .hud-spc .hud-conception summary { min-width: 0; max-width: 100%; }
   .hud-spc .spc-chip { gap: 4px; padding-inline: 6px 7px; letter-spacing: -.015em; }
   .hud-spc .spc-next { display: block; }
   .hud-spc .spc-next > i { display: inline-block; margin-inline-end: 6px; }

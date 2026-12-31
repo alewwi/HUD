@@ -75,7 +75,7 @@
 .hud-tile-name { font-weight: 650; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.25; padding: 0 2px; overflow-wrap: anywhere; }
 .hud-tile-line { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; padding: 0 2px; opacity: .68; }
 .hud-tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: auto; padding: 0 2px; min-height: 24px; }
-.hud-tile.is-off :is(.hud-tile-name, .hud-tile-line) { opacity: .5; }
+.hud-tile.is-off .hud-tile-name, .hud-tile.is-off .hud-tile-line { opacity: .5; }
 .hud-tile.is-off .hud-shot img { filter: grayscale(1) brightness(.6); }
 
 /* Картинка настоящего блока: маленькая — кусок, по нажатию — целиком. */
@@ -165,8 +165,8 @@
 .hud-set-check > .hud-term-host { flex: 0 1 auto; min-width: 0; }
 
 #hud-settings-wrapper.hud-set-easyread { font-family: Verdana, "Atkinson Hyperlegible", "Noto Sans", sans-serif; letter-spacing: .02em; word-spacing: .06em; }
-#hud-settings-wrapper.hud-set-easyread :is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]) { line-height: 1.65; font-size: calc(12.5px * var(--hud-fs, 1)); opacity: .85; }
-#hud-settings-wrapper.hud-set-easyread :is(i, em, cite) { font-style: normal; }
+#hud-settings-wrapper.hud-set-easyread :where(.hud-set-line):is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]), #hud-settings-wrapper.hud-set-easyread :where(.hud-set-hint):is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]), #hud-settings-wrapper.hud-set-easyread :where(.hud-set-note):is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]), #hud-settings-wrapper.hud-set-easyread :where(.hud-qs-note):is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]), #hud-settings-wrapper.hud-set-easyread :where(.hud-tile-line):is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]), #hud-settings-wrapper.hud-set-easyread :where(p):is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]), #hud-settings-wrapper.hud-set-easyread :where(.hud-meter-sub):is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]), #hud-settings-wrapper.hud-set-easyread :where(.hud-set-why):is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]), #hud-settings-wrapper.hud-set-easyread :where([data-guide-note]):is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]) { line-height: 1.65; font-size: calc(12.5px * var(--hud-fs, 1)); opacity: .85; }
+#hud-settings-wrapper.hud-set-easyread i, #hud-settings-wrapper.hud-set-easyread em, #hud-settings-wrapper.hud-set-easyread cite { font-style: normal; }
 #hud-settings-wrapper.hud-set-easyread .hud-set-line { max-width: 60ch; }
 
 /* --- Строка «зачем сюда заходить» под названием раздела --------------------------- */
@@ -189,7 +189,7 @@
 .hud-set-sec-badge[data-kind="on"] { color: var(--hud-accent-text, var(--hud-accent, #d9a64a)); background: color-mix(in srgb, currentColor 16%, transparent); }
 .hud-set-sec-badge[data-kind="off"] { font-weight: 400; background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent); }
 .hud-set-sec-badge[hidden] { display: none; }
-.hud-set-sec.is-idle > summary > :is(.hud-set-sec-name, .hud-set-sec-badge) { opacity: .55; }
+.hud-set-sec.is-idle > summary > .hud-set-sec-name, .hud-set-sec.is-idle > summary > .hud-set-sec-badge { opacity: .55; }
 #hud-settings-wrapper .hud-set-sub > .hud-set-body > .hud-set-sec { border: 0; border-top: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 14%, transparent); border-radius: 0; background: none; margin-top: 0; }
 #hud-settings-wrapper .hud-set-sub > .hud-set-body > .hud-set-sec + .hud-set-sec { margin-top: -8px; }
 #hud-settings-wrapper .hud-set-sub > .hud-set-body > .hud-set-sec > summary { padding: 6px 4px; border-radius: 6px; }
@@ -248,14 +248,14 @@
 #hud-settings-wrapper.hud-st-light .hud-meter-top small { opacity: .8; }
 #hud-settings-wrapper.hud-st-light .hud-set-group { background: rgba(255, 255, 255, .55); }
 #hud-settings-wrapper.hud-st-light .hud-set-group.hud-set-danger { background: rgba(200, 60, 60, .06); box-shadow: inset 0 0 0 1px rgba(168, 58, 58, .45); }
-#hud-settings-wrapper.hud-st-light :is(.hud-set-note, .hud-set-hint, .hud-gloss-defn, .hud-ava-row) { background: rgba(0, 0, 0, .045); color: var(--hud-text-muted); }
+#hud-settings-wrapper.hud-st-light .hud-set-note, #hud-settings-wrapper.hud-st-light .hud-set-hint, #hud-settings-wrapper.hud-st-light .hud-gloss-defn, #hud-settings-wrapper.hud-st-light .hud-ava-row { background: rgba(0, 0, 0, .045); color: var(--hud-text-muted); }
 #hud-settings-wrapper.hud-st-light :is(.hud-set-note, .hud-set-hint, .hud-gloss-defn) b { color: var(--hud-text); }
-#hud-settings-wrapper.hud-st-light :is(.hud-meter, .hud-tile, .hud-fix-item, .hud-gloss, .hud-dots.is-free, .hud-meter-tag) { background-color: rgba(0, 0, 0, .045); }
+#hud-settings-wrapper.hud-st-light :where(.hud-meter):is(.hud-meter, .hud-tile, .hud-fix-item, .hud-gloss, .hud-dots.is-free, .hud-meter-tag), #hud-settings-wrapper.hud-st-light :where(.hud-tile):is(.hud-meter, .hud-tile, .hud-fix-item, .hud-gloss, .hud-dots.is-free, .hud-meter-tag), #hud-settings-wrapper.hud-st-light :where(.hud-fix-item):is(.hud-meter, .hud-tile, .hud-fix-item, .hud-gloss, .hud-dots.is-free, .hud-meter-tag), #hud-settings-wrapper.hud-st-light :where(.hud-gloss):is(.hud-meter, .hud-tile, .hud-fix-item, .hud-gloss, .hud-dots.is-free, .hud-meter-tag), #hud-settings-wrapper.hud-st-light :where(.hud-dots):is(.hud-meter, .hud-tile, .hud-fix-item, .hud-gloss, .hud-dots.is-free, .hud-meter-tag), #hud-settings-wrapper.hud-st-light :where(.hud-meter-tag):is(.hud-meter, .hud-tile, .hud-fix-item, .hud-gloss, .hud-dots.is-free, .hud-meter-tag) { background-color: rgba(0, 0, 0, .045); }
 #hud-settings-wrapper.hud-st-light .hud-fix { border-top-color: rgba(0, 0, 0, .1); }
-#hud-settings-wrapper.hud-st-light :is(.hud-set-chipbtn, .hud-qs-opt, .hud-qs-go, .hud-qs-refresh, .hud-set-q, .hud-theme-act, .hud-ava-btn) { background-color: rgba(255, 255, 255, .7); color: var(--hud-text); }
+#hud-settings-wrapper.hud-st-light .hud-set-chipbtn, #hud-settings-wrapper.hud-st-light .hud-qs-opt, #hud-settings-wrapper.hud-st-light .hud-qs-go, #hud-settings-wrapper.hud-st-light .hud-qs-refresh, #hud-settings-wrapper.hud-st-light .hud-set-q, #hud-settings-wrapper.hud-st-light .hud-theme-act, #hud-settings-wrapper.hud-st-light .hud-ava-btn { background-color: rgba(255, 255, 255, .7); color: var(--hud-text); }
 #hud-settings-wrapper.hud-st-light :is(.hud-set-chipbtn, .hud-qs-opt)[aria-pressed="true"],
 #hud-settings-wrapper.hud-st-light .hud-set-chipbtn[aria-expanded="true"] { background-color: color-mix(in srgb, var(--hud-accent, #d9a64a) 22%, #fff); }
-#hud-settings-wrapper.hud-st-light :is(select, textarea, input:is([type="text"], [type="number"], [type="search"], :not([type])), .hud-set-num, .hud-set-text, .hud-set-search, .hud-theme-select-input, .hud-ava-names) {
+#hud-settings-wrapper.hud-st-light :where(select):is(select, textarea, input:is([type="text"], [type="number"], [type="search"], :not([type])), .hud-set-num, .hud-set-text, .hud-set-search, .hud-theme-select-input, .hud-ava-names), #hud-settings-wrapper.hud-st-light :where(textarea):is(select, textarea, input:is([type="text"], [type="number"], [type="search"], :not([type])), .hud-set-num, .hud-set-text, .hud-set-search, .hud-theme-select-input, .hud-ava-names), #hud-settings-wrapper.hud-st-light :where(input):is(select, textarea, input:is([type="text"], [type="number"], [type="search"], :not([type])), .hud-set-num, .hud-set-text, .hud-set-search, .hud-theme-select-input, .hud-ava-names), #hud-settings-wrapper.hud-st-light :where(.hud-set-num):is(select, textarea, input:is([type="text"], [type="number"], [type="search"], :not([type])), .hud-set-num, .hud-set-text, .hud-set-search, .hud-theme-select-input, .hud-ava-names), #hud-settings-wrapper.hud-st-light :where(.hud-set-text):is(select, textarea, input:is([type="text"], [type="number"], [type="search"], :not([type])), .hud-set-num, .hud-set-text, .hud-set-search, .hud-theme-select-input, .hud-ava-names), #hud-settings-wrapper.hud-st-light :where(.hud-set-search):is(select, textarea, input:is([type="text"], [type="number"], [type="search"], :not([type])), .hud-set-num, .hud-set-text, .hud-set-search, .hud-theme-select-input, .hud-ava-names), #hud-settings-wrapper.hud-st-light :where(.hud-theme-select-input):is(select, textarea, input:is([type="text"], [type="number"], [type="search"], :not([type])), .hud-set-num, .hud-set-text, .hud-set-search, .hud-theme-select-input, .hud-ava-names), #hud-settings-wrapper.hud-st-light :where(.hud-ava-names):is(select, textarea, input:is([type="text"], [type="number"], [type="search"], :not([type])), .hud-set-num, .hud-set-text, .hud-set-search, .hud-theme-select-input, .hud-ava-names) {
   /* !important: у части полей цвет записан прямо в разметке (style="color:#fff"),
      без него они оставались тёмными с белым текстом. */
   background-color: rgba(255, 255, 255, .85) !important; color: var(--SmartThemeBodyColor, #262421) !important; border-color: rgba(0, 0, 0, .22) !important; }
@@ -265,11 +265,11 @@
 #hud-settings-wrapper.hud-st-light .hud-set-hasq > .hud-set-q.hud-set-more { background: none; color: var(--hud-accent-text, var(--hud-accent)); }
 
 /* --- Фокус с клавиатуры ----------------------------------------------------------- */
-:is(.hud-sw, .hud-set-chipbtn, .hud-shot, .hud-term, .hud-set-more, .hud-fix-btn, .hud-set-toast-undo, .hud-set-toast-x):focus-visible {
+.hud-sw:focus-visible, .hud-set-chipbtn:focus-visible, .hud-shot:focus-visible, .hud-term:focus-visible, .hud-set-more:focus-visible, .hud-fix-btn:focus-visible, .hud-set-toast-undo:focus-visible, .hud-set-toast-x:focus-visible {
   outline: 2px solid var(--hud-accent, #d9a64a); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.hud-sw, .hud-sw::after, .hud-shot img, .hud-set-more::before, .hud-set-toast, .hud-set-chipbtn, .hud-fix-btn) { transition: none !important; }
+  :where(.hud-sw):is(.hud-sw, .hud-sw::after, .hud-shot img, .hud-set-more::before, .hud-set-toast, .hud-set-chipbtn, .hud-fix-btn), :where(img):is(.hud-sw, .hud-sw::after, .hud-shot img, .hud-set-more::before, .hud-set-toast, .hud-set-chipbtn, .hud-fix-btn), :where(.hud-set-more):is(.hud-sw, .hud-sw::after, .hud-shot img, .hud-set-more::before, .hud-set-toast, .hud-set-chipbtn, .hud-fix-btn), :where(.hud-set-toast):is(.hud-sw, .hud-sw::after, .hud-shot img, .hud-set-more::before, .hud-set-toast, .hud-set-chipbtn, .hud-fix-btn), :where(.hud-set-chipbtn):is(.hud-sw, .hud-sw::after, .hud-shot img, .hud-set-more::before, .hud-set-toast, .hud-set-chipbtn, .hud-fix-btn), :where(.hud-fix-btn):is(.hud-sw, .hud-sw::after, .hud-shot img, .hud-set-more::before, .hud-set-toast, .hud-set-chipbtn, .hud-fix-btn) { transition: none !important; }
   .hud-meter-coin.is-new { animation: none !important; }
 }
 /* «Режим без эффектов»: что решил «авто» — своей строкой под выбором. */

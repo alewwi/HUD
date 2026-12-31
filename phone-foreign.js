@@ -13,17 +13,25 @@
 // Сомнение — в пользу показа: спрятать своё хуже, чем оставить чужое.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { чейТелефон, имяИгрока, владелецИгрок, владелецТелефона } from './phone-owner.js?v=23.91.38-species.1';
-import { нитиPhoneST } from './phone-st-link.js?v=23.91.38-species.1';
-import { namesLikelySame, тотЖеСтрого } from './names.js?v=23.91.38-species.1';
-import { имяБезПриставки, разобратьАдресСообщения } from './utils.js?v=23.91.38-species.1';
-import { именаИгрока } from './user-chat.js?v=23.91.38-species.1';
+import { чейТелефон, имяИгрока, владелецИгрок, владелецТелефона } from './phone-owner.js?v=23.91.39-species.1';
+import { нитиPhoneST } from './phone-st-link.js?v=23.91.39-species.1';
+import { namesLikelySame, тотЖеСтрого } from './names.js?v=23.91.39-species.1';
+import { имяБезПриставки, разобратьАдресСообщения } from './utils.js?v=23.91.39-species.1';
+import { именаИгрока } from './user-chat.js?v=23.91.39-species.1';
 
 const объект = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const пусто = (v) => !v || /^(?:empty|none|null|нет|-|—)$/i.test(String(v).trim());
 // «Я», «You» в телефоне — его хозяин (как исходящееСообщение в msg-feed.js).
 const САМ_ХОЗЯИН = /^(?:user|you|me|i|вы|я|player)$/i;
-const суть = (s) => String(s ?? '').toLowerCase().replace(/ё/g, 'е').replace(/\[[^\]]*\]|<[^>]*>/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// Одни и те же сообщения сверяются на каждом ходе: помним, что вышло из текста.
+const сути = new Map();
+const суть = (v) => {
+  const s = String(v ?? '');
+  let н = сути.get(s);
+  if (н === undefined) { н = сутьТекста(s); if (сути.size >= 6000) сути.clear(); сути.set(s, н); }
+  return н;
+};
+const сутьТекста = (s) => s.toLowerCase().replace(/ё/g, 'е').replace(/\[[^\]]*\]|<[^>]*>/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 // Эмодзи и знаки вокруг имени («🔥 Тимур с танцев») — не имя.
 const голоеИмя = (s) => имяБезПриставки(String(s ?? '').replace(/[^\p{L}\p{N}\s'’.-]+/gu, ' ').replace(/\s+/g, ' ').trim());
 function тотЖе(a, b) {

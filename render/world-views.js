@@ -14,14 +14,14 @@
 // пустить эфир, оторвать листок, поставить галочку, лайкнуть. Отметки живут
 // в памяти страницы (как голоса в новостях) и переживают перерисовку карточки.
 
-import { escapeHtml, hudHashSeed, безБуквицы } from '../utils.js?v=23.91.38-species.1';
-import { кружокФото } from '../avatars.js?v=23.91.38-species.1';
-import { ико, ИКОНКИ } from './view-icons.js?v=23.91.38-species.1';
-import { разныеЦвета } from './tones.js?v=23.91.38-species.1';
-import { знакЗодиака } from '../i18n.js?v=23.91.38-species.1';
-import { видМираСтарины } from './medieval-views.js?v=23.91.38-species.1';
-import { обликСтарины } from './era-dress.js?v=23.91.38-species.1';
-import { слова, запасные, ЭМБЛЕМ, знакомаяСлужба, ПОГОД, ВРЕМЁН, знакПогодыЛюбой, ПЛАКАТОВ, знакомыйПлакат, НАБРОСКОВ, запаснаяРубрика, знакомоеОбъявление, украшен, темыЗаметок, гравюра, ГЕРБ, рассказчик, громкость, головы, графикКурса, стрелкаКурса, эмблема, МАЯК, кусокНеба, крышаТумбы, плакат, набросок, знакРанга } from './decor-world.js?v=23.91.38-species.1';
+import { escapeHtml, hudHashSeed, безБуквицы, снятьКавычки } from '../utils.js?v=23.91.39-species.1';
+import { кружокФото } from '../avatars.js?v=23.91.39-species.1';
+import { ико, ИКОНКИ } from './view-icons.js?v=23.91.39-species.1';
+import { разныеЦвета } from './tones.js?v=23.91.39-species.1';
+import { знакЗодиака } from '../i18n.js?v=23.91.39-species.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.39-species.1';
+import { обликСтарины } from './era-dress.js?v=23.91.39-species.1';
+import { слова, запасные, ЭМБЛЕМ, знакомаяСлужба, ПОГОД, ВРЕМЁН, знакПогодыЛюбой, ПЛАКАТОВ, знакомыйПлакат, НАБРОСКОВ, запаснаяРубрика, знакомоеОбъявление, украшен, темыЗаметок, гравюра, ГЕРБ, рассказчик, громкость, головы, графикКурса, стрелкаКурса, эмблема, МАЯК, кусокНеба, крышаТумбы, плакат, набросок, знакРанга } from './decor-world.js?v=23.91.39-species.1';
 // Заголовок без значка и разметки — для видов старины.
 const безЗначка = (з) => String(з || '').replace(/<[^>]*>/g, '').replace(/^[^\p{L}]+/u, '').trim();
 const старинный = (вид) => вид === 'medieval' || вид === 'enchanted';
@@ -29,7 +29,7 @@ const старинный = (вид) => вид === 'medieval' || вид === 'ench
 const т = (s) => escapeHtml(String(s ?? ''));
 const хэш = (s) => hudHashSeed(String(s ?? ''));
 // «Говорят, …» в кавычках-ёлочках: в шёпоте и на стене кавычки лишние.
-const безКавычек = (s) => String(s ?? '').trim().replace(/^[«"“„']+\s*/, '').replace(/\s*[»"”']+$/, '').trim();
+const безКавычек = снятьКавычки;
 const корень = (блок, вид, тело) => `<div class="hud-v hud-wv hud-wv-${блок} is-${вид}">${тело}</div>`;
 const секция = (блок, заголовок, тело) => `<div class="hud-world-section hud-wv-section" data-wv-block="${блок}"><div class="hud-world-title">${заголовок}</div>${тело}</div>`;
 const тыс = (n) => n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',').replace(/,0$/, '') + ' тыс.' : String(n);

@@ -37,7 +37,7 @@ for (const [имя, текст] of все) {
 const ПЛАШКИ = [
   ['base.css', /\.hud-row \{[^}]*background: var\(--glass-sheen/], ['base.css', /\.hud-key-block \{ background: var\(--glass-sheen/],
   ['views.css', /--v-surf: var\(--glass-sheen/], ['themes/light.css', /--v-surf: var\(--glass-sheen/],
-  ['themes/light.css', /:is\(\.hud-world-section, \.hud-route-map\) \{ background: var\(--glass-sheen\), var\(--lt-paper\)/],
+  ['themes/light.css', /\.hud-world-section, [^{]*\.hud-route-map \{ background: var\(--glass-sheen\), var\(--lt-paper\)/],
   ['extras.css', /hud-skin-moonglass[^{]*\{[^}]*var\(--glass-sheen\)/], ['extras.css', /hud-skin-glass[^{]*\{[^}]*var\(--glass-sheen\)/],
   ['extras.css', /hud-skin-evidence[^{]*\{[^}]*var\(--glass-sheen\)/], ['deco.css', /hud-skin-notebook[^{]*\{[^}]*var\(--glass-sheen\)/],
   ['misc.css', /\.hud-row\.nsfw \{[^}]*var\(--glass-sheen\)/], ['misc.css', /\.hud-row\.nsfw\.is-scene-after \{[^}]*var\(--glass-sheen\)/],
@@ -55,13 +55,13 @@ const ПЛАШКИ = [
     .map(к => ['medieval-views.css', new RegExp('\\.hud-mv \\.' + к + ' \\{[^}]*var\\(--glass-sheen')]),
 ];
 // Старинные листы на светлой теме — светлое стекло с тёмными буквами: в списке «остаются тёмными» их нет.
-const остаютсяТёмными = [...темы.matchAll(/hud-scheme-light\.hud-glass-(?:frosted|liquid) :is\(([^{]*)\) \{/g)].map(м => м[1]);
+const остаютсяТёмными = [...темы.replace(/:where\([^()]*\)(?=:is\()/g, '').matchAll(/hud-scheme-light\.hud-glass-(?:frosted|liquid) :is\(([^{]*)\) \{/g)].map(м => м[1]);
 проверить('светлая тема: список тёмных плашек найден', остаютсяТёмными.length >= 2);
 проверить('светлая тема: старинные листы не остаются тёмными', !остаютсяТёмными.some(с => /\.hud-mv/.test(с)));
 проверить('светлая тема: у листов своё светлое стекло и тёмные чернила', /:root:is\(\.hud-scheme-light, \.hud-kinds-light\) \.hud-mv[^{]*\{[^}]*--hud-text-on-dark: var\(--mv-lite-ink\)/.test(читать('medieval-views.css')));
 // Тон «Тонированного» виден и при почти чёрном, и при почти белом акценте.
 проверить('тонированное: светлота тона держится в середине', /--glass-sheen: linear-gradient\([^;]*clamp\(\.\d+, l, \.5\)/.test(темы));
-for (const [имя, правило] of ПЛАШКИ) проверить(`${имя}: плашка берёт стекло (${String(правило).slice(1, 40)}…)`, правило.test(читать(имя)));
+for (const [имя, правило] of ПЛАШКИ) проверить(`${имя}: плашка берёт стекло (${String(правило).slice(1, 40)}…)`, правило.test(читать(имя).replace(/:where\([^()]*\)(?=:is\()/g, '')));
 
 console.log(`проверок: ${всего}, провалов: ${провалов}`);
 process.exit(провалов ? 1 : 0);

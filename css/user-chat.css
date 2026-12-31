@@ -594,8 +594,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .hud-uc-stop-ring, .hud-uc-later-hand { animation: none; } }
 /* Светлый телефон: строка над полем, её кнопки и «+» — тёмными. */
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-emulator :is(.hud-uc-status, .hud-uc-attach):where(:not([data-hud-phone-tone] *)),
-:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-emulator :is(.hud-uc-status, .hud-uc-attach) { color: #43343d; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-emulator .hud-uc-status:where(:not([data-hud-phone-tone] *)), :root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-emulator .hud-uc-attach:where(:not([data-hud-phone-tone] *)), :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-emulator .hud-uc-status, :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-emulator .hud-uc-attach { color: #43343d; }
 :root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-emulator .hud-uc-status .hud-uc-retry:where(:not([data-hud-phone-tone] *)),
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-emulator .hud-uc-status .hud-uc-retry { color: #2f2229; }
 /* Пока печатается другой ответ: прежний спрятан (в HUD он цел), кнопки «Другой ответ» нет. */
