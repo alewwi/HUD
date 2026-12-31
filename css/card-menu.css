@@ -1,0 +1,54 @@
+/* Меню «⋯» в шапке карточки (card-menu.js). Кнопки шапки спрятаны и нажимаются из меню.
+   На виду сами: 🔄, пока HUD создаётся (нажатие отменяет), и ✎ в режиме правки. */
+
+.hud-os-topbar-right > .hud-ask-btn,
+.hud-os-topbar-right > .hud-help-btn,
+.hud-os-topbar-right > .hud-bp-open,
+.hud-os-topbar-right > .hud-versions-btn,
+.hud-os-topbar-right > .hud-regen-btn:not(.hud-spinning),
+.hud-os-card:not(.hud-edit-mode) > .hud-os-topbar .hud-os-topbar-right > .hud-edit-btn { display: none; }
+
+.hud-cm-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 9px;
+  cursor: pointer; color: color-mix(in oklab, currentColor 60%, var(--hud-text, currentColor)); transition: background-color .15s ease, scale .12s ease;
+}
+/* Зона нажатия больше рисунка, соседние кнопки не задевает. */
+.hud-cm-btn::after { content: ''; position: absolute; inset: -8px -3px; }
+.hud-cm-btn svg { display: block; width: 20px; height: 20px; overflow: visible; }
+.hud-cm-btn circle { fill: currentColor; transition: transform .2s cubic-bezier(.2, 0, 0, 1); }
+/* Цвет — надписей шапки: акцент на шапке своей темы бывает не виден (синий на синем). */
+.hud-cm-btn[aria-expanded="true"] { background: color-mix(in srgb, currentColor 13%, transparent); }
+/* Открыто: точки встают столбиком — туда, где меню. */
+.hud-cm-btn[aria-expanded="true"] circle:first-child { transform: translate(7px, -7px); }
+.hud-cm-btn[aria-expanded="true"] circle:last-child { transform: translate(-7px, 7px); }
+.hud-cm-btn:active { scale: .96; }
+.hud-cm-btn:focus-visible { outline: 2px solid var(--hud-accent, #c31f38); outline-offset: 1px; }
+
+.hud-cm-pop {
+  position: fixed; z-index: 10040; box-sizing: border-box; min-width: 216px; max-width: calc(100vw - 16px); overflow: hidden auto; overscroll-behavior: contain;
+  display: grid; padding: 6px; border-radius: 14px; color: var(--hud-text, #eee);
+  background: var(--hud-bg, none) var(--hud-paper-2, #1b1a20); background-color: var(--hud-paper-2, #1b1a20);
+  border: 1px solid color-mix(in srgb, var(--hud-accent, #c31f38) 45%, transparent); box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+  font-family: var(--hud-font-main); font-size: calc(13.5px * var(--hud-fs, 1)); font-weight: 500; line-height: 1.3; transform-origin: 100% 0; animation: hud-cm-in .14s cubic-bezier(.2, 0, 0, 1) 1;
+}
+.hud-cm-pop.is-up { transform-origin: 100% 100%; }
+@keyframes hud-cm-in { from { opacity: 0; transform: scale(.96); } }
+.hud-cm-item {
+  all: unset; box-sizing: border-box; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; min-height: 42px; padding: 6px 12px 6px 10px;
+  border-radius: 8px; cursor: pointer; transition: background-color .12s ease;
+}
+.hud-cm-item > i { display: grid; place-items: center; font-style: normal; font-size: 1.15em; line-height: 1; color: var(--hud-accent-text, var(--hud-accent)); transition: transform .2s cubic-bezier(.2, 0, 0, 1); }
+.hud-cm-item > i svg.hud-ico { width: 18px; height: 18px; }
+.hud-cm-item > i .hud-bp-svg { width: 13px; height: 19px; --bp-ink: currentColor; }
+.hud-cm-item > small { min-width: 20px; padding: 1px 6px; box-sizing: border-box; border-radius: 99px; text-align: center; font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--hud-accent, #c31f38) 20%, transparent); }
+.hud-cm-item.is-on { background: color-mix(in srgb, var(--hud-accent, #c31f38) 16%, transparent); font-weight: 700; }
+.hud-cm-item:active { background: color-mix(in srgb, var(--hud-accent, #c31f38) 24%, transparent); }
+.hud-cm-item:focus-visible { background: color-mix(in srgb, var(--hud-accent, #c31f38) 16%, transparent); outline: 2px solid var(--hud-accent, #c31f38); outline-offset: -2px; }
+@media (pointer: coarse) { .hud-cm-item { min-height: 46px; } }
+@media (hover: hover) and (pointer: fine) {
+  .hud-cm-btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+  .hud-cm-item:hover { background: color-mix(in srgb, var(--hud-accent, #c31f38) 16%, transparent); }
+  .hud-cm-item:hover > i { transform: scale(1.12) rotate(-6deg); }
+}
+@media (prefers-reduced-motion: reduce) { .hud-cm-pop { animation: none; } .hud-cm-btn circle, .hud-cm-item > i { transition: none; } }
+:root.hud-no-fx .hud-cm-pop { animation: none; }

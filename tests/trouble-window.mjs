@@ -150,7 +150,7 @@ const сбой = (имя, сообщение, места = ['regen.js']) => ({ n
 {
   const и = код('index.js');
   проверить('журнал подключён первым', и.trimStart().startsWith("import './hud-errors.js"));
-  проверить('значок в шапке, строка внизу карточки и «Что случилось?»', (и.match(/class="hud-help-btn"/g) || []).length === 2 && и.includes("'hud-restore-btn hud-help-btn hud-help-why'"));
+  проверить('пункт меню «⋯» и «Что случилось?»', (и.match(/class="hud-help-btn"/g) || []).length === 1 && и.includes("'hud-restore-btn hud-help-btn hud-help-why'"));
   проверить('уведомление зовёт разобраться: и отдельный HUD, и вместе с ответом', код('regen.js').includes("кнопка: 'Разобраться'") && и.includes("кнопка: 'Разобраться'"));
   проверить('в настройках окно открывается всегда', код('settings-friendly.js').includes('открыть: () => открытьОтчёт()'));
 }

@@ -11,7 +11,7 @@
 //     воспоминание («вспомнил свой душ», «знала, почему он рванул в душ»),
 //     вопрос и чужое тело («смывала акварель с их щёк»).
 
-import { extractHudBlock, безЗаглушек } from '../hud-block.js?v=23.91.39-species.1';
+import { extractHudBlock, безЗаглушек } from '../hud-block.js?v=23.91.40-species.1';
 
 const сл = (rx) => new RegExp('(?<![\\p{L}])(?:' + rx + ')', 'iu');
 

@@ -4,8 +4,8 @@
 // приготовить к вставке. Ассистент читает чат без разметки, поэтому «сделай как в прошлом
 // сообщении» он мог только угадывать. Образец — вложение к вопросу: его код уходит модели целиком.
 
-import { заменитьHudБлоки } from './hud-block.js?v=23.91.39-species.1';
-import { стилиДляЧата } from './assistant-design-css.js?v=23.91.39-species.1';
+import { заменитьHudБлоки } from './hud-block.js?v=23.91.40-species.1';
+import { стилиДляЧата } from './assistant-design-css.js?v=23.91.40-species.1';
 
 const АТРИБУТЫ = `(?:"[^"]*"|'[^']*'|[^'">])*`;
 const КОРОБКИ = 'details|div|section|article|main|header|footer|nav|aside|table|svg|style|center|fieldset|form|figure|html';

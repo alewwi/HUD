@@ -12,7 +12,7 @@
 // округлый) — по теме, тем же классом на <html>, что у остальных значков
 // (render/hud-icons.js, css/platform.css).
 
-import { settings } from '../settings.js?v=23.91.39-species.1';
+import { settings } from '../settings.js?v=23.91.40-species.1';
 
 export const значкиШапки = (s = settings) => s.iconSet !== 'emoji';
 
@@ -65,6 +65,8 @@ export const ЗНАЧОК_СПРОСИТЬ = svg('<path d="M4.5 18.5V7a3 3 0 0 1
 // Стетоскоп: «Что-то не так?».
 export const ЗНАЧОК_ПОМОЩЬ = svg('<path d="M6.4 3.6H4.8v4.6a4 4 0 0 0 8 0V3.6h-1.6"/><path d="M8.8 12.2v2.9a4.8 4.8 0 0 0 9.6 0v-2.3"/><circle cx="18.4" cy="10.6" r="2.2"/>', 'is-help');
 export const ЗНАЧОК_ОБНОВИТЬ = svg('<path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.8 3.6v3.6h-3.6M6.2 20.4v-3.6h3.6"/>', 'is-regen');
+// Меню карточки: три точки одни и те же и с эмодзи (card-menu.js).
+export const ЗНАЧОК_ЕЩЁ = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 export const ЗНАЧОК_РАСКРЫТЬ = svg('<path d="m6 9.5 6 6 6-6"/>', 'is-chevron');
 // Флешбэк: часы со стрелкой против хода — время назад.
 export const ЗНАЧОК_ПРОШЛОЕ = svg('<path d="M4.6 9.2A8 8 0 1 1 4 12.5"/><path d="M4.2 4.8v4.6h4.6"/><path d="M12 8v4.2l2.8 1.8"/>', 'is-past');
