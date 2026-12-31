@@ -953,6 +953,8 @@ async function handleHudRegenButton(regenBtn, { light = false, авто = false 
 
       let mesEl = regenBtn.closest('.mes, .hud-side-mes');
       const отмена = new AbortController();
+
+      отмена.вид = { телефон, создание: isCreateBtn, html: regenBtn.innerHTML, title: regenBtn.title, начато: regenBtn.dataset.hudStartedAt };
       const ключГенерации = основа.ключГенерацииHUD(mesEl && mesEl.getAttribute('mesid'));
       основа.генерацииHUD.set(ключГенерации, отмена);
       const отменено = () => отмена.signal.aborted;
@@ -1289,7 +1291,7 @@ async function handleHudRegenButton(regenBtn, { light = false, авто = false 
             основа.updateMessageDataForCurrentSwipe(targetMessage, основа.replaceHudBlockInText(текст, новый));
             показатьБлок(mesIdNum, новый);
             if (loadingToast) { loadingToast.classList.add('hide'); setTimeout(() => loadingToast.remove(), 400); }
-            основа.showHudToast('success', 'Телефон обновлён', 'Телефон вшит в HUD, остальное не тронуто. Прежний телефон — в «↶» на карточке.');
+            основа.showHudToast('success', 'Телефон обновлён', 'Телефон вшит в HUD, остальное не тронуто. Прежний телефон — в меню «⋯» карточки → «↶ Прошлые версии HUD».');
             if (оборвался) основа.showHudToast('info', 'Телефон неполный', 'Ответ оборвался по лимиту токенов — последние разделы телефона могли не войти. Поднимите «Токенов на ответ для телефона» в настройках.');
             (0,chat_save .HD)(stContext).catch(e => основа.showHudToast('error', 'Не сохранено', 'Телефон показан, но не записан: ' + e.message));
             return;
@@ -1403,6 +1405,13 @@ async function handleHudRegenButton(regenBtn, { light = false, авто = false 
               const strandedBtn = mesEl && mesEl.querySelector('.hud-regen-btn.hud-spinning');
               if (strandedBtn) strandedBtn.classList.remove('hud-spinning');
           }
+
+          document.querySelectorAll('.hud-regen-btn').forEach(к => {
+            const было = к.__доСоздания;
+            if (!было || было.ключ !== ключГенерации) return;
+            к.innerHTML = было.html; к.title = было.title; к.classList.remove('hud-spinning');
+            delete к.__доСоздания;
+          });
       }
       return;
 }

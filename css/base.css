@@ -8061,32 +8061,25 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-notif--first { transform: none !important; }
 
 @media (max-width: 600px) {
-  /* Даём левой части шапки всю ширину, иначе строка превью упирается
-     в 125px и прокрутка внутри неё бесполезна. */
-  .hud-os-topbar { flex-wrap: wrap; row-gap: 6px; }
-  .hud-os-topbar-left { flex: 1 1 100%; }
-  /* Колокольчик, токены, «↶», ✎ и 🔄 вместе шире узкого телефона: лишнее — второй строкой. */
-  .hud-os-topbar-right { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; min-width: 0; gap: 6px; }
+  /* Название и кнопки — первой строкой, время, погода и дата — под ними во всю ширину. */
+  .hud-os-topbar { flex-wrap: wrap; row-gap: 6px; --hud-orn-o: 0; }
+  .hud-os-topbar-left { display: contents; }
+  .hud-os-topbar .hud-os-subtitle { order: 2; flex: 1 1 100%; max-width: 100%; }
+  /* Не поместились рядом с названием — второй строкой, тоже справа. */
+  .hud-os-topbar-right { flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; max-width: 100%; min-width: 0; gap: 6px; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
-  /* Даём левой части шапки всю ширину, иначе строка превью упирается
-     в 125px и прокрутка внутри неё бесполезна. */
-  .hud-os-topbar { flex-wrap: wrap; row-gap: 6px; }
-  .hud-os-topbar-left { flex: 1 1 100%; }
-  /* Колокольчик, токены, «↶», ✎ и 🔄 вместе шире узкого телефона: лишнее — второй строкой. */
-  .hud-os-topbar-right { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; min-width: 0; gap: 6px; }
+  /* Название и кнопки — первой строкой, время, погода и дата — под ними во всю ширину. */
+  .hud-os-topbar { flex-wrap: wrap; row-gap: 6px; --hud-orn-o: 0; }
+  .hud-os-topbar-left { display: contents; }
+  .hud-os-topbar .hud-os-subtitle { order: 2; flex: 1 1 100%; max-width: 100%; }
+  /* Не поместились рядом с названием — второй строкой, тоже справа. */
+  .hud-os-topbar-right { flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; max-width: 100%; min-width: 0; gap: 6px; }
 } }
 /* cq ↑ */
-/* Самый узкий телефон: стрелка — в строку с названием, остальные кнопки влезают одной строкой. */
-@media (max-width: 370px) {
-  .hud-os-topbar-left { padding-inline-end: 26px; box-sizing: border-box; }
-  .hud-os-topbar-right { gap: 2px; flex: 1 1 100%; }
-  .hud-os-topbar-right > .hud-regen-btn { margin-inline-end: 0; }
-  .hud-os-topbar-right > .hud-ask-btn { margin-inline: 0; }
-  .hud-os-topbar-right > .hud-versions-btn { padding-inline: 2px; }
-  .hud-os-topbar-right > .hud-toggle-indicator { position: absolute; inset-inline-end: 0; top: -27px; }
-}
+/* Самый узкий телефон: кнопок в шапке мало (остальные — в «⋯», card-menu.css), им хватает места рядом с названием. */
+@media (max-width: 370px) { .hud-os-topbar-right { gap: 4px; } }
 
 @media (max-width: 600px) {
   /* Поле ввода заезжало на нижнюю панель на 7px: у компактного экрана

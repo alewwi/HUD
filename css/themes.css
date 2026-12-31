@@ -785,11 +785,13 @@
 
 .hud-os-topbar { position: relative; }
 .hud-os-topbar::after {
-  content: ''; position: absolute; right: 46px; top: 50%;
+  /* Слева от кнопок. Свёрнута или узкая — там теги и кнопки, узору места нет. */
+  content: ''; position: absolute; right: 200px; top: 50%;
   transform: translateY(-50%);
-  width: 46px; height: 20px; pointer-events: none; opacity: .3;
+  width: 46px; height: 20px; pointer-events: none; opacity: var(--hud-orn-o, .3);
   background-repeat: no-repeat; background-position: right center; background-size: contain;
 }
+.hud-toggle-input:not(:checked) ~ .hud-os-topbar { --hud-orn-o: 0; }
 
 /* =========================================================================
    ПРОИЗВОДИТЕЛЬНОСТЬ: ПОЯСНЕНИЕ В НАСТРОЙКАХ И СВЁРНУТАЯ КАРТОЧКА

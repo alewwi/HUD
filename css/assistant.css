@@ -225,13 +225,37 @@
 .hud-as .hud-as-look .hud-as-look-in .hud-as-show { border-top: 1px solid var(--as-line); }
 
 /* --- Скрепка: файл или блок из чата --- */
+/* Меню над полем: лист всегда плотный, даже когда окно прозрачное. */
+.hud-as-inrow { position: relative; }
+.hud-as-add { position: absolute; z-index: 6; inset-inline-start: 0; bottom: calc(100% + 8px); display: grid; gap: 2px; box-sizing: border-box; width: max-content; max-width: 100%; padding: 6px; border-radius: 16px; color: var(--hud-text, #e6e6ee); background: color-mix(in srgb, var(--hud-text, #e6e6ee) 8%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1px var(--as-line), 0 10px 28px rgba(0, 0, 0, .38); transform-origin: 20px 100%; animation: hud-as-add-in .16s cubic-bezier(.2, 0, 0, 1); }
+@keyframes hud-as-add-in { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+.hud-as .hud-as-add .hud-as-add-item { --add: var(--as-pics); display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; margin: 0; padding: 7px 16px 7px 10px; border: 0; border-radius: 10px; color: inherit; background: none; font: inherit; line-height: 1.35; text-align: start; cursor: pointer; transition: transform .12s ease-out, background-color .15s ease; }
+.hud-as .hud-as-add .hud-as-add-item.is-look { --add: var(--as-lines); }
+.hud-as-add-item > svg { flex: none; width: 24px; height: 24px; color: var(--add); }
+.hud-as .hud-as-add:focus, .hud-as .hud-as-add:focus-visible { outline: none; }
+.hud-as-add-words { display: grid; min-width: 0; }
+.hud-as .hud-as-add-words > b { color: inherit; font-size: calc(14px * var(--hud-fs, 1)); font-weight: 600; }
+.hud-as .hud-as-add-words > small { color: color-mix(in srgb, var(--hud-text, #e6e6ee) 78%, var(--hud-paper-2, #1b1a20)); font-size: calc(12px * var(--hud-fs, 1)); opacity: 1; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-as .hud-as-add-words > small { color: color-mix(in srgb, var(--hud-text, #e6e6ee) 96%, var(--hud-paper-2, #1b1a20)); }
+.hud-as .hud-as-add .hud-as-add-item:active { transform: scale(.98); background: color-mix(in srgb, var(--add) 20%, transparent); }
+.hud-as .hud-as-add .hud-as-add-item[aria-disabled="true"] { cursor: default; transform: none; background: none; }
+.hud-as-add-item[aria-disabled="true"] > svg, .hud-as .hud-as-add-item[aria-disabled="true"] b { color: color-mix(in srgb, var(--hud-text, #e6e6ee) 62%, var(--hud-paper-2, #1b1a20)); }
+.hud-as-add-item .hud-as-mv { transform-box: fill-box; transform-origin: 80% 20%; animation: hud-as-swing 1.1s ease-in-out infinite paused; }
+.hud-as-win[data-size="l"] .hud-as-add { zoom: 1.14; }
+.hud-as-win[data-size="xl"] .hud-as-add { zoom: 1.24; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-as .hud-as-add .hud-as-add-item:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--add) 16%, transparent); }
+  .hud-as-add-item:not([aria-disabled="true"]):hover .hud-as-mv { animation-play-state: running; }
+}
 .hud-as-looks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45; }
-.hud-as .hud-as-looks > h4 { margin: 16px 0 0; font-size: calc(14px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.3; color: inherit; text-align: start; }
-.hud-as .hud-as-looks-file { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 8px 14px; border: 1px solid var(--as-line); border-radius: 12px; color: inherit; background: var(--as-sheet); font: inherit; font-weight: 600; text-align: start; cursor: pointer; transition: transform .12s ease-out, background-color .15s ease; }
-.hud-as-looks-file svg { flex: none; width: 20px; height: 20px; }
+.hud-as-looks-head { display: flex; align-items: center; gap: 4px; margin: -6px 0 0 -10px; }
+.hud-as .hud-as-looks-head > h4 { margin: 0; font-size: calc(14px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.3; color: inherit; text-align: start; }
+/* Окно прозрачное: заголовок и подсказка лежат на своих пилюлях, а не прямо на чате. */
+.hud-as-win.is-sheer .hud-as-looks-head { gap: 8px; margin: 0; }
+.hud-as-win.is-sheer .hud-as-looks-head > h4, .hud-as-win.is-sheer .hud-as-looks > .hud-as-note { padding: 7px 12px; border-radius: 12px; background: var(--as-plate); box-shadow: 0 1px 5px rgba(0, 0, 0, .3); }
 .hud-as-looks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 12px; margin-top: 4px; }
 .hud-as .hud-as-look-card { position: relative; display: grid; grid-template-rows: auto 1fr; min-width: 0; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 14px; color: var(--hud-text, #e6e6ee); background: var(--hud-paper-2, #1b1a20); box-shadow: inset 0 0 0 1px var(--as-line); font: inherit; text-align: start; cursor: pointer; transition: transform .12s ease-out, box-shadow .15s ease; }
-.hud-as .hud-as-look-card:active, .hud-as .hud-as-looks-file:active { transform: scale(.96); }
+.hud-as .hud-as-look-card:active { transform: scale(.96); }
 .hud-as-look-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--as-line); pointer-events: none; }
 .hud-as-look-card[aria-pressed="true"]::after { box-shadow: inset 0 0 0 2.5px var(--hud-accent-text, var(--hud-accent, #8c5ad2)); }
 .hud-as-mini { display: block; height: 132px; overflow: hidden; }
@@ -240,18 +264,17 @@
 .hud-as-look-name { overflow: hidden; padding: 6px 12px 10px; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 .hud-as .hud-as-look-name b { color: inherit; font-weight: 700; font-variant-numeric: tabular-nums; }
 .hud-as .hud-as-looks-more { justify-self: center; margin-top: 4px; }
-.hud-as :where(.hud-as-look-card):is(.hud-as-look-card, .hud-as-looks-file, .hud-as-look-head button):focus-visible, .hud-as :where(.hud-as-looks-file):is(.hud-as-look-card, .hud-as-looks-file, .hud-as-look-head button):focus-visible, .hud-as :where(button):is(.hud-as-look-card, .hud-as-looks-file, .hud-as-look-head button):focus-visible { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #8c5ad2)); outline-offset: 2px; }
-.hud-as-look-head button:focus-visible { outline-offset: -2px; }
+.hud-as .hud-as-look-card:focus-visible, .hud-as .hud-as-look-head button:focus-visible, .hud-as .hud-as-add .hud-as-add-item:focus-visible { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #8c5ad2)); outline-offset: 2px; }
+.hud-as .hud-as-look-head button:focus-visible, .hud-as .hud-as-add .hud-as-add-item:focus-visible { outline-offset: -2px; }
 .hud-as-view-code > summary { min-height: 44px; padding: 12px 18px; font-size: calc(13px * var(--hud-fs, 1)); cursor: pointer; }
 .hud-as-view-code > pre { margin: 0; padding: 0 18px 20px; max-width: 72ch; font: calc(13px * var(--hud-fs, 1))/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; color: inherit; background: none; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 .hud-as-view:has(.hud-as-view-code) { width: min(560px, 94vw); }
 @media (hover: hover) and (pointer: fine) {
-  .hud-as .hud-as-looks-file:hover { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 16%, var(--as-sheet)); }
   .hud-as-look-card:hover::after { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--hud-accent-text, var(--hud-accent, #8c5ad2)) 70%, transparent); }
   .hud-as .hud-as-look-head button:hover { background: color-mix(in srgb, var(--kd, var(--as-lines)) 22%, transparent); }
   .hud-as-look-eye:hover .is-eye { animation-play-state: running; }
 }
-@media (prefers-reduced-motion: reduce) { .hud-as-look-eye .is-eye { animation: none; } .hud-as .hud-as-look-card, .hud-as .hud-as-looks-file { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hud-as-look-eye .is-eye { animation: none; } .hud-as .hud-as-look-card, .hud-as .hud-as-add-item { transition: none; } .hud-as-add { animation: none; } }
 
 /* --- Панели: сессии, настройки, изменения --- */
 .hud-as-panel { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 16px 18px; }

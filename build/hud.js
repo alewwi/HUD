@@ -1,4 +1,4 @@
-/* TavernOS HUD 23.91.39-omega.1, sources 52a18dfe37ed17a3. Built from index.js by build.mjs - edit the sources, not this file. */ const __hudUrl = (n) => new URL('../' + n + new URL(import.meta.url).search, import.meta.url).href; globalThis.__hudUrl = __hudUrl;
+/* TavernOS HUD 23.91.40-omega.1, sources a5cddb8d8c5bb23b. Built from index.js by build.mjs - edit the sources, not this file. */ const __hudUrl = (n) => new URL('../' + n + new URL(import.meta.url).search, import.meta.url).href; globalThis.__hudUrl = __hudUrl;
   var __webpack_modules__ = ({
 
   "./age-check.js"
@@ -4473,11 +4473,13 @@ const обновитьПанели = () => document.querySelectorAll('.hud-bp-pa
 
 function панельКарточки(карта, открыть = null) {
   const была = карта.querySelector('.hud-bp-panel'), да = открыть === null ? !была : открыть;
+
+  const раскрыть = да && карта.querySelector(':scope > .hud-toggle-input'), mes = карта.closest('.mes, .hud-side-mes');
+  if (раскрыть && !раскрыть.checked) раскрыть.click();
+  if (!карта.isConnected) карта = mes?.querySelector('.hud-os-card') || карта;
   карта.querySelectorAll('.hud-bp-open').forEach(к => к.setAttribute('aria-expanded', String(да)));
   if (была) была.remove();
   if (!да) return;
-  const раскрыть = карта.querySelector(':scope > .hud-toggle-input');
-  if (раскрыть && !раскрыть.checked) раскрыть.click();
   const окно = document.createElement('section');
   окно.className = 'hud-bp-panel'; окно.setAttribute('aria-label', 'Порядок плашек');
   const место = карта.querySelector('.hud-tabs-body');
@@ -4489,7 +4491,7 @@ function панельКарточки(карта, открыть = null) {
 
 function изПанели(кнопка, дело) {
   const окно = кнопка.closest('.hud-bp-panel'), карта = окно.closest('.hud-os-card'), вкладка = окно.dataset.tab;
-  if (дело === 'close') { панельКарточки(карта, false); [...карта.querySelectorAll('.hud-bp-open')].find(к => к.offsetWidth)?.focus({ preventScroll: true }); return; }
+  if (дело === 'close') { панельКарточки(карта, false); карта.querySelector('.hud-cm-btn')?.focus({ preventScroll: true }); return; }
   let ключи = (0,_block_pins_js__WEBPACK_IMPORTED_MODULE_3__  .hB)(вкладка);
   const ключ = кнопка.closest('.hud-bp-row')?.dataset.key, i = ключи.indexOf(ключ);
   if (дело === 'drop') ключи = ключи.filter(к => к !== ключ);
@@ -4540,7 +4542,7 @@ function списокПрищепок() {
 }
 function разметкаПрищепок(основа) {
   return `<details class="hud-custom-views hud-custom-pins hud-smooth"><summary>📎 Прищепки: какие плашки первые</summary>`
-    + `<p class="hud-ct-note">Прищепленная плашка стоит на вкладке первой, остальные — за ней, как обычно. Сколько прищепить — решаете вы. Нажмите бледную прищепку в углу плашки: она станет яркой, а плашка встанет первой. Нажмите ещё раз — плашка вернётся на место. Порядок прищепленных — кнопка с прищепкой в шапке карточки, на телефоне — «Порядок плашек» внизу карточки. Работает во всех чатах и у всех персонажей; у телефона и перехватов прищепок нет.</p>`
+    + `<p class="hud-ct-note">Прищепленная плашка стоит на вкладке первой, остальные — за ней, как обычно. Сколько прищепить — решаете вы. Нажмите бледную прищепку в углу плашки: она станет яркой, а плашка встанет первой. Нажмите ещё раз — плашка вернётся на место. Порядок прищепленных — в меню «⋯» карточки, пункт «Порядок плашек». Работает во всех чатах и у всех персонажей; у телефона и перехватов прищепок нет.</p>`
     + `<div class="hud-theme-grid">${основа.выбор('blockPinHint', 'Прищепка на плашках', 'Бледная прищепка в углу — плашка свободна, яркая и с рамкой вокруг плашки — прищеплена. Бледные можно показывать, только когда плашка под мышью или на неё нажали пальцем', [['on', 'На всех плашках'], ['hover', 'Под мышью и по нажатию']])}</div>`
     + `<div class="hud-bp-saved">${списокПрищепок()}</div></details>`;
 }
@@ -10352,6 +10354,7 @@ const ЧАСТИ = [
   ['wide'],
 
   ['block-pins'],
+  ['card-menu'],
 
   ['platform'],
 ];
@@ -17978,7 +17981,7 @@ const TERM_HELP = {
   'экономика': { what: 'Цены, курсы и деньги в мире сюжета.', why: 'Модель заполняет блок мира, когда в истории важны деньги.', how: 'Стрелки показывают, что дорожает, а что дешевеет.' },
   'городские службы': { what: 'Что работает в городе — транспорт, связь, больницы, полиция — и что сломалось.', why: 'Появляется, когда городская жизнь влияет на сюжет.', how: 'Перебои здесь объясняют, почему персонажи не могут дозвониться или доехать.' },
   'афиша': { what: 'События в городе: концерты, выставки, вечеринки, матчи.', why: 'Модель заполняет, если в мире есть чем заняться.', how: 'Отсюда удобно брать поводы для встреч и свиданий.' },
-  'сцена': { what: 'Время, дата, погода, луна, настроение и атмосфера сцены.', why: 'Модель пишет раздел сцены каждый ход.', how: 'Нажмите на шапку — погода оживёт; стрелка сворачивает её до полосы. Время, дату и погоду можно поправить кнопкой ✎.' },
+  'сцена': { what: 'Время, дата, погода, луна, настроение и атмосфера сцены.', why: 'Модель пишет раздел сцены каждый ход.', how: 'Нажмите на шапку — погода оживёт; стрелка сворачивает её до полосы. Время, дату и погоду можно поправить: «⋯» в шапке → ✎.' },
   'сытость': { what: 'Насколько человек сыт — из состояния тела и журнала еды.', why: 'Берётся из последнего хода и прошлых записей о еде.', how: 'Ниже 40 — пора поесть; HUD подскажет модели, если голод затянулся.' },
   'силы': { what: 'Сколько сил осталось — энергия из состояния тела.', why: 'Модель пишет энергию каждый ход.', how: 'На исходе — человек вял и хуже держит удар, даже если не жалуется.' },
   'свежесть': { what: 'Как давно мылись: от «чисто» до «надо бы в душ».', why: 'Считается по журналу быта: душ, ванна, пот, бой, грязная работа.', how: 'Свежая рана может запретить мыться — тогда таймер объясняет, а не ругает.' },
@@ -20691,20 +20694,20 @@ function создатьПроверкуПолноты({ чат, ключЧата
 
       const список = нет.slice(0, 4).join(', ') + (нет.length > 4 ? ` и ещё ${нет.length - 4}` : '');
       if (режим === 'warn') {
-        сообщить('error', 'HUD неполный', `Модель пропустила: ${список}. Нажмите 🔄, чтобы перегенерировать HUD.`);
+        сообщить('error', 'HUD неполный', `Модель пропустила: ${список}. Чтобы перегенерировать HUD: «⋯» в шапке карточки → 🔄.`);
         return 'предупредили';
       }
 
       сообщить('info', 'HUD неполный', `Модель пропустила: ${список}. Досоздаю HUD…`);
       const запущено = await перегенерировать(id);
       if (!запущено) {
-        сообщить('error', 'HUD неполный', `Модель пропустила: ${список}. Сам HUD досоздать не смог — нажмите 🔄 в его шапке или «Создать HUD» под ответом.`);
+        сообщить('error', 'HUD неполный', `Модель пропустила: ${список}. Сам HUD досоздать не смог — нажмите «⋯» → 🔄 в шапке карточки или «Создать HUD» под ответом.`);
         return 'не запустилось';
       }
       const после = чат()[id];
       const текстПосле = после && (после.swipes && после.swipes[после.swipe_id] !== undefined ? после.swipes[после.swipe_id] : после.mes);
       const осталось = проблемыОтвета(чат(), id, текстПосле);
-      if (осталось.length) сообщить('error', 'HUD всё ещё неполный', `Не хватает: ${осталось.slice(0, 4).join(', ')}. Можно нажать 🔄 ещё раз.`);
+      if (осталось.length) сообщить('error', 'HUD всё ещё неполный', `Не хватает: ${осталось.slice(0, 4).join(', ')}. Можно обновить HUD ещё раз: «⋯» → 🔄.`);
       return осталось.length ? 'починили не всё' : 'починили';
     },
   };
@@ -63575,17 +63578,26 @@ function пасхаПравославная(год) {
 const деньГода = (год, месяц, число) => Math.round((Date.UTC(год, месяц - 1, число) - Date.UTC(год, 0, 1)) / 864e5);
 
 
+function послеПолудня(время) {
+  const м = String(время || '').match(/(\d{1,2}):\d{2}(?:\s*([ap])\.?m\b)?/i);
+  return м ? (м[2] ? /p/i.test(м[2]) : +м[1] >= 12) : null;
+}
 
 
 
 
-function праздникиСцены({ число, месяц, год, ночь = false } = {}) {
+
+
+
+
+function праздникиСцены({ число, месяц, год, ночь = false, время = '', фаза = '' } = {}) {
   const out = { newYear: false, halloween: false, easter: false, fireworks: false };
   if (!число || !месяц) return out;
-  const г = год || new Date().getFullYear();
+  const г = год || new Date().getFullYear(), прошёл = послеПолудня(время);
   out.newYear = (месяц === 12 && число >= 28) || (месяц === 1 && число <= 13);
 
-  out.halloween = (месяц === 10 && число >= 24) || (месяц === 11 && число === 1);
+
+  out.halloween = (месяц === 10 && число >= 24) || (месяц === 11 && число === 1 && !(прошёл ?? /^phase-(?:day|golden|sunset|evening|night)$/.test(фаза)));
 
   const сегодня = деньГода(г, месяц, число);
   out.easter = [пасхаЗападная(г), пасхаПравославная(г)].some(п => {
@@ -63593,7 +63605,8 @@ function праздникиСцены({ число, месяц, год, ночь
     return сегодня >= д - 1 && сегодня <= д + 7;
   });
 
-  out.fireworks = ночь && ((месяц === 12 && число === 31) || (месяц === 1 && число === 1));
+
+  out.fireworks = ночь && ((месяц === 12 && число === 31 && (прошёл ?? фаза !== 'phase-predawn')) || (месяц === 1 && число === 1 && !(прошёл ?? фаза === 'phase-evening')));
   return out;
 }
 
@@ -95533,6 +95546,7 @@ function близкиеТона(а, б) {
   __webpack_require__.d(__webpack_exports__, {
     HN: () => (  значокПогоды),
     Oh: () => (  значокЧасов),
+    cA: () => (  ЗНАЧОК_ЕЩЁ),
     hL: () => (  значокДаты),
     ts: () => (  меткаШапки)
   });
@@ -95605,6 +95619,8 @@ const ЗНАЧОК_СПРОСИТЬ = svg('<path d="M4.5 18.5V7a3 3 0 0 1 3-3h9a
 
 const ЗНАЧОК_ПОМОЩЬ = svg('<path d="M6.4 3.6H4.8v4.6a4 4 0 0 0 8 0V3.6h-1.6"/><path d="M8.8 12.2v2.9a4.8 4.8 0 0 0 9.6 0v-2.3"/><circle cx="18.4" cy="10.6" r="2.2"/>', 'is-help');
 const ЗНАЧОК_ОБНОВИТЬ = svg('<path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.8 3.6v3.6h-3.6M6.2 20.4v-3.6h3.6"/>', 'is-regen');
+
+const ЗНАЧОК_ЕЩЁ = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 const ЗНАЧОК_РАСКРЫТЬ = svg('<path d="m6 9.5 6 6 6-6"/>', 'is-chevron');
 
 const ЗНАЧОК_ПРОШЛОЕ = svg('<path d="M4.6 9.2A8 8 0 1 1 4 12.5"/><path d="M4.2 4.8v4.6h4.6"/><path d="M12 8v4.2l2.8 1.8"/>', 'is-past');
@@ -120796,7 +120812,7 @@ const вКолонке = (узел) => { const б = узел.closest('.hud-wide 
 
   	__webpack_require__.u = (chunkId) => {
 
-  		return "" + chunkId + ".js?v=23.91.39-omega.1";
+  		return "" + chunkId + ".js?v=23.91.40-omega.1";
   	};
   })();
 
@@ -121368,6 +121384,154 @@ var wide_layout = __webpack_require__("./wide-layout.js");
 var block_pins = __webpack_require__("./block-pins.js");
 
 var block_pins_ui = __webpack_require__("./block-pins-ui.js");
+
+var topbar_icons = __webpack_require__("./render/topbar-icons.js");
+;
+
+
+
+
+
+
+
+
+
+
+
+
+const ПУНКТЫ = [
+  { где: '.hud-regen-btn', имя: 'Обновить HUD', идёт: 'Остановить создание HUD', значок: () => (0,topbar_icons .ts)('обновить'), вкл: (к) => к.classList.contains('hud-spinning') },
+  { где: '.hud-edit-btn', имя: 'Исправить в карточке', идёт: 'Закончить правку', вкл: (к) => к.getAttribute('aria-pressed') === 'true' },
+  { где: '.hud-ask-btn', имя: 'Спросить ассистента' },
+  { где: '.hud-versions-btn', имя: 'Прошлые версии HUD', значок: () => '↶', число: (к) => к.querySelector('small')?.textContent || '' },
+  { где: '.hud-bp-open', имя: 'Порядок плашек' },
+  { где: '.hud-help-btn', имя: 'Что-то не так?' },
+];
+
+let открыто = null;
+
+const правая = (кнопка) => кнопка && кнопка.closest('.hud-os-topbar-right');
+const чатСейчас = () => { try { return globalThis.SillyTavern?.getContext?.()?.chat || []; } catch (_) { return []; } };
+
+
+function живаяКнопка() {
+  if (!открыто) return null;
+  const { кнопка, id, сбоку, сообщение } = открыто;
+  if (id !== null && чатСейчас()[id] !== сообщение) return null;
+  if (кнопка.isConnected) return кнопка;
+  const новая = id === null ? null : document.querySelector(`${сбоку ? '.hud-side-mes' : '#chat .mes'}[mesid="${id}"] .hud-cm-btn`);
+  if (новая) { открыто.кнопка = новая; новая.setAttribute('aria-expanded', 'true'); }
+  return новая;
+}
+
+function закрытьМеню(вернутьФокус = false) {
+  if (!открыто) return;
+  const { меню, кнопка, часы } = открыто;
+  открыто = null;
+  clearInterval(часы);
+  меню.remove();
+  кнопка.setAttribute('aria-expanded', 'false');
+  if (вернутьФокус && кнопка.isConnected) кнопка.focus({ preventScroll: true });
+}
+
+
+function поставить() {
+  const к = живаяКнопка();
+  const р = к && к.getBoundingClientRect();
+  if (!р || !р.width || р.bottom < 0 || р.top > innerHeight || р.right < 0 || р.left > innerWidth || к.checkVisibility?.({ visibilityProperty: true }) === false) { закрытьМеню(); return; }
+  const { меню } = открыто, поле = 8, под = innerHeight - р.bottom - 6 - поле, над = р.top - 6 - поле, листали = меню.scrollTop;
+  меню.style.maxHeight = '';
+  const высота = меню.offsetHeight, снизу = высота <= под || под >= над;
+  меню.style.maxHeight = Math.max(120, снизу ? под : над) + 'px';
+  меню.style.top = Math.max(поле, снизу ? р.bottom + 6 : р.top - 6 - Math.min(высота, над)) + 'px';
+  меню.style.left = Math.min(Math.max(поле, р.right - меню.offsetWidth), Math.max(поле, innerWidth - меню.offsetWidth - поле)) + 'px';
+  меню.classList.toggle('is-up', !снизу);
+
+  if (листали) меню.scrollTop = листали;
+}
+
+function пункт(о, кнопка) {
+  const идёт = !!о.вкл?.(кнопка), п = document.createElement('button');
+  п.type = 'button'; п.className = 'hud-cm-item' + (идёт ? ' is-on' : ''); п.dataset.find = о.где;
+  п.setAttribute('role', 'menuitem'); п.tabIndex = -1;
+  if (кнопка.title) п.title = кнопка.title;
+  const значок = document.createElement('i'), имя = document.createElement('span');
+  значок.setAttribute('aria-hidden', 'true');
+  значок.innerHTML = о.значок ? о.значок() : кнопка.innerHTML;
+  имя.textContent = идёт ? о.идёт : о.имя;
+  п.append(значок, имя);
+  const число = о.число?.(кнопка);
+  if (число) { const ч = document.createElement('small'); ч.textContent = число; п.append(ч); }
+  return п;
+}
+
+function открыть(кнопка, сКлавиатуры) {
+  закрытьМеню();
+  const место = правая(кнопка), mes = кнопка.closest('.mes, .hud-side-mes');
+  const id = mes ? parseInt(mes.getAttribute('mesid'), 10) : NaN, номер = Number.isInteger(id) ? id : null;
+  const меню = document.createElement('div');
+  меню.className = 'hud-cm-pop'; меню.setAttribute('role', 'menu'); меню.setAttribute('aria-label', 'Кнопки карточки');
+  for (const о of ПУНКТЫ) { const к = место.querySelector(':scope > ' + о.где); if (к) меню.append(пункт(о, к)); }
+  document.body.append(меню);
+  открыто = { меню, кнопка, id: номер, сбоку: !!mes?.matches('.hud-side-mes'), сообщение: номер === null ? null : чатСейчас()[номер] };
+  кнопка.setAttribute('aria-expanded', 'true');
+  меню.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const п = e.target.closest('.hud-cm-item');
+    if (!п) return;
+    const к = живаяКнопка(), цель = правая(к)?.querySelector(':scope > ' + п.dataset.find);
+
+
+    const о = ПУНКТЫ.find(x => x.где === п.dataset.find), устарел = !!цель && !!о.вкл && !!о.вкл(цель) !== п.classList.contains('is-on');
+
+    закрытьМеню(true);
+    if (!устарел) цель?.click();
+  });
+  поставить();
+
+  if (открыто) открыто.часы = setInterval(поставить, 400);
+  if (сКлавиатуры) меню.querySelector('.hud-cm-item')?.focus({ preventScroll: true });
+}
+
+function подключитьМенюКарточки() {
+  document.addEventListener('click', (e) => {
+    const к = e.target.closest && e.target.closest('.hud-cm-btn');
+    if (!к) return;
+
+    e.preventDefault();
+    if (к.closest('.hud-theme-preview, .hud-custom-preview-body')) return;
+    e.stopPropagation();
+    if (открыто && открыто.кнопка === к) закрытьМеню(); else открыть(к, false);
+  }, true);
+  document.addEventListener('pointerdown', (e) => {
+    if (открыто && !открыто.меню.contains(e.target) && !открыто.кнопка.contains(e.target)) закрытьМеню();
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    const к = e.target.closest && e.target.closest('.hud-cm-btn');
+    if (к && ['Enter', ' ', 'ArrowDown'].includes(e.key) && !к.closest('.hud-theme-preview, .hud-custom-preview-body')) {
+      e.preventDefault(); e.stopPropagation();
+      if (открыто && открыто.кнопка === к && e.key !== 'ArrowDown') закрытьМеню(); else открыть(к, true);
+      return;
+    }
+    if (!открыто) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); закрытьМеню(true); return; }
+    if (!открыто.меню.contains(e.target)) return;
+    if (e.key === 'Tab') { закрытьМеню(true); return; }
+    const все = [...открыто.меню.querySelectorAll('.hud-cm-item')], i = все.indexOf(document.activeElement);
+    const куда = { ArrowDown: (i + 1) % все.length, ArrowUp: (i - 1 + все.length) % все.length, Home: 0, End: все.length - 1 }[e.key];
+    if (куда === undefined) return;
+    e.preventDefault(); e.stopPropagation();
+    все[куда].focus({ preventScroll: false });
+  }, true);
+
+  let ждём = false;
+  const скоро = () => { if (!открыто || ждём) return; ждём = true; requestAnimationFrame(() => { ждём = false; if (открыто) поставить(); }); };
+  addEventListener('scroll', (e) => { if (открыто && !открыто.меню.contains(e.target)) скоро(); }, { capture: true, passive: true });
+  addEventListener('resize', скоро, { passive: true });
+}
+
+
+
 
 var phone_width = __webpack_require__("./phone-width.js");
 
@@ -127852,8 +128016,6 @@ function заменитьВТексте(textElement, исходная, прав�
 
 var hud_icons = __webpack_require__("./render/hud-icons.js");
 
-var topbar_icons = __webpack_require__("./render/topbar-icons.js");
-
 var summary_card = __webpack_require__("./render/summary-card.js");
 
 var summary_fields = __webpack_require__("./summary-fields.js");
@@ -128791,6 +128953,7 @@ var translate_guard = __webpack_require__("./translate-guard.js");
 
 var settings_easy = __webpack_require__("./settings-easy.js");
 ;
+
 
 
 
@@ -132437,6 +132600,7 @@ function applyThemeColors() {
             <span class="hud-edit-btn" role="button" tabindex="0" aria-pressed="false" title="Исправить поле или стат: нажмите, затем на строку в карточке">✎</span>
             <span class="hud-bp-open" role="button" tabindex="0" data-bp-do="panel" aria-expanded="false" title="Порядок плашек: какие стоят первыми на этой вкладке">${block_pins .E2}</span>
             <span class="hud-regen-btn" title="Перегенерировать только HUD">${(0,topbar_icons .ts)('обновить')}</span>
+            <span class="hud-cm-btn" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false" aria-label="Ещё кнопки карточки" title="Обновить HUD, исправить, спросить ассистента, прошлые версии, порядок плашек, что-то не так">${topbar_icons .cA}</span>
             <span class="hud-toggle-indicator">${(0,topbar_icons .ts)('раскрыть')}</span>
         </div>
       </label>
@@ -132487,7 +132651,7 @@ function applyThemeColors() {
       const обликПогоды = { tech: техМира === 'auto' ? ((0,era .Dk)() ? 'preindustrial' : 'modern') : техМира, magic: магияМира === 'open' ? (0,era .Rk)((0,era .JP)()) : магияМира };
 
       const экстраСцены = { dew: dewActive, deepFreeze: !!freezeClass, month: месяцИзДаты, day: числоИзДаты, era: сценаСтарины(обликПогоды) ? 'medieval' : 'modern',
-        ...(0,holidays .oL)({ число: числоИзДаты, месяц: месяцИзДаты, год: годИзДаты, ночь: /phase-(?:evening|night|deep-night|predawn)/.test(phaseClass) }), newYear: новогодниеДни };
+        ...(0,holidays .oL)({ число: числоИзДаты, месяц: месяцИзДаты, год: годИзДаты, ночь: /phase-(?:evening|night|deep-night|predawn)/.test(phaseClass), время: tRaw, фаза: фазаСловом }), newYear: новогодниеДни };
       html += `
       <div class="hud-scene-widget ${phaseClass} ${wClass} ${wIntensity} ${windClass} ${tempClass} ${freezeClass} ${seasonClass} ${dustyClass} ${rainbowClass} ${wetClass} ${monthClass}${сценаСтарины(обликПогоды) ? ' era-medieval' : ''}${классыОблика(обликПогоды) ? ' ' + классыОблика(обликПогоды) : ''}${безЗвёзд ? ' stars-off' : ''}${сценаСвёрнута ? ' is-compact' : ''}"${sceneStyle} title="Нажмите для анимации">
         <div class="hud-fx-bg"></div>
@@ -132809,7 +132973,7 @@ function applyThemeColors() {
     });
 
     html = html.replace('<!--hud-attn-->', ждётОтвета ? разметкаКолокольчика(ждётОтвета) : '');
-    html += tabsHtml + `</div><div class="hud-tab-hint" hidden></div><div class="hud-tabs-body">` + contentHtml + `</div>` + титры + `<div class="hud-help-line"><span class="hud-help-btn" role="button" tabindex="0">${(0,topbar_icons .ts)('помощь')} Что-то не так?</span><span class="hud-bp-open" role="button" tabindex="0" data-bp-do="panel" aria-expanded="false">${block_pins .E2} Порядок плашек</span></div></div></div>`;
+    html += tabsHtml + `</div><div class="hud-tab-hint" hidden></div><div class="hud-tabs-body">` + contentHtml + `</div>` + титры + `</div></div>`;
 
     lastLazyThunks = Object.keys(lazyThunks).length ? lazyThunks : null;
     return html;
@@ -133923,7 +134087,7 @@ function applyThemeColors() {
       <p>${подписьОкна('Модель добавила этот блок, и HUD показал его в карточке. Какой пол запомнить для этого персонажа?')}</p>
       <p><b>${подписьОкна('Мужской пол')}</b> — ${подписьОкна((0,manual_gender .df)(кто) ? (0,omega_chat .q2)() ? 'запомнить мужской пол и убрать только месячные. В этом чате мужчины могут беременеть: беременность и записи после родов останутся.' : 'запомнить мужской пол и убрать только месячные. Это омега: беременность и записи после родов останутся.' : 'запомнить мужской пол и убрать цикл, беременность и послеродовые записи этого персонажа из HUD, архива и подсказок модели.')}</p>
       <p><b>${подписьОкна('Женский пол')}</b> — ${подписьОкна('запомнить женский пол и сохранить записи.')}</p>
-      <small>${подписьОкна('Оба решения можно отменить через ↶ в шапке HUD.')}</small>
+      <small>${подписьОкна('Оба решения можно отменить: «⋯» в шапке HUD → «↶ Прошлые версии HUD».')}</small>
       <footer><button class="menu_button" value="m">${подписьОкна('Мужской пол')}</button><button class="menu_button" value="f">${подписьОкна('Женский пол')}</button></footer></form>`;
     правимПол = true;
     document.body.append(окно);
@@ -133938,7 +134102,7 @@ function applyThemeColors() {
       const итог = await (0,hud_erase .UV)({ вид: 'gender', кто, пол, имяИгрока: ctx.name1 }, { сводка: сводкаHUD, подпись: имя + ' · ' + (0,i18n .hC)(пол === 'm' ? 'Мужской пол' : 'Женский пол') });
       перерисоватьКарточкиЧата();
       if (итог.ошибкаАрхива) { showHudToast('warning', имя, (0,i18n .hC)('Правка сохранена в чате, но файл архива обновить не удалось.')); return; }
-      showHudToast('success', имя, (0,i18n .hC)('Выбор сохранён. Отменить его можно через ↶.'));
+      showHudToast('success', имя, (0,i18n .hC)('Выбор сохранён. Отменить его можно в меню «⋯» карточки → «↶ Прошлые версии HUD».'));
     } catch (err) { showHudToast('error', 'Правка пола', String(err?.message || err)); }
     finally { окно.remove(); правимПол = false; }
   }, true);
@@ -134265,12 +134429,15 @@ function applyThemeColors() {
     }
     if (кнопка) {
       e.preventDefault(); e.stopPropagation();
-      const карта = кнопка.closest('.hud-os-card');
+      let карта = кнопка.closest('.hud-os-card');
       if (!карта) return;
-      const вкл = карта.classList.toggle('hud-edit-mode');
-      кнопка.setAttribute('aria-pressed', вкл ? 'true' : 'false');
-      const раскрыть = карта.querySelector(':scope > .hud-toggle-input');
+      const вкл = !карта.classList.contains('hud-edit-mode');
+
+      const раскрыть = карта.querySelector(':scope > .hud-toggle-input'), место = карта.closest('.mes, .hud-side-mes');
       if (вкл && раскрыть && !раскрыть.checked) раскрыть.click();
+      if (!карта.isConnected) карта = место?.querySelector('.hud-os-card') || карта;
+      карта.classList.toggle('hud-edit-mode', вкл);
+      карта.querySelector('.hud-edit-btn')?.setAttribute('aria-pressed', вкл ? 'true' : 'false');
       if (!вкл) карта.querySelectorAll('.hud-edit-box').forEach(о => о.remove());
 
       const местоКарты = карта.closest('.mes, .hud-side-mes');
@@ -135328,7 +135495,7 @@ function applyThemeColors() {
         if (!нетронуто) showHudToast('info', 'HUD', 'Новый HUD уже в окне правки, ваш текст не тронут.');
       } else {
         запомнитьВерсиюHUD(message, (0,hud_block .kx)(стало), 'пришёл во время правки');
-        showHudToast('info', 'HUD', 'В окне правки остался ваш HUD. Новый — в «↶» на карточке.');
+        showHudToast('info', 'HUD', 'В окне правки остался ваш HUD. Новый — в меню «⋯» карточки → «↶ Прошлые версии HUD».');
       }
     } catch (e) { console.warn('[TavernOS HUD] окно правки', e); }
   }
@@ -136218,7 +136385,8 @@ function applyThemeColors() {
           void вернутьВерсиюHUD(messageElement, Number(пункт.dataset.version));
         }, true);
         document.body.appendChild(окно);
-        const р = кнопка.getBoundingClientRect();
+
+        const р = (кнопка.offsetWidth ? кнопка : место.querySelector('.hud-cm-btn') || кнопка).getBoundingClientRect();
         окно.style.top = Math.min(р.bottom + 6, window.innerHeight - окно.offsetHeight - 8) + 'px';
         окно.style.right = Math.max(8, window.innerWidth - р.right) + 'px';
 
@@ -139118,7 +139286,7 @@ function applyThemeColors() {
         окно.append(все);
       }
     }
-    абзац('p', (0,i18n .hC)('Запись исчезнет из HUD во всём чате. Вернуть можно через «↶» в шапке карточки. Текст сообщений не изменится.'), 'is-warn');
+    абзац('p', (0,i18n .hC)('Запись исчезнет из HUD во всём чате. Вернуть можно в меню «⋯» карточки → «↶ Прошлые версии HUD». Текст сообщений не изменится.'), 'is-warn');
     return окно;
   }
 
@@ -139291,7 +139459,17 @@ function applyThemeColors() {
     for (const тип of ['click', 'pointerup', 'keydown']) document.addEventListener(тип, hudRegen, true);
   }
 
-  function bindHudRegenButton() {}
+
+
+  function bindHudRegenButton(кнопка) {
+    const id = кнопка?.closest('.mes, .hud-side-mes')?.getAttribute('mesid'), ключ = id == null ? '' : ключГенерацииHUD(id);
+    const вид = ключ && !кнопка.classList.contains('hud-spinning') && генерацииHUD.get(ключ)?.вид;
+    if (!вид || вид.телефон !== кнопка.classList.contains('hud-phone-regen') || вид.создание !== кнопка.classList.contains('hud-create-btn')) return;
+    кнопка.__доСоздания = { html: кнопка.innerHTML, title: кнопка.title, ключ };
+    кнопка.innerHTML = вид.html; кнопка.title = вид.title;
+    кнопка.dataset.hudStartedAt = вид.начато;
+    кнопка.classList.add('hud-spinning');
+  }
 
 
 
@@ -140170,6 +140348,7 @@ function applyThemeColors() {
 
     (0,profile_guard .w3)({ saveSettings, showHudToast, показатьНастройку: (н) => связьАссистента.показатьНастройку(н) });
     (0,block_pins_ui .yG)({ saveSettings, showHudToast });
+    подключитьМенюКарточки();
     (0,chat_looks .D_)({ saveSettings, applyThemeColors, showHudToast, сверитьТаверну: сверитьВидСТаверной,
       перерисовать: (настройки = false) => document.dispatchEvent(new CustomEvent('hud-theme-changed', { detail: { разметка: true, настройки } })) });
     document.addEventListener('click', (e) => { try { (0,chat_looks .DB)(e); } catch (er) { console.warn('[TavernOS HUD] вид чата', er); } });
@@ -140362,4 +140541,4 @@ function applyThemeColors() {
 
 
 
-globalThis.__hudLines = {"assistant-actions_js-assistant-lore_js.js":[[36,"assistant-actions.js"],[525,""],[553,"assistant-design-css.js"],[672,""],[675,"assistant-design.js"],[857,""],[875,"assistant-fill.js"],[1044,""],[1078,"assistant-lore-fine.js"],[1211,""],[1247,"assistant-lore.js"],[1711,""],[1739,"assistant-memory.js"],[1863,""],[1896,"assistant-messages.js"],[2702,""],[2733,"assistant-request.js"],[2919,""],[2943,"lore-dialog.js"],[3308,""],[3380,"assistant-core.js"],[3939,""],[3942,"assistant-keep.js"],[4040,""],[4043,"render/assistant-place.js"],[4087,""],[4104,"assistant-files.js"],[4267,""],[4276,"assistant-photo.js"],[4508,""],[4513,"assistant-stream.js"],[4682,""],[4689,"assistant-guide.js"],[4874,""],[4881,"render/assistant-menu.js"],[5322,""],[5325,"assistant-modes.js"],[5462,""],[5465,"render/assistant-sessions.js"],[5756,""],[5761,"render/assistant-show.js"],[5995,""],[5998,"render/assistant-cards.js"],[6629,""],[6636,"render/assistant-code.js"],[7012,""],[7015,"render/assistant.js"],[9937,""],[9974,"render/holiday-gen.js"],[10441,""]],"assistant-backup_js.js":[[20,"assistant-backup.js"],[160,""],[176,"chat-copy.js"],[326,""]],"assistant-float_js.js":[[18,"assistant-float.js"],[172,""],[200,"render/assistant-parts.js"],[364,""]],"assistant-settings_js.js":[[35,"assistant-settings.js"],[435,""]],"assistant-warm_js.js":[[12,"assistant-warm.js"],[54,""]],"chronicle-cleanup_js.js":[[14,"chronicle-cleanup.js"],[123,""]],"customize-detail_js.js":[[23,"customize-detail.js"],[157,""]],"customize-links_js.js":[[35,"customize-links.js"],[575,""]],"customize_js.js":[[23,"customize-detail.js"],[157,""],[207,"customize-off.js"],[256,""],[261,"customize-tabs.js"],[393,""],[408,"render/sample-translate.js"],[491,""],[514,"customize-easy.js"],[631,""],[634,"customize.js"],[1976,""]],"guide_js.js":[[17,"guide.js"],[336,""]],"hud-backup_js.js":[[17,"chat-copy.js"],[167,""],[193,"hud-backup.js"],[385,""]],"hud.js":[[16,"age-check.js"],[105,""],[120,"archive-names.js"],[452,""],[503,"assistant-log.js"],[941,""],[961,"assistant-trace.js"],[1112,""],[1129,"avatar-storage.js"],[1376,""],[1411,"avatars.js"],[2168,""],[2214,"omega-edit.js"],[2248,""],[2253,"block-edit-ui.js"],[3362,""],[3408,"block-edit.js"],[4281,""],[4299,"block-pins-ui.js"],[4626,""],[4651,"block-pins.js"],[4855,""],[4893,"body-cues.js"],[6027,""],[6039,"card-heights.js"],[6088,""],[6118,"cast.js"],[6636,""],[6666,"chat-looks.js"],[7100,""],[7113,"chat-save.js"],[7200,""],[7231,"chat-shift.js"],[7572,""],[7589,"chat-stats.js"],[8037,""],[8081,"chronicle-store.js"],[8737,""],[8753,"chronicle.js"],[8918,""],[8941,"cleared-fields.js"],[9150,""],[9180,"codes.js"],[9717,""],[9738,"compact-fields.js"],[9893,""],[9905,"confirm-erase.js"],[9939,""],[9960,"contrast.js"],[10223,""],[10240,"css-loader.js"],[10397,""],[10429,"custom-stats.js"],[10691,""],[10715,"deep-fields.js"],[11093,""],[11111,"detail-boost.js"],[11175,""],[11203,"disputes.js"],[11443,""],[11462,"edit-choices.js"],[11788,""],[11803,"edit-mark.js"],[11830,""],[11851,"edit-past.js"],[12125,""],[12169,"era.js"],[12322,""],[12367,"render/xray-full.js"],[12833,""],[12884,"render/lift.js"],[13014,""],[13023,"color-picker.js"],[13223,""],[13226,"emoji-fallback.js"],[13315,""],[13318,"scroll-chain.js"],[13406,""],[13409,"skip-highlight.js"],[13440,""],[13449,"events.js"],[17418,""],[17436,"faction-groups.js"],[17597,""],[17611,"fonts.js"],[17667,""],[17680,"group-cards.js"],[17737,""],[17757,"help.js"],[18303,""],[18347,"history-analyzer.js"],[19348,""],[19361,"history-context.js"],[19385,""],[19406,"history-maps.js"],[19824,""],[19858,"hud-block.js"],[20455,""],[20478,"hud-check.js"],[20713,""],[20750,"failed-reply.js"],[21028,""],[21040,"hud-diagnostics.js"],[21305,""],[21335,"hud-erase.js"],[22096,""],[22108,"hud-errors.js"],[22240,""],[22271,"hud-expand.js"],[23228,""],[23246,"hud-parser.js"],[24253,""],[24306,"hud-snapshot.js"],[25245,""],[25281,"translations/languages.js"],[25284,""],[25287,"i18n.js"],[25925,""],[25936,"key-names.js"],[26020,""],[26037,"korean-names.js"],[26131,""],[26142,"last-hud.js"],[26170,""],[26193,"lore.js"],[26592,""],[26613,"manual-gender.js"],[26763,""],[26787,"date-moves.js"],[26829,""],[26836,"memory-age.js"],[27054,""],[27073,"memory-restore.js"],[27186,""],[27203,"memorybooks-link.js"],[27356,""],[27383,"misunderstandings.js"],[27641,""],[27674,"names.js"],[28522,""],[28537,"no-fx.js"],[28738,""],[28777,"offload.js"],[29502,""],[29519,"omega-chat.js"],[29595,""],[29615,"omega-kinds.js"],[29807,""],[29821,"phone-draft-chat.js"],[29841,""],[29858,"phone-foreign.js"],[30024,""],[30047,"phone-hand.js"],[30218,""],[30262,"photo-cast.js"],[30564,""],[30569,"photo-options.js"],[30716,""],[30727,"phone-image-gen.js"],[31529,""],[31555,"phone-owner.js"],[31725,""],[31739,"phone-read.js"],[31804,""],[31824,"phone-st-apps.js"],[32113,""],[32148,"phone-st-link.js"],[32623,""],[32638,"phone-width.js"],[32823,""],[32856,"photo-album.js"],[33033,""],[33054,"photo-edits.js"],[33217,""],[33269,"photo-context.js"],[33358,""],[33365,"photo-drawers.js"],[34084,""],[34087,"photo-engine.js"],[34350,""],[34377,"photo-moment.js"],[34483,""],[34490,"photo-origin.js"],[34698,""],[34732,"photo-prompt.js"],[35194,""],[35208,"photo-view.js"],[35351,""],[35366,"photo-window.js"],[35484,""],[35508,"pinned-fields.js"],[35656,""],[35679,"player-edits.js"],[35927,""],[35943,"profile-guard.js"],[36043,""],[36056,"prompt-cache.js"],[36221,""],[36235,"raw-guard.js"],[36305,""],[36324,"records-merge.js"],[36458,""],[36477,"render/almanac.js"],[36591,""],[36623,"render/babies.js"],[37153,""],[37169,"render/bank-feed.js"],[37306,""],[37317,"render/bank-icons.js"],[37356,""],[37379,"render/bank.js"],[38007,""],[38023,"render/bets.js"],[38097,""],[38122,"render/body-art.js"],[38466,""],[38482,"render/body-layers.js"],[38615,""],[38640,"render/calendar.js"],[39129,""],[39150,"render/canon.js"],[39487,""],[39558,"render/old-friends.js"],[39634,""],[39659,"render/carryover.js"],[41494,""],[41514,"render/char-limit.js"],[41602,""],[41653,"render/underwear.js"],[41795,""],[41802,"render/ill-icons.js"],[41898,""],[41923,"render/rest-hint.js"],[41950,""],[41957,"render/pregnancy-loss.js"],[42103,""],[42110,"render/pregnancy-folds.js"],[42171,""],[42180,"render/pregnancy.js"],[42595,""],[42602,"render/postpartum.js"],[42698,""],[42703,"render/sti-views.js"],[43180,""],[43189,"render/men-conception.js"],[43374,""],[43403,"render/key-art.js"],[43591,""],[43594,"render/views-fields.js"],[44717,""],[44742,"render/character.js"],[47041,""],[47060,"render/clothes-art-sp.js"],[47416,""],[47419,"render/clothes-art.js"],[47746,""],[47767,"render/combat.js"],[48091,""],[48197,"render/conception.js"],[50585,""],[50608,"render/consequences.js"],[50839,""],[50855,"render/cycle-libido.js"],[51064,""],[51088,"render/day-order.js"],[51499,""],[51517,"render/decor-body.js"],[51619,""],[51654,"render/decor-card.js"],[51973,""],[52012,"render/decor-era.js"],[52298,""],[52348,"render/decor-weapons.js"],[52423,""],[52426,"render/decor-life.js"],[52734,""],[52759,"render/decor-memory.js"],[53040,""],[53055,"render/decor-sky.js"],[53138,""],[53193,"render/decor-news.js"],[53286,""],[53291,"render/decor-world.js"],[53699,""],[53739,"render/delivery.js"],[56600,""],[56627,"render/diary.js"],[57267,""],[57286,"render/duel.js"],[57627,""],[57652,"render/era-scenes.js"],[57922,""],[57925,"render/era-dress.js"],[58104,""],[58120,"render/erase-button.js"],[58165,""],[58209,"render/pet-real.js"],[58772,""],[58779,"render/extras.js"],[59592,""],[59617,"render/faction-locks.js"],[59850,""],[59872,"render/factions.js"],[60201,""],[60220,"render/family-asks.js"],[60319,""],[60339,"render/family-tree.js"],[61316,""],[61342,"render/family-views.js"],[61752,""],[61771,"render/fertility.js"],[61989,""],[62008,"render/fetus.js"],[62146,""],[62157,"render/fold.js"],[62188,""],[62200,"render/fx.js"],[62302,""],[62318,"render/heat-block.js"],[62586,""],[62615,"render/heraldry.js"],[62807,""],[62854,"render/holiday-lore.js"],[63520,""],[63538,"render/holidays.js"],[63705,""],[63732,"render/home-debt.js"],[64120,""],[64155,"render/home-feed.js"],[64998,""],[65016,"render/home-logic.js"],[65471,""],[65490,"render/home-panel.js"],[65587,""],[65608,"render/home.js"],[65955,""],[65980,"render/icon-paths.js"],[66135,""],[66138,"render/hud-icons.js"],[66350,""],[66361,"render/icons.js"],[66411,""],[66482,"render/morning-pill.js"],[66948,""],[66987,"render/intimacy.js"],[69619,""],[69633,"render/know-lines.js"],[69708,""],[69721,"render/lazy-svg.js"],[69820,""],[69839,"render/life-combat.js"],[70130,""],[70192,"render/life-prose.js"],[70337,""],[70356,"render/life.js"],[72630,""],[72643,"render/long-list.js"],[72688,""],[72714,"render/look.js"],[73441,""],[73453,"render/lore-share.js"],[73476,""],[73517,"render/medieval-life.js"],[73885,""],[73913,"render/medieval-workshop.js"],[74107,""],[74114,"render/medieval-views.js"],[74611,""],[74638,"render/messenger.js"],[74933,""],[74957,"render/milestones.js"],[75236,""],[75269,"render/msg-feed.js"],[75798,""],[75827,"render/msg-parts.js"],[76239,""],[76253,"render/music-data.js"],[76313,""],[76343,"render/music-lib.js"],[76516,""],[76574,"render/music-stations.js"],[76705,""],[76708,"render/music-radio.js"],[76851,""],[76856,"render/music-free.js"],[77043,""],[77048,"render/music.js"],[79500,""],[79531,"render/notice-dice.js"],[80023,""],[80060,"render/omega-heat.js"],[81190,""],[81205,"render/omegaverse.js"],[81416,""],[81433,"render/pet-wounds.js"],[81594,""],[81620,"render/phone-common.js"],[81767,""],[81806,"render/phone-extra.js"],[82598,""],[82613,"render/phone-home-edit.js"],[83141,""],[83159,"render/phone-icons.js"],[83431,""],[83488,"render/phone-settings.js"],[85067,""],[85082,"render/phone-shade.js"],[85358,""],[85383,"render/phone-widget-list.js"],[85447,""],[85505,"render/phone-widgets.js"],[85934,""],[85963,"render/phone-apps.js"],[86244,""],[86257,"render/phone.js"],[86965,""],[86990,"render/place-lore.js"],[87299,""],[87337,"render/power-atlas.js"],[87387,""],[87390,"render/powers.js"],[87948,""],[87975,"render/pregnancy-plus.js"],[88280,""],[88312,"render/relations-graph.js"],[89649,""],[89665,"render/rumor-times.js"],[89789,""],[89838,"render/xray.js"],[91271,""],[91274,"render/scene-body.js"],[93210,""],[93228,"render/scene-clock.js"],[93464,""],[93496,"render/sti.js"],[94283,""],[94309,"render/summary-card.js"],[94866,""],[94891,"render/thread-due.js"],[95426,""],[95442,"render/token-note.js"],[95472,""],[95485,"render/tones.js"],[95525,""],[95541,"render/topbar-icons.js"],[95630,""],[95687,"render/trust-stages.js"],[97015,""],[97028,"render/view-icons.js"],[97164,""],[97179,"render/view-props.js"],[97348,""],[97371,"render/views-diary.js"],[97770,""],[97794,"render/views-plus.js"],[98373,""],[98399,"render/views-scenes.js"],[98703,""],[98729,"render/views-story.js"],[99833,""],[99863,"render/view-props-art.js"],[100038,""],[100041,"render/views-things.js"],[100222,""],[100268,"render/route-map.js"],[100447,""],[100474,"render/views.js"],[101916,""],[101945,"render/wallet-plan-logic.js"],[102368,""],[102389,"render/wallet-plan.js"],[102621,""],[102639,"render/wallet-transfers.js"],[102743,""],[102763,"render/world-life-art.js"],[103116,""],[103121,"render/world-life-views.js"],[103332,""],[103361,"render/world-views.js"],[104097,""],[104130,"render/world-city.js"],[104263,""],[104278,"render/world.js"],[104653,""],[104671,"reply-knowledge.js"],[104744,""],[104758,"reply-target.js"],[104789,""],[104807,"report-window.js"],[105120,""],[105144,"request-memory.js"],[105386,""],[105398,"sample-meta.js"],[105415,""],[105438,"scene-focus.js"],[105605,""],[105623,"scene-pieces.js"],[105788,""],[105814,"scene-ru.js"],[105922,""],[105927,"schema.js"],[106515,""],[106540,"settings-easy.js"],[107377,""],[107407,"settings-friendly.js"],[108156,""],[108175,"settings-sync.js"],[108415,""],[108451,"settings.js"],[109795,""],[109815,"snapshot-edits.js"],[109959,""],[109972,"st-css-fix.js"],[110156,""],[110181,"stats-chat.js"],[110372,""],[110391,"store.js"],[110686,""],[110714,"story-time.js"],[111175,""],[111208,"summary-fields.js"],[111745,""],[111757,"swipe-away.js"],[111828,""],[111844,"tabs-order.js"],[111934,""],[111956,"tavern-theme.js"],[112317,""],[112345,"theme-file.js"],[112551,""],[112564,"theme-shield.js"],[112803,""],[112836,"themes.js"],[113953,""],[113978,"token-budget.js"],[114213,""],[114233,"translate-guard.js"],[114758,""],[114779,"trouble-report.js"],[114925,""],[114945,"trust-curves.js"],[115363,""],[115450,"cue-sources.js"],[115496,""],[115553,"render/pregnancy-notes.js"],[115665,""],[115674,"kid-notes.js"],[115834,""],[115837,"turn-notes.js"],[118155,""],[118174,"units.js"],[118369,""],[118425,"user-chat.js"],[119480,""],[119532,"utils.js"],[120247,""],[120263,"whats-new.js"],[120435,""],[120451,"wide-layout.js"],[120734,""],[120924,"gen-ticket.js"],[120992,""],[120999,"hud-every.js"],[121042,""],[121069,"render/pet-looks.js"],[121259,""],[121264,"render/companions.js"],[121357,""],[121398,"disputes-ui.js"],[121511,""],[121531,"field-edit.js"],[121611,""],[121630,"edit-target.js"],[121767,""],[121772,"milestone-form.js"],[121861,""],[121866,"edit-copies.js"],[121975,""],[122008,"render/dreams.js"],[122370,""],[122379,"render/intercepts.js"],[122591,""],[122608,"render/route-places.js"],[122673,""],[122684,"render/secrets-grid.js"],[122958,""],[122973,"render/misunderstandings.js"],[123248,""],[123251,"render/memory.js"],[123735,""],[123752,"render/medieval.js"],[124189,""],[124196,"family-edit-ui.js"],[124574,""],[124577,"render/scene-art.js"],[125074,""],[125077,"render/scene-plus.js"],[125469,""],[125472,"render/scene.js"],[125714,""],[125717,"render/scene-era.js"],[126217,""],[126222,"pregnancy-ui.js"],[126336,""],[126361,"render/era-fantasy.js"],[127165,""],[127168,"render/era-medieval.js"],[127542,""],[127559,"anim-rest.js"],[127709,""],[127712,"crash-hint.js"],[127777,""],[127782,"dom-patch.js"],[127850,""],[127861,"render/light.js"],[127929,""],[127940,"adapt-prompt.js"],[128052,""],[128063,"edit-window.js"],[128105,""],[128114,"chat-load-guard.js"],[128176,""],[128195,"phone-known.js"],[128423,""],[128430,"stream-rescue.js"],[128507,""],[128510,"palette.js"],[128783,""],[128794,"index.js"],[140362,""]],"i18n-en_js.js":[[16,"i18n-en.js"],[12654,""]],"memory-restore-ui_js.js":[[15,"memory-restore-ui.js"],[141,""]],"phone-float_js.js":[[24,"phone-float.js"],[571,""]],"prompt_js.js":[[35,"prompt-en.js"],[208,""],[229,"kids-watch.js"],[300,""],[303,"auto-sections.js"],[472,""],[479,"prompt-short.js"],[651,""],[674,"prompt.js"],[1650,""]],"regen_js.js":[[67,"phone-regen.js"],[183,""],[208,"regen.js"],[1410,""]],"render_archive_js.js":[[33,"render/archive-maps.js"],[180,""],[189,"render/archive-trust.js"],[428,""],[443,"render/archive.js"],[1769,""]],"render_assistant-prompt-edit_js.js":[[29,"render/assistant-parts.js"],[193,""],[211,"render/assistant-prompt-edit.js"],[360,""],[373,"render/assistant-prompt.js"],[411,""]],"render_delivery-gen_js.js":[[23,"render/delivery-gen.js"],[286,""]],"render_heraldry-edit_js.js":[[16,"render/heraldry-edit.js"],[106,""]],"render_holiday-day_js.js":[[25,"render/holiday-day.js"],[322,""]],"render_holiday-prep_js.js":[[22,"render/holiday-prep.js"],[253,""]],"render_music-incompetech_js.js":[[13,"render/music-incompetech.js"],[1470,""]],"render_place-gen_js.js":[[23,"render/place-gen.js"],[244,""]],"render_sample-hud-en_js.js":[[27,"render/sample-hud-en.js"],[799,""]],"render_sample-hud_js.js":[[27,"render/sample-hud.js"],[834,""]],"settings-deep_js.js":[[32,"settings-deep.js"],[610,""]],"settings-history_js.js":[[17,"chat-copy.js"],[167,""],[182,"settings-file.js"],[309,""],[327,"settings-history.js"],[415,""]],"settings-ui_js.js":[[27,"hud-backup.js"],[219,""],[234,"settings-file.js"],[361,""],[379,"settings-history.js"],[467,""],[499,"size-preview.js"],[1006,""],[1011,"settings-sections.js"],[1099,""],[1104,"trust-stages-settings.js"],[1212,""],[1217,"cues-settings.js"],[1357,""],[1362,"home-cutoffs-settings.js"],[1428,""],[1487,"avatar-crop.js"],[1685,""],[1710,"settings-ui.js"],[4167,""]],"sidebar_js.js":[[22,"sidebar.js"],[426,""]],"translations_meta_js.js":[[13,"translations/meta.js"],[16,""]],"translations_table_js.js":[[19,"translations/table.js"],[145,""]],"user-chat-ui_js.js":[[52,"user-chat-ui.js"],[2277,""]]};
+globalThis.__hudLines = {"assistant-actions_js-assistant-lore_js.js":[[36,"assistant-actions.js"],[525,""],[553,"assistant-design-css.js"],[672,""],[675,"assistant-design.js"],[857,""],[875,"assistant-fill.js"],[1044,""],[1078,"assistant-lore-fine.js"],[1211,""],[1247,"assistant-lore.js"],[1711,""],[1739,"assistant-memory.js"],[1863,""],[1896,"assistant-messages.js"],[2702,""],[2733,"assistant-request.js"],[2919,""],[2943,"lore-dialog.js"],[3308,""],[3380,"assistant-core.js"],[3939,""],[3942,"assistant-keep.js"],[4040,""],[4043,"render/assistant-place.js"],[4087,""],[4104,"assistant-files.js"],[4267,""],[4276,"assistant-photo.js"],[4508,""],[4513,"assistant-stream.js"],[4682,""],[4689,"assistant-guide.js"],[4874,""],[4881,"render/assistant-menu.js"],[5322,""],[5325,"assistant-modes.js"],[5462,""],[5465,"render/assistant-sessions.js"],[5756,""],[5761,"render/assistant-show.js"],[5995,""],[5998,"render/assistant-cards.js"],[6629,""],[6636,"render/assistant-code.js"],[7012,""],[7015,"render/assistant.js"],[9986,""],[10023,"render/holiday-gen.js"],[10490,""]],"assistant-backup_js.js":[[20,"assistant-backup.js"],[160,""],[176,"chat-copy.js"],[326,""]],"assistant-float_js.js":[[18,"assistant-float.js"],[172,""],[200,"render/assistant-parts.js"],[364,""]],"assistant-settings_js.js":[[35,"assistant-settings.js"],[435,""]],"assistant-warm_js.js":[[12,"assistant-warm.js"],[54,""]],"chronicle-cleanup_js.js":[[14,"chronicle-cleanup.js"],[123,""]],"customize-detail_js.js":[[23,"customize-detail.js"],[157,""]],"customize-links_js.js":[[35,"customize-links.js"],[575,""]],"customize_js.js":[[23,"customize-detail.js"],[157,""],[207,"customize-off.js"],[256,""],[261,"customize-tabs.js"],[393,""],[408,"render/sample-translate.js"],[491,""],[514,"customize-easy.js"],[631,""],[634,"customize.js"],[1976,""]],"guide_js.js":[[17,"guide.js"],[336,""]],"hud-backup_js.js":[[17,"chat-copy.js"],[167,""],[193,"hud-backup.js"],[385,""]],"hud.js":[[16,"age-check.js"],[105,""],[120,"archive-names.js"],[452,""],[503,"assistant-log.js"],[941,""],[961,"assistant-trace.js"],[1112,""],[1129,"avatar-storage.js"],[1376,""],[1411,"avatars.js"],[2168,""],[2214,"omega-edit.js"],[2248,""],[2253,"block-edit-ui.js"],[3362,""],[3408,"block-edit.js"],[4281,""],[4299,"block-pins-ui.js"],[4628,""],[4653,"block-pins.js"],[4857,""],[4895,"body-cues.js"],[6029,""],[6041,"card-heights.js"],[6090,""],[6120,"cast.js"],[6638,""],[6668,"chat-looks.js"],[7102,""],[7115,"chat-save.js"],[7202,""],[7233,"chat-shift.js"],[7574,""],[7591,"chat-stats.js"],[8039,""],[8083,"chronicle-store.js"],[8739,""],[8755,"chronicle.js"],[8920,""],[8943,"cleared-fields.js"],[9152,""],[9182,"codes.js"],[9719,""],[9740,"compact-fields.js"],[9895,""],[9907,"confirm-erase.js"],[9941,""],[9962,"contrast.js"],[10225,""],[10242,"css-loader.js"],[10400,""],[10432,"custom-stats.js"],[10694,""],[10718,"deep-fields.js"],[11096,""],[11114,"detail-boost.js"],[11178,""],[11206,"disputes.js"],[11446,""],[11465,"edit-choices.js"],[11791,""],[11806,"edit-mark.js"],[11833,""],[11854,"edit-past.js"],[12128,""],[12172,"era.js"],[12325,""],[12370,"render/xray-full.js"],[12836,""],[12887,"render/lift.js"],[13017,""],[13026,"color-picker.js"],[13226,""],[13229,"emoji-fallback.js"],[13318,""],[13321,"scroll-chain.js"],[13409,""],[13412,"skip-highlight.js"],[13443,""],[13452,"events.js"],[17421,""],[17439,"faction-groups.js"],[17600,""],[17614,"fonts.js"],[17670,""],[17683,"group-cards.js"],[17740,""],[17760,"help.js"],[18306,""],[18350,"history-analyzer.js"],[19351,""],[19364,"history-context.js"],[19388,""],[19409,"history-maps.js"],[19827,""],[19861,"hud-block.js"],[20458,""],[20481,"hud-check.js"],[20716,""],[20753,"failed-reply.js"],[21031,""],[21043,"hud-diagnostics.js"],[21308,""],[21338,"hud-erase.js"],[22099,""],[22111,"hud-errors.js"],[22243,""],[22274,"hud-expand.js"],[23231,""],[23249,"hud-parser.js"],[24256,""],[24309,"hud-snapshot.js"],[25248,""],[25284,"translations/languages.js"],[25287,""],[25290,"i18n.js"],[25928,""],[25939,"key-names.js"],[26023,""],[26040,"korean-names.js"],[26134,""],[26145,"last-hud.js"],[26173,""],[26196,"lore.js"],[26595,""],[26616,"manual-gender.js"],[26766,""],[26790,"date-moves.js"],[26832,""],[26839,"memory-age.js"],[27057,""],[27076,"memory-restore.js"],[27189,""],[27206,"memorybooks-link.js"],[27359,""],[27386,"misunderstandings.js"],[27644,""],[27677,"names.js"],[28525,""],[28540,"no-fx.js"],[28741,""],[28780,"offload.js"],[29505,""],[29522,"omega-chat.js"],[29598,""],[29618,"omega-kinds.js"],[29810,""],[29824,"phone-draft-chat.js"],[29844,""],[29861,"phone-foreign.js"],[30027,""],[30050,"phone-hand.js"],[30221,""],[30265,"photo-cast.js"],[30567,""],[30572,"photo-options.js"],[30719,""],[30730,"phone-image-gen.js"],[31532,""],[31558,"phone-owner.js"],[31728,""],[31742,"phone-read.js"],[31807,""],[31827,"phone-st-apps.js"],[32116,""],[32151,"phone-st-link.js"],[32626,""],[32641,"phone-width.js"],[32826,""],[32859,"photo-album.js"],[33036,""],[33057,"photo-edits.js"],[33220,""],[33272,"photo-context.js"],[33361,""],[33368,"photo-drawers.js"],[34087,""],[34090,"photo-engine.js"],[34353,""],[34380,"photo-moment.js"],[34486,""],[34493,"photo-origin.js"],[34701,""],[34735,"photo-prompt.js"],[35197,""],[35211,"photo-view.js"],[35354,""],[35369,"photo-window.js"],[35487,""],[35511,"pinned-fields.js"],[35659,""],[35682,"player-edits.js"],[35930,""],[35946,"profile-guard.js"],[36046,""],[36059,"prompt-cache.js"],[36224,""],[36238,"raw-guard.js"],[36308,""],[36327,"records-merge.js"],[36461,""],[36480,"render/almanac.js"],[36594,""],[36626,"render/babies.js"],[37156,""],[37172,"render/bank-feed.js"],[37309,""],[37320,"render/bank-icons.js"],[37359,""],[37382,"render/bank.js"],[38010,""],[38026,"render/bets.js"],[38100,""],[38125,"render/body-art.js"],[38469,""],[38485,"render/body-layers.js"],[38618,""],[38643,"render/calendar.js"],[39132,""],[39153,"render/canon.js"],[39490,""],[39561,"render/old-friends.js"],[39637,""],[39662,"render/carryover.js"],[41497,""],[41517,"render/char-limit.js"],[41605,""],[41656,"render/underwear.js"],[41798,""],[41805,"render/ill-icons.js"],[41901,""],[41926,"render/rest-hint.js"],[41953,""],[41960,"render/pregnancy-loss.js"],[42106,""],[42113,"render/pregnancy-folds.js"],[42174,""],[42183,"render/pregnancy.js"],[42598,""],[42605,"render/postpartum.js"],[42701,""],[42706,"render/sti-views.js"],[43183,""],[43192,"render/men-conception.js"],[43377,""],[43406,"render/key-art.js"],[43594,""],[43597,"render/views-fields.js"],[44720,""],[44745,"render/character.js"],[47044,""],[47063,"render/clothes-art-sp.js"],[47419,""],[47422,"render/clothes-art.js"],[47749,""],[47770,"render/combat.js"],[48094,""],[48200,"render/conception.js"],[50588,""],[50611,"render/consequences.js"],[50842,""],[50858,"render/cycle-libido.js"],[51067,""],[51091,"render/day-order.js"],[51502,""],[51520,"render/decor-body.js"],[51622,""],[51657,"render/decor-card.js"],[51976,""],[52015,"render/decor-era.js"],[52301,""],[52351,"render/decor-weapons.js"],[52426,""],[52429,"render/decor-life.js"],[52737,""],[52762,"render/decor-memory.js"],[53043,""],[53058,"render/decor-sky.js"],[53141,""],[53196,"render/decor-news.js"],[53289,""],[53294,"render/decor-world.js"],[53702,""],[53742,"render/delivery.js"],[56603,""],[56630,"render/diary.js"],[57270,""],[57289,"render/duel.js"],[57630,""],[57655,"render/era-scenes.js"],[57925,""],[57928,"render/era-dress.js"],[58107,""],[58123,"render/erase-button.js"],[58168,""],[58212,"render/pet-real.js"],[58775,""],[58782,"render/extras.js"],[59595,""],[59620,"render/faction-locks.js"],[59853,""],[59875,"render/factions.js"],[60204,""],[60223,"render/family-asks.js"],[60322,""],[60342,"render/family-tree.js"],[61319,""],[61345,"render/family-views.js"],[61755,""],[61774,"render/fertility.js"],[61992,""],[62011,"render/fetus.js"],[62149,""],[62160,"render/fold.js"],[62191,""],[62203,"render/fx.js"],[62305,""],[62321,"render/heat-block.js"],[62589,""],[62618,"render/heraldry.js"],[62810,""],[62857,"render/holiday-lore.js"],[63523,""],[63541,"render/holidays.js"],[63718,""],[63745,"render/home-debt.js"],[64133,""],[64168,"render/home-feed.js"],[65011,""],[65029,"render/home-logic.js"],[65484,""],[65503,"render/home-panel.js"],[65600,""],[65621,"render/home.js"],[65968,""],[65993,"render/icon-paths.js"],[66148,""],[66151,"render/hud-icons.js"],[66363,""],[66374,"render/icons.js"],[66424,""],[66495,"render/morning-pill.js"],[66961,""],[67000,"render/intimacy.js"],[69632,""],[69646,"render/know-lines.js"],[69721,""],[69734,"render/lazy-svg.js"],[69833,""],[69852,"render/life-combat.js"],[70143,""],[70205,"render/life-prose.js"],[70350,""],[70369,"render/life.js"],[72643,""],[72656,"render/long-list.js"],[72701,""],[72727,"render/look.js"],[73454,""],[73466,"render/lore-share.js"],[73489,""],[73530,"render/medieval-life.js"],[73898,""],[73926,"render/medieval-workshop.js"],[74120,""],[74127,"render/medieval-views.js"],[74624,""],[74651,"render/messenger.js"],[74946,""],[74970,"render/milestones.js"],[75249,""],[75282,"render/msg-feed.js"],[75811,""],[75840,"render/msg-parts.js"],[76252,""],[76266,"render/music-data.js"],[76326,""],[76356,"render/music-lib.js"],[76529,""],[76587,"render/music-stations.js"],[76718,""],[76721,"render/music-radio.js"],[76864,""],[76869,"render/music-free.js"],[77056,""],[77061,"render/music.js"],[79513,""],[79544,"render/notice-dice.js"],[80036,""],[80073,"render/omega-heat.js"],[81203,""],[81218,"render/omegaverse.js"],[81429,""],[81446,"render/pet-wounds.js"],[81607,""],[81633,"render/phone-common.js"],[81780,""],[81819,"render/phone-extra.js"],[82611,""],[82626,"render/phone-home-edit.js"],[83154,""],[83172,"render/phone-icons.js"],[83444,""],[83501,"render/phone-settings.js"],[85080,""],[85095,"render/phone-shade.js"],[85371,""],[85396,"render/phone-widget-list.js"],[85460,""],[85518,"render/phone-widgets.js"],[85947,""],[85976,"render/phone-apps.js"],[86257,""],[86270,"render/phone.js"],[86978,""],[87003,"render/place-lore.js"],[87312,""],[87350,"render/power-atlas.js"],[87400,""],[87403,"render/powers.js"],[87961,""],[87988,"render/pregnancy-plus.js"],[88293,""],[88325,"render/relations-graph.js"],[89662,""],[89678,"render/rumor-times.js"],[89802,""],[89851,"render/xray.js"],[91284,""],[91287,"render/scene-body.js"],[93223,""],[93241,"render/scene-clock.js"],[93477,""],[93509,"render/sti.js"],[94296,""],[94322,"render/summary-card.js"],[94879,""],[94904,"render/thread-due.js"],[95439,""],[95455,"render/token-note.js"],[95485,""],[95498,"render/tones.js"],[95538,""],[95555,"render/topbar-icons.js"],[95646,""],[95703,"render/trust-stages.js"],[97031,""],[97044,"render/view-icons.js"],[97180,""],[97195,"render/view-props.js"],[97364,""],[97387,"render/views-diary.js"],[97786,""],[97810,"render/views-plus.js"],[98389,""],[98415,"render/views-scenes.js"],[98719,""],[98745,"render/views-story.js"],[99849,""],[99879,"render/view-props-art.js"],[100054,""],[100057,"render/views-things.js"],[100238,""],[100284,"render/route-map.js"],[100463,""],[100490,"render/views.js"],[101932,""],[101961,"render/wallet-plan-logic.js"],[102384,""],[102405,"render/wallet-plan.js"],[102637,""],[102655,"render/wallet-transfers.js"],[102759,""],[102779,"render/world-life-art.js"],[103132,""],[103137,"render/world-life-views.js"],[103348,""],[103377,"render/world-views.js"],[104113,""],[104146,"render/world-city.js"],[104279,""],[104294,"render/world.js"],[104669,""],[104687,"reply-knowledge.js"],[104760,""],[104774,"reply-target.js"],[104805,""],[104823,"report-window.js"],[105136,""],[105160,"request-memory.js"],[105402,""],[105414,"sample-meta.js"],[105431,""],[105454,"scene-focus.js"],[105621,""],[105639,"scene-pieces.js"],[105804,""],[105830,"scene-ru.js"],[105938,""],[105943,"schema.js"],[106531,""],[106556,"settings-easy.js"],[107393,""],[107423,"settings-friendly.js"],[108172,""],[108191,"settings-sync.js"],[108431,""],[108467,"settings.js"],[109811,""],[109831,"snapshot-edits.js"],[109975,""],[109988,"st-css-fix.js"],[110172,""],[110197,"stats-chat.js"],[110388,""],[110407,"store.js"],[110702,""],[110730,"story-time.js"],[111191,""],[111224,"summary-fields.js"],[111761,""],[111773,"swipe-away.js"],[111844,""],[111860,"tabs-order.js"],[111950,""],[111972,"tavern-theme.js"],[112333,""],[112361,"theme-file.js"],[112567,""],[112580,"theme-shield.js"],[112819,""],[112852,"themes.js"],[113969,""],[113994,"token-budget.js"],[114229,""],[114249,"translate-guard.js"],[114774,""],[114795,"trouble-report.js"],[114941,""],[114961,"trust-curves.js"],[115379,""],[115466,"cue-sources.js"],[115512,""],[115569,"render/pregnancy-notes.js"],[115681,""],[115690,"kid-notes.js"],[115850,""],[115853,"turn-notes.js"],[118171,""],[118190,"units.js"],[118385,""],[118441,"user-chat.js"],[119496,""],[119548,"utils.js"],[120263,""],[120279,"whats-new.js"],[120451,""],[120467,"wide-layout.js"],[120750,""],[120940,"gen-ticket.js"],[121008,""],[121015,"hud-every.js"],[121058,""],[121085,"render/pet-looks.js"],[121275,""],[121280,"render/companions.js"],[121373,""],[121390,"card-menu.js"],[121533,""],[121562,"disputes-ui.js"],[121675,""],[121695,"field-edit.js"],[121775,""],[121794,"edit-target.js"],[121931,""],[121936,"milestone-form.js"],[122025,""],[122030,"edit-copies.js"],[122139,""],[122172,"render/dreams.js"],[122534,""],[122543,"render/intercepts.js"],[122755,""],[122772,"render/route-places.js"],[122837,""],[122848,"render/secrets-grid.js"],[123122,""],[123137,"render/misunderstandings.js"],[123412,""],[123415,"render/memory.js"],[123899,""],[123916,"render/medieval.js"],[124353,""],[124360,"family-edit-ui.js"],[124738,""],[124741,"render/scene-art.js"],[125238,""],[125241,"render/scene-plus.js"],[125633,""],[125636,"render/scene.js"],[125878,""],[125881,"render/scene-era.js"],[126381,""],[126386,"pregnancy-ui.js"],[126500,""],[126525,"render/era-fantasy.js"],[127329,""],[127332,"render/era-medieval.js"],[127706,""],[127723,"anim-rest.js"],[127873,""],[127876,"crash-hint.js"],[127941,""],[127946,"dom-patch.js"],[128014,""],[128023,"render/light.js"],[128091,""],[128102,"adapt-prompt.js"],[128214,""],[128225,"edit-window.js"],[128267,""],[128276,"chat-load-guard.js"],[128338,""],[128357,"phone-known.js"],[128585,""],[128592,"stream-rescue.js"],[128669,""],[128672,"palette.js"],[128945,""],[128956,"index.js"],[140541,""]],"i18n-en_js.js":[[16,"i18n-en.js"],[12666,""]],"memory-restore-ui_js.js":[[15,"memory-restore-ui.js"],[141,""]],"phone-float_js.js":[[24,"phone-float.js"],[571,""]],"prompt_js.js":[[35,"prompt-en.js"],[208,""],[229,"kids-watch.js"],[300,""],[303,"auto-sections.js"],[472,""],[479,"prompt-short.js"],[651,""],[674,"prompt.js"],[1650,""]],"regen_js.js":[[67,"phone-regen.js"],[183,""],[208,"regen.js"],[1419,""]],"render_archive_js.js":[[33,"render/archive-maps.js"],[180,""],[189,"render/archive-trust.js"],[428,""],[443,"render/archive.js"],[1769,""]],"render_assistant-prompt-edit_js.js":[[29,"render/assistant-parts.js"],[193,""],[211,"render/assistant-prompt-edit.js"],[360,""],[373,"render/assistant-prompt.js"],[411,""]],"render_delivery-gen_js.js":[[23,"render/delivery-gen.js"],[286,""]],"render_heraldry-edit_js.js":[[16,"render/heraldry-edit.js"],[106,""]],"render_holiday-day_js.js":[[25,"render/holiday-day.js"],[322,""]],"render_holiday-prep_js.js":[[22,"render/holiday-prep.js"],[253,""]],"render_music-incompetech_js.js":[[13,"render/music-incompetech.js"],[1470,""]],"render_place-gen_js.js":[[23,"render/place-gen.js"],[244,""]],"render_sample-hud-en_js.js":[[27,"render/sample-hud-en.js"],[799,""]],"render_sample-hud_js.js":[[27,"render/sample-hud.js"],[834,""]],"settings-deep_js.js":[[32,"settings-deep.js"],[610,""]],"settings-history_js.js":[[17,"chat-copy.js"],[167,""],[182,"settings-file.js"],[309,""],[327,"settings-history.js"],[415,""]],"settings-ui_js.js":[[27,"hud-backup.js"],[219,""],[234,"settings-file.js"],[361,""],[379,"settings-history.js"],[467,""],[499,"size-preview.js"],[1006,""],[1011,"settings-sections.js"],[1099,""],[1104,"trust-stages-settings.js"],[1212,""],[1217,"cues-settings.js"],[1357,""],[1362,"home-cutoffs-settings.js"],[1428,""],[1487,"avatar-crop.js"],[1685,""],[1710,"settings-ui.js"],[4167,""]],"sidebar_js.js":[[22,"sidebar.js"],[426,""]],"translations_meta_js.js":[[13,"translations/meta.js"],[16,""]],"translations_table_js.js":[[19,"translations/table.js"],[145,""]],"user-chat-ui_js.js":[[52,"user-chat-ui.js"],[2277,""]]};

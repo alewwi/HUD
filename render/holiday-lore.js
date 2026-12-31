@@ -13,17 +13,17 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { сохранитьМету } from '../chat-save.js?v=23.91.39-omega.1';
-import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.39-omega.1';
-import { settings } from '../settings.js?v=23.91.39-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.39-omega.1';
-import { добавитьПодсказку, убратьПодсказкиПраздника, убратьПодсказкиПоКлючу, принятыеПриглашения } from '../turn-notes.js?v=23.91.39-omega.1';
-import { праздникиГода } from './holidays.js?v=23.91.39-omega.1';
-import { раскрывашка } from './fold.js?v=23.91.39-omega.1';
-import { старина } from '../era.js?v=23.91.39-omega.1';
-import { примерМета } from '../sample-meta.js?v=23.91.39-omega.1';
-import { наСдвиг } from '../chat-shift.js?v=23.91.39-omega.1';
-import { развернутьHUD } from '../offload.js?v=23.91.39-omega.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.40-omega.1';
+import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.40-omega.1';
+import { settings } from '../settings.js?v=23.91.40-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.40-omega.1';
+import { добавитьПодсказку, убратьПодсказкиПраздника, убратьПодсказкиПоКлючу, принятыеПриглашения } from '../turn-notes.js?v=23.91.40-omega.1';
+import { праздникиГода } from './holidays.js?v=23.91.40-omega.1';
+import { раскрывашка } from './fold.js?v=23.91.40-omega.1';
+import { старина } from '../era.js?v=23.91.40-omega.1';
+import { примерМета } from '../sample-meta.js?v=23.91.40-omega.1';
+import { наСдвиг } from '../chat-shift.js?v=23.91.40-omega.1';
+import { развернутьHUD } from '../offload.js?v=23.91.40-omega.1';
 
 const КЛЮЧ = 'tavernosHudHolidays';
 const ДЕНЬ = 864e5;
@@ -608,7 +608,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
       if (шаг.dataset.hudPrepdrop !== undefined) {
         // Окно подтверждения (confirm-erase.js): подготовка уходит совсем.
         const ключ = шаг.dataset.hudPrepdrop;
-        import('../confirm-erase.js?v=23.91.39-omega.1').then(м => м.уверены({
+        import('../confirm-erase.js?v=23.91.40-omega.1').then(м => м.уверены({
           что: `«${шаг.dataset.name || ''}»`, текст: 'Подготовка уберётся совсем: модель перестанет её получать, а список шагов пропадёт.', кнопка: 'Убрать',
         })).then(да => {
           if (!да) return;
@@ -644,7 +644,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
       let данные = null;
       try { данные = JSON.parse(плашка.dataset.holPrep || 'null'); } catch (_) { данные = null; }
       if (!данные) return;
-      import('./holiday-prep.js?v=23.91.39-omega.1').then(м => м.открытьПодготовку(данные))
+      import('./holiday-prep.js?v=23.91.40-omega.1').then(м => м.открытьПодготовку(данные))
         .catch(err => console.error('[TavernOS HUD] окно подготовки не загрузилось:', err));
       return;
     }
