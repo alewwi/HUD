@@ -130,6 +130,8 @@ export const ИКОНКИ = {
   bread: 'M4 11a5 4 0 0 1 5-4h6a5 4 0 0 1 5 4c0 1.2-.8 2-2 2v6H6v-6c-1.2 0-2-.8-2-2Z M9 11l1 1.5 M13 10.5l1 1.5',
 };
 
-export const ико = (имя, класс = '') => `<svg class="hud-v-ico${класс ? ' ' + класс : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ИКОНКИ[имя] || ИКОНКИ.diamond}"/></svg>`;
+// Рисунки, у которых середина не в середине поля: в кружке они висели сбоку. Сдвиг поля, а не пути.
+const СДВИГ = { hanger: [0, -2.2], bra: [0, -3], stairs: [0, 2], tool: [1.8, .8], hearts: [-.5, 1.3], heel: [0, 1.7], bomb: [1.2, -1], leg: [1.5, 0], shower: [-1.5, .5], broom: [-1.5, 0], sparkle: [1, .3], sock: [1.5, -.4], run: [1.2, .8], antenna: [0, 1.5], flame: [0, .7], key: [.5, -1], wave: [0, -1], mic: [0, -1], moonstar: [.2, -1], reply: [0, 1], bread: [0, 1], car: [0, 1], wind: [-.8, -.4] };
+export const ико = (имя, класс = '') => `<svg class="hud-v-ico${класс ? ' ' + класс : ''}" viewBox="${(Object.hasOwn(СДВИГ, имя) ? СДВИГ[имя] : [0, 0]).join(' ')} 24 24" aria-hidden="true"><path d="${ИКОНКИ[имя] || ИКОНКИ.diamond}"/></svg>`;
 // Значок в медальоне: кружок со стеклянной заливкой в тоне акцента.
 export const медаль = (имя, класс = '') => `<i class="hud-v-medal${класс ? ' ' + класс : ''}" aria-hidden="true">${ико(имя)}</i>`;

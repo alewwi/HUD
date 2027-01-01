@@ -534,7 +534,7 @@
 .hud-life-pills .hud-v-tag, .hud-life-hint .is-find { text-transform: none; letter-spacing: .01em; }
 /* Это сам текст записи, а не ярлык: не мельче даты над ним. */
 .hud-life .hud-life-pills .hud-v-tag { padding: 4px 10px; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 500; line-height: 1.35; color: inherit; }
-.hud-life .hud-life-hint .is-find { padding: 3px 9px; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 500; }
+.hud-life .hud-life-hint .is-find { color: var(--hud-text, inherit); padding: 3px 9px; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 500; }
 
 /* Убрать человека из быта и вернуть обратно. */
 .hud-life-off { all: unset; box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -3px -5px -3px 0; border-radius: 50%; cursor: pointer; opacity: .75; color: var(--v-ink-soft, var(--hud-text-muted, currentColor)); }

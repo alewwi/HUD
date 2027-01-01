@@ -4,11 +4,11 @@
 // сообщения и сбор собеседников по строкам переписки. Лежит отдельно,
 // чтобы ни один из двух модулей не пришлось объявлять главным.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.40-omega.1';
-import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.40-omega.1';
-import { фотоПоИмени } from '../avatars.js?v=23.91.40-omega.1';
-import { namesLikelySame, ктоЗаЗаписью, настоящееИмяКонтакта } from '../names.js?v=23.91.40-omega.1';
-import { G_ICONS } from './icons.js?v=23.91.40-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.41-omega.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.41-omega.1';
+import { фотоПоИмени } from '../avatars.js?v=23.91.41-omega.1';
+import { namesLikelySame, ктоЗаЗаписью, настоящееИмяКонтакта } from '../names.js?v=23.91.41-omega.1';
+import { G_ICONS } from './icons.js?v=23.91.41-omega.1';
 
 // Обращения без адресата: такие имена в собеседники не годятся.
 const GENERIC_PARTY = /^(все|всем|all|everyone|группа|group|чат|chat|вы|you|user|я|me)$/i;
@@ -36,7 +36,7 @@ export function msgTimeOf(raw) {
     if (field) return (field.match(/\d{1,2}:\d{2}/) || [''])[0];
   }
   // Полей нет — смотрим хвост: «…текст 22:02 ✓».
-  const tail = s.match(/(?:\b(?:Вчера|Сегодня|Завтра)[,\s]*)?\b(\d{1,2}:\d{2})\s*(?:✓+|read|unread|доставлен[а-я]*|прочитан[а-я]*|отправлен[а-я]*|draft|черновик)?\s*$/i);
+  const tail = s.match(/\b(\d{1,2}:\d{2})\s*(?:✓+|read|unread|доставлен[а-я]*|прочитан[а-я]*|отправлен[а-я]*|draft|черновик)?\s*$/i);
   return tail ? tail[1] : '';
 }
 // label — имя на экране, если фото ищем по другому (ласковая запись «Любимая»:

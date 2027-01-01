@@ -108,7 +108,7 @@
 /* Титр: метка, заголовок и весь текст сюжета. */
 .hud-wv.is-tv .lower { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 9px 0 0; background: linear-gradient(90deg, rgba(4,10,26,.5), rgba(4,10,26,.78) 30%); outline: 0; }
 .hud-wv.is-tv .lower:focus-visible { box-shadow: inset 0 0 0 2px #9fd0ff; }
-.hud-wv.is-tv .lower .tag { padding: 3px 9px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--hud-text-on-dark, #fff); background: var(--hud-accent, #c31f38); }
+.hud-wv.is-tv .lower .tag { padding: 3px 9px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--hud-accent-ink, #fff); background: var(--hud-accent, #c31f38); }
 .hud-wv.is-tv .seg { display: none; align-self: stretch; min-width: 0; } .hud-wv.is-tv .seg.is-on { display: block; }
 .hud-wv.is-tv .lower b { display: block; padding: 7px 10px 8px; background: linear-gradient(90deg, var(--hud-paper), color-mix(in oklab, #9fb0d0 var(--hud-paper-tint), var(--hud-paper-2))); color: var(--hud-paper-ink); font-size: 1em; line-height: 1.28; text-shadow: none !important; overflow-wrap: break-word; }
 /* Светлая бумага заголовка лежит на тёмном эфире: прозрачной ей быть нельзя, тёмные буквы пропадут. */

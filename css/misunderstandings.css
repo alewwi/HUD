@@ -47,7 +47,7 @@
 .hud-mis-face {
   display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 3px; border-radius: 50%;
   font-size: max(calc(10px * var(--hud-fs, 1)), .82em); font-weight: 700; color: #fff;
-  background: radial-gradient(circle at 34% 28%, hsl(var(--h, 280) 55% 62%), hsl(var(--h, 280) 45% 34%));
+  background: radial-gradient(circle at 34% 28%, hsl(var(--h, 280) 52% 44%), hsl(var(--h, 280) 45% 26%));
   background-size: cover; background-position: center top;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--mis-acc) 26%, transparent), 0 3px 8px rgba(0,0,0,.35);
 }

@@ -12,12 +12,12 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.40-omega.1';
-import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.40-omega.1';
-import { avaFace } from './phone-common.js?v=23.91.40-omega.1';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.40-omega.1';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.40-omega.1';
-import { первыйВид, адресСообщения, естьПромпт } from '../photo-album.js?v=23.91.40-omega.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.41-omega.1';
+import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.41-omega.1';
+import { avaFace } from './phone-common.js?v=23.91.41-omega.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.41-omega.1';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.41-omega.1';
+import { первыйВид, адресСообщения, естьПромпт } from '../photo-album.js?v=23.91.41-omega.1';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -240,8 +240,10 @@ export function разобратьСообщение(raw) {
   let части = String(raw || '').replace(/^(?:M|Msg|Сообщение|Chat|Чат):\s*/i, '').trim().split('|').map(s => s.trim());
   let тело = части[0], время = части.length > 1 ? части[1] : '', статус = части.length > 2 ? части.slice(2).join(' ') : '';
   if (части.length === 1) {
-    const хвост = тело.match(/(.*?)\s*(?:\|?\s*)(\b(?:Вчера|Сегодня|Завтра|Позавчера)[,\s]*\d{1,2}:\d{2}|\b\d{1,2}:\d{2})(?:\s*\|?\s*)(✓+|read|unread|доставлен[а-я]*|прочитан[а-я]*|отправлен[а-я]*|draft|черновик)?$/i);
-    if (хвост) { тело = хвост[1].trim(); время = хвост[2].trim(); статус = (хвост[3] || '').trim(); }
+    const хвост = тело.match(/(.*?)\s*(?:\|?\s*)(\b\d{1,2}:\d{2})(?:\s*\|?\s*)(✓+|read|unread|доставлен[а-я]*|прочитан[а-я]*|отправлен[а-я]*|draft|черновик)?$/i);
+    // «Привет! Вчера 10:00» — день тоже пометка времени. «Встретимся завтра 19:00» и
+    // «Ты был там вчера 10:00» — слова самого сообщения, их не трогаем.
+    if (хвост) { тело = хвост[1].trim().replace(/([^\s:>|])[\s|]+(?:Вчера|Сегодня|Позавчера|Yesterday|Today)\s*,?$/, '$1'); время = хвост[2].trim(); статус = (хвост[3] || '').trim(); }
   }
   const низ = (статус || '').toLowerCase();
   // Метку модель пишет и в статусе («| Draft»), и прямо в тексте — по-русски

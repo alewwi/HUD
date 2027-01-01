@@ -256,6 +256,7 @@
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .hud-uc-seg button.is-on { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 55%, rgba(20,16,30,.9)); color: #fff; }
+@supports (color: oklch(from color-mix(in srgb, red 50%, #000) min(l, .5) c h / alpha)) { .hud-uc-seg button.is-on { background: oklch(from color-mix(in srgb, var(--hud-accent, #8c5ad2) 55%, rgba(20,16,30,.9)) min(l, .54) c h / alpha); } }
 .hud-uc-mode[hidden] { display: none; }
 .hud-uc-mode { display: flex; flex-direction: column; gap: 8px; }
 .hud-uc-sheet label.hud-uc-pick { display: block; position: relative; }

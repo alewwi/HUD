@@ -94,6 +94,17 @@ const дуга = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 
 // Те же переменные строками: пока они не поменялись, цвета не разбираем.
 const ЦВЕТА_ТЕМЫ = ['--hud-accent', '--hud-purple-glow', '--hud-memory-accent', '--hud-clock-color', '--hud-msg-out-start', '--SmartThemeEmColor', '--SmartThemeQuoteColor', '--SmartThemeUnderlineColor', '--hud-text', '--SmartThemeBodyColor'];
+// Кружки с буквами (avatars.js) красятся в тон темы, буквы на них белые. Жёлтый, зелёный
+// и бирюзовый при той же светлоте ярче розового: их притемняем, пока самый светлый
+// кружок не даст 4.5:1. На розовых, винных и синих темах ничего не меняется (1).
+const КРУЖКИ = [[0, 62, 42], [-12, 52, 34], [8, 46, 48], [-18, 48, 42], [4, 70, 30], [-6, 38, 50], [-14, 64, 46], [10, 56, 36]];
+const светимость = (rgb) => { const [r, g, b] = rgb.map(v => { const x = v / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+export function притемнениеКружков(тон) {
+  let k = 1;
+  while (k > .5 && КРУЖКИ.some(([сдвиг, s, l]) => 1.05 / (светимость(изHsl(тон + сдвиг, s, l * k)) + .05) < 4.5)) k -= .02;
+  return +k.toFixed(2);
+}
+
 function читатьТему(стиль = getComputedStyle(document.documentElement)) {
   const взять = (...имена) => { for (const и of имена) { const c = разобрать(стиль.getPropertyValue(и)); if (c && c[3] > 0) return c; } return null; };
   return {
@@ -237,6 +248,7 @@ export function обновитьПалитруГрупп() {
     for (const [группа, цвет] of Object.entries(группы)) root.style.setProperty('--hud-kind-' + группа, цвет);
     // Главный тон темы — от него считаются тона людей (кружки в «Отношениях»).
     root.style.setProperty('--hud-tone-base', String(тонаГлавный));
+    root.style.setProperty('--hud-tone-k', String(притемнениеКружков(тонаГлавный)));
     root.classList.toggle('hud-kinds-light', светлаяТема);
     теньСветлойПалитры(светлаяТема);
   } catch (e) { console.warn('[TavernOS HUD] палитра секций', e); }

@@ -1862,7 +1862,7 @@
 @media (hover: hover) and (pointer: fine) { .hud-help-mark:hover { opacity: 1; } }
 .hud-help-mark.is-open {
   opacity: 1; background: var(--hud-accent);
-  color: var(--hud-card-bg, #16121f); border-color: var(--hud-accent);
+  color: var(--hud-accent-ink, #16121f); border-color: var(--hud-accent);
 }
 /* На узком экране знак чуть крупнее: иначе в кружке он почти не читается. */
 @media (max-width: 600px) {
@@ -4192,7 +4192,7 @@
 .hud-msg-wrapper.incoming .hud-msg-bubble { background: var(--hud-msg-in) !important; }
 
 /* Красный бейдж уведомлений */
-.hud-unread-badge { background: var(--hud-badge-bg) !important; box-shadow: 0 0 5px var(--hud-badge-bg) !important; }
+.hud-unread-badge { color: var(--hud-badge-ink, #fff) !important; background: var(--hud-badge-bg) !important; box-shadow: 0 0 5px var(--hud-badge-bg) !important; }
 
 /* Пилюли конфликта (Драма) */
 .hud-conflict-pill { background: var(--hud-drama-bg) !important; border-left: 3px solid var(--hud-drama-border) !important; }
@@ -4376,7 +4376,7 @@
 
 .hud-tab.intercept-tab { color: var(--hud-intercept-color) !important; }
 .hud-tab.intercept-tab.active { border-color: var(--hud-intercept-color) !important; color: #fff !important; background: transparent !important; }
-.hud-phone-owner-label.intercept-status { color: var(--hud-intercept-color) !important; text-shadow: 0 0 5px var(--hud-intercept-bg) !important; }
+.hud-phone-owner-label.intercept-status { color: color-mix(in srgb, var(--hud-intercept-color) 62%, currentColor) !important; text-shadow: 0 0 5px var(--hud-intercept-bg) !important; }
 
 /* =========================================
    ИСПРАВЛЕННАЯ ПАНЕЛЬ НАСТРОЕК (МЕНЮ)
@@ -5150,7 +5150,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   border-color: var(--hud-accent, #de859f);
   box-shadow: 0 0 0 4px rgba(222,133,159,.18), 0 0 12px var(--hud-accent, #de859f);
 }
-.hud-route-stop.is-current .hud-route-pin i { color: #fff; }
+.hud-route-stop.is-current .hud-route-pin i { color: var(--hud-accent-ink, #fff); }
 .hud-route-stop.is-current .hud-route-info b { color: #fff; }
 /* Пульс текущей точки — только после тапа или при наведении. До этого
    маршрут стоит: на телефоне десяток карточек HUD с живыми анимациями
@@ -6473,6 +6473,11 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   width: 26px; height: 26px; border-radius: 50%;
   cursor: pointer; font-size: calc(16px * var(--hud-fs, 1));
   transition: background .15s ease, transform .12s ease;
+}
+/* Стрелка перехвата — только рисунок: это чужие чаты, а не чей-то телефон, возвращаться некуда. */
+.hud-intercept-back {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; cursor: default; font-size: calc(16px * var(--hud-fs, 1));
 }
 @media (hover: hover) and (pointer: fine) { .hud-phone-back:hover { background: rgba(255,255,255,.1); } }
 .hud-phone-back:active { transform: scale(.88); }
@@ -7911,7 +7916,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   background: linear-gradient(145deg, var(--hud-phone-accent), color-mix(in srgb, var(--hud-phone-accent) 45%, #6d4ad0)) !important;
   box-shadow: 0 3px 10px color-mix(in srgb, var(--hud-phone-accent) 42%, transparent) !important;
 }
-.hud-phone-name, .hud-phone-options, .hud-phone-back { color: var(--hud-phone-accent-text); }
+.hud-phone-name, .hud-phone-options, .hud-phone-back, .hud-intercept-back { color: var(--hud-phone-accent-text); }
 .hud-phone-home-screen { --hud-accent: var(--hud-phone-accent); --hud-accent-text: initial; }
 
 /* Плотность (непрозрачность) карточек уведомлений. */
@@ -8118,7 +8123,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     font-size: calc(12.5px * var(--hud-fs, 1));
   }
-  .hud-phone-back, .hud-phone-options { flex: 0 0 auto; }
+  .hud-phone-back, .hud-intercept-back, .hud-phone-options { flex: 0 0 auto; }
 
   .hud-phone-app-title { gap: 6px; font-size: calc(14px * var(--hud-fs, 1)); }
   .hud-phone-app-title, .hud-phone-app-owner { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -8153,7 +8158,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     font-size: calc(12.5px * var(--hud-fs, 1));
   }
-  .hud-phone-back, .hud-phone-options { flex: 0 0 auto; }
+  .hud-phone-back, .hud-intercept-back, .hud-phone-options { flex: 0 0 auto; }
 
   .hud-phone-app-title { gap: 6px; font-size: calc(14px * var(--hud-fs, 1)); }
   .hud-phone-app-title, .hud-phone-app-owner { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -9494,9 +9499,15 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
    темы с серым текстом (#808080) мягкий порог давал серый лист и контраст 1.2.
    Чернила — пара к листу с оттенком текста темы: на тёмном листе светлые, на
    светлом тёмные, при любом тексте. */
-/* Буквы на сплошном акценте: на почти белом («Нуар», светлая пастель) — тёмные. */
+/* Буквы на сплошной заливке: на светлой — тёмные, на тёмной — белые. Порог — там, где белые
+   перестают читаться (L ≈ .57). Насыщенным, прежде всего красным, он чуть выше: на них белые
+   привычнее, а читаются почти так же. Раньше стоял .75, и на розовом, янтарном, сиреневом было 2.3–3.3:1. */
 @supports (color: oklch(from red l c h)) {
-  :root, .hud-phone-home-screen, .hud-row[class*=" kind-"], .hud-key-block[class*="kind-"] { --hud-accent-ink: oklch(from var(--hud-accent, #de859f) clamp(.16, calc((.75 - l) * 1000), 1) 0 h); }
+  :root, .hud-phone-home-screen, .hud-row[class*=" kind-"], .hud-key-block[class*="kind-"] { --hud-accent-ink: oklch(from var(--hud-accent, #de859f) clamp(.15, calc(((.573 + .16 * c) - l) * 1000), 1) calc(.03 * clamp(0, (l - ((.573 + .16 * c))) * 1000, 1)) h); }
+  /* То же на цвете телефона: метки карты, «Слои», галочки заметок, «Док». */
+  :root, .hud-phone-emulator { --hud-phone-ink: oklch(from var(--hud-phone-accent, var(--hud-accent, #de859f)) clamp(.15, calc(((.573 + .16 * c) - l) * 1000), 1) calc(.03 * clamp(0, (l - ((.573 + .16 * c))) * 1000, 1)) h); }
+  /* Цифра на значке уведомлений: на красном белая, на голубом и сером («Лёд», «Нуар») — тёмная. */
+  :root { --hud-badge-ink: oklch(from var(--hud-badge-bg, #ff3b30) clamp(.15, calc((.573 + .85 * max(0, c - .13) - l) * 1000), 1) 0 h); }
 }
 @supports (color: oklch(from red l c h)) {
   :root, :root.hud-scheme-light {

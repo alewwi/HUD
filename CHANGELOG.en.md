@@ -4,6 +4,22 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.41-omega.1 — 2027-01-01
+
+- Changed: letters on buttons of the theme colour are now dark when the colour is light (pink, amber, lilac, mint, light blue) and white when it is dark. They used to be white always and got lost on light colours. The button colours themselves are the same. The number on the bell follows the same rule, and so does the phone: map marks, “Layers”, note ticks, the bottom bar.
+- Fixed: light themes at night. The clock and date lay on a muddy grey block; now it is light and the letters are dark. “Plate background” and “Text color” of the scene reach the weather, mood and moon too, not only the clock.
+- Fixed: white initials in circles are readable on yellow, green and turquoise themes, and in “Ice” the letters of fighters are no longer white on white. Small labels are clearer too: the Intercepts tab, “will heal by about…”, “broken” on promises, “draft, not sent”, the role label and the seal.
+- Fixed: “Web 1.0” in the “Blue screen” and “Top secret” colours: the title and buttons in the top bar are no longer white on light. On a narrow card “★WELCOME★” does not slide under the player.
+- Fixed: letters, numbers and icons in circles sit exactly in the middle with any font, clothes are centred on their tags, faces do not hang off their rings, and the counter of the day's tasks stays inside its circle. Wound marks look the same on every device.
+- Fixed: “Web comments”, the “Forum” view: the picture on the rank shield is centred, the shield is larger and crisper, and the rank is not cut off on a narrow card.
+- Fixed: until you choose your own font, some labels lost their size and weight: the side panel, the engraved invitation, the “Counter” conflict, the event feed, large values in “Daily life”.
+- Fixed: with the Tavern's “Fast UI” the chat text showed through the top of the side panel. In the engraved invitation a long answer no longer touches the edge of its button.
+- Fixed: the back arrow in the header of an intercept closed the chat and left an empty window. Now it is just a drawing.
+- Fixed: when the model wrote a secret or a misunderstanding as nested data, the HUD replaced the text with “[object Object]” right in the message and the words were lost. They are kept now. Names, scene fields and shared memories in that form are readable too.
+- Fixed: the page no longer freezes when the model writes a huge round number.
+- Fixed: “Yesterday, 10:00” at the end of a phone message is read as time, and the word does not stay in the text. `<время>` and `<дата>` tags in a reply are read like `<time>` and `<date>`.
+- Fixed: the HUD recognises short Russian words: bar and roubles in the wallet, cabbage soup, fries and sets in delivery, nose, moustache and braid in appearance. One hint no longer stays in Russian in the English interface.
+
 ## 23.91.40-omega.1 — 2026-12-31
 
 - New: a “⋯” menu in the card's top bar. It holds updating the HUD, editing ✎, the assistant, previous versions, block order and “Something wrong?”, each with a label. The bell, ⚖ and tokens stay in view.

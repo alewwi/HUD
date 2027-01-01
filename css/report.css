@@ -126,10 +126,6 @@ dialog.hud-report::backdrop { background: rgba(6, 6, 10, .62); }
 @media (max-width: 480px) { .hud-rp-acts > :not(.is-main) { flex: 1 1 auto; margin: 0; } }
 .hud-report .hud-rp-hint { font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; opacity: .8; }
 
-/* Подпись на кнопке цвета акцента: у светлого акцента — тёмная. */
-@supports (color: oklch(from red l c h)) {
-  .hud-rp-btn.is-main { color: oklch(from var(--hud-accent, #8c5ad2) clamp(.16, calc((.6 - l) * 100), 1) .02 h); }
-}
 /* Код сломанного HUD спрятан, но ничего уже не собирается: заглушка не нужна. */
 .mes.hud-wait:has(.hud-failure) .mes_text::after { display: none; }
 /* Плашка с «Разобраться» ведёт туда же. */

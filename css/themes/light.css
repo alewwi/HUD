@@ -224,8 +224,8 @@
    Даём им насыщенную подложку темы — буква снова белая по цвету. */
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-notif-ava:not(.has-img), :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-chat-ava:not(.has-img), :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-contact-avatar:not(.has-img), :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-msg-avatar:not(.has-img) {
   background-color: var(--hud-accent) !important;
-  color: #fff !important;
-  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  color: var(--hud-accent-ink, #fff) !important;
+  text-shadow: none;
 }
 
 /* --- из css/themes.css --- */
@@ -264,7 +264,8 @@
   .hud-weather-item, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)
   .hud-mood-item, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)
   .hud-scene-atm {
-  background: var(--lt-paper) !important;
+  /* Бумага снизу, «Фон плашек» игрока поверх: без него погода и луна ночью были темнее часов. */
+  background: linear-gradient(var(--hud-weather-bg, transparent), var(--hud-weather-bg, transparent)), var(--lt-paper) !important;
   color: var(--lt-ink) !important;
   border-color: var(--lt-line) !important;
   text-shadow: none !important;
@@ -272,12 +273,14 @@
 }
 /* Блок с часами тоже сидит на светлом — его тёмная подложка ни к чему. */
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-scene-time-group {
-  background: var(--lt-paper);
+  /* Общее правило сцены (base.css, !important) оставляло одну полупрозрачную плашку,
+     и ночью часы лежали на сером. Бумага — снизу, «Фон плашек» игрока — поверх неё. */
+  background: linear-gradient(var(--hud-weather-bg, transparent), var(--hud-weather-bg, transparent)), var(--lt-paper) !important;
   border-color: var(--lt-line);
   box-shadow: 0 2px 8px rgba(90,50,70,.12);
 }
 /* Открытая вкладка «Перехваты» и цифры на карте маршрута: белое и мятное на светлом не видно. */
-:root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-tab.intercept-tab.active { color: color-mix(in srgb, var(--hud-intercept-color, #b03040) 62%, #1a1014) !important; }
+:root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-tab.intercept-tab { color: color-mix(in srgb, var(--hud-intercept-color, #b03040) 62%, #1a1014) !important; }
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-route-stop:not(.is-current, .is-start) .hud-route-pin i { color: var(--lt-ink); }
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-route-stop.is-start .hud-route-pin { background: var(--hud-card-solid, #fff); }
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-route-stop.is-start:not(.is-current) .hud-route-pin i { color: var(--lt-ink); }
@@ -286,7 +289,12 @@
    (css/misc.css), и под тёмными буквами была грязь. */
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) body.noShadows .hud-time-display, :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) body.noShadows .hud-date-display, :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) body.noShadows .hud-scene-atm { text-shadow: none !important; }
 /* «Как в Таверне»: небо сцены тёмное, а плашки — плотная бумага из ползунка погоды. */
-:root.hud-tavern-light .hud-weather-item, :root.hud-tavern-light .hud-mood-item, :root.hud-tavern-light .hud-scene-atm, :root.hud-tavern-light .hud-moonchip { background: var(--hud-weather-bg) !important; }
+:root.hud-tavern-light .hud-scene-time-group, :root.hud-tavern-light .hud-weather-item, :root.hud-tavern-light .hud-mood-item, :root.hud-tavern-light .hud-scene-atm, :root.hud-tavern-light .hud-moonchip { background: var(--hud-weather-bg) !important; }
+/* Светлая расцветка тёмной темы («Буллет-джорнал · Дневная бумага») и своя светлая: фон плашек там прозрачнее, без бумаги под ним ночью серо. */
+:root.hud-own-light .hud-scene-time-group, :root.hud-own-light .hud-weather-item, :root.hud-own-light .hud-mood-item, :root.hud-own-light .hud-scene-atm, :root.hud-own-light .hud-moonchip { background: linear-gradient(var(--hud-weather-bg, transparent), var(--hud-weather-bg, transparent)), var(--lt-paper) !important; }
+/* Дата заводского белого цвета на светлой плашке — чернилами соседних плашек. Свой «Цвет текста» игрока главнее (index.js). */
+:root.hud-scene-ink .hud-date-display { color: var(--lt-ink, var(--hud-text)) !important; }
+:root.hud-scene-own.hud-scene-own .hud-date-display, :root.hud-scene-own.hud-scene-own .hud-weather-item, :root.hud-scene-own.hud-scene-own .hud-mood-item, :root.hud-scene-own.hud-scene-own .hud-scene-atm, :root.hud-scene-own.hud-scene-own .hud-moonchip { color: var(--hud-scene-text) !important; }
 /* =========================================================================
    СВЕТЛЫЕ ТЕМЫ: БЛОКИ, КОТОРЫЕ ОСТАВАЛИСЬ ТЁМНЫМИ
    Замер по четырём светлым темам показал, что часть блоков рисуется
@@ -410,7 +418,7 @@
 }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-pill-face {
   color: #fff !important;
-  background: hsl(var(--тон, 0) 45% 42%) !important;
+  background: hsl(var(--тон, 0) 45% calc(42% * var(--hud-tone-k, 1))) !important;
   border-color: hsl(var(--тон, 0) 45% 32%) !important;
 }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-detail-pill.is-now { --срок: #c2710f; }
@@ -737,7 +745,7 @@
   --x-veil: rgba(255,255,255,.55);
 }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-moonchip {
-  background: var(--lt-paper, rgba(255,255,255,.6)); color: var(--lt-ink, #3a2a30); border-color: var(--lt-line, rgba(0,0,0,.15));
+  background: linear-gradient(var(--hud-weather-bg, transparent), var(--hud-weather-bg, transparent)), var(--lt-paper, rgba(255,255,255,.6)); color: var(--lt-ink, #3a2a30); border-color: var(--lt-line, rgba(0,0,0,.15));
   box-shadow: 0 2px 8px rgba(90,50,70,.12), inset 0 1px 0 rgba(255,255,255,.5); }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-moonchip b, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-moonchip small { text-shadow: none; }
 /* Диск на светлой бумаге: светлая часть темнее, иначе сливается с бумагой. */
@@ -874,8 +882,10 @@
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-custom-settings .hud-theme-preset, :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-custom-settings .hud-theme-act, :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-custom-settings .hud-theme-row { background: rgba(255,255,255,.55); }
 
 /* Цвета, подобранные под тёмную подложку, на светлой почти пропадали. */
-:root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-weight, .hud-body-stats) em.up { color: #a4551a; }
-:root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-weight, .hud-body-stats) em.down { color: #2a6a96; }
+:root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-weight, .hud-body-stats) em.up { color: #84400f; }
+:root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-weight, .hud-body-stats) em.down { color: #1d5278; }
+:root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-life-wound .hud-life-heal-when { color: color-mix(in srgb, #2f8f57 62%, var(--hud-text, #1c1016)); }
+:root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-prot em { background: color-mix(in srgb, var(--st) 74%, #2a0c10); }
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-v-monitor-bpm { color: color-mix(in srgb, var(--c, var(--v-acc)) 70%, #000); text-shadow: none; }
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-wv.is-forum :where(small):is(aside small, .no, .body .foot), :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-wv.is-forum :where(.no):is(aside small, .no, .body .foot), :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-wv.is-forum :where(.foot):is(aside small, .no, .body .foot) { color: var(--x-ink-soft); }
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card .hud-prof-pill { color: #fff !important; }
