@@ -101,7 +101,7 @@ em:is(.hud-pc-ava, .hud-pc-me-ava, .hud-pc-fav-ava), i:is(.hud-pc-ava, .hud-pc-m
 .hud-pc-go .hud-pa-ico { width: 15px; height: 15px; }
 .hud-pc-go:active { transform: scale(.86); }
 .hud-pc-go:focus-visible { outline: 2px solid var(--hud-phone-accent); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .hud-pc-go:hover { color: #fff; background: var(--hud-phone-accent); } }
+@media (hover: hover) and (pointer: fine) { .hud-pc-go:hover { color: var(--hud-phone-ink, #fff); background: var(--hud-phone-accent); } }
 
 /* Всплывающие строки: контакт и запрос поиска. Касание переключает fx-tap
    (events.js, как у пилюль в карточке): строка поднимается, получает свою
@@ -603,7 +603,7 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 .hud-pm:has(.hud-pm-chip[data-t="home"] :checked) .hud-pm-pin:not([data-t="home"]), .hud-pm:has(.hud-pm-chip[data-t="home"] :checked) .hud-pm-row:not([data-t="home"]), .hud-pm:has(.hud-pm-chip[data-t="bar"] :checked) .hud-pm-pin:not([data-t="bar"]), .hud-pm:has(.hud-pm-chip[data-t="bar"] :checked) .hud-pm-row:not([data-t="bar"]), .hud-pm:has(.hud-pm-chip[data-t="food"] :checked) .hud-pm-pin:not([data-t="food"]), .hud-pm:has(.hud-pm-chip[data-t="food"] :checked) .hud-pm-row:not([data-t="food"]), .hud-pm:has(.hud-pm-chip[data-t="health"] :checked) .hud-pm-pin:not([data-t="health"]), .hud-pm:has(.hud-pm-chip[data-t="health"] :checked) .hud-pm-row:not([data-t="health"]), .hud-pm:has(.hud-pm-chip[data-t="study"] :checked) .hud-pm-pin:not([data-t="study"]), .hud-pm:has(.hud-pm-chip[data-t="study"] :checked) .hud-pm-row:not([data-t="study"]), .hud-pm:has(.hud-pm-chip[data-t="park"] :checked) .hud-pm-pin:not([data-t="park"]), .hud-pm:has(.hud-pm-chip[data-t="park"] :checked) .hud-pm-row:not([data-t="park"]), .hud-pm:has(.hud-pm-chip[data-t="shop"] :checked) .hud-pm-pin:not([data-t="shop"]), .hud-pm:has(.hud-pm-chip[data-t="shop"] :checked) .hud-pm-row:not([data-t="shop"]), .hud-pm:has(.hud-pm-chip[data-t="transit"] :checked) .hud-pm-pin:not([data-t="transit"]), .hud-pm:has(.hud-pm-chip[data-t="transit"] :checked) .hud-pm-row:not([data-t="transit"]), .hud-pm:has(.hud-pm-chip[data-t="work"] :checked) .hud-pm-pin:not([data-t="work"]), .hud-pm:has(.hud-pm-chip[data-t="work"] :checked) .hud-pm-row:not([data-t="work"]), .hud-pm:has(.hud-pm-chip[data-t="star"] :checked) .hud-pm-pin:not([data-t="star"]), .hud-pm:has(.hud-pm-chip[data-t="star"] :checked) .hud-pm-row:not([data-t="star"]) { opacity: .28; }
 .hud-pm-ctl > label { transition: background .2s ease, color .2s ease, transform .15s ease; }
 .hud-pm-ctl > label:active { transform: scale(.88); }
-.hud-pm-layers:has(:checked) { color: #fff; background: var(--hud-phone-accent); }
+.hud-pm-layers:has(:checked) { color: var(--hud-phone-ink, #fff); background: var(--hud-phone-accent); }
 .hud-pm-follow:has(:checked) { color: #fff; background: var(--mp-me); }
 .hud-pm-follow:has(:checked) .hud-pa-ico { fill: currentColor; }
 .hud-pm-ctl > label:has(:focus-visible) { outline: 2px solid var(--hud-phone-accent); outline-offset: 1px; }
@@ -1087,7 +1087,7 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
   border-radius: 50%; border: 1.5px solid color-mix(in srgb, currentColor 38%, transparent);
 }
 .hud-pnt-check > li > span { min-width: 0; overflow-wrap: anywhere; }
-.hud-pnt-check > li.is-done > i { border-color: var(--hud-phone-accent); background: var(--hud-phone-accent); color: #fff; }
+.hud-pnt-check > li.is-done > i { border-color: var(--hud-phone-accent); background: var(--hud-phone-accent); color: var(--hud-phone-ink, #fff); }
 .hud-pnt-check > li.is-done > i .hud-pa-ico { width: 11px; height: 11px; stroke-width: 2.6; }
 .hud-pnt-check > li.is-done > span { text-decoration: line-through; opacity: .55; }
 .hud-pnt-sheet > footer { margin-top: 10px; padding-top: 7px; border-top: 1px dashed color-mix(in srgb, currentColor 20%, transparent); font-size: calc(11px * var(--hud-fs, 1)); font-style: italic; opacity: .72; overflow-wrap: anywhere; }

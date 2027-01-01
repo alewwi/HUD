@@ -415,7 +415,7 @@
 }
 :root.hud-skin-notebook .hud-os-card .hud-header:not(.has-banner):not(.is-visit)::before {
   content: 'Карточка персонажа ✿'; display: block; margin: -2px -2px 10px; padding: 5px 14px; border-radius: 10px 10px 0 0;
-  background: var(--hud-accent); color: #fff; font-weight: 700; font-size: .85em; letter-spacing: .05em;
+  background: var(--hud-accent); color: var(--hud-accent-ink, #fff); font-weight: 700; font-size: .85em; letter-spacing: .05em;
 }
 
 /* --- Шапка-визитка («资料卡», «吹雪»): полоса из обоев, портрет по центру -- */
@@ -646,6 +646,11 @@
   font: 900 calc(15px * var(--hud-fs, 1))/1 'Yu Mincho', 'MS Mincho', Georgia, 'Times New Roman', serif; color: #fff8f0;
   background: color-mix(in srgb, var(--hud-accent) 85%, #400);
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--hud-accent) 85%, #400), inset 0 0 0 3px rgba(255,248,240,.9), 0 1px 3px rgba(0,0,0,.3);
+}
+/* На светлом акценте («Небо», «Лунная вода») белые буквы роли и печати терялись: заливка темнее. */
+@supports (color: oklch(from color-mix(in srgb, red 50%, #000) min(l, .5) c h / alpha)) {
+  .hud-prof-pill { background: oklch(from color-mix(in srgb, var(--hud-accent) 72%, #000) min(l, .55) c h); }
+  .hud-hanko { --печать: oklch(from color-mix(in srgb, var(--hud-accent) 85%, #400) min(l, .52) c h); background: var(--печать); box-shadow: inset 0 0 0 2px var(--печать), inset 0 0 0 3px rgba(255,248,240,.9), 0 1px 3px rgba(0,0,0,.3); }
 }
 
 /* --- Имя столбиком у портрета («秦素») ------------------------------------ */

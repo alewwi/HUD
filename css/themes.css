@@ -1098,7 +1098,7 @@
    текста. В покое — только плюс вполсилы, подпись выезжает при наведении на
    саму запись. Список из двадцати ярких кнопок читать невозможно. */
 .hud-remember {
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+  flex: 0 0 auto; display: inline-flex; align-items: center;
   padding: 1px 4px; border-radius: 6px; cursor: pointer;
   font-weight: 600; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.5; font-family: inherit;
   letter-spacing: .02em;
@@ -1107,7 +1107,8 @@
   opacity: 1;
   transition: color .18s ease, background .18s ease, opacity .18s ease;
 }
-.hud-remember-ico { font-size: calc(10px * var(--hud-fs, 1)); line-height: 1; }
+.hud-remember-ico { flex: none; width: .9em; height: .9em; font-size: calc(10px * var(--hud-fs, 1)); line-height: 1; background: linear-gradient(currentColor 0 0) 50% / 100% 34% no-repeat, linear-gradient(currentColor 0 0) 50% / 34% 100% no-repeat; }
+.hud-remember-cap::before { content: ''; display: inline-block; width: 3px; }
 .hud-remember-cap { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .22s ease; }
 /* Подпись показываем, когда мышь на самой записи, — тогда понятно, к чему
    относится кнопка. */

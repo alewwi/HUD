@@ -12,9 +12,10 @@
 // Здесь это по очереди чинится, кандидаты оцениваются и лучший отдаётся в
 // нормализацию схемы.
 
-import { normalizeJSONData } from './schema.js?v=23.91.40-species.1';
-import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.91.40-species.1';
-import { имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.40-species.1';
+import { normalizeJSONData } from './schema.js?v=23.91.41-species.1';
+import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.91.41-species.1';
+import { имяБезПриставки, битыеСлэши, flattenFieldValue } from './utils.js?v=23.91.41-species.1';
+import { словами } from './hud-expand.js?v=23.91.41-species.1';
 
 function decodeHighlightedHudHtml(input) {
   if (typeof input !== 'string') return '';
@@ -893,7 +894,39 @@ export function разобратьСтарыйФормат(текст) {
 
 // Разобранный HUD и нормализованный для отрисовки.
 export function parseHUDComplex(contentEncoded) {
-  return normalizeJSONData(подставитьИмена(ровныеПробелы(безМеток(разобратьHUDСырой(contentEncoded)))));
+  return normalizeJSONData(подставитьИмена(имяСтрокой(ровныеПробелы(безМеток(разобратьHUDСырой(contentEncoded))))));
+}
+
+// Модель прислала имя объектом («"N": {"name": "Вера", "age": 24}») или поле
+// сцены объектом («"Tw": {"ttl": …, "hap": …}») — на карточке стояло «[object
+// Object]». Имя берём из объекта, поле сцены пишем как обычно: «ключ: значение; …».
+// Только для показа: сырой HUD остаётся каким был.
+const КЛЮЧИ_ИМЕНИ = new Set(['N', 'n', 'name', 'who', 'nm', 'au', 'author']);
+const этоОбъект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+export function имяСтрокой(x) {
+  const имяИз = (v) => {
+    if (!Object.keys(v).length) return '';
+    const имя = v.name ?? v.N ?? v.n ?? v.nm ?? v.full ?? v.first;
+    return typeof имя === 'string' ? имя : этоОбъект(имя) ? имяИз(имя) : словами(v);
+  };
+  const обойти = (v) => {
+    if (Array.isArray(v)) v.forEach(обойти);
+    else if (этоОбъект(v)) for (const к of Object.keys(v)) { if (КЛЮЧИ_ИМЕНИ.has(к) && этоОбъект(v[к])) v[к] = имяИз(v[к]); обойти(v[к]); }
+  };
+  обойти(x);
+  for (const сцена of [x && x.sc, x && x.scene]) if (этоОбъект(сцена)) for (const к of Object.keys(сцена)) if (этоОбъект(сцена[к])) сцена[к] = flattenFieldValue(сцена[к]);
+  // Строка по смыслу, а пришёл объект: фаза близости, секреты, недопонимания с версиями людей.
+  const строки = (список, ключи) => { for (const з of Array.isArray(список) ? список : []) if (этоОбъект(з)) for (const к of ключи) if (этоОбъект(з[к])) з[к] = словами(з[к]); };
+  if (!этоОбъект(x)) return x;
+  строки([...(Array.isArray(x.cs) ? x.cs : []), x.us], ['SS']);
+  const память = x.me || x.memory;
+  if (этоОбъект(память)) {
+    строки(память.sec || память.secrets, ['f', 'fact', 'lv', 'level', 'st', 'status']);
+    const споры = память.mis || память.misunderstandings;
+    строки(споры, ['ev', 'event', 'tr', 'st', 'brg']);
+    if (Array.isArray(споры)) споры.forEach(с => { if (этоОбъект(с)) строки(с.v, ['b', 'ok', 'fl', 'why']); });
+  }
+  return x;
 }
 
 // Модель пишет макросы Таверны прямо в HUD («Беременность {{user}} не

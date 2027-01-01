@@ -12,13 +12,13 @@
 // значение, сообщение и путь; как найти блок по тексту на экране. Окно —
 // block-edit-ui.js, запись в чат — index.js.
 
-import { КАТАЛОГ } from './deep-fields.js?v=23.91.40-species.1';
-import { разобратьАдресСообщения, mapKey, имяБезПриставки } from './utils.js?v=23.91.40-species.1';
-import { раныВкл, гуморыВкл, вестиВНовостяхВкл, вераМираНастройка } from './render/medieval-life.js?v=23.91.40-species.1';
-import { меткаСтроки, одинДень } from './render/day-order.js?v=23.91.40-species.1';
-import { namesLikelySame } from './names.js?v=23.91.40-species.1';
-import { схемаБиологии } from './species-edit.js?v=23.91.40-species.1';
-import { схемаСписка, схемаПоля } from './edit-choices.js?v=23.91.40-species.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.91.41-species.1';
+import { разобратьАдресСообщения, mapKey, имяБезПриставки } from './utils.js?v=23.91.41-species.1';
+import { раныВкл, гуморыВкл, вестиВНовостяхВкл, вераМираНастройка } from './render/medieval-life.js?v=23.91.41-species.1';
+import { меткаСтроки, одинДень } from './render/day-order.js?v=23.91.41-species.1';
+import { namesLikelySame } from './names.js?v=23.91.41-species.1';
+import { схемаБиологии } from './species-edit.js?v=23.91.41-species.1';
+import { схемаСписка, схемаПоля } from './edit-choices.js?v=23.91.41-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const ПУСТО = /^(?:|empty|none|null|n\/a|нет|-|—)$/i;

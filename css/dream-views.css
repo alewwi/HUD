@@ -23,7 +23,7 @@
 .hud-dv-face {
   flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center;
   font: 700 calc(10px * var(--hud-fs, 1))/1 system-ui, sans-serif; font-style: normal; color: #fff;
-  background: hsl(calc(var(--hud-tone-base, 330) + var(--тон, 0)) 45% 42%);
+  background: hsl(calc(var(--hud-tone-base, 330) + var(--тон, 0)) 45% calc(42% * var(--hud-tone-k, 1)));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--dt) 45%, transparent);
 }
 :is(em, i).hud-dv-face { color: #fff; } /* мимо цвета курсива Таверны (.mes_text i/em) */

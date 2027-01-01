@@ -8,7 +8,7 @@
 //
 // Меню живёт в body: карточка обрезает всё, что выходит за её край.
 
-import { меткаШапки } from './render/topbar-icons.js?v=23.91.40-species.1';
+import { меткаШапки } from './render/topbar-icons.js?v=23.91.41-species.1';
 
 const ПУНКТЫ = [
   { где: '.hud-regen-btn', имя: 'Обновить HUD', идёт: 'Остановить создание HUD', значок: () => меткаШапки('обновить'), вкл: (к) => к.classList.contains('hud-spinning') },

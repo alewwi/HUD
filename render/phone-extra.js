@@ -8,22 +8,22 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.40-species.1';
-import { гдеПравка } from '../edit-mark.js?v=23.91.40-species.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.40-species.1';
-import { т, английский } from '../i18n.js?v=23.91.40-species.1';
-import { градусы, ДЛИТ } from '../units.js?v=23.91.40-species.1';
-import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.40-species.1';
-import { G_ICONS } from './icons.js?v=23.91.40-species.1';
-import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.40-species.1';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.40-species.1';
-import { parseMsgParties } from './phone-common.js?v=23.91.40-species.1';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.40-species.1';
-import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.40-species.1';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.40-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.40-species.1';
-import { зоныКарты } from './intimacy.js?v=23.91.40-species.1';
-import { сводкаБолезней } from './character.js?v=23.91.40-species.1';
+import { escapeHtml, defeatWI, hudHashSeed, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.41-species.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.41-species.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.41-species.1';
+import { т, английский } from '../i18n.js?v=23.91.41-species.1';
+import { градусы, ДЛИТ } from '../units.js?v=23.91.41-species.1';
+import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.41-species.1';
+import { G_ICONS } from './icons.js?v=23.91.41-species.1';
+import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.41-species.1';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.41-species.1';
+import { parseMsgParties } from './phone-common.js?v=23.91.41-species.1';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.41-species.1';
+import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.41-species.1';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.41-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.41-species.1';
+import { зоныКарты } from './intimacy.js?v=23.91.41-species.1';
+import { сводкаБолезней } from './character.js?v=23.91.41-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -235,7 +235,7 @@ export function звонкиИзЧатов(chatsMap) {
   for (const [имя, чат] of Object.entries(chatsMap || {})) {
     const msgs = Array.isArray(чат && чат.messages) ? чат.messages : [];
     for (const m of msgs) {
-      if (/\[(?:CALL|ЗВОНОК)\b/i.test(String(m))) out.push({ чат: имя, строка: String(m), группа: !пусто(чат && чат.participants) });
+      if (/\[(?:CALL|ЗВОНОК)(?![\wа-яё])/i.test(String(m))) out.push({ чат: имя, строка: String(m), группа: !пусто(чат && чат.participants) });
     }
   }
   return out;

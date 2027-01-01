@@ -1520,7 +1520,6 @@ const СЛОВАРЬ_EN = {
   "Вернуть встроенную инструкцию ассистента вместо своей": "Restore the built-in assistant instruction instead of your own",
   "Забыть треки, отмеченные «нравится»": "Forget the tracks marked as liked",
   "Забыть запрещённые треки и исполнителей": "Forget the banned tracks and artists",
-  "Заново прочитать списки лорбуков и профилей Таверны": null,
   "Вернуть встроенную инструкцию подбора музыки вместо своей": "Restore the built-in music instruction instead of your own",
   "Скачать все настройки HUD одним файлом": "Download all HUD settings as one file",
   "Загрузить настройки HUD из сохранённого файла": "Load HUD settings from a saved file",

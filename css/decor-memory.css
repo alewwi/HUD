@@ -40,7 +40,7 @@
 .mz-tl .hud-timeline-time { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-height: 22px; margin: 0 0 4px; font: 700 calc(14px * var(--hud-fs, 1))/1.2 var(--hud-font-clock); font-variant-numeric: tabular-nums; white-space: nowrap; color: color-mix(in srgb, var(--tod) 62%, var(--hud-text)); }
 .mz-tl .hud-timeline-time b { font-weight: inherit; }
 .mz-tl .mz-sky { width: 16px; height: 16px; color: var(--tod); }
-.mz-tl .hud-timeline-time small { padding: 1px 7px; border-radius: 4px; font: 600 calc(11px * var(--hud-fs, 1))/1.35 var(--hud-font-main); color: var(--hud-text); border: 1px dashed color-mix(in srgb, var(--tod) 55%, transparent); }
+.mz-tl .hud-timeline-time small { padding: 1px 7px; border-radius: 4px; font-style: normal; font-weight: 600; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; font-family: var(--hud-font-main, inherit); color: var(--hud-text); border: 1px dashed color-mix(in srgb, var(--tod) 55%, transparent); }
 /* Карточка события смотрит уголком на свои часы, в углу — знак того, что случилось. */
 .mz-tl .hud-timeline-content { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 9px; align-items: center; padding: 8px 11px 8px 8px; border-radius: 4px 12px 12px 12px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.42; overflow-wrap: break-word; word-break: normal;
   background: linear-gradient(100deg, color-mix(in srgb, var(--tod) 17%, transparent), color-mix(in srgb, var(--tod) 5%, transparent) 65%), var(--hud-nest, transparent); border: 1px solid color-mix(in srgb, var(--tod) 30%, transparent); box-shadow: var(--glass-plate, none); }
@@ -178,7 +178,7 @@
 .hud-vp-engr.mz-card .hud-vp-inv-face .hud-v-face { width: 50px; height: 50px; font-size: calc(17px * var(--hud-fs, 1)); box-shadow: 0 0 0 2px var(--hud-card-solid, #1b1620), 0 0 0 4px var(--foil), 0 0 0 7px color-mix(in srgb, var(--v-acc) 55%, #1a1420), 0 4px 9px 5px rgba(0,0,0,.35); }
 .mz-text { min-width: 0; padding: 14px 10px 4px; text-align: center; }
 .mz-vign { display: block; width: 104px; height: 23px; margin: 0 auto; } .mz-vign .ln { fill: none; stroke: var(--foil); stroke-width: 1.3; stroke-linecap: round; } .mz-vign .lf, .mz-vign .bud { fill: var(--foil); }
-.mz-card .hud-vp-engr-eye { margin-top: 5px; font: 700 calc(11px * var(--hud-fs, 1))/1.3 var(--hud-font-headers); letter-spacing: .16em; text-indent: .16em; color: var(--foil-ink); }
+.mz-card .hud-vp-engr-eye { margin-top: 5px; font-style: normal; font-weight: 700; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; font-family: var(--hud-font-headers, inherit); letter-spacing: .16em; text-indent: .16em; color: var(--foil-ink); }
 .mz-card .hud-vp-engr-who { margin-top: 5px; font: 600 calc(22px * var(--hud-fs, 1))/1.2 var(--hud-font-diary); color: var(--hud-text); overflow-wrap: break-word; }
 .mz-card .hud-vp-engr-ask { margin-top: 2px; font-size: calc(12px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--hud-text) 78%, var(--hud-grey, #8a8690)); }
 .mz-card .hud-vp-engr-what { margin: 8px 0 0; font-size: calc(14px * var(--hud-fs, 1)); line-height: 1.42; font-variant: normal; letter-spacing: 0; color: var(--hud-text); overflow-wrap: break-word; text-wrap: pretty; }
@@ -186,15 +186,15 @@
 .mz-card .hud-vp-engr-when .hud-v-ico { width: 15px; height: 15px; color: var(--foil-ink); }
 /* Корешок: линия отрыва и две клетки ответа. */
 .mz-card .hud-vp-engr-rsvp { margin: 12px 0 0; padding: 11px 6px 28px; gap: 7px; border-top: 2px dashed color-mix(in srgb, var(--foil) 65%, transparent); }
-.mz-card .hud-vp-engr-rsvp small { font: 700 calc(11px * var(--hud-fs, 1))/1.2 var(--hud-font-headers); letter-spacing: .2em; text-indent: .2em; text-align: center; color: var(--foil-ink); }
-.hud-vp-engr.mz-card .hud-vp-rsvp { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 auto; min-height: 34px; padding: 5px 12px 5px 9px; white-space: nowrap; border: 1px solid color-mix(in srgb, var(--foil) 70%, transparent); border-radius: 4px; font: 600 calc(13px * var(--hud-fs, 1))/1.2 var(--hud-font-main); color: var(--hud-text); background: color-mix(in srgb, var(--v-acc) 9%, transparent); transition: transform .16s ease, background .16s ease; }
+.mz-card .hud-vp-engr-rsvp small { font-style: normal; font-weight: 700; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; font-family: var(--hud-font-headers, inherit); letter-spacing: .2em; text-indent: .2em; text-align: center; color: var(--foil-ink); }
+.hud-vp-engr.mz-card .hud-vp-rsvp { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 auto; min-height: 34px; padding: 5px 12px 5px 9px; max-width: 100%; box-sizing: border-box; white-space: normal; text-align: start; border: 1px solid color-mix(in srgb, var(--foil) 70%, transparent); border-radius: 4px; font-style: normal; font-weight: 600; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.2; font-family: var(--hud-font-main, inherit); color: var(--hud-text); background: color-mix(in srgb, var(--v-acc) 9%, transparent); transition: transform .16s ease, background .16s ease; }
 .hud-vp-engr.mz-card .hud-vp-rsvp::before { content: ''; flex: none; width: 13px; height: 13px; border: 1.5px solid var(--foil-ink); border-radius: 2px; background: linear-gradient(var(--foil-ink), var(--foil-ink)) center / 0 0 no-repeat; transition: background-size .18s ease; }
 .hud-vp-engr.mz-card .hud-vp-rsvp.is-yes { color: var(--hud-text); background: color-mix(in srgb, var(--v-acc) 34%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
 .hud-vp-engr.mz-card .hud-vp-rsvp:active { transform: scale(.96); }
 .hud-vp-engr.mz-card .hud-vp-rsvp:is(:active, :focus-visible)::before { background-size: 7px 7px; }
 @media (hover: hover) and (pointer: fine) { .hud-vp-engr.mz-card .hud-vp-rsvp:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--foil) 40%, transparent); } .hud-vp-engr.mz-card .hud-vp-rsvp:hover::before { background-size: 7px 7px; } }
 @container mzinv (min-width: 400px) {
-  .mz-inv { grid-template-columns: minmax(0, 1fr) 150px; align-items: stretch; }
+  .mz-inv { grid-template-columns: minmax(0, 1fr) minmax(150px, max-content); align-items: stretch; }
   .mz-sash { grid-column: 1 / -1; }
   .mz-text { padding: 14px 18px 12px 24px; }
   .mz-card .hud-vp-engr-rsvp { flex-direction: column; flex-wrap: nowrap; justify-content: center; margin: 12px 0 24px; padding: 4px 14px 4px 16px; border-top: 0; border-left: 2px dashed color-mix(in srgb, var(--foil) 65%, transparent); }
@@ -388,12 +388,12 @@
 .hud-f-conflict.is-counter .dn { background: linear-gradient(180deg, color-mix(in srgb, var(--flip-b) 76%, #000), var(--flip-b) 35%); box-shadow: inset 0 -1px 0 rgba(255,255,255,.14); }
 .hud-f-conflict.is-counter .digit s { left: -4px; right: -4px; background: linear-gradient(90deg, var(--screw) 0 7px, rgba(0,0,0,.62) 7px calc(100% - 7px), var(--screw) calc(100% - 7px)); }
 .hud-f-conflict.is-counter .digit s::before, .hud-f-conflict.is-counter .digit s::after { content: ''; position: absolute; top: -4px; width: 4px; height: 10px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--screw) 60%, #fff), var(--screw)); } .hud-f-conflict.is-counter .digit s::before { left: 0; } .hud-f-conflict.is-counter .digit s::after { right: 0; }
-.hud-f-conflict.is-counter .flip small { margin: 3px 0 0; font: 700 calc(11.5px * var(--hud-fs, 1))/1.25 var(--hud-font-headers); letter-spacing: .06em; text-align: center; color: var(--hud-text); }
+.hud-f-conflict.is-counter .flip small { margin: 3px 0 0; font-style: normal; font-weight: 700; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.25; font-family: var(--hud-font-headers, inherit); letter-spacing: .06em; text-align: center; color: var(--hud-text); }
 .mz-lamps { display: flex; gap: 9px; }
 .mz-lamps i { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--lamp) 45%, #6a6472), color-mix(in srgb, var(--lamp) 26%, #1a1620)); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--screw) 80%, #000); }
 .mz-lamps .is-lit { background: radial-gradient(circle at 38% 32%, #fff, var(--lamp) 60%); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--screw) 80%, #000), 0 0 calc(11px * var(--mz-g, 1)) calc(2px * var(--mz-g, 1)) var(--lamp); }
 .hud-f-conflict.is-counter .info { flex: 1000 1 190px; justify-content: center; gap: 9px; font-size: calc(13.5px * var(--hud-fs, 1)); }
-.hud-f-conflict.is-counter .chip { max-width: 100%; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; padding: 4px 13px 4px 10px; border-radius: 6px; font: 700 calc(12px * var(--hud-fs, 1))/1.3 var(--hud-font-headers); letter-spacing: .03em; color: var(--hud-text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lamp) 60%, transparent); }
+.hud-f-conflict.is-counter .chip { max-width: 100%; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; padding: 4px 13px 4px 10px; border-radius: 6px; font-style: normal; font-weight: 700; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.3; font-family: var(--hud-font-headers, inherit); letter-spacing: .03em; color: var(--hud-text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lamp) 60%, transparent); }
 .hud-f-conflict.is-counter .chip::before { background: color-mix(in srgb, var(--lamp) 26%, transparent); } .hud-f-conflict.is-counter .chip::after { content: none; }
 .hud-f-conflict.is-counter .chip .hud-v-ico { width: 15px; height: 15px; color: color-mix(in srgb, var(--lamp) 60%, var(--hud-text)); }
 /* Причина ссоры — с трещиной по краю. */

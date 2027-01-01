@@ -854,10 +854,10 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lv) 50%, transparent), 0 8px 16px -10px rgba(0,0,0,.7); }
 .hud-vp-bubble .shine { position: absolute; left: 22%; top: 16%; width: 18%; height: 10%; border-radius: 50%; background: rgba(255,255,255,.6); rotate: -30deg; pointer-events: none; }
 .hud-vp-bubble .ball small { font-size: .7em; font-style: italic; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
-.hud-vp-bubble .ball .hud-sgrid-ring { width: 22px; height: 22px; }
+.hud-vp-bubble .ball .hud-sgrid-ring { width: 26px; height: 26px; }
 .hud-vp-bubble > b { font-size: max(calc(11px * var(--hud-fs, 1)), .76em); line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
 .hud-vp-bubble .out { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; }
-.hud-vp-bubble .out .hud-sgrid-ring { width: 18px; height: 18px; }
+.hud-vp-bubble .out .hud-sgrid-ring { width: 22px; height: 22px; }
 @media (prefers-reduced-motion: no-preference) { .hud-vp-bubble .ball { animation: hud-vp-float 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * .8s); } }
 @keyframes hud-vp-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 

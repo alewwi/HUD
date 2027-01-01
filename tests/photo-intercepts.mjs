@@ -125,5 +125,13 @@ for (const вид of ['classic', 'term', 'sten', 'reel']) {
   const злой = 'Олег -> Марк: [VIDEO: <img src=x onerror=1> "кавычки"] <b>жир</b> | 10:00 | Read';
   проверить('чужая разметка не проходит', [лента([злой]), рисуй(tp([злой]), 'term'), рисуй(tp([злой.replace('Read', 'Deleted')]), 'reel')].every(h => !/<img src=x|<b>жир/.test(h)));
 }
+// Перехваты — чужие чаты, а не чей-то телефон: стрелка в шапке нарисована, но никуда не ведёт.
+{
+  const html = рисуй(tp(['Олег -> Марк: Привет | 10:00 | Read']));
+  проверить('стрелка перехвата — только рисунок', html.includes('hud-intercept-back') && html.includes('⟨') && !html.includes('hud-phone-back'));
+  // В режиме правки нажатие по рисунку тоже ничего не открывает (index.js, список «работает как обычно»).
+  const код = (await import('node:fs')).readFileSync(new URL('../index.js', import.meta.url), 'utf8');
+  проверить('стрелка перехвата не открывает окно правки', /if \(t\.closest\('input, select[^']*\.hud-intercept-back/.test(код));
+}
 console.log(`\nпроверок: ${всего}, провалов: ${провалов}`);
 process.exit(провалов ? 1 : 0);

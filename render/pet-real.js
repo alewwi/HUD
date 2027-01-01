@@ -534,7 +534,7 @@ export function реальныйПортрет(род, вид, узор, uid = '
   const u = 'r' + String(uid).replace(/[^\w-]/g, '') + '-';
   const rnd = случай(род + '|' + s);
   let форма = род;
-  if (род === 'bird' && /попуга|parrot|ара\b|какаду|cockatoo|macaw/i.test(s)) форма = 'parrot';
+  if (род === 'bird' && /попуга|parrot|(?<![а-яё])ара(?![а-яё])|какаду|cockatoo|macaw/i.test(s)) форма = 'parrot';
   const рисунок = {
     cat: () => кошачьи(u, rnd, s, узор),
     lynx: () => кошачьи(u, rnd, s, узор || 'spots', { рысь: true }),

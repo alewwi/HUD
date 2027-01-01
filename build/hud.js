@@ -1,4 +1,4 @@
-/* TavernOS HUD 23.91.40-species.1, sources 58e7bcfa311578e3. Built from index.js by build.mjs - edit the sources, not this file. */ const __hudUrl = (n) => new URL('../' + n + new URL(import.meta.url).search, import.meta.url).href; globalThis.__hudUrl = __hudUrl;
+/* TavernOS HUD 23.91.41-species.1, sources 0d49d6d03a1a44b6. Built from index.js by build.mjs - edit the sources, not this file. */ const __hudUrl = (n) => new URL('../' + n + new URL(import.meta.url).search, import.meta.url).href; globalThis.__hudUrl = __hudUrl;
   var __webpack_modules__ = ({
 
   "./age-check.js"
@@ -1432,7 +1432,7 @@ async function очиститьФото(settings, unused) {
 
 
 
-const тонАватарки = (сдвиг, s, l) => `hsl(calc(var(--hud-tone-base, 330) + ${сдвиг}) ${s}% ${l}%)`;
+const тонАватарки = (сдвиг, s, l) => `hsl(calc(var(--hud-tone-base, 330) + ${сдвиг}) ${s}% calc(${l}% * var(--hud-tone-k, 1)))`;
 const HUD_AVATAR_COLORS = [
   тонАватарки(0, 62, 42), тонАватарки(-12, 52, 34), тонАватарки(8, 46, 48), тонАватарки(-18, 48, 42),
   тонАватарки(4, 70, 30), тонАватарки(-6, 38, 50), тонАватарки(-14, 64, 46), тонАватарки(10, 56, 36),
@@ -8743,7 +8743,7 @@ function дописатьЛетопись(meta, новые, порядок = [])
 
 
 
-const ТЕГ_ВРЕМЕНИ = /<(time|clock|date|дата|время)\b[^>]*>([\s\S]{1,240}?)<\/\1>|<(time|clock|date)\b[^>]*>\s*([^<]{4,240})/giu;
+const ТЕГ_ВРЕМЕНИ = /<(time|clock|date|дата|время)(?=[\s>/])[^>]*>([\s\S]{1,240}?)<\/\1>|<(time|clock|date)\b[^>]*>\s*([^<]{4,240})/giu;
 const ДАТА = /(\d{1,2})[./](\d{1,2})[./](\d{2,4})|(\d{4})-(\d{1,2})-(\d{1,2})|(\d{1,2})\s+(январ|феврал|март|апрел|ма[яй]|июн|июл|август|сентябр|октябр|ноябр|декабр)\p{L}*(?:\s+(\d{4}))?|(?<![\p{L}\d])\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?![\p{L}])\.?,?(?:\s+\d{4})?|(?<![\p{L}])(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+\d{1,2}(?:st|nd|rd|th)?(?![\d\p{L}])(?:,?\s+\d{4})?/iu;
 const ВРЕМЯ = /(?<!\d)([01]?\d|2[0-3])[:.]([0-5]\d)(?!\d)/;
 
@@ -22090,6 +22090,7 @@ if (typeof window !== 'undefined' && window.document) следитьЗаОшиб
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
   __webpack_require__.d(__webpack_exports__, {
+    BV: () => (  словами),
     Ec: () => (  безДавности),
     GY: () => (  похожиЗаписи),
     Gn: () => (  блокHUD),
@@ -22380,7 +22381,7 @@ function развернутьУзел(узел, прошлые, { постоян
         if (знающиеСNC(пункт, пары)) было = true;
         if (развернутьУзел(пункт, пары, { мимо: ['id', 'age'] })) было = true;
 
-        if (!String(пункт.f ?? '').trim()) { пустые.push(пункт); continue; }
+        if (!словами(пункт.f).trim()) { пустые.push(пункт); continue; }
 
 
         if (первый >= 0 && индексы[первый] >= 0 && индексСекрета(пункт, списки[первый], true) < 0 && !String(пункт.id ?? '').trim()) пункт.id = 's' + (индексы[первый] + 1);
@@ -22395,7 +22396,7 @@ function развернутьУзел(узел, прошлые, { постоян
         if (!объект(а) || двойные.includes(а)) continue;
         for (let j = i + 1; j < список.length; j++) {
           const б = список[j];
-          if (!объект(б) || !тотЖеПункт(безМетки(String(а.f ?? '')), безМетки(String(б.f ?? '')))) continue;
+          if (!объект(б) || !тотЖеПункт(безМетки(словами(а.f)), безМетки(словами(б.f)))) continue;
           for (const к of ['hd', 'knw']) {
             if (!Array.isArray(б[к])) continue;
             const итог = Array.isArray(а[к]) ? а[к] : [];
@@ -22716,16 +22717,16 @@ function индексСекрета(пункт, список, строго = fal
   if (!объект(пункт) || !Array.isArray(список)) return -1;
   const n = индексПоНомеру('sec', пункт);
   if (n >= 0 && n < список.length && объект(список[n])) return n;
-  const f = безМетки(String(пункт.f ?? ''));
+  const f = безМетки(словами(пункт.f));
   if (!нормаТекста(f) || NC.test(f)) return строго ? -1 : секретПоЛюдям(пункт, список);
-  const тот = список.findIndex(x => объект(x) && тотЖеПункт(безМетки(String(x.f ?? '')), f));
+  const тот = список.findIndex(x => объект(x) && тотЖеПункт(безМетки(словами(x.f)), f));
   if (тот >= 0 || строго) return тот;
   const Б = кориСобытия(f);
   if (Б.size < 2) return -1;
   let лучший = -1, доля = 0;
   список.forEach((x, k) => {
     if (!объект(x)) return;
-    const д = схожесть(кориСобытия(безМетки(String(x.f ?? ''))), Б);
+    const д = схожесть(кориСобытия(безМетки(словами(x.f))), Б);
     if (д >= 0.6 && д > доля) { лучший = k; доля = д; }
   });
   return лучший;
@@ -22757,9 +22758,12 @@ function подряд(короче, длиннее) {
   return i === а.length;
 }
 const УБРАТЬ = /^\s*[-−–]\s+/;
-const текстПункта = (поле, x) => объектный(поле) ? (объект(x) ? String(x[ПОЛЕ_ТЕКСТА[поле]] ?? '') : String(x ?? '')) : поле === 'gun' ? String(x ?? '').split('|')[0] : поле === 'prm' ? String(x ?? '').split('|').slice(0, 2).join(' ') : String(x ?? '');
+
+
+const словами = (v) => (Array.isArray(v) ? v.map(словами).filter(Boolean).join('; ') : объект(v) ? словами(Object.values(v)) : String(v ?? ''));
+const текстПункта = (поле, x) => объектный(поле) ? (объект(x) ? словами(x[ПОЛЕ_ТЕКСТА[поле]]) : словами(x)) : поле === 'gun' ? словами(x).split('|')[0] : поле === 'prm' ? словами(x).split('|').slice(0, 2).join(' ') : словами(x);
 const безМинуса = (поле, x) => {
-  if (объектный(поле) && объект(x)) { const т = ПОЛЕ_ТЕКСТА[поле]; return { ...x, [т]: String(x[т] ?? '').replace(УБРАТЬ, '') }; }
+  if (объектный(поле) && объект(x)) { const т = ПОЛЕ_ТЕКСТА[поле]; return { ...x, [т]: словами(x[т]).replace(УБРАТЬ, '') }; }
   return typeof x === 'string' ? x.replace(УБРАТЬ, '') : x;
 };
 
@@ -22851,7 +22855,7 @@ function индексПоНомеру(поле, x) {
   return м ? +м[1] - 1 : -1;
 }
 function чистыйПункт(поле, x) {
-  if (объектный(поле) && объект(x)) { const { id, age, ...прочее } = x; const т = ПОЛЕ_ТЕКСТА[поле]; return { ...прочее, [т]: безМетки(String(прочее[т] ?? '')) }; }
+  if (объектный(поле) && объект(x)) { const { id, age, ...прочее } = x; const т = ПОЛЕ_ТЕКСТА[поле]; return { ...прочее, [т]: безМетки(словами(прочее[т])) }; }
   return безМетки(x);
 }
 
@@ -22933,7 +22937,7 @@ function развернутьПоле(поле, новое, старое, { но
 
     if (поле === 'mis' && объект(пункт)) {
       if (i >= 0 && объект(итог[i])) { итог[i] = слитьНедопонимание(итог[i], пункт); тронуто.add(итог[i]); }
-      else if (String(пункт.ev ?? '').trim()) { const к = копия(пункт); итог.push(к); тронуто.add(к); }
+      else if (словами(пункт.ev).trim()) { const к = копия(пункт); итог.push(к); тронуто.add(к); }
       continue;
     }
     const отметка = поИд >= 0 ? отметкаПоНомеру(поле, пункт, итог[поИд]) : '';
@@ -23087,6 +23091,8 @@ function блокHUD(hud, прежний = '') {
   var _schema_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./schema.js");
   var _hud_block_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./hud-block.js");
   var _utils_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./utils.js");
+  var _hud_expand_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./hud-expand.js");
+
 
 
 
@@ -23982,7 +23988,39 @@ function разобратьСтарыйФормат(текст) {
 
 
 function parseHUDComplex(contentEncoded) {
-  return (0,_schema_js__WEBPACK_IMPORTED_MODULE_0__  .Kb)(подставитьИмена(ровныеПробелы(безМеток(разобратьHUDСырой(contentEncoded)))));
+  return (0,_schema_js__WEBPACK_IMPORTED_MODULE_0__  .Kb)(подставитьИмена(имяСтрокой(ровныеПробелы(безМеток(разобратьHUDСырой(contentEncoded))))));
+}
+
+
+
+
+
+const КЛЮЧИ_ИМЕНИ = new Set(['N', 'n', 'name', 'who', 'nm', 'au', 'author']);
+const этоОбъект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+function имяСтрокой(x) {
+  const имяИз = (v) => {
+    if (!Object.keys(v).length) return '';
+    const имя = v.name ?? v.N ?? v.n ?? v.nm ?? v.full ?? v.first;
+    return typeof имя === 'string' ? имя : этоОбъект(имя) ? имяИз(имя) : (0,_hud_expand_js__WEBPACK_IMPORTED_MODULE_3__  .BV)(v);
+  };
+  const обойти = (v) => {
+    if (Array.isArray(v)) v.forEach(обойти);
+    else if (этоОбъект(v)) for (const к of Object.keys(v)) { if (КЛЮЧИ_ИМЕНИ.has(к) && этоОбъект(v[к])) v[к] = имяИз(v[к]); обойти(v[к]); }
+  };
+  обойти(x);
+  for (const сцена of [x && x.sc, x && x.scene]) if (этоОбъект(сцена)) for (const к of Object.keys(сцена)) if (этоОбъект(сцена[к])) сцена[к] = (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .MF)(сцена[к]);
+
+  const строки = (список, ключи) => { for (const з of Array.isArray(список) ? список : []) if (этоОбъект(з)) for (const к of ключи) if (этоОбъект(з[к])) з[к] = (0,_hud_expand_js__WEBPACK_IMPORTED_MODULE_3__  .BV)(з[к]); };
+  if (!этоОбъект(x)) return x;
+  строки([...(Array.isArray(x.cs) ? x.cs : []), x.us], ['SS']);
+  const память = x.me || x.memory;
+  if (этоОбъект(память)) {
+    строки(память.sec || память.secrets, ['f', 'fact', 'lv', 'level', 'st', 'status']);
+    const споры = память.mis || память.misunderstandings;
+    строки(споры, ['ev', 'event', 'tr', 'st', 'brg']);
+    if (Array.isArray(споры)) споры.forEach(с => { if (этоОбъект(с)) строки(с.v, ['b', 'ok', 'fl', 'why']); });
+  }
+  return x;
 }
 
 
@@ -26109,7 +26147,7 @@ function loreButtonHTML(text, extra = [], isNew = false) {
     ` data-lore-text="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(String(text || ''))}"` +
     ` data-lore-keys="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(keys.join(', '))}"` +
     ` title="Запомнить в Lorebook — запись останется в мире навсегда">` +
-    `<span class="hud-remember-ico" aria-hidden="true">✚</span>` +
+    `<span class="hud-remember-ico" aria-hidden="true"></span>` +
     `<span class="hud-remember-cap">Запомнить</span></button>`;
 }
 
@@ -33913,7 +33951,7 @@ const МИНУТА = 60000, ПОЛДНЯ = 12 * 60;
 
 const РЯДОМ = 120;
 
-const ТЕГ = /<(time|clock|date|дата|время)\b[^>]*>([\s\S]*?)<\/\1>/giu;
+const ТЕГ = /<(time|clock|date|дата|время)(?=[\s>/])[^>]*>([\s\S]*?)<\/\1>/giu;
 const СВОДКА = /\[HUD_OFF:[^\]]*\]\s*([^|[\]]{6,90})/;
 const ДАТЫ = /\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[./]\d{1,2}[./]\d{2,4}|\d{1,2}\s+\p{L}{3,}\.?(?:\s+\d{4})?/gu;
 const ЧАСЫ = /(?<![\d:])([01]?\d|2[0-3]):([0-5]\d)(?!\d)/g;
@@ -40344,7 +40382,7 @@ function дополнитьКарточкиСнимка(снимок, chat) {
 function копитьВоспоминания(карта, ход) {
   for (const c of (Array.isArray(ход && ход.characters) ? ход.characters : [])) {
     const имя = текст(c && c['Имя']);
-    const сырое = текст(Array.isArray(c && c['Общие воспоминания']) ? c['Общие воспоминания'].join('; ') : c && c['Общие воспоминания']);
+    const сырое = плоско(c && c['Общие воспоминания']);
     if (!имя || !сырое || /^(empty|none|нет|пусто)$/i.test(сырое)) continue;
     const ключИмени = [...карта.keys()].find(к => (0,names .xu)(к, имя)) || имя;
     const список = карта.get(ключИмени) || [];
@@ -43172,13 +43210,13 @@ function видОдежды(value, вид) {
 
 const ПРИМЕТЫ = [
   ['Пол', /^(?:женщина|мужчина|female|male|woman|man)$/i, 'diamond', [50, 66]],
-  ['Рост', /\d{2,3}\s*см|\bрост|высок|невысок|низк|миниатюр|\d{2,3}\s*cm|\d['’]\s*\d{1,2}|\btall\b|\bshort\b|height|petite|\bfeet\b|\bft\b/i, 'leg', [0, 0]],
+  ['Рост', /\d{2,3}\s*см|(?<![а-яё])рост|высок|невысок|низк|миниатюр|\d{2,3}\s*cm|\d['’]\s*\d{1,2}|\btall\b|\bshort\b|height|petite|\bfeet\b|\bft\b/i, 'leg', [0, 0]],
   ['Сложение', /строй|худ|полн|плотн|широк|хрупк|спортив|мускул|сложен|фигур|изящн|крепк|slim|slender|thin|lean|curvy|plump|stocky|broad|fragile|athletic|muscular|built|figure|physique|graceful|sturdy|toned|lithe|wiry|curves/i, 'torso', [50, 92]],
-  ['Волосы', /волос|стриж|кос[аы]\b|локон|кудр|блонд|брюнет|рыж|шатен|лыс|чёлк|челк|hair|haircut|braid|curls|curly|blond|brunette|redhead|ginger|bald|bangs|fringe|ponytail/i, 'head', [50, 14]],
+  ['Волосы', /волос|стриж|(?<![а-яё])кос[аыу](?![а-яё])|локон|кудр|блонд|брюнет|рыж|шатен|лыс|чёлк|челк|hair|haircut|braid|curls|curly|blond|brunette|redhead|ginger|bald|bangs|fringe|ponytail/i, 'head', [50, 14]],
   ['Глаза', /глаз|взгляд|ресниц|\beyes?\b|gaze|lashes/i, 'eye', [58, 33]],
   ['Кожа', /кож[аеи]|загар|веснуш|бледн|смугл|\bskin\b|tan\b|tanned|freckle|pale|olive|complexion/i, 'drop', [38, 42]],
-  ['Приметы', /шрам|родинк|татуир|тату|пирсинг|ожог|щетин|бород|\bус[ыа]?\b|очки|scar|mole|birthmark|tattoo|piercing|burn|stubble|beard|mustache|moustache|glasses/i, 'star', [56, 48]],
-  ['Лицо', /лиц|губ|скул|нос\b|брови|улыб|\bface\b|\blips?\b|cheekbone|\bnose\b|brows?\b|smile|jaw/i, 'mask', [50, 50]],
+  ['Приметы', /шрам|родинк|татуир|тату|пирсинг|ожог|щетин|бород|(?<![а-яё])ус[ыа]?(?![а-яё])|очки|scar|mole|birthmark|tattoo|piercing|burn|stubble|beard|mustache|moustache|glasses/i, 'star', [56, 48]],
+  ['Лицо', /лиц|губ|скул|(?<![а-яё])нос(?![а-яё])|брови|улыб|\bface\b|\blips?\b|cheekbone|\bnose\b|brows?\b|smile|jaw/i, 'mask', [50, 50]],
 ];
 const примета = (x) => ПРИМЕТЫ.find(([, rx]) => rx.test(x)) || ['Облик', null, 'diamond', [50, 104]];
 function видВнешности(value, вид) {
@@ -43226,7 +43264,7 @@ function видВнешности(value, вид) {
 function видРоли(value, вид, имя, чьё) {
   const [главное, ...ещё] = куски(value);
   if (!главное) return '';
-  const буква = т(с1(главное).charAt(0));
+  const буква = т(с1(главное).charAt(0)), моно = /^[ДЦЩQ]/.test(с1(главное)) ? 'mono is-tail' : 'mono';
   if (вид === 'badge') {
 
 
@@ -43236,7 +43274,7 @@ function видРоли(value, вид, имя, чьё) {
       if (угол ? ((x % 6 === 0 || x % 6 === 2 || y % 6 === 0 || y % 6 === 2) || (x % 6 === 1 && y % 6 === 1)) : r() > .52) qr.push(`M${x} ${y}h1v1h-1Z`);
     }
     return обёртка('role', 'badge', `<i class="strap" aria-hidden="true"></i><i class="clasp" aria-hidden="true"></i>`
-      + `<div class="card"><i class="slot" aria-hidden="true"></i><div class="top"><span class="mono">${буква}</span><span>Пропуск<small>доступ разрешён</small></span></div>`
+      + `<div class="card"><i class="slot" aria-hidden="true"></i><div class="top"><span class="${моно}">${буква}</span><span>Пропуск<small>доступ разрешён</small></span></div>`
       + `<div class="mid"><span class="ph" aria-hidden="true"><svg viewBox="0 0 100 120"><path d="${БЮСТ}"/></svg>${снимокВладельца(чьё)}</span><span class="who"><b>${т(с1(главное))}</b>${ещё.map(x => `<small>${т(x)}</small>`).join('')}</span></div>`
       + `<div class="bot" aria-hidden="true"><i class="bars"></i><svg class="qr" viewBox="0 0 9 9"><path d="${qr.join('')}"/></svg></div></div>`);
   }
@@ -43257,7 +43295,7 @@ function видРоли(value, вид, имя, чьё) {
 
 
     return обёртка('role', 'stack', `<div class="cards"><div class="back" aria-hidden="true"><span>${буква}</span></div><div class="front">`
-      + `<span class="mono" aria-hidden="true">${буква}${снимокВладельца(чьё)}</span><b>${т(с1(главное))}</b><i class="hair" aria-hidden="true"></i>`
+      + `<span class="${моно}" aria-hidden="true">${буква}${снимокВладельца(чьё)}</span><b>${т(с1(главное))}</b><i class="hair" aria-hidden="true"></i>`
       + (ещё.length ? `<small>${ещё.map(т).join('<i class="dia" aria-hidden="true">◆</i>')}</small>` : '') + `<i class="orn" aria-hidden="true">❦︎</i></div></div>`);
   }
   return '';
@@ -44821,7 +44859,7 @@ function профильПерсонажа(данные) {
   const естьДоверие = Number.isFinite(доверие);
   const отношение = записьОбИгроке(полеОбъекта(данные, 'Отношения', 'Rl'));
   const кто = кемПриходится(отношение);
-  const счёт = (поле) => String(поле || '').split(/[;\n]/).map(s => s.trim()).filter(Boolean).length;
+  const счёт = (поле) => String((0,utils .MF)(поле) || '').split(/[;\n]/).map(s => s.trim()).filter(Boolean).length;
   const воспоминания = счёт(полеОбъекта(данные, 'Общие воспоминания', 'Mm'));
   const флаги = счёт(полеОбъекта(данные, 'Флаг-монитор', 'Fl'));
   const уровень = естьДоверие ? Math.min(5, Math.max(1, Math.ceil(доверие / 20))) : 0;
@@ -47035,6 +47073,12 @@ const ВИДЫ_РАН = [
 ].map(([вид, rx, ...ост]) => [вид, new RegExp(`(?<![\\p{L}])(?:${rx.source})`, 'iu'), ...ост]);
 
 const ЗНАКИ_ЗАПАС = ['◆', '◎', '▲', '◈', '■'];
+const РИСУНОК_ЗНАКА = {
+  '•': '<circle class="f" cx="12" cy="12" r="5"/>', '/': '<path d="M7 18.500 17 5.500"/>', '≋': '<path d="M4 7q4-3.500 8 0t8 0M4 12q4-3.500 8 0t8 0M4 17q4-3.500 8 0t8 0"/>', '⨯': '<path d="M6 6l12 12M18 6 6 18"/>',
+  '↷': '<path d="M3.500 16.500a8.500 8.500 0 0 1 16-3.500M20.500 7.500v6h-6"/>', '◍': '<circle cx="12" cy="12" r="8"/><path d="M9 8v8M15 8v8"/>', '◆': '<path class="f" d="M12 4l8 8-8 8-8-8Z"/>', '◎': '<circle cx="12" cy="12" r="8.500"/><circle class="f" cx="12" cy="12" r="2.500"/>',
+  '▲': '<path class="f" d="M12 5l8.500 14h-17Z"/>', '◈': '<path d="M12 3.500l8.500 8.500-8.500 8.500L3.500 12Z"/><circle class="f" cx="12" cy="12" r="2"/>', '■': '<path class="f" d="M6 6h12v12H6Z"/>',
+};
+const рисунокЗнака = (з) => РИСУНОК_ЗНАКА[з] ? `<svg class="hud-cb-sign" viewBox="0 0 24 24">${РИСУНОК_ЗНАКА[з]}</svg>` : з;
 const ТРАВМА = /(?<![\p{L}])(?:ран(?:а|ы|у|ен|ени)|травм|ссадин|рассеч|укус|кровоточ|гематом|синяк|ожог|перелом|порез|колот|огнестр|ушиб|вывих|растяж|сотрясен|контуз|царапин|вмятин|разрыв|wound|injur|trauma|graze|abrasion|bite|bleed|bruis|burn|fractur|broken|cut|stab|gunshot|sprain|concussion|scratch|tear|torn)/iu;
 function раныИз(люди) {
   const out = [], взятьЗнак = (0,_decor_life_js__WEBPACK_IMPORTED_MODULE_7__  .F4)(ЗНАКИ_ЗАПАС.length);
@@ -47185,7 +47229,7 @@ function buildCombatHTML(cb, data, uid, active, время = {}) {
     const метки = мои.map(р => р.точка ? р : { ...р, точка: РЯДОМ[рядом(р.что)], вне: true }).map(р => `<g class="w w-${р.вид}${р.вне ? ' is-near' : ''} t${р.тяжесть}${р.обездвижено ? ' is-immobile' : ''}"><circle cx="${р.точка[0]}" cy="${р.точка[1]}" r="${2.4 + р.тяжесть * 1.3}"/>${р.обездвижено ? `<path d="M${р.точка[0] - 6} ${р.точка[1] - 6}l12 12m0-12l-12 12"/>` : ''}<title>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(р.видСлово + ': ' + р.что + (р.зона ? ' (' + р.зона + ')' : ''))}</title></g>`).join('');
 
     const прогноз = (р) => (Array.isArray(время.заживление) ? время.заживление : []).find(з => з.кто === р.кто && String(з.nm).toLowerCase() === String(р.что).toLowerCase());
-    const подписи = мои.map(р => `<li class="t${р.тяжесть}"><i aria-hidden="true">${р.знак}</i>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(р.что)} ${р.зона ? `<small>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(р.зона)}</small> ` : ''}${прогноз(р) ? `<small class="hud-cb-heal">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(прогноз(р).текст)}</small>` : ''}${р.обездвижено ? '<small>обездвижено</small>' : ''}</li>`).join('');
+    const подписи = мои.map(р => `<li class="t${р.тяжесть}"><i aria-hidden="true">${рисунокЗнака(р.знак)}</i>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(р.что)} ${р.зона ? `<small>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(р.зона)}</small> ` : ''}${прогноз(р) ? `<small class="hud-cb-heal">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(прогноз(р).текст)}</small>` : ''}${р.обездвижено ? '<small>обездвижено</small>' : ''}</li>`).join('');
     return `<div class="hud-cb-body"${чьё(кто, 'Ill')}><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(кто)}</b><div class="hud-cb-body-row"><svg class="hud-cb-sil" viewBox="0 0 60 132" aria-hidden="true"><path class="sil" d="${СИЛУЭТ}"/>${метки}</svg><ul>${подписи}</ul></div>`
       + (кровь ? `<div class="hud-cb-blood" aria-label="Кровопотеря"><span>Кровопотеря</span><i class="b${кровь}" style="--b:${кровь / 3}"></i><small>${кровь >= 3 ? 'опасная' : 'есть'}</small></div>` : '') + `</div>`;
   }).join('');
@@ -51006,7 +51050,7 @@ function клеймоГрамоты(вид, раздать = null) {
 const ЗАПАСНЫХ_КЛЕЙМ = ЗАПАС_КЛЕЙМ.length;
 
 const ЗНАКИ_ПРАВ = {
-  grants: рис('dce-sign', '24 24', '<path class="n" d="M8.500 12.500a4.500 4.500 0 1 1 3-3L21 19v2.500h-3v-2h-2.500v-2.500H13Z"/><circle class="a" cx="7" cy="7" r="1.700"/>'),
+  grants: рис('dce-sign', '24 24', '<path class="n" d="M8 11.700a4.500 4.500 0 1 1 3-3L20.500 18.200v2.500h-3v-2H15v-2.500h-2.500Z"/><circle class="a" cx="6.500" cy="6.200" r="1.700"/>'),
   where: рис('dce-sign', '24 24', '<path class="n" d="M3 20.500h18M5.500 20.500 7 9.500h10l1.500 11M12 9.500V3"/><path class="a" d="M12 3l6.500 2.200L12 7.400Z"/><path class="n" d="M10 20.500v-4q2-3 4 0v4"/>'),
   who: рис('dce-sign', '24 24', '<path class="n" d="M4 4.500q4.500 1.500 8-1.500 3.500 3 8 1.500V12q0 6-8 9.500Q4 18 4 12Z"/><path class="a" d="M8 9.500h8l-1.200 5H9.200Z"/>'),
   gate: рис('dce-sign', '24 24', '<path class="n" d="M4 21.500V10q0-7 8-7t8 7v11.500Z"/><path class="n" d="M8 21V5.500M12 21V3.500M16 21V5.500M4 11h16M4 16h16"/><circle class="a" cx="12" cy="13.500" r="2.200"/>'),
@@ -51643,10 +51687,30 @@ function рисунокОружия(что, взять = раздача(ЗАПА
   return оружиеРисунком(слова) || битаЛи(имя) || ((0,view_props ._6)(имя) ? (0,view_props .CA)(имя, 'dagger') : запаснаяВещь(ЗАПАС_ОРУЖИЯ, взять(что)));
 }
 
+
+
+const СЕРЕДИНА_ВЕЩИ = new Map(('dress 0 -8,dressOpen 0 -8,skirt 0 -2,pants 0 -10,shorts 0 7,tee 0 -1,sweater 0 0,hoodie 0 0,shirt 0 0,jacket 0 1,coat 0 -6,stockings -6 -9,socks -8 4,'
+  + 'scarf 0 -2,tie 0 1,belt 0 -4,armor 0 -4,jumpsuit 0 -6,apron 0 -6,gloves 0 0,heels 3 -7,boots 2 0,sneakers 4 -16,shoes 4 -18,bag 6 -5,hat 6 -4,cap 6 1,'
+  + 'box 6 -6,helmet 6 -5,crown 6 -1,folded 3 -5,mask 6 -9,watch 6 0,glasses 6 -12,pouch 6 -8,vest 0 1,tank 0 1,earrings 0 -3,necklace 0 -3,choker 0 -3,'
+  + 'ring 0 -3,bracelet 0 -3,bow 0 -3,flower 0 -3,umbrella 0 -3,gown 0 -7,weddingdress 0 -2,sheath 0 -5,minidress 0 4,shirtdress 0 -5,sundress 0 -5,'
+  + 'knitdress 0 -3,kirtle 0 -7,kimono 0 -4,qipao 0 -4,maid 0 -2,tutu 0 6,toga 4 -5,kiddress 0 2,miniskirt 0 12,pencilskirt 0 -3,pleatedskirt 0 6,'
+  + 'maxiskirt 0 -10,slitskirt 0 -10,tieredskirt 0 -6,tulleskirt 0 -3,kilt 0 8,widepants 0 -9,leggings 0 -9,joggers 0 -5,cargopants 0 -10,breeches 0 2,'
+  + 'harempants 0 -8,dungarees 0 -3,romper 0 7,snowsuit 0 2,catsuit 0 -4,kigurumi 0 3,suit 0 -6,tuxedo 0 -6,skirtsuit 0 -6,tracksuit 0 -4,sailor 0 0,'
+  + 'uniform 0 2,pyjamas 0 -6,labcoat 0 -6,puffer 0 5,furcoat 0 -5,cloak 0 0,capelet 0 7,poncho 0 -3,raincoat 0 0,parka 0 0,biker 0 5,bomber 0 4,'
+  + 'cardigan 0 1,croptop 0 12,blouse 0 0,poloshirt 0 1,turtleneck 0 5,offshoulder 0 -2,kidtee 0 -1,tunic 0 0,chainmail 0 -2,tabard 0 -4,gambeson 0 3,'
+  + 'doublet 0 6,knighthelm 0 -3,hood 0 -3,hennin 0 -3,veil 0 -3,gauntlets 0 -1,greaves -1 -7,poulaines 0 -4,shield 0 -3,sword 0 -18,quiver 0 -13,'
+  + 'coinpouch 0 -3,laurel 0 -3,brooch 0 -3,sleepsuit 0 -1,babybody 0 4,bib 0 -3,booties 0 -3,bonnet 0 -3,pacifier 0 -3,teddy 0 -2,baseballcap 0 -3,'
+  + 'beret 0 -3,tophat 0 -3,bucket 0 -3,cowboyhat 0 -3,witchhat 0 -2,santahat 0 -3,turban 0 -3,ears 0 -3,horns 0 -3,headphones 0 -3,headband 0 -3,'
+  + 'hairclip 0 -3,sandals 0 -3,flipflops 0 -3,slippers 0 -3,ankleboots 0 -3,kneeboots 0 -2,flats 0 -9,skates 0 -3,pearls 0 -3,cross 0 -3,pocketwatch 0 -3,'
+  + 'medal 0 -2,sunglasses 0 -13,facemask 0 -3,backpack 0 -2,clutch 0 -7,tote 0 -3,beltbag 0 -15,bowtie 0 -8,suspenders 0 -9,shawl 0 0,mittens 0 -6,fan 0 -3,'
+  + 'cane 0 -30,staff -1 -20,wings 0 -3,tail 0 -3,legwarmers 0 -5,harness 0 -3,handkerchief 0 0,robe 0 -5,hanky -1 -4,bandage 0 -4,eyepatch 0 -3,'
+  + 'blindfold 0 -9,armband 0 -3').split(',').map(x => { const [вид, вбок, вверх] = x.split(' '); return [вид, `--wx:${вбок}%;--wy:${вверх}%;`]; }));
 function рисунокОдежды(что, взять = раздача(ЗАПАС_ОДЕЖДЫ.length)) {
 
-  const одежда = !/^(?:cover|empty)$/.test((0,clothes_art .C)(String(что ?? ''), 'dkl-w').вид);
-  return одежда || (0,view_props ._6)(что) ? (0,view_props .CA)(что, 'box') : запаснаяВещь(ЗАПАС_ОДЕЖДЫ, взять(что));
+  const вид = (0,clothes_art .C)(String(что ?? ''), 'dkl-w').вид, одежда = !/^(?:cover|empty)$/.test(вид);
+  if (!одежда && !(0,view_props ._6)(что)) return запаснаяВещь(ЗАПАС_ОДЕЖДЫ, взять(что));
+  const рис = (0,view_props .CA)(что, 'box');
+  return рис.includes('hud-ob-wear') ? рис.replace('style="', `style="${СЕРЕДИНА_ВЕЩИ.get(вид) || ''}`) : рис;
 }
 
 
@@ -52619,7 +52683,9 @@ const набросок = (текст, рубрика, запас = 0) => рис�
 
 
 
-const знакРанга = (n) => рисунок('dw-rank', '32 36', `<path class="a" d="M16 1.500 30 6v13c0 8-6 13-14 16C8 32 2 27 2 19V6Z"/><path class="b" d="M16 1.500 30 6v13c0 8-6 13-14 16Z"/><path class="s" d="${n >= 5 ? 'M8 22l-2-10 6 5 4-8 4 8 6-5-2 10ZM8 26h16' : Array.from({ length: Math.max(1, n) }, (_, i) => `M8 ${25 - i * 5 + (n - 1) * 1.6}l8-5 8 5`).join('')}"/>`);
+
+const шевроны = (n) => { const шаг = n > 3 ? 4.7 : 5.4, низ = 17 + ((n - 1) * шаг + 4.4) / 2; return Array.from({ length: n }, (_, i) => `M9 ${+(низ - i * шаг).toFixed(2)}l7-4.4 7 4.4`).join(''); };
+const знакРанга = (n) => рисунок('dw-rank', '32 36', `<path class="a" d="M16 1.500 30 6v13c0 8-6 13-14 16C8 32 2 27 2 19V6Z"/><path class="b" d="M16 1.500 30 6v13c0 8-6 13-14 16Z"/><path class="s" d="${n >= 5 ? 'M8 21.500l-2-10 6 5 4-8 4 8 6-5-2 10ZM8 25.500h16' : шевроны(Math.max(1, n))}"/>`);
 
 
 
@@ -53975,13 +54041,13 @@ const initOf = n => esc((String(n || '?').match(/[A-Za-zА-Яа-яЁё0-9]/) || 
 const art = (k, c, x = {}) => { const known = !!ART[k], fk = known ? k : x.food ? 'plate' : 'box'; return `<svg class="dart k-${fk}${SWING.has(fk) ? ' sw8' : ''}${known ? '' : ' unk'}" viewBox="0 0 48 48" aria-hidden="true">${ART[fk](c || '#c9ced6', x)}</svg>`; };
 
 
-const FOOD_K = [['dumpl', /пельмен|вареник|хинкал|манты/i], ['pizza', /пицц|кальцоне/i], ['pasta', /паст[аы]|спагет|карбонар|лазань|болоньез/i], ['soup', /суп|борщ|щи\b|солянк|уха|рамен|том.?ям|мисо|окрошк/i], ['salad', /салат|цезар|оливье|винегрет/i], ['set', /сет\b/i], ['roll', /ролл|суши|сашими|филадельф|калифорни/i], ['burger', /бургер|сэндвич|шаурм|шаверм|хот.?дог|сендвич/i], ['fries', /фри\b|картош|наггетс|крылыш/i], ['shake', /коктейл|смузи|милкшейк/i], ['coffee', /кофе|капуч|латте|раф|какао|американо|эспрессо|флэт/i], ['tea', /чай/i], ['drink', /морс|лимонад|сок|кола|вода|компот|квас/i], ['dessert', /торт|чизкейк|пирожн|десерт|морожен|медовик|тирамису|наполеон/i], ['bake', /пирож|круассан|булк|выпечк|блин|сырник|пончик|слойк/i], ['main', /котлет|стейк|куриц|плов|шашлык|рыб|гарнир|пюре|курочк/i]];
+const FOOD_K = [['dumpl', /пельмен|вареник|хинкал|манты/i], ['pizza', /пицц|кальцоне/i], ['pasta', /паст[аы]|спагет|карбонар|лазань|болоньез/i], ['soup', /суп|борщ|(?<![а-яё])щи(?![а-яё])|солянк|уха|рамен|том.?ям|мисо|окрошк/i], ['salad', /салат|цезар|оливье|винегрет/i], ['set', /(?<![а-яё])сет(?![а-яё])/i], ['roll', /ролл|суши|сашими|филадельф|калифорни/i], ['burger', /бургер|сэндвич|шаурм|шаверм|хот.?дог|сендвич/i], ['fries', /(?<![а-яё])фри(?![а-яё])|картош|наггетс|крылыш/i], ['shake', /коктейл|смузи|милкшейк/i], ['coffee', /кофе|капуч|латте|раф|какао|американо|эспрессо|флэт/i], ['tea', /чай/i], ['drink', /морс|лимонад|сок|кола|вода|компот|квас/i], ['dessert', /торт|чизкейк|пирожн|десерт|морожен|медовик|тирамису|наполеон/i], ['bake', /пирож|круассан|булк|выпечк|блин|сырник|пончик|слойк/i], ['main', /котлет|стейк|куриц|плов|шашлык|рыб|гарнир|пюре|курочк/i]];
 
 const FOOD_EN = [['dumpl', /dumpling|gyoza|ravioli/i], ['pizza', /pizza|calzone/i], ['pasta', /pasta|spaghetti|carbonara|lasagn|noodle|лапш/i], ['soup', /soup|ramen|chowder|broth|бульон/i], ['salad', /salad/i], ['burger', /burger|sandwich|taco|burrito|shawarma|буррит/i], ['main', /steak|ribeye|chicken|\bribs?\b|beef|pork|lamb|salmon|fish|shrimp|рибай|р[её]бр|говя|свинин|баранин|индейк|лосос|креветк|бифштекс|отбивн/i], ['salad', /шпинат|овощ|spinach|vegetable/i], ['roll', /sushi|sashimi|\brolls?\b/i], ['fries', /\bfries\b|nugget|potato/i], ['shake', /milkshake|smoothie/i], ['dessert', /cake|dessert|ice cream|tiramisu|brownie|pudding/i], ['bake', /croissant|\bbun|pastry|bagel|muffin|bread|хлеб|багет/i], ['coffee', /coffee|latte|cappuccino|espresso|americano/i], ['tea', /\btea\b/i], ['drink', /water|juice|soda|cola|lemonade|wine|beer|вод[аыу](?![а-яё])|вино|пиво/i]];
-const FOOD_STYLE = [['shchi', /окрошк|борщ|щи\b|солянк|пельмен|вареник|блин|сырник|котлет|каш[аиу]|уха|пирож|квас|голубц|винегрет|оливье/i], ['oka', /ролл|суши|сашими|мисо|том.?ям|рамен|удон|темпур|гёдз|гедз|поке|вок/i], ['pech', /пицц|паст[аы]|спагет|лазань|кальцоне|ризотто|брускет|равиол|ньокк/i], ['ugol', /бургер|фри\b|наггетс|хот.?дог|крылыш|шейк|коктейл|сэндвич|сендвич|кесадиль/i], ['zerno', /кофе|латте|капуч|раф|какао|чизкейк|круассан|тирамису|эклер|маффин|десерт|торт|пончик/i]];
+const FOOD_STYLE = [['shchi', /окрошк|борщ|(?<![а-яё])щи(?![а-яё])|солянк|пельмен|вареник|блин|сырник|котлет|каш[аиу]|уха|пирож|квас|голубц|винегрет|оливье/i], ['oka', /ролл|суши|сашими|мисо|том.?ям|рамен|удон|темпур|гёдз|гедз|поке|вок/i], ['pech', /пицц|паст[аы]|спагет|лазань|кальцоне|ризотто|брускет|равиол|ньокк/i], ['ugol', /бургер|(?<![а-яё])фри(?![а-яё])|наггетс|хот.?дог|крылыш|шейк|коктейл|сэндвич|сендвич|кесадиль/i], ['zerno', /кофе|латте|капуч|раф|какао|чизкейк|круассан|тирамису|эклер|маффин|десерт|торт|пончик/i]];
 const FOOD_P = { pizza: 650, pasta: 520, soup: 380, salad: 420, roll: 600, set: 1500, burger: 480, fries: 200, drink: 170, shake: 290, coffee: 240, tea: 180, dessert: 320, bake: 150, dumpl: 420, main: 480, plate: 450 };
 const FOOD_C = { pizza: '#efc35a', pasta: '#f2d58a', soup: '#b8323a', salad: '#e0503a', roll: '#f08a5d', set: '#f08a5d', burger: '#f2c94c', fries: '#d8452f', drink: '#f2d04a', shake: '#f2b8c6', coffee: '#8a5a3c', tea: '#c9a04a', dessert: '#e8c27a', bake: '#e0a860', dumpl: '#efe2c4', main: '#8a4a2a', plate: '#c9ced6' };
-const GOOD_K = [['gift', /подар|сертификат/i], ['dress', /плать|сарафан/i], ['tee', /футболк|майк|топ\b/i], ['hoodie', /худи|толстовк|свитшот|свитер|кофт|джемпер/i], ['jeans', /джинс|брюк|штан|юбк|шорт/i], ['coat', /пальто|куртк|плащ|пуховик|жакет|пиджак/i], ['boot', /ботин|сапог|челси/i], ['sneaker', /кед|кроссов|туфл|обув|босонож/i], ['bag', /сумк|шопер|рюкзак|клатч/i], ['mug', /кружк|чашк|стакан/i], ['candle', /свеч|диффузор/i], ['plaid', /плед|одеял|подушк|покрывал/i], ['plant', /цвет[оы]к|растени|монстер|фикус|кактус|горшок/i], ['lipstick', /помад|блеск для губ/i], ['perfume', /духи|парфюм|туалетн/i], ['cream', /крем|лосьон|маск|гель|сыворотк/i], ['headphones', /наушник/i], ['case', /чехол/i], ['watch', /час[ыо]|браслет/i], ['book', /книг|роман|комикс|манг/i]];
+const GOOD_K = [['gift', /подар|сертификат/i], ['dress', /плать|сарафан/i], ['tee', /футболк|майк|(?<![а-яё])топ(?![а-яё])/i], ['hoodie', /худи|толстовк|свитшот|свитер|кофт|джемпер/i], ['jeans', /джинс|брюк|штан|юбк|шорт/i], ['coat', /пальто|куртк|плащ|пуховик|жакет|пиджак/i], ['boot', /ботин|сапог|челси/i], ['sneaker', /кед|кроссов|туфл|обув|босонож/i], ['bag', /сумк|шопер|рюкзак|клатч/i], ['mug', /кружк|чашк|стакан/i], ['candle', /свеч|диффузор/i], ['plaid', /плед|одеял|подушк|покрывал/i], ['plant', /цвет[оы]к|растени|монстер|фикус|кактус|горшок/i], ['lipstick', /помад|блеск для губ/i], ['perfume', /духи|парфюм|туалетн/i], ['cream', /крем|лосьон|маск|гель|сыворотк/i], ['headphones', /наушник/i], ['case', /чехол/i], ['watch', /час[ыо]|браслет/i], ['book', /книг|роман|комикс|манг/i]];
 const GOOD_P = { dress: 3500, tee: 1200, hoodie: 3000, jeans: 3300, coat: 9000, sneaker: 4500, boot: 6500, bag: 1800, mug: 600, candle: 900, plaid: 2500, plant: 1800, lipstick: 800, perfume: 4500, cream: 450, headphones: 6000, case: 700, watch: 9000, book: 800, gift: 1500, box: 1500 };
 const GOOD_C = { dress: '#3b5fc4', tee: '#eceff3', hoodie: '#8d939d', jeans: '#6f95c9', coat: '#c49a6c', sneaker: '#eceff3', boot: '#24262d', bag: '#d9c7a3', mug: '#ece4d4', candle: '#e8d9b5', plaid: '#c9a86b', plant: '#4f9a5a', lipstick: '#9c2340', perfume: '#e8e0c8', cream: '#f2c8d0', headphones: '#eceff3', case: '#f2b8c6', watch: '#24262d', book: '#3b5fc4', gift: '#c84242', box: '#c84242' };
 const COLW = [[/красн|алый/i, '#c84242'], [/бордов|винн/i, '#8a2234'], [/розов/i, '#f2b8c6'], [/оранж/i, '#f0913a'], [/жёлт|желт|горчич/i, '#f2c94c'], [/зелён|зелен|оливк/i, '#4f9a5a'], [/бирюз|мятн/i, '#2aa198'], [/голуб/i, '#6f95c9'], [/син/i, '#3b5fc4'], [/фиолет|лилов|лаванд/i, '#b9a0d8'], [/коричн|шоколад/i, '#6b4a2f'], [/беж|кэмел|песоч/i, '#d9c7a3'], [/молочн|кремов/i, '#ece4d4'], [/бел/i, '#eceff3'], [/сер/i, '#8d939d'], [/чёрн|черн/i, '#24262d'], [/золот/i, '#d9b46a']];
@@ -54548,7 +54614,7 @@ function адресПолучателя(ph, key) {
 }
 
 
-const ЗНАЧОК_МЕСТА = [[/дом|квартир|спальн|комнат|home|apartment|flat|bedroom/i, 'moon', '#a07cf0'], [/офис|работ|office|work/i, 'work', '#4d94ff'], [/универ|школ|колледж|институт|university|college|school|campus/i, 'study', '#4d94ff'], [/кафе|ресторан|бар\b|кофейн|cafe|restaurant|bar\b|coffee/i, 'clock', '#f0913a'], [/магазин|торгов|тц\b|mall|shop|store/i, 'shop', '#f0913a']];
+const ЗНАЧОК_МЕСТА = [[/дом|квартир|спальн|комнат|home|apartment|flat|bedroom/i, 'moon', '#a07cf0'], [/офис|работ|office|work/i, 'work', '#4d94ff'], [/универ|школ|колледж|институт|university|college|school|campus/i, 'study', '#4d94ff'], [/кафе|ресторан|(?<![а-яё])бар(?![а-яё])|кофейн|cafe|restaurant|bar\b|coffee/i, 'clock', '#f0913a'], [/магазин|торгов|(?<![а-яё])тц(?![а-яё])|mall|shop|store/i, 'shop', '#f0913a']];
 function место(n, a, why, nb = '', here = false, ночь = false) {
   const з = ЗНАЧОК_МЕСТА.find(([re]) => re.test(n + ' ' + a));
   return { n, a, ic: ночь ? 'moon' : з ? з[1] : 'pin', sc: ночь ? '#a07cf0' : з ? з[2] : '#8a94a6', why, nb, here };
@@ -57055,7 +57121,7 @@ function обликПодслушанного(записи, вид, П) {
 
 const ЗНАЧОК_КОРЗИНЫ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>';
 
-const ЗНАЧОК_ПОДСКАЗКИ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></svg>';
+const ЗНАЧОК_ПОДСКАЗКИ = '<svg viewBox="1.2 .2 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></svg>';
 
 
 
@@ -57667,7 +57733,7 @@ function реальныйПортрет(род, вид, узор, uid = 'p') {
   const u = 'r' + String(uid).replace(/[^\w-]/g, '') + '-';
   const rnd = случай(род + '|' + s);
   let форма = род;
-  if (род === 'bird' && /попуга|parrot|ара\b|какаду|cockatoo|macaw/i.test(s)) форма = 'parrot';
+  if (род === 'bird' && /попуга|parrot|(?<![а-яё])ара(?![а-яё])|какаду|cockatoo|macaw/i.test(s)) форма = 'parrot';
   const рисунок = {
     cat: () => кошачьи(u, rnd, s, узор),
     lynx: () => кошачьи(u, rnd, s, узор || 'spots', { рысь: true }),
@@ -65030,9 +65096,9 @@ const G_ICONS = {
   image: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="14" rx="2.4"/><circle cx="9" cy="10" r="1.7"/><path d="m4.6 17.4 4.6-4.3 3.3 3 2.7-2.3 4.2 3.6"/></svg>',
   note:  '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.6h8.4L19 8.2v12.2H6z"/><path d="M14.2 3.7v4.6h4.6"/><path d="M9 12.6h6M9 16h4.4"/></svg>',
   map:   '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.6 6.4 5.4-2.2 6 2.2 5.4-2.2v13.4l-5.4 2.2-6-2.2-5.4 2.2z"/><path d="M9 4.2v13.4M15 6.4v13.4"/></svg>',
-  callOut: '<svg class="hud-call-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="hud-call-hs" d="M6.4 3.6c.7-.6 1.8-.4 2.3.4l1.5 2.2c.4.6.3 1.4-.2 1.9l-.8.8c-.2.2-.3.5-.1.8.8 1.4 2 2.6 3.4 3.4.3.2.6.1.8-.1l.8-.8c.5-.5 1.3-.6 1.9-.2l2.2 1.5c.8.5 1 1.6.4 2.3l-1 1.1c-.7.8-1.9 1.1-2.9.7-4.6-1.7-8.2-5.3-9.9-9.9-.4-1-.1-2.2.7-2.9z"/><path class="hud-call-ar" d="M15.6 8.4 20.4 3.6"/><path class="hud-call-ar" d="M16.8 3.6h3.6v3.6"/></svg>',
-  callIn:  '<svg class="hud-call-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="hud-call-hs" d="M6.4 3.6c.7-.6 1.8-.4 2.3.4l1.5 2.2c.4.6.3 1.4-.2 1.9l-.8.8c-.2.2-.3.5-.1.8.8 1.4 2 2.6 3.4 3.4.3.2.6.1.8-.1l.8-.8c.5-.5 1.3-.6 1.9-.2l2.2 1.5c.8.5 1 1.6.4 2.3l-1 1.1c-.7.8-1.9 1.1-2.9.7-4.6-1.7-8.2-5.3-9.9-9.9-.4-1-.1-2.2.7-2.9z"/><path class="hud-call-ar" d="M20.4 3.6 15.6 8.4"/><path class="hud-call-ar" d="M19.2 8.4h-3.6V4.8"/></svg>',
-  callMiss:'<svg class="hud-call-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="hud-call-hs" d="M6.4 3.6c.7-.6 1.8-.4 2.3.4l1.5 2.2c.4.6.3 1.4-.2 1.9l-.8.8c-.2.2-.3.5-.1.8.8 1.4 2 2.6 3.4 3.4.3.2.6.1.8-.1l.8-.8c.5-.5 1.3-.6 1.9-.2l2.2 1.5c.8.5 1 1.6.4 2.3l-1 1.1c-.7.8-1.9 1.1-2.9.7-4.6-1.7-8.2-5.3-9.9-9.9-.4-1-.1-2.2.7-2.9z"/><path class="hud-call-ar" d="M15.6 3.6 20.4 8.4"/><path class="hud-call-ar" d="M20.4 3.6 15.6 8.4"/></svg>',
+  callOut: '<svg class="hud-call-svg" viewBox=".5 -1.5 24 24" aria-hidden="true"><path class="hud-call-hs" d="M6.4 3.6c.7-.6 1.8-.4 2.3.4l1.5 2.2c.4.6.3 1.4-.2 1.9l-.8.8c-.2.2-.3.5-.1.8.8 1.4 2 2.6 3.4 3.4.3.2.6.1.8-.1l.8-.8c.5-.5 1.3-.6 1.9-.2l2.2 1.5c.8.5 1 1.6.4 2.3l-1 1.1c-.7.8-1.9 1.1-2.9.7-4.6-1.7-8.2-5.3-9.9-9.9-.4-1-.1-2.2.7-2.9z"/><path class="hud-call-ar" d="M15.6 8.4 20.4 3.6"/><path class="hud-call-ar" d="M16.8 3.6h3.6v3.6"/></svg>',
+  callIn:  '<svg class="hud-call-svg" viewBox=".5 -1.5 24 24" aria-hidden="true"><path class="hud-call-hs" d="M6.4 3.6c.7-.6 1.8-.4 2.3.4l1.5 2.2c.4.6.3 1.4-.2 1.9l-.8.8c-.2.2-.3.5-.1.8.8 1.4 2 2.6 3.4 3.4.3.2.6.1.8-.1l.8-.8c.5-.5 1.3-.6 1.9-.2l2.2 1.5c.8.5 1 1.6.4 2.3l-1 1.1c-.7.8-1.9 1.1-2.9.7-4.6-1.7-8.2-5.3-9.9-9.9-.4-1-.1-2.2.7-2.9z"/><path class="hud-call-ar" d="M20.4 3.6 15.6 8.4"/><path class="hud-call-ar" d="M19.2 8.4h-3.6V4.8"/></svg>',
+  callMiss:'<svg class="hud-call-svg" viewBox=".5 -1.5 24 24" aria-hidden="true"><path class="hud-call-hs" d="M6.4 3.6c.7-.6 1.8-.4 2.3.4l1.5 2.2c.4.6.3 1.4-.2 1.9l-.8.8c-.2.2-.3.5-.1.8.8 1.4 2 2.6 3.4 3.4.3.2.6.1.8-.1l.8-.8c.5-.5 1.3-.6 1.9-.2l2.2 1.5c.8.5 1 1.6.4 2.3l-1 1.1c-.7.8-1.9 1.1-2.9.7-4.6-1.7-8.2-5.3-9.9-9.9-.4-1-.1-2.2.7-2.9z"/><path class="hud-call-ar" d="M15.6 3.6 20.4 8.4"/><path class="hud-call-ar" d="M20.4 3.6 15.6 8.4"/></svg>',
   card:  '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="5.4" width="18.8" height="13.2" rx="2.4"/><path d="M2.6 10h18.8"/><path d="M6 14.6h3.4"/></svg>',
   cal:   '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5.2" width="17.2" height="15.4" rx="2.2"/><path d="M3.4 10h17.2"/><path d="M8 3.4v3.6M16 3.4v3.6"/></svg>',
 
@@ -66342,7 +66408,10 @@ function раундыПоВремени(c) {
     начала.set(р, от);
   }
   const раунды = [];
-  for (let к = 1; к <= n; к++) {
+
+  const номера = n <= 200 ? Array.from({ length: n }, (_, i) => i + 1)
+    : [...new Set([...начала.keys()].flatMap(к => [к - 1, к]).concat(n))].filter(к => к >= 1 && к <= n).sort((а, б) => а - б);
+  for (const к of номера) {
     const от = начала.has(к) ? начала.get(к) : null;
     const до = к === n ? (конецПоследнего ?? null) : (начала.get(к + 1) ?? null);
     раунды.push({ н: к, от, до, идёт: к === n && !точки[0].после });
@@ -72555,7 +72624,7 @@ function законностьДляДрева(data, имяИгрока = '') {
   return out;
 }
 
-const блокЗапасов = (р) => `<div class="hud-mlf-chips">${р.map(([что, до]) => `<span class="hud-mlf-chip${/кончил|нет\b|пуст|out|none|empty|сегодня/i.test(до || '') ? ' is-low' : ''}"><b>${э(что)}</b>${до ? ` — ${э(до)}` : ''}</span>`).join('')}</div>`;
+const блокЗапасов = (р) => `<div class="hud-mlf-chips">${р.map(([что, до]) => `<span class="hud-mlf-chip${/кончил|(?<![а-яё])нет(?![а-яё])|пуст|out|none|empty|сегодня/i.test(до || '') ? ' is-low' : ''}"><b>${э(что)}</b>${до ? ` — ${э(до)}` : ''}</span>`).join('')}</div>`;
 
 const СТУПЕНИ_КОЛДОВСТВА = [['whisper', /шепч|шёпот|шепот|слух|whisper|rumou?r/], ['suspicion', /подозр|suspic/], ['accusation', /обвин|донос|accus/], ['trial', /суд|допрос|пытк|костёр|костер|trial|tortur|stake/]];
 const СЛОВО_СТУПЕНИ = { whisper: 'шёпот', suspicion: 'подозрение', accusation: 'обвинение', trial: 'суд' };
@@ -74266,8 +74335,10 @@ function разобратьСообщение(raw) {
   let части = String(raw || '').replace(/^(?:M|Msg|Сообщение|Chat|Чат):\s*/i, '').trim().split('|').map(s => s.trim());
   let тело = части[0], время = части.length > 1 ? части[1] : '', статус = части.length > 2 ? части.slice(2).join(' ') : '';
   if (части.length === 1) {
-    const хвост = тело.match(/(.*?)\s*(?:\|?\s*)(\b(?:Вчера|Сегодня|Завтра|Позавчера)[,\s]*\d{1,2}:\d{2}|\b\d{1,2}:\d{2})(?:\s*\|?\s*)(✓+|read|unread|доставлен[а-я]*|прочитан[а-я]*|отправлен[а-я]*|draft|черновик)?$/i);
-    if (хвост) { тело = хвост[1].trim(); время = хвост[2].trim(); статус = (хвост[3] || '').trim(); }
+    const хвост = тело.match(/(.*?)\s*(?:\|?\s*)(\b\d{1,2}:\d{2})(?:\s*\|?\s*)(✓+|read|unread|доставлен[а-я]*|прочитан[а-я]*|отправлен[а-я]*|draft|черновик)?$/i);
+
+
+    if (хвост) { тело = хвост[1].trim().replace(/([^\s:>|])[\s|]+(?:Вчера|Сегодня|Позавчера|Yesterday|Today)\s*,?$/, '$1'); время = хвост[2].trim(); статус = (хвост[3] || '').trim(); }
   }
   const низ = (статус || '').toLowerCase();
 
@@ -79020,7 +79091,7 @@ function msgTimeOf(raw) {
     if (field) return (field.match(/\d{1,2}:\d{2}/) || [''])[0];
   }
 
-  const tail = s.match(/(?:\b(?:Вчера|Сегодня|Завтра)[,\s]*)?\b(\d{1,2}:\d{2})\s*(?:✓+|read|unread|доставлен[а-я]*|прочитан[а-я]*|отправлен[а-я]*|draft|черновик)?\s*$/i);
+  const tail = s.match(/\b(\d{1,2}:\d{2})\s*(?:✓+|read|unread|доставлен[а-я]*|прочитан[а-я]*|отправлен[а-я]*|draft|черновик)?\s*$/i);
   return tail ? tail[1] : '';
 }
 
@@ -79405,7 +79476,7 @@ function звонкиИзЧатов(chatsMap) {
   for (const [имя, чат] of Object.entries(chatsMap || {})) {
     const msgs = Array.isArray(чат && чат.messages) ? чат.messages : [];
     for (const m of msgs) {
-      if (/\[(?:CALL|ЗВОНОК)\b/i.test(String(m))) out.push({ чат: имя, строка: String(m), группа: !пусто(чат && чат.participants) });
+      if (/\[(?:CALL|ЗВОНОК)(?![\wа-яё])/i.test(String(m))) out.push({ чат: имя, строка: String(m), группа: !пусто(чат && чат.participants) });
     }
   }
   return out;
@@ -83608,7 +83679,7 @@ const CARD_SYSTEMS = [
 
 function системыКарт(currency) {
   const c = String(currency || '').trim().toLowerCase();
-  if (/₽|руб|rub|\bр\.?$/.test(c)) return [0, 1, 2];
+  if (/₽|руб|rub|(?<![а-яё])р\.?$/.test(c)) return [0, 1, 2];
   if (/[$€£]|usd|eur|gbp|доллар|евро|фунт|dollar|euro|pound|cad|aud|chf|франк/.test(c)) return [0, 1];
   if (/[¥元]|cny|rmb|юан|yuan/.test(c)) return [3, 0];
   if (/jpy|иен|yen|₩|krw|вон|won|₹|inr|руп|₸|тенге|kzt|₴|грив|uah|byn|бел\.? руб/.test(c)) return [0, 1];
@@ -95512,7 +95583,9 @@ const ИКОНКИ = {
   bread: 'M4 11a5 4 0 0 1 5-4h6a5 4 0 0 1 5 4c0 1.2-.8 2-2 2v6H6v-6c-1.2 0-2-.8-2-2Z M9 11l1 1.5 M13 10.5l1 1.5',
 };
 
-const ико = (имя, класс = '') => `<svg class="hud-v-ico${класс ? ' ' + класс : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ИКОНКИ[имя] || ИКОНКИ.diamond}"/></svg>`;
+
+const СДВИГ = { hanger: [0, -2.2], bra: [0, -3], stairs: [0, 2], tool: [1.8, .8], hearts: [-.5, 1.3], heel: [0, 1.7], bomb: [1.2, -1], leg: [1.5, 0], shower: [-1.5, .5], broom: [-1.5, 0], sparkle: [1, .3], sock: [1.5, -.4], run: [1.2, .8], antenna: [0, 1.5], flame: [0, .7], key: [.5, -1], wave: [0, -1], mic: [0, -1], moonstar: [.2, -1], reply: [0, 1], bread: [0, 1], car: [0, 1], wind: [-.8, -.4] };
+const ико = (имя, класс = '') => `<svg class="hud-v-ico${класс ? ' ' + класс : ''}" viewBox="${(Object.hasOwn(СДВИГ, имя) ? СДВИГ[имя] : [0, 0]).join(' ')} 24 24" aria-hidden="true"><path d="${ИКОНКИ[имя] || ИКОНКИ.diamond}"/></svg>`;
 
 const медаль = (имя, класс = '') => `<i class="hud-v-medal${класс ? ' ' + класс : ''}" aria-hidden="true">${ико(имя)}</i>`;
 
@@ -100623,7 +100696,7 @@ const КАТЕГОРИИ = [
   ['tax', 'Налоги', '🧾', /налог|пени|штраф|\btax(?:es)?\b|\bfine\b|penalt/i],
   ['link', 'Связь и интернет', '📱', /связь|интернет|мобильн|телефон и|тариф|internet|phone bill|mobile|data plan/i],
   ['food', 'Продукты', '🛒', /продукт|супермарк|магазин у дома|рынок|grocer|supermarket|market/i],
-  ['cafe', 'Кафе', '☕', /кофе|кафе|ресторан|ужин|обед|завтрак|бар\b|пицц|суши|бистро|coffee|caf[eé]|restaurant|dinner|lunch|breakfast|\bbar\b|pizza|sushi|bistro/i],
+  ['cafe', 'Кафе', '☕', /кофе|кафе|ресторан|ужин|обед|завтрак|(?<![а-яё])бар(?![а-яё])|пицц|суши|бистро|coffee|caf[eé]|restaurant|dinner|lunch|breakfast|\bbar\b|pizza|sushi|bistro/i],
   ['move', 'Транспорт', '🚕', /такси|метро|автобус|бензин|парков|поезд|самол|авиа|taxi|uber|subway|metro|\bbus\b|\bgas\b|fuel|parking|train|flight/i],
   ['fun', 'Досуг', '🎬', /кино|театр|концерт|клуб|игр|подписк|музей|выставк|cinema|movie|theat|concert|club|game|subscription|museum|exhibit/i],
   ['care', 'Здоровье', '💊', /аптек|врач|клиник|лекарств|стомат|анализ|pharmac|doctor|clinic|medic|dentist/i],
@@ -102693,16 +102766,16 @@ const W_ICONS = {
   cloudy: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.2 18h9.4a3.9 3.9 0 0 0 .3-7.8 5.6 5.6 0 0 0-10.8 1.2A3.4 3.4 0 0 0 7.2 18Z"/></svg>',
   rain:   '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 14.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-drop d1" d="M9 17.4 8 20.4"/><path class="ic-drop d2" d="M12.4 17.4l-1 3"/><path class="ic-drop d3" d="M15.8 17.4l-1 3"/></svg>',
   storm:  '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 13.6h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-bolt" d="m12.8 15.4-3 3.4h2.6l-1.2 3 3.4-3.8h-2.5Z"/></svg>',
-  fog:    '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 12.6h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-fogline l1" d="M4.6 16h14.8"/><path class="ic-fogline l2" d="M6.6 19h10.8"/></svg>',
-  wind:   '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-gust g1" d="M3.4 9.2h9.2a2.6 2.6 0 1 0-2.6-2.6"/><path class="ic-gust g2" d="M3.4 14h13a2.6 2.6 0 1 1-2.6 2.6"/><path class="ic-gust g3" d="M3.4 11.6h6.8"/></svg>',
+  fog:    '<svg viewBox="0 -1.5 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 12.6h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-fogline l1" d="M4.6 16h14.8"/><path class="ic-fogline l2" d="M6.6 19h10.8"/></svg>',
+  wind:   '<svg viewBox="-1 -.4 24 24" class="hud-fc-ico"><path class="ic-gust g1" d="M3.4 9.2h9.2a2.6 2.6 0 1 0-2.6-2.6"/><path class="ic-gust g2" d="M3.4 14h13a2.6 2.6 0 1 1-2.6 2.6"/><path class="ic-gust g3" d="M3.4 11.6h6.8"/></svg>',
   snow:   '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 13.8h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><g class="ic-flake f1"><path d="M9 17.6v2.8M7.8 18.4l2.4 1.2M10.2 18.4l-2.4 1.2"/></g><g class="ic-flake f2"><path d="M15 17.6v2.8M13.8 18.4l2.4 1.2M16.2 18.4l-2.4 1.2"/></g></svg>',
 
   drizzle: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 14.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-drop d1" d="M9 17.8v.9"/><path class="ic-drop d2" d="M12.4 19.2v.9"/><path class="ic-drop d3" d="M15.8 17.8v.9"/></svg>',
   shower: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 13.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-drop d1" d="M8.6 15.8 6.8 21"/><path class="ic-drop d2" d="M11.8 15.8 10 21"/><path class="ic-drop d3" d="M15 15.8 13.2 21"/><path class="ic-drop d1" d="M18.2 15.8 16.4 21"/></svg>',
 
-  partly: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><circle class="ic-sun" cx="8.6" cy="8.4" r="3.2"/><path class="ic-rays" d="M8.6 2.6v1.4M2.8 8.4h1.4M4.5 4.3l1 1M12.7 4.3l-1 1"/><path class="ic-cloud" d="M9.4 19.4h8.2a3.4 3.4 0 0 0 .3-6.8 4.9 4.9 0 0 0-9.4 1 3 3 0 0 0 .9 5.8Z"/></svg>',
+  partly: '<svg viewBox="0 -1 24 24" class="hud-fc-ico"><circle class="ic-sun" cx="8.6" cy="8.4" r="3.2"/><path class="ic-rays" d="M8.6 2.6v1.4M2.8 8.4h1.4M4.5 4.3l1 1M12.7 4.3l-1 1"/><path class="ic-cloud" d="M9.4 19.4h8.2a3.4 3.4 0 0 0 .3-6.8 4.9 4.9 0 0 0-9.4 1 3 3 0 0 0 .9 5.8Z"/></svg>',
 
-  overcast: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M9.6 12.2a4.6 4.6 0 0 1 8.7-1.6 3.2 3.2 0 0 1 1.3 6.1"/><path class="ic-cloud" d="M5.8 19.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/></svg>',
+  overcast: '<svg viewBox=".2 1.7 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M9.6 12.2a4.6 4.6 0 0 1 8.7-1.6 3.2 3.2 0 0 1 1.3 6.1"/><path class="ic-cloud" d="M5.8 19.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/></svg>',
 };
 
 
@@ -111578,6 +111651,7 @@ const заслоненоПравил = () => заслонено.length;
     $: () => (  THEME_KEYS),
     $e: () => (  presetRowHTML),
     B0: () => (  paletteRowHTML),
+    B7: () => (  СВЕТЛЫЕ_ТЕМЫ),
     G6: () => (  themeVars),
     KK: () => (  темаЗвезды),
     NN: () => (  THEME_CATEGORIES),
@@ -119463,7 +119537,7 @@ const вКолонке = (узел) => { const б = узел.closest('.hud-wide 
 
   	__webpack_require__.u = (chunkId) => {
 
-  		return "" + chunkId + ".js?v=23.91.40-species.1";
+  		return "" + chunkId + ".js?v=23.91.41-species.1";
   	};
   })();
 
@@ -121376,7 +121450,7 @@ function макетПерехватов(interceptsData, uid, sceneDate, номе
     chatBodies += `<div class="hud-phone-subbody ${idx === 0 ? 'active' : ''}" id="subhack-${uid}-${idx}" data-edit-target="${(0,utils .ZD)(String(intercept.target || '').trim())}" data-edit-chat="${(0,utils .ZD)(String(intercept.chatName || '').trim())}"${свой ? ` data-user-chat="1"${состав.split(';').length > 2 ? '' : ' data-shot-player-chat="1"'} data-uc-where="tp" data-uc-target="${(0,utils .ZD)(targetName)}" data-uc-chat="${(0,utils .ZD)((0,utils .jZ)(intercept.chatName || '').trim())}"` : ''}>
       <div class="hud-phone-statusbar"><span class="hud-phone-time">${(0,utils .ZD)(latestTime)}</span><span class="hud-phone-owner-label intercept-status">${свой ? `💬 ПЕРЕПИСКА (${(0,utils .ZD)((0,utils .FQ)(targetName))})` : `📡 ПЕРЕХВАТ (${(0,utils .ZD)((0,utils .FQ)(targetName))})`}</span><div class="hud-phone-status-icons"><span class="hud-intercept-icon">⚠</span></div></div>
       <div class="hud-phone-header hud-intercept-header">
-        <span class="hud-phone-back hud-intercept-icon">⟨</span>
+        <span class="hud-intercept-back hud-intercept-icon" aria-hidden="true">⟨</span>
         <div class="hud-phone-title-group" ${состав ? 'style="cursor:pointer;" title="Нажми, чтобы увидеть участников"' : ''}><span class="hud-phone-name">${(0,utils .iN)((0,utils .ZD)((0,utils .FQ)(свой ? targetName : chatName)))} ${состав ? '<span style="font-size:0.8em; color: color-mix(in srgb, currentColor 70%, #8a8690);">▾</span>' : ''}</span>${состав ? `<div class="hud-phone-participants-list">👥 Участники: ${(0,utils .ZD)(состав)}</div>` : ''}</div>
         <span class="hud-phone-options hud-intercept-icon">⋮</span>
       </div>
@@ -127103,7 +127177,7 @@ function разобратьЗапись(з) {
   if (НЕ_ЧЕЛОВЕК.test(название)) return '';
 
 
-  if (/^\s*(?:\[\s*(?:arc|арк)\b|\d{1,4}\s*[-–—.:])/iu.test(название)) return '';
+  if (/^\s*(?:\[\s*(?:arc|арк)(?![\wа-яё])|\d{1,4}\s*[-–—.:])/iu.test(название)) return '';
 
   const подпись = название.match(/^(?:персонаж|нпс|npc|character|char)\s*:\s*(.+)$/iu);
   const изНазвания = (подпись ? подпись[1] : название).split(/\s+[—–-]\s+|[(|,;:]/)[0];
@@ -127414,6 +127488,17 @@ const дуга = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 
 
 const ЦВЕТА_ТЕМЫ = ['--hud-accent', '--hud-purple-glow', '--hud-memory-accent', '--hud-clock-color', '--hud-msg-out-start', '--SmartThemeEmColor', '--SmartThemeQuoteColor', '--SmartThemeUnderlineColor', '--hud-text', '--SmartThemeBodyColor'];
+
+
+
+const КРУЖКИ = [[0, 62, 42], [-12, 52, 34], [8, 46, 48], [-18, 48, 42], [4, 70, 30], [-6, 38, 50], [-14, 64, 46], [10, 56, 36]];
+const светимость = (rgb) => { const [r, g, b] = rgb.map(v => { const x = v / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+function притемнениеКружков(тон) {
+  let k = 1;
+  while (k > .5 && КРУЖКИ.some(([сдвиг, s, l]) => 1.05 / (светимость(изHsl(тон + сдвиг, s, l * k)) + .05) < 4.5)) k -= .02;
+  return +k.toFixed(2);
+}
+
 function читатьТему(стиль = getComputedStyle(document.documentElement)) {
   const взять = (...имена) => { for (const и of имена) { const c = разобрать(стиль.getPropertyValue(и)); if (c && c[3] > 0) return c; } return null; };
   return {
@@ -127557,6 +127642,7 @@ function обновитьПалитруГрупп() {
     for (const [группа, цвет] of Object.entries(группы)) root.style.setProperty('--hud-kind-' + группа, цвет);
 
     root.style.setProperty('--hud-tone-base', String(тонаГлавный));
+    root.style.setProperty('--hud-tone-k', String(притемнениеКружков(тонаГлавный)));
     root.classList.toggle('hud-kinds-light', светлаяТема);
     теньСветлойПалитры(светлаяТема);
   } catch (e) { console.warn('[TavernOS HUD] палитра секций', e); }
@@ -129960,8 +130046,16 @@ function applyThemeColors() {
 
     if (settings .W0.sceneOverlayColor) стильКорня.setProperty('--hud-scene-overlay', (0,settings .j5)(settings .W0.sceneOverlayColor, settings .W0.sceneOverlayAlpha));
 
-    const белаяСцена = settings .W0.themePreset === tavern_theme ._N && settings .W0.textColor && String(settings .W0.sceneTextColor).toLowerCase() === '#ffffff' && root.classList.contains('hud-tavern-light');
+    const заводскойБелый = String(settings .W0.sceneTextColor || '#ffffff').toLowerCase() === '#ffffff';
+    const белаяСцена = settings .W0.themePreset === tavern_theme ._N && settings .W0.textColor && заводскойБелый && root.classList.contains('hud-tavern-light');
     if (settings .W0.sceneTextColor) стильКорня.setProperty('--hud-scene-text', белаяСцена ? settings .W0.textColor : settings .W0.sceneTextColor);
+
+
+    const светлыеПлашки = root.classList.contains('hud-own-light') || themes .B7.some(id => root.classList.contains('hud-theme-' + id));
+    const доляФона = Math.min(1, Math.max(0, Number(settings .W0.weatherBgAlpha ?? 40) / 100 || 0));
+    const подложкаСветлая = ((0,contrast .Ff)(settings .W0.weatherBgColor || '#ffffff') || 0) * доляФона + .75 * (1 - доляФона) > .3;
+    root.classList.toggle('hud-scene-ink', !белаяСцена && светлыеПлашки && заводскойБелый && подложкаСветлая);
+    root.classList.toggle('hud-scene-own', !белаяСцена && светлыеПлашки && !(заводскойБелый && подложкаСветлая));
 
 
     if (settings .W0.weatherBgColor) стильКорня.setProperty('--hud-weather-bg', (0,settings .j5)(settings .W0.weatherBgColor, settings .W0.weatherBgAlpha !== undefined ? settings .W0.weatherBgAlpha : 40));
@@ -133112,7 +133206,7 @@ function applyThemeColors() {
 
     if (!t.closest('[data-msg-key], .hud-phone-subbody[data-chat-group] .hud-phone-title-group, .hud-trust-scar, [data-scar-edit], [data-conc-edit]')) {
 
-      if (t.closest('input, select, textarea, label, [role="tab"], .hud-phone-back, [data-chat-target], [data-phone-app], [data-phone-home], .hud-phone-lockscreen, .hud-kid-tab, .hud-kid-chip, [data-hud-scar], [data-hud-scar-forgive], [data-hud-trust], [data-hud-rep], [data-hud-notice]')) return;
+      if (t.closest('input, select, textarea, label, [role="tab"], .hud-phone-back, .hud-intercept-back, [data-chat-target], [data-phone-app], [data-phone-home], .hud-phone-lockscreen, .hud-kid-tab, .hud-kid-chip, [data-hud-scar], [data-hud-scar-forgive], [data-hud-trust], [data-hud-rep], [data-hud-notice]')) return;
 
 
       const переход = t.closest('summary:not(.hud-nick-name), button, a, [role="button"], [data-wv]');
@@ -139108,4 +139202,4 @@ function applyThemeColors() {
 
 
 
-globalThis.__hudLines = {"assistant-actions_js-assistant-lore_js.js":[[36,"assistant-actions.js"],[525,""],[553,"assistant-design-css.js"],[672,""],[675,"assistant-design.js"],[857,""],[875,"assistant-fill.js"],[1044,""],[1078,"assistant-lore-fine.js"],[1211,""],[1247,"assistant-lore.js"],[1711,""],[1739,"assistant-memory.js"],[1863,""],[1896,"assistant-messages.js"],[2702,""],[2733,"assistant-request.js"],[2919,""],[2943,"lore-dialog.js"],[3308,""],[3380,"assistant-core.js"],[3939,""],[3942,"assistant-keep.js"],[4040,""],[4043,"render/assistant-place.js"],[4087,""],[4104,"assistant-files.js"],[4267,""],[4276,"assistant-photo.js"],[4508,""],[4513,"assistant-stream.js"],[4682,""],[4689,"assistant-guide.js"],[4874,""],[4881,"render/assistant-menu.js"],[5322,""],[5325,"assistant-modes.js"],[5462,""],[5465,"render/assistant-sessions.js"],[5756,""],[5761,"render/assistant-show.js"],[5995,""],[5998,"render/assistant-cards.js"],[6629,""],[6636,"render/assistant-code.js"],[7012,""],[7015,"render/assistant.js"],[9986,""],[10023,"render/holiday-gen.js"],[10490,""]],"assistant-backup_js.js":[[20,"assistant-backup.js"],[160,""],[176,"chat-copy.js"],[326,""]],"assistant-float_js.js":[[18,"assistant-float.js"],[172,""],[200,"render/assistant-parts.js"],[364,""]],"assistant-settings_js.js":[[35,"assistant-settings.js"],[433,""]],"assistant-warm_js.js":[[12,"assistant-warm.js"],[54,""]],"chronicle-cleanup_js.js":[[14,"chronicle-cleanup.js"],[123,""]],"customize-detail_js.js":[[23,"customize-detail.js"],[157,""]],"customize-links_js.js":[[35,"customize-links.js"],[575,""]],"customize_js.js":[[23,"customize-detail.js"],[157,""],[207,"customize-off.js"],[256,""],[261,"customize-tabs.js"],[393,""],[408,"render/sample-translate.js"],[491,""],[514,"customize-easy.js"],[631,""],[634,"customize.js"],[1976,""]],"guide_js.js":[[17,"guide.js"],[336,""]],"hud-backup_js.js":[[17,"chat-copy.js"],[167,""],[193,"hud-backup.js"],[385,""]],"hud.js":[[16,"age-check.js"],[105,""],[120,"archive-names.js"],[452,""],[503,"assistant-log.js"],[941,""],[961,"assistant-trace.js"],[1112,""],[1129,"avatar-storage.js"],[1376,""],[1411,"avatars.js"],[2168,""],[2197,"block-edit-ui.js"],[3252,""],[3309,"species-edit.js"],[3362,""],[3367,"block-edit.js"],[4242,""],[4260,"block-pins-ui.js"],[4589,""],[4614,"block-pins.js"],[4818,""],[4856,"body-cues.js"],[5997,""],[6009,"card-heights.js"],[6058,""],[6083,"cast.js"],[6481,""],[6511,"chat-looks.js"],[6945,""],[6958,"chat-save.js"],[7045,""],[7076,"chat-shift.js"],[7417,""],[7434,"chat-stats.js"],[7882,""],[7926,"chronicle-store.js"],[8582,""],[8598,"chronicle.js"],[8763,""],[8786,"cleared-fields.js"],[8995,""],[9025,"codes.js"],[9562,""],[9583,"compact-fields.js"],[9738,""],[9750,"confirm-erase.js"],[9784,""],[9805,"contrast.js"],[10068,""],[10084,"css-loader.js"],[10240,""],[10272,"custom-stats.js"],[10534,""],[10558,"deep-fields.js"],[10933,""],[10951,"detail-boost.js"],[11015,""],[11043,"disputes.js"],[11283,""],[11302,"edit-choices.js"],[11628,""],[11643,"edit-mark.js"],[11670,""],[11691,"edit-past.js"],[11965,""],[12009,"era.js"],[12162,""],[12207,"render/xray-full.js"],[12673,""],[12724,"render/lift.js"],[12854,""],[12863,"color-picker.js"],[13063,""],[13066,"emoji-fallback.js"],[13155,""],[13158,"scroll-chain.js"],[13246,""],[13249,"skip-highlight.js"],[13280,""],[13289,"events.js"],[17262,""],[17280,"faction-groups.js"],[17441,""],[17455,"fonts.js"],[17511,""],[17524,"group-cards.js"],[17581,""],[17601,"help.js"],[18147,""],[18191,"history-analyzer.js"],[19192,""],[19205,"history-context.js"],[19229,""],[19250,"history-maps.js"],[19668,""],[19702,"hud-block.js"],[20299,""],[20322,"hud-check.js"],[20557,""],[20594,"failed-reply.js"],[20872,""],[20884,"hud-diagnostics.js"],[21149,""],[21179,"hud-erase.js"],[21940,""],[21952,"hud-errors.js"],[22084,""],[22115,"hud-expand.js"],[23072,""],[23090,"hud-parser.js"],[24097,""],[24150,"hud-snapshot.js"],[25086,""],[25122,"translations/languages.js"],[25125,""],[25128,"i18n.js"],[25766,""],[25777,"key-names.js"],[25861,""],[25878,"korean-names.js"],[25972,""],[25983,"last-hud.js"],[26011,""],[26034,"lore.js"],[26433,""],[26453,"manual-gender.js"],[26591,""],[26615,"date-moves.js"],[26657,""],[26664,"memory-age.js"],[26882,""],[26901,"memory-restore.js"],[27014,""],[27031,"memorybooks-link.js"],[27184,""],[27211,"misunderstandings.js"],[27469,""],[27502,"names.js"],[28350,""],[28365,"no-fx.js"],[28566,""],[28605,"offload.js"],[29330,""],[29344,"phone-draft-chat.js"],[29364,""],[29381,"phone-foreign.js"],[29547,""],[29570,"phone-hand.js"],[29741,""],[29785,"photo-cast.js"],[30087,""],[30092,"photo-options.js"],[30239,""],[30250,"phone-image-gen.js"],[31052,""],[31078,"phone-owner.js"],[31248,""],[31262,"phone-read.js"],[31327,""],[31347,"phone-st-apps.js"],[31636,""],[31671,"phone-st-link.js"],[32146,""],[32161,"phone-width.js"],[32346,""],[32379,"photo-album.js"],[32556,""],[32577,"photo-edits.js"],[32740,""],[32792,"photo-context.js"],[32881,""],[32888,"photo-drawers.js"],[33607,""],[33610,"photo-engine.js"],[33873,""],[33900,"photo-moment.js"],[34006,""],[34013,"photo-origin.js"],[34221,""],[34255,"photo-prompt.js"],[34717,""],[34731,"photo-view.js"],[34874,""],[34889,"photo-window.js"],[35007,""],[35029,"pinned-fields.js"],[35135,""],[35158,"player-edits.js"],[35406,""],[35422,"profile-guard.js"],[35523,""],[35536,"prompt-cache.js"],[35701,""],[35715,"raw-guard.js"],[35785,""],[35804,"records-merge.js"],[35938,""],[35957,"render/almanac.js"],[36071,""],[36103,"render/babies.js"],[36633,""],[36649,"render/bank-feed.js"],[36786,""],[36797,"render/bank-icons.js"],[36836,""],[36859,"render/bank.js"],[37487,""],[37503,"render/bets.js"],[37577,""],[37602,"render/body-art.js"],[37946,""],[37962,"render/body-layers.js"],[38095,""],[38120,"render/calendar.js"],[38609,""],[38629,"render/canon.js"],[38925,""],[38997,"render/old-friends.js"],[39073,""],[39098,"render/carryover.js"],[40933,""],[40953,"render/char-limit.js"],[41041,""],[41092,"render/underwear.js"],[41234,""],[41247,"render/ill-icons.js"],[41343,""],[41364,"render/rest-hint.js"],[41391,""],[41398,"render/pregnancy-loss.js"],[41544,""],[41551,"render/pregnancy-folds.js"],[41612,""],[41621,"render/pregnancy.js"],[42036,""],[42043,"render/postpartum.js"],[42139,""],[42144,"render/sti-views.js"],[42621,""],[42654,"render/key-art.js"],[42842,""],[42845,"render/views-fields.js"],[43968,""],[43993,"render/character.js"],[46185,""],[46204,"render/clothes-art-sp.js"],[46560,""],[46563,"render/clothes-art.js"],[46890,""],[46911,"render/combat.js"],[47235,""],[47342,"render/conception.js"],[49735,""],[49758,"render/consequences.js"],[49989,""],[50013,"render/day-order.js"],[50424,""],[50442,"render/decor-body.js"],[50544,""],[50579,"render/decor-card.js"],[50898,""],[50937,"render/decor-era.js"],[51223,""],[51273,"render/decor-weapons.js"],[51348,""],[51351,"render/decor-life.js"],[51659,""],[51684,"render/decor-memory.js"],[51965,""],[51980,"render/decor-sky.js"],[52063,""],[52118,"render/decor-news.js"],[52211,""],[52216,"render/decor-world.js"],[52624,""],[52664,"render/delivery.js"],[55525,""],[55552,"render/diary.js"],[56192,""],[56211,"render/duel.js"],[56552,""],[56577,"render/era-scenes.js"],[56847,""],[56850,"render/era-dress.js"],[57029,""],[57045,"render/erase-button.js"],[57090,""],[57134,"render/pet-real.js"],[57697,""],[57704,"render/extras.js"],[58517,""],[58542,"render/faction-locks.js"],[58775,""],[58797,"render/factions.js"],[59126,""],[59145,"render/family-asks.js"],[59244,""],[59264,"render/family-tree.js"],[60241,""],[60267,"render/family-views.js"],[60677,""],[60696,"render/fertility.js"],[60914,""],[60933,"render/fetus.js"],[61071,""],[61082,"render/fold.js"],[61113,""],[61125,"render/fx.js"],[61227,""],[61256,"render/heraldry.js"],[61448,""],[61495,"render/holiday-lore.js"],[62161,""],[62179,"render/holidays.js"],[62356,""],[62383,"render/home-debt.js"],[62771,""],[62806,"render/home-feed.js"],[63649,""],[63667,"render/home-logic.js"],[64122,""],[64141,"render/home-panel.js"],[64238,""],[64259,"render/home.js"],[64606,""],[64631,"render/icon-paths.js"],[64786,""],[64789,"render/hud-icons.js"],[65001,""],[65012,"render/icons.js"],[65062,""],[65131,"render/morning-pill.js"],[65597,""],[65620,"render/cycle-libido.js"],[65758,""],[65773,"render/intimacy.js"],[68377,""],[68391,"render/know-lines.js"],[68466,""],[68479,"render/lazy-svg.js"],[68578,""],[68597,"render/life-combat.js"],[68888,""],[68950,"render/life-prose.js"],[69095,""],[69114,"render/life.js"],[71388,""],[71401,"render/long-list.js"],[71446,""],[71472,"render/look.js"],[72199,""],[72211,"render/lore-share.js"],[72234,""],[72275,"render/medieval-life.js"],[72643,""],[72671,"render/medieval-workshop.js"],[72865,""],[72872,"render/medieval-views.js"],[73369,""],[73396,"render/messenger.js"],[73691,""],[73715,"render/milestones.js"],[73994,""],[74027,"render/msg-feed.js"],[74556,""],[74585,"render/msg-parts.js"],[74997,""],[75011,"render/music-data.js"],[75071,""],[75101,"render/music-lib.js"],[75274,""],[75332,"render/music-stations.js"],[75463,""],[75466,"render/music-radio.js"],[75609,""],[75614,"render/music-free.js"],[75801,""],[75806,"render/music.js"],[78258,""],[78289,"render/notice-dice.js"],[78781,""],[78798,"render/pet-wounds.js"],[78959,""],[78985,"render/phone-common.js"],[79132,""],[79171,"render/phone-extra.js"],[79963,""],[79978,"render/phone-home-edit.js"],[80506,""],[80524,"render/phone-icons.js"],[80796,""],[80853,"render/phone-settings.js"],[82432,""],[82447,"render/phone-shade.js"],[82723,""],[82747,"render/phone-widget-list.js"],[82806,""],[82860,"render/phone-widgets.js"],[83193,""],[83224,"render/phone-apps.js"],[83505,""],[83518,"render/phone.js"],[84226,""],[84251,"render/place-lore.js"],[84560,""],[84598,"render/power-atlas.js"],[84648,""],[84651,"render/powers.js"],[85209,""],[85236,"render/pregnancy-plus.js"],[85541,""],[85573,"render/relations-graph.js"],[86910,""],[86926,"render/rumor-times.js"],[87050,""],[87099,"render/xray.js"],[88532,""],[88535,"render/scene-body.js"],[90471,""],[90489,"render/scene-clock.js"],[90725,""],[90741,"render/species-block.js"],[91077,""],[91104,"render/species-calendar.js"],[91707,""],[91724,"render/species-facts.js"],[91816,""],[91848,"render/sti.js"],[92635,""],[92661,"render/summary-card.js"],[93218,""],[93243,"render/thread-due.js"],[93778,""],[93794,"render/token-note.js"],[93824,""],[93837,"render/tones.js"],[93877,""],[93894,"render/topbar-icons.js"],[93985,""],[94042,"render/trust-stages.js"],[95370,""],[95383,"render/view-icons.js"],[95519,""],[95534,"render/view-props.js"],[95703,""],[95726,"render/views-diary.js"],[96125,""],[96149,"render/views-plus.js"],[96728,""],[96754,"render/views-scenes.js"],[97058,""],[97084,"render/views-story.js"],[98188,""],[98218,"render/view-props-art.js"],[98393,""],[98396,"render/views-things.js"],[98577,""],[98623,"render/route-map.js"],[98802,""],[98829,"render/views.js"],[100271,""],[100300,"render/wallet-plan-logic.js"],[100723,""],[100744,"render/wallet-plan.js"],[100976,""],[100994,"render/wallet-transfers.js"],[101098,""],[101118,"render/world-life-art.js"],[101471,""],[101476,"render/world-life-views.js"],[101687,""],[101716,"render/world-views.js"],[102452,""],[102485,"render/world-city.js"],[102618,""],[102633,"render/world.js"],[103008,""],[103026,"reply-knowledge.js"],[103099,""],[103113,"reply-target.js"],[103144,""],[103162,"report-window.js"],[103475,""],[103499,"request-memory.js"],[103741,""],[103753,"sample-meta.js"],[103770,""],[103793,"scene-focus.js"],[103960,""],[103978,"scene-pieces.js"],[104143,""],[104169,"scene-ru.js"],[104277,""],[104282,"schema.js"],[104869,""],[104894,"settings-easy.js"],[105731,""],[105760,"settings-friendly.js"],[106501,""],[106520,"settings-sync.js"],[106760,""],[106796,"settings.js"],[108127,""],[108147,"snapshot-edits.js"],[108291,""],[108303,"species-chat.js"],[108325,""],[108362,"species.js"],[108725,""],[108738,"st-css-fix.js"],[108922,""],[108947,"stats-chat.js"],[109138,""],[109157,"store.js"],[109452,""],[109480,"story-time.js"],[109941,""],[109974,"summary-fields.js"],[110511,""],[110523,"swipe-away.js"],[110594,""],[110610,"tabs-order.js"],[110700,""],[110722,"tavern-theme.js"],[111083,""],[111111,"theme-file.js"],[111317,""],[111330,"theme-shield.js"],[111569,""],[111602,"themes.js"],[112719,""],[112743,"token-budget.js"],[112970,""],[112990,"translate-guard.js"],[113515,""],[113536,"trouble-report.js"],[113682,""],[113702,"trust-curves.js"],[114120,""],[114205,"cue-sources.js"],[114251,""],[114308,"render/pregnancy-notes.js"],[114424,""],[114433,"kid-notes.js"],[114593,""],[114596,"turn-notes.js"],[116822,""],[116841,"units.js"],[117036,""],[117092,"user-chat.js"],[118147,""],[118199,"utils.js"],[118914,""],[118930,"whats-new.js"],[119102,""],[119118,"wide-layout.js"],[119401,""],[119591,"gen-ticket.js"],[119659,""],[119666,"hud-every.js"],[119709,""],[119736,"render/pet-looks.js"],[119926,""],[119931,"render/companions.js"],[120024,""],[120039,"card-menu.js"],[120182,""],[120211,"disputes-ui.js"],[120324,""],[120344,"field-edit.js"],[120424,""],[120443,"edit-target.js"],[120580,""],[120585,"milestone-form.js"],[120674,""],[120679,"edit-copies.js"],[120788,""],[120821,"render/dreams.js"],[121183,""],[121192,"render/intercepts.js"],[121404,""],[121421,"render/route-places.js"],[121486,""],[121497,"render/secrets-grid.js"],[121771,""],[121786,"render/misunderstandings.js"],[122061,""],[122064,"render/memory.js"],[122548,""],[122567,"render/medieval.js"],[123004,""],[123011,"family-edit-ui.js"],[123389,""],[123392,"render/scene-art.js"],[123889,""],[123892,"render/scene-plus.js"],[124284,""],[124287,"render/scene.js"],[124529,""],[124532,"render/scene-era.js"],[125032,""],[125037,"pregnancy-ui.js"],[125151,""],[125174,"render/era-fantasy.js"],[125978,""],[125981,"render/era-medieval.js"],[126355,""],[126372,"anim-rest.js"],[126522,""],[126525,"crash-hint.js"],[126590,""],[126595,"dom-patch.js"],[126663,""],[126672,"render/light.js"],[126740,""],[126751,"adapt-prompt.js"],[126863,""],[126874,"edit-window.js"],[126916,""],[126925,"chat-load-guard.js"],[126987,""],[127006,"phone-known.js"],[127234,""],[127241,"stream-rescue.js"],[127318,""],[127321,"palette.js"],[127594,""],[127605,"index.js"],[139108,""]],"i18n-en_js.js":[[16,"i18n-en.js"],[12743,""]],"memory-restore-ui_js.js":[[15,"memory-restore-ui.js"],[141,""]],"phone-float_js.js":[[24,"phone-float.js"],[571,""]],"prompt_js.js":[[33,"prompt-en.js"],[202,""],[221,"kids-watch.js"],[292,""],[295,"auto-sections.js"],[466,""],[473,"prompt-short.js"],[645,""],[668,"prompt.js"],[1620,""]],"regen_js.js":[[67,"phone-regen.js"],[183,""],[208,"regen.js"],[1419,""]],"render_archive_js.js":[[33,"render/archive-maps.js"],[180,""],[189,"render/archive-trust.js"],[428,""],[443,"render/archive.js"],[1769,""]],"render_assistant-prompt-edit_js.js":[[29,"render/assistant-parts.js"],[193,""],[211,"render/assistant-prompt-edit.js"],[360,""],[373,"render/assistant-prompt.js"],[411,""]],"render_delivery-gen_js.js":[[23,"render/delivery-gen.js"],[286,""]],"render_heraldry-edit_js.js":[[16,"render/heraldry-edit.js"],[106,""]],"render_holiday-day_js.js":[[25,"render/holiday-day.js"],[322,""]],"render_holiday-prep_js.js":[[22,"render/holiday-prep.js"],[253,""]],"render_music-incompetech_js.js":[[13,"render/music-incompetech.js"],[1470,""]],"render_place-gen_js.js":[[23,"render/place-gen.js"],[244,""]],"render_sample-hud-en_js.js":[[27,"render/sample-hud-en.js"],[799,""]],"render_sample-hud_js.js":[[27,"render/sample-hud.js"],[834,""]],"settings-deep_js.js":[[32,"settings-deep.js"],[610,""]],"settings-history_js.js":[[17,"chat-copy.js"],[167,""],[182,"settings-file.js"],[309,""],[327,"settings-history.js"],[415,""]],"settings-ui_js.js":[[27,"hud-backup.js"],[219,""],[234,"settings-file.js"],[361,""],[379,"settings-history.js"],[467,""],[499,"size-preview.js"],[1006,""],[1011,"settings-sections.js"],[1099,""],[1104,"trust-stages-settings.js"],[1212,""],[1217,"cues-settings.js"],[1357,""],[1362,"home-cutoffs-settings.js"],[1428,""],[1473,"species-ui.js"],[2578,""],[2601,"avatar-crop.js"],[2799,""],[2824,"settings-ui.js"],[5226,""]],"sidebar_js.js":[[22,"sidebar.js"],[426,""]],"translations_meta_js.js":[[13,"translations/meta.js"],[16,""]],"translations_table_js.js":[[19,"translations/table.js"],[145,""]],"user-chat-ui_js.js":[[52,"user-chat-ui.js"],[2277,""]]};
+globalThis.__hudLines = {"assistant-actions_js-assistant-lore_js.js":[[36,"assistant-actions.js"],[525,""],[553,"assistant-design-css.js"],[672,""],[675,"assistant-design.js"],[857,""],[875,"assistant-fill.js"],[1044,""],[1078,"assistant-lore-fine.js"],[1211,""],[1247,"assistant-lore.js"],[1711,""],[1739,"assistant-memory.js"],[1863,""],[1896,"assistant-messages.js"],[2702,""],[2733,"assistant-request.js"],[2919,""],[2943,"lore-dialog.js"],[3308,""],[3380,"assistant-core.js"],[3939,""],[3942,"assistant-keep.js"],[4040,""],[4043,"render/assistant-place.js"],[4087,""],[4104,"assistant-files.js"],[4267,""],[4276,"assistant-photo.js"],[4508,""],[4513,"assistant-stream.js"],[4682,""],[4689,"assistant-guide.js"],[4874,""],[4881,"render/assistant-menu.js"],[5322,""],[5325,"assistant-modes.js"],[5462,""],[5465,"render/assistant-sessions.js"],[5756,""],[5761,"render/assistant-show.js"],[5995,""],[5998,"render/assistant-cards.js"],[6629,""],[6636,"render/assistant-code.js"],[7012,""],[7015,"render/assistant.js"],[9986,""],[10023,"render/holiday-gen.js"],[10490,""]],"assistant-backup_js.js":[[20,"assistant-backup.js"],[160,""],[176,"chat-copy.js"],[326,""]],"assistant-float_js.js":[[18,"assistant-float.js"],[172,""],[200,"render/assistant-parts.js"],[364,""]],"assistant-settings_js.js":[[35,"assistant-settings.js"],[433,""]],"assistant-warm_js.js":[[12,"assistant-warm.js"],[54,""]],"chronicle-cleanup_js.js":[[14,"chronicle-cleanup.js"],[123,""]],"customize-detail_js.js":[[23,"customize-detail.js"],[157,""]],"customize-links_js.js":[[35,"customize-links.js"],[575,""]],"customize_js.js":[[23,"customize-detail.js"],[157,""],[207,"customize-off.js"],[256,""],[261,"customize-tabs.js"],[393,""],[408,"render/sample-translate.js"],[491,""],[514,"customize-easy.js"],[631,""],[634,"customize.js"],[1976,""]],"guide_js.js":[[17,"guide.js"],[336,""]],"hud-backup_js.js":[[17,"chat-copy.js"],[167,""],[193,"hud-backup.js"],[385,""]],"hud.js":[[16,"age-check.js"],[105,""],[120,"archive-names.js"],[452,""],[503,"assistant-log.js"],[941,""],[961,"assistant-trace.js"],[1112,""],[1129,"avatar-storage.js"],[1376,""],[1411,"avatars.js"],[2168,""],[2197,"block-edit-ui.js"],[3252,""],[3309,"species-edit.js"],[3362,""],[3367,"block-edit.js"],[4242,""],[4260,"block-pins-ui.js"],[4589,""],[4614,"block-pins.js"],[4818,""],[4856,"body-cues.js"],[5997,""],[6009,"card-heights.js"],[6058,""],[6083,"cast.js"],[6481,""],[6511,"chat-looks.js"],[6945,""],[6958,"chat-save.js"],[7045,""],[7076,"chat-shift.js"],[7417,""],[7434,"chat-stats.js"],[7882,""],[7926,"chronicle-store.js"],[8582,""],[8598,"chronicle.js"],[8763,""],[8786,"cleared-fields.js"],[8995,""],[9025,"codes.js"],[9562,""],[9583,"compact-fields.js"],[9738,""],[9750,"confirm-erase.js"],[9784,""],[9805,"contrast.js"],[10068,""],[10084,"css-loader.js"],[10240,""],[10272,"custom-stats.js"],[10534,""],[10558,"deep-fields.js"],[10933,""],[10951,"detail-boost.js"],[11015,""],[11043,"disputes.js"],[11283,""],[11302,"edit-choices.js"],[11628,""],[11643,"edit-mark.js"],[11670,""],[11691,"edit-past.js"],[11965,""],[12009,"era.js"],[12162,""],[12207,"render/xray-full.js"],[12673,""],[12724,"render/lift.js"],[12854,""],[12863,"color-picker.js"],[13063,""],[13066,"emoji-fallback.js"],[13155,""],[13158,"scroll-chain.js"],[13246,""],[13249,"skip-highlight.js"],[13280,""],[13289,"events.js"],[17262,""],[17280,"faction-groups.js"],[17441,""],[17455,"fonts.js"],[17511,""],[17524,"group-cards.js"],[17581,""],[17601,"help.js"],[18147,""],[18191,"history-analyzer.js"],[19192,""],[19205,"history-context.js"],[19229,""],[19250,"history-maps.js"],[19668,""],[19702,"hud-block.js"],[20299,""],[20322,"hud-check.js"],[20557,""],[20594,"failed-reply.js"],[20872,""],[20884,"hud-diagnostics.js"],[21149,""],[21179,"hud-erase.js"],[21940,""],[21952,"hud-errors.js"],[22084,""],[22116,"hud-expand.js"],[23076,""],[23095,"hud-parser.js"],[24135,""],[24188,"hud-snapshot.js"],[25124,""],[25160,"translations/languages.js"],[25163,""],[25166,"i18n.js"],[25804,""],[25815,"key-names.js"],[25899,""],[25916,"korean-names.js"],[26010,""],[26021,"last-hud.js"],[26049,""],[26072,"lore.js"],[26471,""],[26491,"manual-gender.js"],[26629,""],[26653,"date-moves.js"],[26695,""],[26702,"memory-age.js"],[26920,""],[26939,"memory-restore.js"],[27052,""],[27069,"memorybooks-link.js"],[27222,""],[27249,"misunderstandings.js"],[27507,""],[27540,"names.js"],[28388,""],[28403,"no-fx.js"],[28604,""],[28643,"offload.js"],[29368,""],[29382,"phone-draft-chat.js"],[29402,""],[29419,"phone-foreign.js"],[29585,""],[29608,"phone-hand.js"],[29779,""],[29823,"photo-cast.js"],[30125,""],[30130,"photo-options.js"],[30277,""],[30288,"phone-image-gen.js"],[31090,""],[31116,"phone-owner.js"],[31286,""],[31300,"phone-read.js"],[31365,""],[31385,"phone-st-apps.js"],[31674,""],[31709,"phone-st-link.js"],[32184,""],[32199,"phone-width.js"],[32384,""],[32417,"photo-album.js"],[32594,""],[32615,"photo-edits.js"],[32778,""],[32830,"photo-context.js"],[32919,""],[32926,"photo-drawers.js"],[33645,""],[33648,"photo-engine.js"],[33911,""],[33938,"photo-moment.js"],[34044,""],[34051,"photo-origin.js"],[34259,""],[34293,"photo-prompt.js"],[34755,""],[34769,"photo-view.js"],[34912,""],[34927,"photo-window.js"],[35045,""],[35067,"pinned-fields.js"],[35173,""],[35196,"player-edits.js"],[35444,""],[35460,"profile-guard.js"],[35561,""],[35574,"prompt-cache.js"],[35739,""],[35753,"raw-guard.js"],[35823,""],[35842,"records-merge.js"],[35976,""],[35995,"render/almanac.js"],[36109,""],[36141,"render/babies.js"],[36671,""],[36687,"render/bank-feed.js"],[36824,""],[36835,"render/bank-icons.js"],[36874,""],[36897,"render/bank.js"],[37525,""],[37541,"render/bets.js"],[37615,""],[37640,"render/body-art.js"],[37984,""],[38000,"render/body-layers.js"],[38133,""],[38158,"render/calendar.js"],[38647,""],[38667,"render/canon.js"],[38963,""],[39035,"render/old-friends.js"],[39111,""],[39136,"render/carryover.js"],[40971,""],[40991,"render/char-limit.js"],[41079,""],[41130,"render/underwear.js"],[41272,""],[41285,"render/ill-icons.js"],[41381,""],[41402,"render/rest-hint.js"],[41429,""],[41436,"render/pregnancy-loss.js"],[41582,""],[41589,"render/pregnancy-folds.js"],[41650,""],[41659,"render/pregnancy.js"],[42074,""],[42081,"render/postpartum.js"],[42177,""],[42182,"render/sti-views.js"],[42659,""],[42692,"render/key-art.js"],[42880,""],[42883,"render/views-fields.js"],[44006,""],[44031,"render/character.js"],[46223,""],[46242,"render/clothes-art-sp.js"],[46598,""],[46601,"render/clothes-art.js"],[46928,""],[46949,"render/combat.js"],[47279,""],[47386,"render/conception.js"],[49779,""],[49802,"render/consequences.js"],[50033,""],[50057,"render/day-order.js"],[50468,""],[50486,"render/decor-body.js"],[50588,""],[50623,"render/decor-card.js"],[50942,""],[50981,"render/decor-era.js"],[51267,""],[51317,"render/decor-weapons.js"],[51392,""],[51395,"render/decor-life.js"],[51723,""],[51748,"render/decor-memory.js"],[52029,""],[52044,"render/decor-sky.js"],[52127,""],[52182,"render/decor-news.js"],[52275,""],[52280,"render/decor-world.js"],[52690,""],[52730,"render/delivery.js"],[55591,""],[55618,"render/diary.js"],[56258,""],[56277,"render/duel.js"],[56618,""],[56643,"render/era-scenes.js"],[56913,""],[56916,"render/era-dress.js"],[57095,""],[57111,"render/erase-button.js"],[57156,""],[57200,"render/pet-real.js"],[57763,""],[57770,"render/extras.js"],[58583,""],[58608,"render/faction-locks.js"],[58841,""],[58863,"render/factions.js"],[59192,""],[59211,"render/family-asks.js"],[59310,""],[59330,"render/family-tree.js"],[60307,""],[60333,"render/family-views.js"],[60743,""],[60762,"render/fertility.js"],[60980,""],[60999,"render/fetus.js"],[61137,""],[61148,"render/fold.js"],[61179,""],[61191,"render/fx.js"],[61293,""],[61322,"render/heraldry.js"],[61514,""],[61561,"render/holiday-lore.js"],[62227,""],[62245,"render/holidays.js"],[62422,""],[62449,"render/home-debt.js"],[62837,""],[62872,"render/home-feed.js"],[63715,""],[63733,"render/home-logic.js"],[64188,""],[64207,"render/home-panel.js"],[64304,""],[64325,"render/home.js"],[64672,""],[64697,"render/icon-paths.js"],[64852,""],[64855,"render/hud-icons.js"],[65067,""],[65078,"render/icons.js"],[65128,""],[65197,"render/morning-pill.js"],[65663,""],[65686,"render/cycle-libido.js"],[65824,""],[65839,"render/intimacy.js"],[68446,""],[68460,"render/know-lines.js"],[68535,""],[68548,"render/lazy-svg.js"],[68647,""],[68666,"render/life-combat.js"],[68957,""],[69019,"render/life-prose.js"],[69164,""],[69183,"render/life.js"],[71457,""],[71470,"render/long-list.js"],[71515,""],[71541,"render/look.js"],[72268,""],[72280,"render/lore-share.js"],[72303,""],[72344,"render/medieval-life.js"],[72712,""],[72740,"render/medieval-workshop.js"],[72934,""],[72941,"render/medieval-views.js"],[73438,""],[73465,"render/messenger.js"],[73760,""],[73784,"render/milestones.js"],[74063,""],[74096,"render/msg-feed.js"],[74627,""],[74656,"render/msg-parts.js"],[75068,""],[75082,"render/music-data.js"],[75142,""],[75172,"render/music-lib.js"],[75345,""],[75403,"render/music-stations.js"],[75534,""],[75537,"render/music-radio.js"],[75680,""],[75685,"render/music-free.js"],[75872,""],[75877,"render/music.js"],[78329,""],[78360,"render/notice-dice.js"],[78852,""],[78869,"render/pet-wounds.js"],[79030,""],[79056,"render/phone-common.js"],[79203,""],[79242,"render/phone-extra.js"],[80034,""],[80049,"render/phone-home-edit.js"],[80577,""],[80595,"render/phone-icons.js"],[80867,""],[80924,"render/phone-settings.js"],[82503,""],[82518,"render/phone-shade.js"],[82794,""],[82818,"render/phone-widget-list.js"],[82877,""],[82931,"render/phone-widgets.js"],[83264,""],[83295,"render/phone-apps.js"],[83576,""],[83589,"render/phone.js"],[84297,""],[84322,"render/place-lore.js"],[84631,""],[84669,"render/power-atlas.js"],[84719,""],[84722,"render/powers.js"],[85280,""],[85307,"render/pregnancy-plus.js"],[85612,""],[85644,"render/relations-graph.js"],[86981,""],[86997,"render/rumor-times.js"],[87121,""],[87170,"render/xray.js"],[88603,""],[88606,"render/scene-body.js"],[90542,""],[90560,"render/scene-clock.js"],[90796,""],[90812,"render/species-block.js"],[91148,""],[91175,"render/species-calendar.js"],[91778,""],[91795,"render/species-facts.js"],[91887,""],[91919,"render/sti.js"],[92706,""],[92732,"render/summary-card.js"],[93289,""],[93314,"render/thread-due.js"],[93849,""],[93865,"render/token-note.js"],[93895,""],[93908,"render/tones.js"],[93948,""],[93965,"render/topbar-icons.js"],[94056,""],[94113,"render/trust-stages.js"],[95441,""],[95454,"render/view-icons.js"],[95592,""],[95607,"render/view-props.js"],[95776,""],[95799,"render/views-diary.js"],[96198,""],[96222,"render/views-plus.js"],[96801,""],[96827,"render/views-scenes.js"],[97131,""],[97157,"render/views-story.js"],[98261,""],[98291,"render/view-props-art.js"],[98466,""],[98469,"render/views-things.js"],[98650,""],[98696,"render/route-map.js"],[98875,""],[98902,"render/views.js"],[100344,""],[100373,"render/wallet-plan-logic.js"],[100796,""],[100817,"render/wallet-plan.js"],[101049,""],[101067,"render/wallet-transfers.js"],[101171,""],[101191,"render/world-life-art.js"],[101544,""],[101549,"render/world-life-views.js"],[101760,""],[101789,"render/world-views.js"],[102525,""],[102558,"render/world-city.js"],[102691,""],[102706,"render/world.js"],[103081,""],[103099,"reply-knowledge.js"],[103172,""],[103186,"reply-target.js"],[103217,""],[103235,"report-window.js"],[103548,""],[103572,"request-memory.js"],[103814,""],[103826,"sample-meta.js"],[103843,""],[103866,"scene-focus.js"],[104033,""],[104051,"scene-pieces.js"],[104216,""],[104242,"scene-ru.js"],[104350,""],[104355,"schema.js"],[104942,""],[104967,"settings-easy.js"],[105804,""],[105833,"settings-friendly.js"],[106574,""],[106593,"settings-sync.js"],[106833,""],[106869,"settings.js"],[108200,""],[108220,"snapshot-edits.js"],[108364,""],[108376,"species-chat.js"],[108398,""],[108435,"species.js"],[108798,""],[108811,"st-css-fix.js"],[108995,""],[109020,"stats-chat.js"],[109211,""],[109230,"store.js"],[109525,""],[109553,"story-time.js"],[110014,""],[110047,"summary-fields.js"],[110584,""],[110596,"swipe-away.js"],[110667,""],[110683,"tabs-order.js"],[110773,""],[110795,"tavern-theme.js"],[111156,""],[111184,"theme-file.js"],[111390,""],[111403,"theme-shield.js"],[111642,""],[111676,"themes.js"],[112793,""],[112817,"token-budget.js"],[113044,""],[113064,"translate-guard.js"],[113589,""],[113610,"trouble-report.js"],[113756,""],[113776,"trust-curves.js"],[114194,""],[114279,"cue-sources.js"],[114325,""],[114382,"render/pregnancy-notes.js"],[114498,""],[114507,"kid-notes.js"],[114667,""],[114670,"turn-notes.js"],[116896,""],[116915,"units.js"],[117110,""],[117166,"user-chat.js"],[118221,""],[118273,"utils.js"],[118988,""],[119004,"whats-new.js"],[119176,""],[119192,"wide-layout.js"],[119475,""],[119665,"gen-ticket.js"],[119733,""],[119740,"hud-every.js"],[119783,""],[119810,"render/pet-looks.js"],[120000,""],[120005,"render/companions.js"],[120098,""],[120113,"card-menu.js"],[120256,""],[120285,"disputes-ui.js"],[120398,""],[120418,"field-edit.js"],[120498,""],[120517,"edit-target.js"],[120654,""],[120659,"milestone-form.js"],[120748,""],[120753,"edit-copies.js"],[120862,""],[120895,"render/dreams.js"],[121257,""],[121266,"render/intercepts.js"],[121478,""],[121495,"render/route-places.js"],[121560,""],[121571,"render/secrets-grid.js"],[121845,""],[121860,"render/misunderstandings.js"],[122135,""],[122138,"render/memory.js"],[122622,""],[122641,"render/medieval.js"],[123078,""],[123085,"family-edit-ui.js"],[123463,""],[123466,"render/scene-art.js"],[123963,""],[123966,"render/scene-plus.js"],[124358,""],[124361,"render/scene.js"],[124603,""],[124606,"render/scene-era.js"],[125106,""],[125111,"pregnancy-ui.js"],[125225,""],[125248,"render/era-fantasy.js"],[126052,""],[126055,"render/era-medieval.js"],[126429,""],[126446,"anim-rest.js"],[126596,""],[126599,"crash-hint.js"],[126664,""],[126669,"dom-patch.js"],[126737,""],[126746,"render/light.js"],[126814,""],[126825,"adapt-prompt.js"],[126937,""],[126948,"edit-window.js"],[126990,""],[126999,"chat-load-guard.js"],[127061,""],[127080,"phone-known.js"],[127308,""],[127315,"stream-rescue.js"],[127392,""],[127395,"palette.js"],[127680,""],[127691,"index.js"],[139202,""]],"i18n-en_js.js":[[16,"i18n-en.js"],[12742,""]],"memory-restore-ui_js.js":[[15,"memory-restore-ui.js"],[141,""]],"phone-float_js.js":[[24,"phone-float.js"],[571,""]],"prompt_js.js":[[33,"prompt-en.js"],[202,""],[221,"kids-watch.js"],[292,""],[295,"auto-sections.js"],[466,""],[473,"prompt-short.js"],[645,""],[668,"prompt.js"],[1620,""]],"regen_js.js":[[67,"phone-regen.js"],[183,""],[208,"regen.js"],[1419,""]],"render_archive_js.js":[[33,"render/archive-maps.js"],[180,""],[189,"render/archive-trust.js"],[428,""],[443,"render/archive.js"],[1769,""]],"render_assistant-prompt-edit_js.js":[[29,"render/assistant-parts.js"],[193,""],[211,"render/assistant-prompt-edit.js"],[360,""],[373,"render/assistant-prompt.js"],[411,""]],"render_delivery-gen_js.js":[[23,"render/delivery-gen.js"],[286,""]],"render_heraldry-edit_js.js":[[16,"render/heraldry-edit.js"],[106,""]],"render_holiday-day_js.js":[[25,"render/holiday-day.js"],[322,""]],"render_holiday-prep_js.js":[[22,"render/holiday-prep.js"],[253,""]],"render_music-incompetech_js.js":[[13,"render/music-incompetech.js"],[1470,""]],"render_place-gen_js.js":[[23,"render/place-gen.js"],[244,""]],"render_sample-hud-en_js.js":[[27,"render/sample-hud-en.js"],[799,""]],"render_sample-hud_js.js":[[27,"render/sample-hud.js"],[834,""]],"settings-deep_js.js":[[32,"settings-deep.js"],[610,""]],"settings-history_js.js":[[17,"chat-copy.js"],[167,""],[182,"settings-file.js"],[309,""],[327,"settings-history.js"],[415,""]],"settings-ui_js.js":[[27,"hud-backup.js"],[219,""],[234,"settings-file.js"],[361,""],[379,"settings-history.js"],[467,""],[499,"size-preview.js"],[1006,""],[1011,"settings-sections.js"],[1099,""],[1104,"trust-stages-settings.js"],[1212,""],[1217,"cues-settings.js"],[1357,""],[1362,"home-cutoffs-settings.js"],[1428,""],[1473,"species-ui.js"],[2578,""],[2601,"avatar-crop.js"],[2799,""],[2824,"settings-ui.js"],[5226,""]],"sidebar_js.js":[[22,"sidebar.js"],[426,""]],"translations_meta_js.js":[[13,"translations/meta.js"],[16,""]],"translations_table_js.js":[[19,"translations/table.js"],[145,""]],"user-chat-ui_js.js":[[52,"user-chat-ui.js"],[2277,""]]};

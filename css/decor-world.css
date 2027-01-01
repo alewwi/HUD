@@ -472,7 +472,7 @@
 .dw.dw.dw.is-forum .ava { width: 52px; height: 52px; border-radius: 10px; font-size: 1.15em; background-color: color-mix(in oklab, var(--c, #556) 62%, #15101a); }
 .dw.is-forum .dw-ava::after { content: ''; position: absolute; right: -4px; bottom: -4px; width: 13px; height: 13px; border-radius: 50%; background: #7d7884; box-shadow: 0 0 0 2.500px color-mix(in oklab, var(--v-acc) 18%, var(--dw-base)); } .dw.is-forum .dw-ava.is-net::after { background: radial-gradient(circle at 36% 30%, #d7ffe6, #35c46f 60%); animation: dw-flick 1.800s ease-in-out infinite; }
 :root .dw.dw.dw.dw.dw.is-forum aside b { font-size: var(--dw-t3); line-height: 1.25; color: var(--dw-tone); }
-.dw.is-forum .dw-title { display: inline-flex; align-items: center; gap: 5px; text-align: left; } .dw-rank { flex: none; width: 19px; height: 21px; } .dw-rank .a { fill: color-mix(in oklab, var(--v-acc) 72%, #fff); } .dw-rank .b { fill: color-mix(in oklab, var(--v-acc) 78%, #1a1218); } .dw-rank .s { fill: none; stroke: #1d1319; stroke-width: 2.800; stroke-linecap: round; stroke-linejoin: round; } .r5 .dw-rank .s { fill: #1d1319; }
+.dw.is-forum .dw-title { display: inline-flex; align-items: center; gap: 5px; text-align: left; } /* звание в две строки не раздвигает строку: щит остаётся рядом */ :root .dw.dw.dw.dw.dw.is-forum aside .dw-title small { width: min-content; font-size: min(var(--dw-t1), 13px); } /* ширина чётная: стык половин щита — на целом пикселе */ .dw-rank { flex: none; width: 22px; height: 25px; } .dw-rank .a { fill: color-mix(in oklab, var(--v-acc) 72%, #fff); } .dw-rank .b { fill: color-mix(in oklab, var(--v-acc) 78%, #1a1218); } .dw-rank .s { fill: none; stroke: #1d1319; stroke-width: 2.400; stroke-linecap: round; stroke-linejoin: round; } .r5 .dw-rank .s { fill: #1d1319; }
 :root .dw.dw.dw.dw.dw.is-forum aside small { font-size: var(--dw-t1); line-height: 1.25; color: var(--dw-soft); }
 .dw.dw.dw.is-forum .stars { gap: 2px; color: #ffcc4d; } :root.hud-scheme-light .dw.dw.dw.is-forum .stars { color: #b97a00; } .dw.dw.dw.is-forum .stars .hud-v-ico { width: 12px; height: 12px; }
 .dw.dw.dw.is-forum .body { display: flex; flex-direction: column; min-width: 0; padding: 12px 14px 10px; }
@@ -487,16 +487,17 @@
 .dw.dw.dw.is-forum .foot .quote.is-set { color: var(--dw-ink); background: color-mix(in srgb, var(--v-acc) 34%, transparent); }
 /* «цитировать»: слова выделены, как в цитате */
 .dw.is-forum .body:has(.quote.is-set) > .dw-said { padding: 6px 10px; border-radius: 3px 10px 10px 3px; background: color-mix(in srgb, var(--v-acc) 20%, transparent); box-shadow: inset 3px 0 0 var(--dw-tone); }
-@container (max-width: 180px) { .dw.dw.dw.is-forum aside { gap: 3px 9px; padding: 11px 6px 11px 9px; } .dw.dw.dw.is-forum .ava { width: 34px; height: 34px; } .dw.is-forum .dw-ava { padding: 3px; } :root .dw.dw.dw.dw.dw.is-forum aside b { grid-column: 1 / -1; grid-row: 1; letter-spacing: 0; } .dw.is-forum aside .dw-ava { grid-row: 2 / span 2; } .dw.is-forum aside .dw-title { flex-wrap: wrap; gap: 2px 5px; } .dw.is-forum .dw-sign { padding-inline: 2px; } }
+@container (max-width: 180px) { .dw.dw.dw.is-forum aside { gap: 3px 9px; padding: 11px 6px 11px 9px; } .dw.dw.dw.is-forum .ava { width: 34px; height: 34px; } .dw.is-forum .dw-ava { padding: 3px; } :root .dw.dw.dw.dw.dw.is-forum aside b { grid-column: 1 / -1; grid-row: 1; letter-spacing: 0; } .dw.is-forum aside .dw-ava { grid-row: 2; } .dw.is-forum aside .stars { grid-row: 2; align-self: center; } .dw.is-forum aside .dw-title { grid-row: 3; grid-column: 1 / -1; } .dw.is-forum .dw-sign { padding-inline: 2px; } }
 @container (max-width: 300px) {
   :root .dw.dw.dw.dw.dw.is-forum .post { grid-template-columns: minmax(0, 1fr); border-radius: 4px 4px 14px 14px; }
   .dw.dw.dw.is-forum aside { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; gap: 3px 11px; padding: 11px 10px; box-shadow: inset 0 -1px 0 var(--v-line); }
-  .dw.is-forum .dw-ava { grid-row: 1 / span 3; } .dw.is-forum aside .dw-n { grid-column: 1 / -1; margin-top: 4px; } .dw.dw.dw.is-forum .ava { width: 40px; height: 40px; }
+  :root .dw.dw.dw.dw.dw.is-forum aside .dw-title small { width: auto; font-size: min(var(--dw-t1), 6.7cqi); } .dw.is-forum .dw-ava { grid-row: 1 / span 3; } .dw.is-forum aside .dw-n { grid-column: 1 / -1; margin-top: 4px; } .dw.dw.dw.is-forum .ava { width: 40px; height: 40px; }
   .dw.dw.dw.is-forum .body { padding: 11px 11px 10px; } :root .dw.dw.dw.dw.dw.is-forum .no { margin-top: -11px; }
 }
+@container (max-width: 180px) { :root .dw.dw.dw.dw.dw.is-forum aside .dw-title small { font-size: min(var(--dw-t1), 9cqi); } }
 /* крупный шрифт на телефоне: ярлыки в одну строку не шире карточки (cqi) */
 @container (max-width: 225px) {
-  .dw.dw.dw.is-front .dw-rub, .dw.dw.dw.is-alert .kd b, .dw.dw.dw.is-forum .dw-title, .dw.dw.dw.is-column .kind { font-size: min(var(--dw-t1), 7.6cqi); }
+  .dw.dw.dw.is-front .dw-rub, .dw.dw.dw.is-alert .kd b, .dw.dw.dw.is-column .kind { font-size: min(var(--dw-t1), 7.6cqi); }
   .dw.dw.dw.is-front .dw-rub { font-size: min(var(--dw-t1), 9.3cqi); letter-spacing: .01em; }
   .dw.dw.dw.is-front .dw-name b { font-size: min(1.6em, 18cqi); } .dw.is-front .dw-head small { font-size: min(var(--dw-t1), 8cqi); }
 }
