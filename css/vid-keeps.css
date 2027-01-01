@@ -1,0 +1,326 @@
+/* hud-manager/css/vid-keeps.css
+   Украшения видов: Статус (неон, печать), Важное (блокнот, свиток), ружья Чехова (фитиль, доска).
+   Рисунки — render/vid-keeps.js. Цвета только из темы, текст плотный, фон следует «Фону плашек».
+   Паузу движения держит общее правило .hud-v (css/views.css): animation объявлена сразу, первый кадр — покой. */
+
+/* --- Краски: оттенки акцента. w — дерево, сургуч, валики; m — металл; светлоту держим, чтобы тёмный акцент не тонул --- */
+.vk {
+  --w0: color-mix(in oklab, var(--v-acc) 42%, #fff); --w1: color-mix(in oklab, var(--v-acc) 72%, #b9a7ae); --w2: color-mix(in oklab, var(--v-acc) 66%, #4a3a42); --w3: color-mix(in oklab, var(--v-acc) 32%, #1d151a);
+  --m0: color-mix(in oklab, var(--v-acc) 12%, #f6f1f3); --m1: color-mix(in oklab, var(--v-acc) 16%, #b7afb4); --m2: color-mix(in oklab, var(--v-acc) 20%, #6d656b);
+  --neon: var(--v-acc); --ink: color-mix(in oklab, var(--v-acc) 62%, #fff); --ink-on: #1c1218;
+  --txt: var(--hud-text-on-dark, #f1e8ec); --soft: color-mix(in srgb, var(--txt) 66%, var(--hud-grey, #8a8690));
+  --sheet: color-mix(in srgb, var(--hud-sheet-c) var(--hud-sheet-b), transparent); --sheet-a: color-mix(in srgb, var(--hud-sheet-c) var(--hud-sheet-a), transparent);
+  --rule: color-mix(in srgb, var(--v-acc) 34%, transparent); --edge: color-mix(in srgb, var(--v-acc) 40%, rgba(255,255,255,.12));
+  --hand: var(--hud-font-diary, 'Caveat'), 'Segoe Print', cursive;
+  --gi: calc(var(--hud-glow-i, 1) * var(--hud-glow-k, 1)); --gr: calc(min(1.6, var(--gi)) * var(--hud-glow-r, 1));
+}
+@supports (color: oklch(from red l c h)) {
+  .vk {
+    --w0: oklch(from var(--v-acc) .85 min(c, .07) h); --w1: oklch(from var(--v-acc) clamp(.56, l + .06, .7) min(c, .11) h); --w2: oklch(from var(--v-acc) clamp(.42, l - .1, .54) min(c, .11) h); --w3: oklch(from var(--v-acc) .27 min(c, .06) h);
+    --m0: oklch(from var(--v-acc) .94 min(c, .02) h); --m1: oklch(from var(--v-acc) .75 min(c, .03) h); --m2: oklch(from var(--v-acc) .48 min(c, .035) h);
+    --neon: oklch(from var(--v-acc) clamp(.66, l, .78) calc(c * 1.45) h); --ink: oklch(from var(--v-acc) .78 min(c, .1) h);
+  }
+}
+:root:is(.hud-scheme-light, .hud-tavern-light) .vk { --txt: var(--hud-text-on-light, #33242b); --soft: color-mix(in srgb, var(--txt) 74%, #8a8690); --ink: color-mix(in oklab, var(--v-acc) 55%, #3a1020); --ink-on: #fff; --edge: color-mix(in srgb, var(--v-acc) 46%, transparent); }
+@supports (color: oklch(from red l c h)) {
+  :root:is(.hud-scheme-light, .hud-tavern-light) .vk { --ink: oklch(from var(--v-acc) .43 min(c, .13) h); --neon: oklch(from var(--v-acc) .6 calc(c * 1.4) h); }
+}
+.vk svg { display: block; }
+.vk :is(.vk-stamp, .pen, .wax, .knob, .hud-v-fuse-line) .w0 { fill: var(--w0); }
+.vk :is(.vk-stamp, .pen, .wax, .knob, .hud-v-fuse-line) .w1 { fill: var(--w1); }
+.vk :is(.vk-stamp, .pen, .wax, .knob, .hud-v-fuse-line) .w2 { fill: var(--w2); }
+.vk :is(.vk-stamp, .pen, .wax, .knob, .hud-v-fuse-line) .w3 { fill: var(--w3); }
+.vk :is(.vk-stamp, .pen, .wax, .knob, .hud-v-fuse-line) .m0 { fill: var(--m0); }
+.vk :is(.vk-stamp, .pen, .wax, .knob, .hud-v-fuse-line) .m1 { fill: var(--m1); }
+.vk :is(.vk-stamp, .pen, .wax, .knob, .hud-v-fuse-line) .m2 { fill: var(--m2); }
+.vk :is(.vk-stamp, .pen, .wax, .knob, .hud-v-fuse-line) .s3 { fill: rgba(0,0,0,.28); }
+
+/* ═══════════════════════════ Статус · неон ═══════════════════════════ */
+.hud-f-status.is-toggles { container: vk-neon / inline-size; }
+.hud-f-status.is-toggles .board {
+  position: relative; display: grid; grid-template-columns: 108px minmax(0, 1fr) 30px; align-items: center; gap: 6px 18px; min-height: 148px; padding: 26px 18px 18px 20px; border-radius: 14px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse 46% 70% at 52% 54%, color-mix(in srgb, var(--neon) calc(min(1, var(--gi)) * 24%), transparent), transparent), var(--glass-sheen, none), var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 34px -8px rgba(0,0,0,.5), var(--glass-plate, 0 0 0 0 transparent);
+}
+.hud-f-status.is-toggles .vk-wall { position: absolute; inset: 0; z-index: -1; }
+.vk-wall .b1 { fill: color-mix(in srgb, var(--v-acc) 9%, transparent); } .vk-wall .b2 { fill: color-mix(in srgb, var(--v-acc) 17%, transparent); }
+.vk-wall .bl { fill: none; stroke: rgba(255,255,255,.07); }
+/* Провод: от фигуры по верху стены к выключателю. */
+.hud-f-status.is-toggles .wire { position: absolute; top: 9px; left: 73px; right: 32px; height: calc(50% - 9px); border: 3px solid var(--w3); border-bottom: 0; border-radius: 12px 12px 0 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 3px 4px -1px rgba(0,0,0,.45); z-index: -1; }
+.hud-f-status.is-toggles .vk-fig { position: relative; width: 108px; }
+.hud-f-status.is-toggles .vk-fig svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 calc(7px * var(--gr)) color-mix(in srgb, var(--neon) 55%, transparent)) drop-shadow(0 0 calc(16px * var(--gr)) var(--hud-glow, transparent)); }
+.vk-fig path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.vk-fig .sh { stroke: rgba(0,0,0,.3); stroke-width: 4; transform: translate(2.5px, 3.5px); }
+.vk-fig .tb { stroke: var(--neon); stroke-width: 4; } .vk-fig .cr { stroke: color-mix(in oklab, var(--neon) 12%, #fff); stroke-width: 1.5; }
+.hud-f-status.is-toggles .vk-words { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 9px; min-width: 0; }
+.hud-f-status.is-toggles .tube { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.hud-f-status.is-toggles .tube.main {
+  position: relative; flex: 0 1 auto; padding: 0 12px; font-family: var(--hand); font-weight: 700; font-size: clamp(18px, calc((100cqi - 235px) / (var(--w) * .74)), calc(39px * var(--hud-fs, 1))); line-height: 1.12; text-wrap: balance;
+  color: color-mix(in oklab, var(--neon) 9%, #fff); -webkit-text-stroke: 4px var(--neon); paint-order: stroke fill;
+  text-shadow: 2px 4px 3px rgba(0,0,0,.45), 0 0 calc(8px * var(--gr)) color-mix(in srgb, var(--neon) 70%, transparent), 0 0 calc(22px * var(--gr)) var(--hud-glow, transparent);
+}
+.hud-f-status.is-toggles .vk-words::before { content: none; }
+.hud-f-status.is-toggles .is-long .tube.main { font-size: calc(29px * var(--hud-fs, 1)); -webkit-text-stroke-width: 3px; line-height: 1.2; }
+.hud-f-status.is-toggles .is-xl .tube.main { font-size: calc(22px * var(--hud-fs, 1)); -webkit-text-stroke-width: 2px; line-height: 1.3; text-wrap: pretty; }
+.hud-f-status.is-toggles .tube.main + .tube.sub { margin-inline-start: 0; }
+/* Держатели: трубку прижимают к стене две скобки. */
+.hud-f-status.is-toggles .clip { position: absolute; width: 7px; height: 15px; border-radius: 3px; background: linear-gradient(90deg, var(--m2), var(--m0) 45%, var(--m2)); box-shadow: 1px 2px 3px rgba(0,0,0,.5); }
+.hud-f-status.is-toggles .clip.l { left: 0; top: calc(50% - 7px); } .hud-f-status.is-toggles .clip.r { right: 0; top: calc(50% - 7px); } .hud-f-status.is-toggles .is-xl .clip { display: none; }
+.hud-f-status.is-toggles .tube.sub {
+  --n2: var(--neon); padding: 4px 13px 5px; border: 2px solid var(--n2); border-radius: 999px; font-size: calc(14px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.35; color: color-mix(in oklab, var(--n2) 22%, var(--hud-text-on-dark, #fff));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--n2) 30%, transparent), 1px 3px 3px rgba(0,0,0,.35), 0 0 calc(9px * var(--gr)) color-mix(in srgb, var(--n2) 55%, transparent), inset 0 0 calc(9px * var(--gr)) color-mix(in srgb, var(--n2) 40%, transparent);
+}
+@supports (color: oklch(from red l c h)) { .hud-f-status.is-toggles .tube.sub.t1 { --n2: oklch(from var(--neon) l c calc(h + 42)); } .hud-f-status.is-toggles .tube.sub.t2 { --n2: oklch(from var(--neon) l c calc(h - 48)); } }
+.hud-f-status.is-toggles .is-xl .tube.sub, .hud-f-status.is-toggles .tube.sub:nth-child(n) { border-radius: 16px; }
+/* Выключатель: клавиша в металлической рамке. */
+.hud-f-status.is-toggles .vk-sw {
+  appearance: none; position: relative; align-self: center; width: 30px; height: 46px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 8px; cursor: pointer;
+  background: linear-gradient(145deg, var(--m0), var(--m1) 40%, var(--m2)); box-shadow: 0 3px 6px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.3);
+}
+.hud-f-status.is-toggles .vk-sw::before { content: ''; position: absolute; inset: -6px; }
+.hud-f-status.is-toggles .vk-sw i { position: absolute; inset: 5px; border-radius: 4px; background: linear-gradient(180deg, var(--w1), var(--w2) 48%, var(--w3) 52%, var(--w2)); box-shadow: inset 0 2px 2px rgba(255,255,255,.4), inset 0 0 0 1px rgba(0,0,0,.35); transition: background .12s; }
+.hud-f-status.is-toggles .vk-sw i::after { content: ''; position: absolute; left: 50%; top: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: color-mix(in oklab, var(--neon) 20%, #fff); box-shadow: 0 0 calc(7px * var(--gr)) var(--neon); }
+.hud-f-status.is-toggles .vk-sw[aria-pressed='false'] i { background: linear-gradient(0deg, var(--w1), var(--w2) 48%, var(--w3) 52%, var(--w2)); box-shadow: inset 0 -2px 2px rgba(255,255,255,.3), inset 0 0 0 1px rgba(0,0,0,.35); }
+.hud-f-status.is-toggles .vk-sw[aria-pressed='false'] i::after { background: var(--w3); box-shadow: none; }
+.hud-f-status.is-toggles .vk-sw:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+/* Погашена: серое стекло, слова читаются. */
+.hud-f-status.is-toggles .board.is-off { --neon: var(--m2); --gr: 0; --gi: 0; }
+.hud-f-status.is-toggles .is-off .tube.sub:nth-child(n) { --n2: var(--m2); }
+.hud-f-status.is-toggles .is-off .vk-fig svg { filter: none; }
+@keyframes vk-flicker { 0%, 30%, 38%, 46%, 100% { opacity: 1; } 32%, 36% { opacity: .5; } 42% { opacity: .68; } }
+@keyframes vk-strike { 0%, 9%, 22%, 41% { opacity: .35; } 5%, 15%, 33%, 60%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hud-f-status.is-toggles .vk-fig svg { animation: vk-flicker 4.2s linear infinite; }
+  .hud-f-status.is-toggles .tube.main { animation: vk-flicker 5.4s linear .9s infinite; }
+  .hud-f-status.is-toggles .is-off :is(.vk-fig, .tube) svg, .hud-f-status.is-toggles .is-off .tube.main { animation: none; }
+  .hud-f-status.is-toggles .is-strike .vk-fig svg, .hud-f-status.is-toggles .is-strike .tube.main { animation: vk-strike .9s linear 1 both; animation-play-state: running !important; }
+}
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-status.is-toggles .tube.main { color: #fff; -webkit-text-stroke-color: oklch(from var(--v-acc) .46 calc(c * 1.3) h); text-shadow: 0 0 calc(9px * var(--gr)) color-mix(in srgb, var(--neon) 55%, transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-status.is-toggles .tube.sub { color: color-mix(in oklab, var(--n2) 42%, var(--hud-text-on-light, #2a1620)); background: rgba(255,255,255,.5); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-status.is-toggles .board { box-shadow: inset 0 0 0 1px var(--edge), var(--glass-plate, 0 0 0 0 transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .vk-fig .sh { stroke: rgba(60,20,40,.2); }
+@container vk-neon (max-width: 400px) {
+  .hud-f-status.is-toggles .board { grid-template-columns: minmax(0, 1fr) 30px; gap: 12px 10px; padding: 24px 12px 16px; }
+  .hud-f-status.is-toggles .vk-fig { width: 84px; grid-column: 1; grid-row: 1; justify-self: center; translate: 20px 0; }
+  .hud-f-status.is-toggles .vk-sw { grid-column: 2; grid-row: 1; }
+  .hud-f-status.is-toggles .vk-words { grid-column: 1 / -1; justify-content: center; }
+  .hud-f-status.is-toggles .tube.main { font-size: clamp(16px, calc((100cqi - 52px) / (var(--w) * .66)), calc(34px * var(--hud-fs, 1))); text-align: center; hyphens: auto; }
+  .hud-f-status.is-toggles .is-long .tube.main { font-size: clamp(16px, calc((100cqi - 52px) / (var(--w) * .66)), calc(25px * var(--hud-fs, 1))); } .hud-f-status.is-toggles .is-xl .tube.main { font-size: clamp(16px, calc((100cqi - 52px) / (var(--w) * .66)), calc(20px * var(--hud-fs, 1))); }
+  .hud-f-status.is-toggles .wire { left: 50%; right: 26px; height: 40px; }
+}
+@container vk-neon (max-width: 240px) {
+  .hud-f-status.is-toggles .tube.main { padding: 0 10px; } .hud-f-status.is-toggles .vk-fig { width: 70px; translate: none; } .hud-f-status.is-toggles .tube.sub { padding-inline: 8px; font-size: min(calc(14px * var(--hud-fs, 1)), calc(11cqi * max(1, .5 + .5 * var(--hud-fs, 1)))); }
+}
+
+/* Фэнтези: вывеска с кругами по бокам (render/era-fantasy.js) — слову оставляем место. */
+.fx-sign.is-toggles .tube.main { text-align: center; } .fx-sign.is-toggles .board:not(.is-long, .is-xl) .tube.main { font-size: clamp(18px, calc((100cqi - 330px) / (var(--w) * .66)), calc(39px * var(--hud-fs, 1))); }
+@container vk-neon (max-width: 400px) {
+  .fx-sign.is-toggles .fx-mainrow { flex-wrap: wrap; width: 100%; gap: 8px 16px; } .fx-sign.is-toggles .fx-mainrow .tube.main { order: -1; flex: 1 0 100%; } .fx-sign.is-toggles .board:not(.is-long, .is-xl) .tube.main { font-size: clamp(16px, calc((100cqi - 52px) / (var(--w) * .66)), calc(34px * var(--hud-fs, 1))); }
+}
+
+/* ═══════════════════════════ Статус · печать ═══════════════════════════ */
+.hud-f-status.is-stamp { container: vk-seal / inline-size; }
+.vk-doc { position: relative; padding: 3px 5px 7px 3px; }
+.vk-leaf { position: absolute; inset: 7px 1px 2px 9px; border-radius: 5px; background: var(--glass-sheen, none), var(--sheet); box-shadow: inset 0 0 0 1px var(--edge); transform: rotate(.7deg); }
+.vk-sheet {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 16px; padding: 14px 18px 12px 14px; border-radius: 5px 20px 5px 5px;
+  background: linear-gradient(225deg, var(--edge) 0 14px, transparent 14.5px), var(--glass-sheen, none), var(--sheet); box-shadow: inset 0 0 0 1px var(--edge), 0 5px 12px -7px rgba(0,0,0,.6), var(--glass-plate, 0 0 0 0 transparent);
+}
+.is-solo .vk-sheet { grid-template-columns: minmax(0, 1fr); justify-items: center; } .is-wide .vk-sheet { grid-template-columns: minmax(0, 1fr); } .is-wide .vk-desk { justify-content: center; }
+.vk-desk { position: relative; display: flex; align-items: flex-end; gap: 9px; min-width: 0; }
+.vk-print { position: relative; flex: none; width: 156px; height: 156px; display: grid; place-items: center; transform: rotate(-7deg); color: var(--ink); }
+.vk-print .seal { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vk-print .o { fill: none; stroke: var(--ink); stroke-width: 3.6; } .vk-print .o2 { fill: none; stroke: var(--ink); stroke-width: 1.4; } .vk-print .rays { stroke: var(--ink); stroke-width: 1.6; } .vk-print .star { fill: var(--ink); }
+.vk-print .ring { fill: var(--ink); font-family: var(--hud-font-headers, Georgia, serif); font-weight: 700; font-size: calc(14.5px * var(--hud-fs, 1)); letter-spacing: 3.4px; text-anchor: middle; }
+.vk-print .band { position: relative; max-width: 168px; margin-inline: -6px; padding: 7px 11px 8px; border-radius: 3px; background: var(--ink); box-shadow: 0 0 0 2px var(--hud-sheet-c), 0 0 0 3.5px var(--ink); text-align: center; }
+.vk-print .band b { display: block; font-family: var(--hud-font-headers, Georgia, serif); font-size: clamp(12px, calc(146px / (var(--l) * .7)), calc(19px * var(--hud-fs, 1))); font-weight: 800; line-height: 1.18; letter-spacing: .02em; text-wrap: balance; overflow-wrap: break-word; color: var(--ink-on); text-shadow: none; }
+.is-mid .band b { font-size: clamp(12px, calc(146px / (var(--l) * .7)), calc(15.5px * var(--hud-fs, 1))); } .is-mid .star { display: none; }
+.is-box .vk-print { flex: 1 1 auto; width: auto; max-width: 360px; height: auto; min-height: 96px; padding: 17px 16px; transform: rotate(-3deg); }
+.is-box .seal-box { position: absolute; inset: 0; width: 100%; height: 100%; } .seal-box .o { width: calc(100% - 6px); height: calc(100% - 6px); } .seal-box .o2 { width: calc(100% - 16px); height: calc(100% - 16px); }
+.is-box .band { max-width: none; margin: 0; padding: 0; background: none; box-shadow: none; } .is-box .band b { font-size: calc(17px * var(--hud-fs, 1)); color: var(--ink); } .is-box.is-xl .band b { font-size: calc(14px * var(--hud-fs, 1)); font-weight: 700; text-wrap: pretty; line-height: 1.35; }
+.hud-v .vk-stamp { appearance: none; position: relative; z-index: 1; flex: none; width: 62px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; }
+.vk-stamp svg { width: 100%; height: auto; overflow: visible; } .hud-v .vk-stamp:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 10px; }
+.vk-stamp .ink { fill: var(--ink); } .vk-stamp .ink2 { fill: color-mix(in oklab, var(--ink) 55%, #000); }
+.vk-lines { display: grid; gap: 7px; min-width: 0; }
+.vk-lines p { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: baseline; gap: 8px; margin: 0; padding: 2px 2px 5px; border-bottom: 1.5px dotted color-mix(in srgb, var(--v-acc) 60%, var(--hud-grey, #8a8690)); }
+.vk-lines i { font-style: normal; font-weight: 700; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1; font-variant-numeric: lining-nums; text-align: end; color: var(--ink); }
+.hud-os-card .hud-f-status.vk .vk-lines span, .hud-os-card .hud-f-status.vk .tube.sub { hyphens: auto; hyphenate-limit-chars: 8 4 3; }
+.vk-lines span { font-family: var(--hand); font-size: calc(18px * var(--hud-fs, 1)); line-height: 1.22; color: var(--txt); overflow-wrap: break-word; }
+@keyframes vk-tilt { 0%, 100% { transform: none; } 40% { transform: translateY(-9px) rotate(-6deg); } 60% { transform: translateY(-7px) rotate(3deg); } }
+/* Замах вверх, удар, присела, отскок — и на место. */
+@keyframes vk-hit { 0%, 100% { transform: none; } 26% { transform: translate(-98px, -66px) rotate(-5deg); } 38% { transform: translate(-112px, -34px) rotate(-7deg); } 42%, 56% { transform: translate(-112px, -30px) rotate(-7deg) scale(1.05, .94); } 74% { transform: translate(-90px, -72px) rotate(2deg); } }
+@keyframes vk-mark { 0%, 40% { opacity: 0; } 42% { opacity: 1; scale: 1.05; } 56%, 100% { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .vk-stamp svg { transform-origin: 50% 90%; animation: vk-tilt 2.6s ease-in-out infinite; }
+  .hud-v .is-press .vk-stamp svg { animation: vk-hit 1.15s cubic-bezier(.4, 0, .3, 1) 1; animation-play-state: running !important; }
+  .hud-v .is-press .vk-print { animation: vk-mark 1.15s linear 1; animation-play-state: running !important; }
+}
+@container vk-seal (max-width: 430px) {
+  .vk-sheet { grid-template-columns: minmax(0, 1fr); padding: 16px 14px 14px; } .vk-desk { justify-content: center; }
+}
+@container vk-seal (max-width: 260px) {
+  .vk-sheet { padding: 12px 8px; } .vk-print { width: 126px; height: 126px; } .vk-print .ring { font-size: calc(15.5px * var(--hud-fs, 1)); letter-spacing: 2.6px; } .vk-print .ring + .ring { display: none; } .vk-print .band { max-width: 128px; padding-inline: 8px; margin-inline: -2px; }
+  .vk-desk { gap: 6px; } .hud-v .vk-stamp { width: 46px; } .hud-v .is-box .vk-stamp { width: 37px; }
+  .vk-print .band b { font-size: clamp(11px, calc(112px / (var(--l) * .7)), calc(16px * var(--hud-fs, 1))); } .is-mid .band b { font-size: clamp(11px, calc(112px / (var(--l) * .7)), calc(13px * var(--hud-fs, 1))); } .is-box .vk-print { width: auto; height: auto; padding: 14px 11px; transform: rotate(-2deg); } .is-box .band b { font-size: calc(14px * var(--hud-fs, 1)); } 
+  .vk-lines span { font-size: min(calc(16px * var(--hud-fs, 1)), calc(12cqi * max(1, .5 + .5 * var(--hud-fs, 1)))); } .vk-lines p { grid-template-columns: 12px minmax(0, 1fr); gap: 6px; }
+}
+
+/* Совсем узко: печать стоит на краю оттиска, рядом ей места нет. */
+@container vk-seal (max-width: 205px) { .vk-desk { padding-inline-end: 6px; } .hud-v .vk-stamp { position: absolute; right: -4px; bottom: -6px; width: 37px; } .hud-v .vk-desk.is-box .vk-stamp { position: relative; right: auto; bottom: auto; } }
+@container vk-seal (max-width: 205px) { @media (prefers-reduced-motion: no-preference) { .hud-v .is-press .vk-stamp svg { animation-name: vk-hit-s; } } }
+@keyframes vk-hit-s { 0%, 100% { transform: none; } 26% { transform: translate(-42px, -74px) rotate(-5deg); } 42%, 56% { transform: translate(-48px, -38px) rotate(-7deg) scale(1.05, .94); } 74% { transform: translate(-40px, -76px) rotate(2deg); } }
+
+/* ═══════════════════════════ Важное · блокнот ═══════════════════════════ */
+.hud-ob-note { --plus: var(--sheet); --plus-ink: var(--txt); --plus-line: var(--edge); --lh: calc(25px * var(--hud-fs, 1)); }
+.hud-ob-note .board { position: relative; padding: 9px 9px 11px 15px; border-radius: 15px; background: var(--glass-sheen, none), linear-gradient(115deg, color-mix(in srgb, var(--w2) 34%, transparent), transparent 55%), var(--sheet); box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 0 4px color-mix(in srgb, var(--v-acc) 7%, transparent), var(--glass-plate, 0 0 0 0 transparent); }
+.hud-ob-note .under { position: absolute; inset: 14px 5px 7px 24px; border-radius: 4px 9px 9px 4px; background: var(--sheet-a); box-shadow: inset 0 0 0 1px var(--edge), inset -3px -3px 0 -1px var(--sheet-a), inset -4px -4px 0 -1px var(--edge); }
+.hud-ob-note .sheet { position: relative; margin-inline-end: 5px; padding: 12px 10px 16px 24px; border-radius: 4px 8px 22px 4px; background: linear-gradient(90deg, rgba(0,0,0,.16), transparent 26px), var(--glass-sheen, none), var(--sheet); box-shadow: inset 0 0 0 1px var(--edge), 2px 3px 7px -3px rgba(0,0,0,.5); }
+/* Пружина: витки двойной проволоки проходят сквозь отверстия в листе. */
+.hud-ob-note .coil {
+  position: absolute; z-index: 1; left: -13px; top: 10px; bottom: 14px; width: 29px;
+  background: radial-gradient(circle at 24px 11px, rgba(0,0,0,.55) 0 3.6px, color-mix(in srgb, var(--v-acc) 45%, transparent) 3.7px 4.4px, transparent 4.6px) 0 0 / 100% 22px space;
+}
+.hud-ob-note .coil::before {
+  content: ''; position: absolute; inset: 0 4px 0 0; background: linear-gradient(180deg, transparent 5.5px, var(--m2) 5.5px, var(--m0) 7px, var(--m1) 8px, var(--m2) 9px, transparent 9px 12px, var(--m2) 12px, var(--m0) 13.3px, var(--m1) 14.4px, var(--m2) 15.5px, transparent 15.5px) 0 0 / 100% 22px space;
+  border-radius: 5px; -webkit-mask: radial-gradient(ellipse 6px 7px at 6px 10.5px, #000 98%, transparent) 0 0 / 100% 22px space, linear-gradient(90deg, transparent 5px, #000 5px) 0 0 / 100% 22px space; mask: radial-gradient(ellipse 6px 7px at 6px 10.5px, #000 98%, transparent) 0 0 / 100% 22px space, linear-gradient(90deg, transparent 5px, #000 5px) 0 0 / 100% 22px space;
+  filter: drop-shadow(0 2px 1px rgba(0,0,0,.45));
+}
+.hud-ob-note .hud-ob-lines { position: relative; }
+.hud-ob-note li { display: grid; grid-template-columns: 27px minmax(0, 1fr) auto; align-items: start; column-gap: 10px; position: relative; padding: 0 0 var(--lh) 0; line-height: var(--lh); background: repeating-linear-gradient(180deg, transparent 0 calc(var(--lh) - 1px), var(--rule) calc(var(--lh) - 1px) var(--lh)); }
+.hud-ob-note li:last-of-type { padding-bottom: calc(var(--lh) * .7); }
+/* Чернила записи: номер, маркер на имени и росчерк — одного цвета, от цвета темы по кругу. */
+.hud-ob-note li { --pc: var(--ink); }
+@supports (color: oklch(from red l c h)) {
+  .hud-ob-note li { --pl: .79; --pk: clamp(.045, c * 1.25, .115); --ph: 0; --pc: oklch(from var(--v-acc) var(--pl) var(--pk) calc(h + var(--ph))); }
+  .hud-ob-note li.pc1 { --ph: 72; } .hud-ob-note li.pc2 { --ph: 205; } .hud-ob-note li.pc3 { --ph: 140; } .hud-ob-note li.pc4 { --ph: -62; }
+  :root:is(.hud-scheme-light, .hud-tavern-light) .hud-ob-note li { --pl: .5; --pk: clamp(.05, c * 1.3, .14); }
+}
+.hud-ob-note .sep { position: absolute; left: 41px; bottom: calc(var(--lh) * .3); width: min(74%, 236px); height: auto; overflow: visible; pointer-events: none; }
+.hud-ob-note li:nth-child(even) .sep { width: min(60%, 190px); } .hud-ob-note li:nth-child(3n) .sep { width: min(80%, 260px); } .hud-ob-note li:last-of-type .sep { bottom: 0; width: min(62%, 210px); }
+.hud-ob-note .sep path { fill: none; stroke: var(--pc); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hud-ob-note .sep .gl { stroke: color-mix(in srgb, var(--pc) 30%, #fff); stroke-width: 2.6; stroke-dasharray: 12 140; stroke-dashoffset: 18; }
+/* Красная строка полей — в цвет темы, двойная. */
+.hud-ob-note li::before { content: none; }
+.hud-ob-note .hud-ob-lines::after { content: ''; position: absolute; left: 31px; top: -12px; bottom: -14px; width: 3px; border: solid color-mix(in srgb, var(--v-acc) 62%, transparent); border-width: 0 1px; pointer-events: none; }
+.hud-ob-note .num { display: grid; justify-items: center; font-family: var(--hand); font-weight: 700; font-size: calc(21px * var(--hud-fs, 1)); line-height: var(--lh); color: var(--pc); }
+.hud-ob-note .jot { width: 19px; height: 19px; margin-top: 2px; fill: none; stroke: var(--pc); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; rotate: -6deg; overflow: visible; }
+.hud-ob-note .ink { padding-inline-start: 4px; font-family: var(--hand); font-size: calc(20px * var(--hud-fs, 1)); line-height: var(--lh); color: var(--txt); min-width: 0; overflow-wrap: break-word; }
+.hud-ob-note .ink * { font-family: inherit; } .hud-os-card .hud-ob-note .ink, .hud-os-card .hud-ob-note .ink *, .hud-os-card .hud-ob-scroll .hud-lore-text, .hud-os-card .hud-ob-scroll .hud-lore-text * { hyphens: auto; hyphenate-limit-chars: 8 4 3; }
+.hud-ob-note .ink b.nm { padding: 0 3px; margin-inline: -3px; font-weight: 700; color: inherit; border-radius: 6px 3px 8px 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(177deg, transparent 22%, color-mix(in srgb, var(--pc) 36%, transparent) 26% 84%, transparent 88%); }
+.hud-ob-note .hud-remember { margin-top: 1px !important; }
+/* Отогнутый уголок листа. */
+.hud-ob-note .curl { position: absolute; right: 0; bottom: 0; width: 23px; height: 23px; border-radius: 9px 0 20px 0; background: linear-gradient(135deg, var(--w1) 0 20%, color-mix(in oklab, var(--w1) 45%, var(--w0)) 38%, var(--w2) 50%, transparent 51%); filter: drop-shadow(-2px -2px 2px rgba(0,0,0,.35)); }
+.hud-ob-note .pen { position: relative; z-index: 1; width: min(62%, 230px); height: auto; margin: -7px 7% 0 auto; overflow: visible; filter: drop-shadow(0 4px 3px rgba(0,0,0,.45)); rotate: -1.6deg; }
+@keyframes vk-write { 0%, 100% { transform: none; } 25% { transform: translate(-7px, -3px) rotate(1.6deg); } 50% { transform: translate(-12px, 0) rotate(-1deg); } 75% { transform: translate(-5px, -2px) rotate(1deg); } }
+@keyframes vk-curl { 0%, 100% { transform: none; } 50% { transform: scale(1.28); } }
+@media (prefers-reduced-motion: no-preference) { .hud-ob-note .pen { transform-origin: 0 50%; animation: vk-write 1.9s ease-in-out infinite; } .hud-ob-note .curl { transform-origin: 100% 100%; animation: vk-curl 2.8s ease-in-out infinite; } .hud-ob-note .sep .gl { animation: vk-ink 2.6s cubic-bezier(.4, 0, .3, 1) infinite; } }
+@keyframes vk-ink { to { stroke-dashoffset: -112; } }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-ob-note .ink b.nm { background: linear-gradient(177deg, transparent 22%, color-mix(in srgb, var(--pc) 26%, transparent) 26% 84%, transparent 88%); }
+@container (max-width: 260px) {
+  .hud-ob-note .board { padding: 7px 4px 8px 12px; } .hud-ob-note .sheet { padding: 10px 3px 14px 17px; margin-inline-end: 4px; } .hud-ob-note li { grid-template-columns: 24px minmax(0, 1fr); column-gap: 4px; }  .hud-ob-note .hud-ob-lines::after { left: 26px; } .hud-ob-note .sep { left: 32px; }
+  /* «Запомнить» — на полях под номером: строке остаётся вся ширина. */
+  .hud-ob-note .jot { display: none; } .hud-ob-note .ink { grid-row: 1 / span 2; grid-column: 2; } .hud-os-card .hud-ob-note .hud-lore-item .hud-remember { position: relative; inset: auto; grid-column: 1; grid-row: 2; justify-self: center; }
+  .hud-ob-note .ink { font-size: min(calc(16px * var(--hud-fs, 1)), calc(11cqi * max(1, .5 + .5 * var(--hud-fs, 1)))); } .hud-ob-note .board { --lh: min(calc(23px * var(--hud-fs, 1)), calc(17cqi * max(1, .5 + .5 * var(--hud-fs, 1)))); } .hud-ob-note .jot { width: 15px; height: 15px; }
+}
+
+/* ═══════════════════════════ Важное · свиток ═══════════════════════════ */
+.hud-ob-scroll { --plus: var(--sheet); --plus-ink: var(--txt); --plus-line: var(--edge); padding-bottom: 26px; }
+.hud-ob-scroll .rod { position: relative; z-index: 2; display: flex; align-items: center; height: 30px; }
+.hud-ob-scroll .rod i { flex: 1; height: 24px; margin-inline: -2px; background: linear-gradient(180deg, var(--w3), var(--w2) 14%, var(--w0) 30%, var(--w1) 42%, var(--w2) 70%, var(--w3)); box-shadow: 0 7px 9px -5px rgba(0,0,0,.65); }
+.hud-ob-scroll .knob { flex: none; width: 22px; height: 32px; } .hud-ob-scroll .knob:last-child { transform: scaleX(-1); }
+/* Пергамент: край темнее и неровный, на листе — разводы. */
+.hud-ob-scroll .skin {
+  position: relative; margin: -6px 20px; padding: 12px 22px 24px;
+  background: radial-gradient(ellipse 30% 90px at 88% 22%, color-mix(in srgb, var(--w2) 20%, transparent), transparent), radial-gradient(ellipse 26% 120px at 8% 74%, color-mix(in srgb, var(--w2) 17%, transparent), transparent), linear-gradient(90deg, color-mix(in srgb, var(--w2) 42%, transparent), transparent 16px calc(100% - 16px), color-mix(in srgb, var(--w2) 42%, transparent)), linear-gradient(180deg, rgba(0,0,0,.34), transparent 20px calc(100% - 22px), rgba(0,0,0,.3)), var(--glass-sheen, none), var(--sheet);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='190' viewBox='0 0 200 190' preserveAspectRatio='none'%3E%3Cpath d='M200 0H3l2 9-3 11 4 8-2 17-4 9 3 14 5 6-3 13 1 15-4 8 2 12 5 10-4 15 2 11-5 12 3 20H200Z'/%3E%3C/svg%3E") 0 0 / 51% 190px repeat-y, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='190' viewBox='0 0 200 190' preserveAspectRatio='none'%3E%3Cpath d='M0 0h197l-3 12 4 7-1 16-5 9 4 15-2 8 5 12-4 16 2 9-5 11 3 17 2 6-4 14 3 12 1 9-2 17H0Z'/%3E%3C/svg%3E") 100% 0 / 51% 190px repeat-y; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='190' viewBox='0 0 200 190' preserveAspectRatio='none'%3E%3Cpath d='M200 0H3l2 9-3 11 4 8-2 17-4 9 3 14 5 6-3 13 1 15-4 8 2 12 5 10-4 15 2 11-5 12 3 20H200Z'/%3E%3C/svg%3E") 0 0 / 51% 190px repeat-y, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='190' viewBox='0 0 200 190' preserveAspectRatio='none'%3E%3Cpath d='M0 0h197l-3 12 4 7-1 16-5 9 4 15-2 8 5 12-4 16 2 9-5 11 3 17 2 6-4 14 3 12 1 9-2 17H0Z'/%3E%3C/svg%3E") 100% 0 / 51% 190px repeat-y;
+}
+.hud-ob-scroll li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: start; }
+.hud-ob-scroll li + li { margin-top: 9px; }
+/* Номер параграфа в разрыве росчерка: линия толстеет к середине. */
+.hud-ob-scroll .par::before, .hud-ob-scroll .par::after { content: ''; flex: 0 1 120px; height: 5px; margin-inline: 8px; background: var(--ink); clip-path: polygon(0 44%, 88% 20%, 93% 50%, 88% 80%, 0 56%); } .hud-ob-scroll .par::after { transform: scaleX(-1); }
+.hud-ob-scroll .par { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 3px; margin-bottom: 4px; font-family: var(--hud-font-headers, var(--ob-serif)); font-weight: 700; font-size: calc(15px * var(--hud-fs, 1)); line-height: 1.2; font-variant-numeric: lining-nums; color: var(--ink); }
+.hud-ob-scroll .par small { font-size: calc(13px * var(--hud-fs, 1)); color: inherit; }
+.hud-ob-scroll .hud-lore-text { display: block; min-width: 0; font-family: var(--hud-font-main, var(--ob-serif)); font-size: calc(15px * var(--hud-fs, 1)); line-height: 1.55; color: var(--txt); overflow-wrap: break-word; }
+.hud-ob-scroll .hud-lore-text:not(.hud-no-cap)::first-letter { float: left; margin: 4px 6px 0 0; padding: 5px 7px 6px; border-radius: 3px; font-family: var(--hud-font-headers, var(--ob-serif)); font-size: calc(29px * var(--hud-fs, 1)); font-weight: 700; line-height: .84; color: var(--ink-on); background: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink), inset 0 0 0 2.5px color-mix(in srgb, var(--ink-on) 60%, var(--ink)); }
+.hud-ob-scroll .hud-lore-text b.nm { font-weight: 700; color: var(--ink); }
+.hud-ob-scroll .hud-remember { margin-top: 2px !important; }
+.hud-ob-scroll .rod.is-b { margin-top: 0; }
+.hud-ob-scroll .seal { position: absolute; z-index: 3; left: 50%; bottom: 0; width: 58px; margin-left: -29px; filter: drop-shadow(0 4px 4px rgba(0,0,0,.45)); }
+.hud-ob-scroll .wax { width: 100%; height: auto; } .wax .wl, .wax .wl2 { fill: none; stroke: var(--w0); stroke-width: 2.2; stroke-linecap: round; } .wax .wl2 { stroke-width: 1.3; }
+@keyframes vk-roll { 0%, 100% { background-position: 0 0; } 50% { background-position: 0 3px; } }
+@keyframes vk-lift { 0%, 100% { transform: none; } 45% { transform: translateY(-5px); } }
+@keyframes vk-sway { 0%, 100% { transform: none; } 30% { transform: rotate(6deg); } 70% { transform: rotate(-5deg); } }
+@media (prefers-reduced-motion: no-preference) { .hud-ob-scroll .rod.is-b { animation: vk-lift 2.8s ease-in-out infinite; } .hud-ob-scroll .seal { transform-origin: 50% 12px; animation: vk-sway 2.8s ease-in-out .15s infinite; } }
+@container (max-width: 260px) {
+  .hud-ob-scroll .skin { margin-inline: 12px; padding: 18px 11px 24px; } .hud-ob-scroll .knob { width: 15px; height: 27px; } .hud-ob-scroll .rod i { height: 20px; } .hud-ob-scroll .hud-lore-text { font-size: min(calc(14px * var(--hud-fs, 1)), calc(10.5cqi * max(1, .5 + .5 * var(--hud-fs, 1)))); } .hud-os-card .hud-ob-scroll .hud-lore-item .hud-remember { position: relative; inset: auto; grid-row: 1; grid-column: 2; margin: 0 !important; } .hud-ob-scroll li { column-gap: 5px; align-items: center; } .hud-ob-scroll .par { grid-row: 1; grid-column: 1; margin-bottom: 4px; justify-content: flex-start; } .hud-ob-scroll .par::before { content: none; } .hud-ob-scroll .par::after { flex: 1; margin-inline: 5px 0; } .hud-ob-scroll .hud-lore-text { grid-column: 1 / -1; }
+  .hud-ob-scroll .hud-lore-text:not(.hud-no-cap)::first-letter { font-size: calc(24px * var(--hud-fs, 1)); margin-right: 6px; padding: 4px 6px 5px; }
+}
+
+/* ═══════════════════════════ Ружья · фитиль ═══════════════════════════ */
+.hud-v-fuses { display: grid; gap: 9px; }
+.hud-v-fuse { container: vk-fuse / inline-size; display: flex; flex-direction: column; } .hud-v-fuse-line { flex: none; } .hud-v-fuse .vk-foot { padding-top: 2px; }
+.hud-os-card .is-capped-x.hud-v-fuses { align-items: stretch; }
+.hud-v-fuse p { margin: 0; font-size: max(calc(13px * var(--hud-fs, 1)), .96em); line-height: 1.42; font-weight: 600; text-wrap: pretty; overflow-wrap: break-word; }
+.hud-v .hud-v-fuse > ul.hud-v-names { margin: 7px 0 0; }
+.hud-v-fuse-line { margin: auto 0; padding-top: 9px; } .hud-v-fuse-line svg { width: 100%; height: auto; overflow: visible; } .hud-v-fuse-line .slim { display: none; }
+.hud-v-fuse-line path { stroke-linecap: round; stroke-linejoin: round; }
+.hud-v-fuse-line .rope-o { fill: none; stroke: var(--w3); stroke-width: 8.5; } .hud-v-fuse-line .rope { fill: none; stroke: var(--w1); stroke-width: 6; } .hud-v-fuse-line .lay { fill: none; stroke: var(--w3); stroke-width: 1.15; }
+.hud-v-fuse-line .char { fill: none; stroke: color-mix(in srgb, var(--v-acc) 10%, #2c2422); stroke-width: 5.5; } .hud-v-fuse-line .char2 { fill: none; stroke: color-mix(in srgb, var(--v-acc) 22%, #94857f); stroke-width: 1.8; stroke-dasharray: 3 5; } .hud-v-fuse-line .ash { fill: none; stroke: color-mix(in srgb, var(--v-acc) 18%, #8d827e); stroke-width: 1.5; }
+.hud-v-fuse-line .ember { fill: none; stroke: #ff8a3c; stroke-width: 5; }
+.hud-v-fuse-line .ln { fill: none; stroke: var(--w3); stroke-width: 1; } .hud-v-fuse-line .fl { fill: var(--m0); }
+.hud-v-fuse-line .f1 { fill: #ff7a2e; } .hud-v-fuse-line .f2 { fill: #ffc14d; } .hud-v-fuse-line .f3 { fill: #fff6d8; } .hud-v-fuse-line .gl { fill: rgba(255,140,50,.2); }
+.hud-v-fuse-line .smoke { fill: none; stroke: color-mix(in srgb, var(--txt) 45%, var(--hud-grey, #8a8690)); stroke-width: 1.5; }
+.hud-v-fuse-line .soot { fill: color-mix(in oklab, var(--v-acc) 14%, #241d1f); }
+.vk-foot { display: flex; align-items: center; gap: 10px; margin-top: 4px; min-width: 0; } .vk-foot .hud-v-lore { flex: none; margin: 0 0 0 auto; }
+.hud-v-fuse-scale { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.3; color: var(--soft); }
+.hud-v-fuse-scale span { overflow-wrap: normal; hyphens: none; } .hud-v-fuse-scale .is-on { padding: 2px 9px 3px; border-radius: 99px; font-weight: 700; color: var(--txt); background: color-mix(in srgb, var(--v-acc) 30%, transparent); box-shadow: inset 0 0 0 1px var(--edge); }
+@keyframes vk-burn { 0%, 100% { transform: none; } 20% { transform: scale(1.18) rotate(12deg); } 45% { transform: scale(.88) rotate(-9deg); } 70% { transform: scale(1.1) rotate(16deg); } }
+@keyframes vk-bits { 0% { transform: scale(.6); opacity: 1; } 80% { transform: scale(1.7) translateY(-3px); opacity: .2; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes vk-smoke { 0%, 100% { transform: none; } 50% { transform: translate(2px, -4px) scaleY(1.2); } }
+@keyframes vk-shake { 0%, 100% { transform: none; } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hud-v-fuse-line .live { animation: vk-burn .7s ease-in-out infinite; } .hud-v-fuse-line .bits { animation: vk-bits .9s ease-out infinite; } .hud-v-fuse-line .smoke { animation: vk-smoke 2.4s ease-in-out infinite; }
+  .hud-v-fuse-line .boom { animation: vk-burn 1.1s ease-in-out infinite; } .is-building .charge { transform-box: fill-box; transform-origin: 50% 100%; animation: vk-shake .5s ease-in-out infinite; }
+}
+@container vk-fuse (max-width: 300px) {
+  .hud-v-fuse-line .wide { display: none; } .hud-v-fuse-line .slim { display: block; max-width: 230px; margin-inline: auto; }
+  .hud-v-fuse-scale span:not(.is-on) { display: none; } .hud-v-fuse-scale .is-on { padding-inline: 7px; font-size: min(calc(12px * var(--hud-fs, 1)), 15px); }
+}
+
+/* ═══════════════════════════ Ружья · доска ═══════════════════════════ */
+.hud-v-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.vk-peg {
+  container: vk-peg / inline-size; position: relative; display: flex; flex-direction: column; min-width: 0; padding: 9px 10px 11px; border-radius: 12px;
+  background: var(--glass-sheen, none), linear-gradient(180deg, color-mix(in srgb, var(--w2) 26%, transparent), color-mix(in srgb, var(--w2) 10%, transparent)), var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 0 5px color-mix(in srgb, var(--w2) 26%, transparent), 0 6px 12px -9px rgba(0,0,0,.7), var(--glass-plate, 0 0 0 0 transparent);
+}
+/* Стыки досок видны за ружьём и тают к записке: под строками линий нет. */
+.vk-peg::before { content: ''; position: absolute; inset: 5px 5px auto; height: 108px; border-radius: 8px 8px 0 0; background: repeating-linear-gradient(90deg, transparent 0 30px, rgba(0,0,0,.34) 30px 31px, rgba(255,255,255,.1) 31px 32px); -webkit-mask: linear-gradient(#000 50px, transparent); mask: linear-gradient(#000 50px, transparent); pointer-events: none; }
+.vk-rack { position: relative; display: grid; place-items: center; height: 76px; margin-bottom: 15px; }
+/* Рейка, в которую ввёрнуты крючья. */
+.vk-rack::before { content: ''; position: absolute; left: -5px; right: -5px; top: 39px; height: 13px; border-radius: 3px; background: linear-gradient(180deg, var(--w0), var(--w1) 12%, var(--w2) 62%, var(--w3)); box-shadow: 0 5px 6px -3px rgba(0,0,0,.6); }
+.vk-rack .hang { position: relative; width: 76px; height: 76px; filter: drop-shadow(3px 6px 4px rgba(0,0,0,.5)); } .vk-rack .hang > svg { width: 100%; height: 100%; }
+.vk-rack .hook { position: absolute; z-index: 1; left: calc(50% - 27px); bottom: 10px; width: 9px; height: 20px; border: 3.5px solid var(--m1); border-top: 0; border-left-color: var(--m2); border-radius: 0 0 8px 8px; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.5)); } .vk-rack .hook + .hook { left: calc(50% + 18px); }
+/* Ружьё снято: на дереве остался светлый след. */
+.is-fired .hang { filter: none; } .is-fired .hang > svg { filter: brightness(0) invert(1); opacity: .24; }
+.vk-rack .puff { position: absolute; top: 0; left: 50%; width: 62px; margin-left: -31px; overflow: visible; } .puff path { fill: none; stroke: color-mix(in srgb, var(--m0) 74%, var(--hud-grey, #8a8690)); stroke-width: 2.6; stroke-linecap: round; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .is-fired .hang > svg { filter: brightness(0); opacity: .13; } :root:is(.hud-scheme-light, .hud-tavern-light) .puff path { stroke: var(--m2); }
+/* Ружьё — во всю рейку, на крючьях за ствол и шейку. */
+.vk-peg { --g-wood0: color-mix(in oklab, var(--v-acc) 16%, #b97b4c); --g-wood1: color-mix(in oklab, var(--v-acc) 16%, #96572f); --g-wood2: color-mix(in oklab, var(--v-acc) 16%, #6b3a1f); --g-wood3: color-mix(in oklab, var(--v-acc) 12%, #3d2012); --g-st0: color-mix(in oklab, var(--v-acc) 8%, #b9c3d0); --g-st1: color-mix(in oklab, var(--v-acc) 10%, #66707f); --g-st2: color-mix(in oklab, var(--v-acc) 10%, #434b58); --g-st3: color-mix(in oklab, var(--v-acc) 10%, #252a33); --g-si0: color-mix(in oklab, var(--v-acc) 8%, #f4f2ee); --g-si1: color-mix(in oklab, var(--v-acc) 10%, #b9b8b8); --g-si2: color-mix(in oklab, var(--v-acc) 12%, #77757a); --g-br0: #f6dc9a; --g-br1: #c9963f; --g-br2: #7c5420; }
+.vk-rack .hang.is-gun { width: min(100%, 250px); height: auto; } .vk-rack .is-gun svg { width: 100%; height: auto; overflow: visible; rotate: -5deg; } .vk-rack .is-gun .is-rifle { aspect-ratio: 222 / 84; }
+.is-gun ~ .hook { bottom: 15px; left: calc(50% - min(50%, 125px) * .5 - 4px); } .is-gun ~ .hook + .hook { bottom: 18px; left: calc(50% + min(50%, 125px) * .42); } .is-gun ~ .puff.puff { left: 0; top: -8px; width: 46px; margin-left: -4px; }
+.vk-gun path { stroke-linecap: round; stroke-linejoin: round; } .vk-gun .g-grain { fill: none; stroke: var(--g-wood3); stroke-width: .7; } .vk-gun .g-chk { fill: none; stroke: var(--g-wood3); stroke-width: .55; } .vk-gun .g-hi { fill: none; stroke: var(--g-si0); stroke-width: .9; stroke-opacity: .62; } .vk-gun .g-hi2 { fill: none; stroke: var(--g-si0); stroke-width: .6; stroke-opacity: .6; } .vk-gun .g-dark { fill: none; stroke: #14161b; stroke-width: .8; }
+.vk-gun .g-eng { fill: none; stroke: var(--g-st3); stroke-width: .75; } .vk-gun .g-guard { fill: none; stroke: var(--g-st1); stroke-width: 2.3; } .vk-gun .g-guard.br { stroke: var(--g-br1); } .vk-gun .g-trig { fill: none; stroke: var(--g-st0); stroke-width: 1.7; } .vk-gun .g-rod { fill: none; stroke: var(--g-si1); stroke-width: 1.5; }
+/* Записка висит под крючьями на нитке. */
+.vk-note { position: relative; flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 10px 8px; border-radius: 3px 3px 12px 3px; rotate: var(--r, 0deg); background: var(--glass-sheen, none), linear-gradient(170deg, rgba(255,255,255,.07), transparent 60%), var(--sheet); box-shadow: inset 0 0 0 1px var(--edge), 0 6px 9px -6px rgba(0,0,0,.65); }
+.vk-note::before { content: ''; position: absolute; left: 50%; top: -32px; width: 54px; height: 35px; margin-left: -27px; background: radial-gradient(circle at 2.5px 2.5px, var(--m0) 0 1.6px, var(--m2) 1.7px 2.5px, transparent 2.7px) 0 0 / 5px 5px no-repeat, radial-gradient(circle at 2.5px 2.5px, var(--m0) 0 1.6px, var(--m2) 1.7px 2.5px, transparent 2.7px) 100% 0 / 5px 5px no-repeat, linear-gradient(to top right, transparent calc(50% - .8px), var(--m1) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .8px)) 0 0 / 50% 100% no-repeat, linear-gradient(to bottom right, transparent calc(50% - .8px), var(--m1) calc(50% - .7px) calc(50% + .7px), transparent calc(50% + .8px)) 100% 0 / 50% 100% no-repeat; }
+.vk-note::after { content: ''; position: absolute; left: 50%; top: 4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--w3); box-shadow: 0 0 0 1.5px var(--m1); }
+.vk-note p { margin: 0; font-size: min(max(calc(13px * var(--hud-fs, 1)), .94em), calc(12.5cqi * max(1, .5 + .5 * var(--hud-fs, 1)))); line-height: 1.42; color: var(--txt); overflow-wrap: break-word; }
+.hud-os-card .vk :is(.vk-note, .hud-v-fuse) > p { hyphens: auto; hyphenate-limit-chars: 8 4 3; }
+.vk-note .stamp { max-width: 100%; hyphens: auto; }
+.vk-note .vk-foot { flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.vk-note .stamp { --s: var(--ink); padding: 2px 8px 3px; border: 2px solid var(--s); border-radius: 4px; font-style: normal; font-weight: 800; font-size: min(calc(12px * var(--hud-fs, 1)), 15px); line-height: 1.25; letter-spacing: .02em; color: var(--s); rotate: -4deg; }
+.is-building .vk-note .stamp { background: var(--ink); color: var(--ink-on); } .is-fired .vk-note .stamp { border-style: double; border-width: 4px; padding: 0 6px 1px; }
+@keyframes vk-hang { 0%, 100% { transform: none; } 30% { transform: rotate(3.5deg); } 70% { transform: rotate(-3deg); } }
+@keyframes vk-puff { 0%, 100% { transform: none; } 50% { transform: translateY(-7px) scale(1.1); } }
+@media (prefers-reduced-motion: no-preference) { .vk-rack .hang { transform-origin: 50% 0; animation: vk-hang 2.6s ease-in-out infinite; } .is-fired .hang { animation: none; } .vk-note { transform-origin: 50% -20px; animation: vk-hang 3.2s ease-in-out .2s infinite; } .vk-rack .puff { animation: vk-puff 3s ease-in-out infinite; } }

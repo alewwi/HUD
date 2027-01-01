@@ -214,7 +214,7 @@ const ВИД_ЧАТА = 'tavernOS_hud_look';
 const КЛЮЧ_СТАТОВ = 'tavernosHudStats';
 const НЕ_НАШИ = new Set([_assistant_log_js__WEBPACK_IMPORTED_MODULE_0__  .ph, _chat_shift_js__WEBPACK_IMPORTED_MODULE_1__["КЛЮЧ_ПОДПИСИ"], МЕТКА]);
 const НАСТРОЙКИ = new Set(['hud_phone_look', 'hud_phone_wall', 'hud_phone_chat_bg', 'hud_phone_music', 'hud_age_choice', 'tavernosHudGender', 'tavernosHudPins', 'tavernosPhotoEdits',
-  'tavernosHudEdits', 'tavernosHudFamily', 'tavernosHudArms', 'tavernosHudPlaces', КЛЮЧ_СТАТОВ]);
+  'tavernosHudEdits', 'tavernosHudFamily', 'tavernosHudArms', 'tavernosHudPlaces', 'tavernosHudHeights', КЛЮЧ_СТАТОВ]);
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const клон = (v) => JSON.parse(JSON.stringify(v));

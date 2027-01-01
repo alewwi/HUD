@@ -35,13 +35,18 @@ for (const с of ['hud-vp-redact', 'hud-vp-blind', 'hud-vp-puzzle', 'hud-ob-bead
   проверить(`${с}: длинный список сворачивается`, все.includes('.' + с));
 
 // Длинные пилюли: эти списки в примере короткие, и потерю не было видно (23.91.18).
-for (const с of ['hud-list-clothes', 'hud-status-tags', 'wardrobe', 'is-sketch', 'hud-f-body', 'is-crumbs', 'about', 'board', 'era-seal', 'era-leech', 'is-target', 'is-readout', 'is-sensors', 'is-bubbles', 'hud-mis-list', 'hud-life-pills', 'hud-life-dreams', 'hud-ledger', 'fx-ledger', 'hud-map-list', 'hud-plc-rules', 'hud-life-wardrobe'])
+for (const с of ['hud-list-clothes', 'hud-status-tags', 'wardrobe', 'vl-rack', 'is-sketch', 'hud-f-body', 'is-crumbs', 'about', 'board', 'era-seal', 'era-leech', 'is-target', 'is-readout', 'is-sensors', 'is-bubbles', 'hud-mis-list', 'hud-life-pills', 'hud-life-dreams', 'hud-ledger', 'fx-ledger', 'hud-map-list', 'hud-plc-rules', 'hud-life-wardrobe'])
   проверить(`${с}: перечень с длинными записями сворачивается`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
+for (const с of ['vth-tokens', 'vth-lines', 'vth-way', 'stairs', 'is-tickets']) проверить(`${с}: цели, билеты и подробности места сворачиваются`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
 for (const с of ['hud-v-kgs', 'hud-life-meals', 'hud-weight', 'hud-sgrid']) проверить(`${с}: длинный перечень из живой игры сворачивается`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
 // Люди в связях: трое на весь вид, а не на каждую часть («Любовь», «Дружба»…) и не три ряда медальонов.
 {
   const запись = (список) => ЗАПИСИ.find(([с]) => с === список)?.[1];
   проверить('оглавление сворачивается по людям, а не по частям', запись('.hud-rl-toc .parts') === 'li' && !события.includes('.hud-rl-toc ol'));
+  проверить('плющ сворачивается по людям, тучи — по страхам, доска детектива — по уликам', запись('.hud-rl-ivy ol') === ':scope > li' && запись('.vt-clouds') === ':scope > .vt-storm' && запись('.hud-f-flags.is-pins .cork') === ':scope > .ev');
+  const { чужаяСцена } = await import('../render/vid-ties.js');
+  const сцена = { 'тихое перемирие': 'calm', 'quiet truce': 'calm', 'неспокойно': 'other', 'взаимные претензии': 'gale', 'escalating': 'gale', 'напряжение': 'rope', 'обида и молчание': 'rift', 'спортивный азарт': 'other', 'warm': 'other', '': 'other' };
+  проверить('стадии конфликта не из словаря: рисунок по смыслу слова, иначе запасной', Object.entries(сцена).every(([слово, ждём]) => { const [к, рис] = чужаяСцена(слово); return к === ждём && рис.startsWith('<svg'); }));
   проверить('медальоны сворачиваются по людям, а не по рядам', запись('.hud-rl-locket') === ':scope > .hud-rl-lk' && !/const СЕТКИ = [^\n]*hud-rl-locket/.test(события));
 }
 // Лента вбок, которую стили разложили рядами, ничего не прячет: такие списки обязаны стоять в ЗАПИСИ.
@@ -56,6 +61,8 @@ for (const с of ['chapel', 'keyrack', 'tribunal', 'map-key', 'authority', 'pw-d
   проверить(`${с}: старина, чары и бланк анализа сворачиваются`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
 for (const с of ['hud-bt-sheet', 'cover-list', 'hud-v-tickets', 'hud-overheard', 'hud-dream-container', 'hud-dv', 'hud-vp-doors', 'hud-vp-bubbles', 'manor', 'vigil-notes'])
   проверить(`${с}: сворачивается после трёх записей`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
+for (const с of ['hud-ved', 'hud-akv', 'hud-hw-notes', 'reads'])
+  проверить(`${с}: следы, мелочи самочувствия и каналы монитора сворачиваются`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
 for (const с of ['hud-cb-people', 'hud-cb-list'])
   проверить(`${с}: бойцы, раны, оружие и адреналин боя сворачиваются`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
 проверить('hud-knw-line: «Кто знает» сворачивается после трёх кружков', /\.hud-knw-line(?![\w-])/.test(все));

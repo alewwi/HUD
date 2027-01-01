@@ -238,6 +238,139 @@
 .hud-arc-heat-list ul { margin: 4px 0 0; padding-left: 18px; }
 .hud-arc-heat-list small { opacity: .6; margin-left: 4px; }
 
+/* Мелкие подписи архива: Таверна красит small своим серым, на светлой теме его не видно. */
+:where(.hud-arc-modal) small { color: inherit; }
+
+/* --- Архив: рост (render/archive-height.js) -----------------------------------
+   Одна стена, одинаковые фигурки, имена в пилюлях. Цвет человека (--kc) — один
+   и тот же у фигурки, пилюли и строки. --y — доля высоты стены. */
+.hud-hgt { --hud-k-green: #5fc98a; --hud-k-red: #ee7a80; --hud-k-amber: #e7c46a; --hud-k-blue: #7fb4f0; --hud-k-violet: #b89cf2; --hud-k-teal: #5fc9c4; --hud-k-orange: #f0a56c; --hud-k-pink: #f08fc2;
+  --hgt-muted: color-mix(in srgb, currentColor 74%, var(--hud-grey, #8a8690)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; isolation: isolate; }
+:root:is(.hud-kinds-light, .hud-scheme-light, .hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-hgt { --hud-k-green: #1f7a48; --hud-k-red: #b3303c; --hud-k-amber: #7d580c; --hud-k-blue: #235f9e; --hud-k-violet: #6a45ad; --hud-k-teal: #146d69; --hud-k-orange: #97480f; --hud-k-pink: #a32d6c; }
+.hud-hgt .k-green { --kc: var(--hud-k-green); } .hud-hgt .k-red { --kc: var(--hud-k-red); } .hud-hgt .k-amber { --kc: var(--hud-k-amber); } .hud-hgt .k-blue { --kc: var(--hud-k-blue); }
+.hud-hgt .k-violet { --kc: var(--hud-k-violet); } .hud-hgt .k-teal { --kc: var(--hud-k-teal); } .hud-hgt .k-orange { --kc: var(--hud-k-orange); } .hud-hgt .k-pink { --kc: var(--hud-k-pink); }
+.hud-hgt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-bottom: -6px; }
+.hud-hgt-top .hud-arc-filter { margin: 0; }
+.hud-hgt-top small { font-size: calc(11.5px * var(--hud-fs, 1)); color: var(--hgt-muted); }
+
+/* Стена: слева линейка, дальше места под фигурки. */
+.hud-hgt-row { --rule: 38px; min-width: 0; }
+.hud-hgt-wall { position: relative; display: flex; height: clamp(210px, 34vh, 320px); padding-left: var(--rule); border-bottom: 3px solid color-mix(in srgb, currentColor 42%, var(--hud-grey, #8a8690)); border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--hud-accent, #8c5ad2) 10%, transparent)), color-mix(in srgb, currentColor 4%, transparent); }
+.hud-hgt-rule { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+/* Мелкие деления — по пять на шаг подписи, крупные — с числом и линией через стену. */
+.hud-hgt-rule::before { content: ''; position: absolute; left: calc(var(--rule) - 8px); bottom: 0; width: 6px; height: 100%; color: inherit;
+  background: linear-gradient(0deg, color-mix(in srgb, currentColor 46%, transparent) 1px, transparent 1px) 0 100% / 100% calc(var(--step) / 5) repeat-y; }
+.hud-hgt-rule::after { content: ''; position: absolute; left: calc(var(--rule) - 2px); top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, currentColor 34%, transparent); }
+.hud-hgt-rule i { position: absolute; left: calc(var(--rule) - 12px); right: 0; bottom: var(--y); height: 1px; font-style: normal; background: linear-gradient(90deg, color-mix(in srgb, currentColor 70%, transparent) 10px, color-mix(in srgb, currentColor 12%, transparent) 10px); }
+.hud-hgt-rule i:first-child { background: none; }
+.hud-hgt-rule b { position: absolute; right: calc(100% + 3px); bottom: -.5em; font-size: calc(11px * min(var(--hud-fs, 1), 1.15)); line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--hgt-muted); }
+.hud-hgt-rule i:first-child b { bottom: 2px; }
+/* Пунктир от макушки того, с кем сравниваем, — поверх фигурок: видно, докуда он каждому. */
+.hud-hgt-p::before { content: ''; position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--ref) - 1px); height: 2px; pointer-events: none; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--rc) 82%, var(--hud-text, #fff)) 0 6px, transparent 6px 10px); }
+.hud-hgt-p.is-gap::before { -webkit-mask: linear-gradient(90deg, #000 calc(50% - 42px), transparent 0 calc(50% + 42px), #000 0); mask: linear-gradient(90deg, #000 calc(50% - 42px), transparent 0 calc(50% + 42px), #000 0); }
+
+.hud-hgt-p { position: relative; flex: 1 1 0; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hud-hgt-p .fig { position: absolute; left: 50%; bottom: 0; display: block; height: var(--y); width: auto; aspect-ratio: 42 / 120; translate: -50% 0; fill: color-mix(in srgb, var(--kc) 62%, var(--hud-grey, #8a8690)); transform-origin: 50% 100%; }
+.hud-hgt-p.is-ref .fig { fill: var(--kc); }
+.hud-hgt-p .up { position: absolute; z-index: 3; left: 0; right: 0; bottom: var(--y); display: grid; justify-items: center; gap: 3px; transform-origin: 50% 100%; }
+/* Планка ростомера лежит на макушке. */
+.hud-hgt-p .bar { width: 30px; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--kc) 70%, var(--hud-text, #fff)); }
+.hud-hgt-p .cm { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hud-hgt-p .cm b { font-size: calc(14px * min(var(--hud-fs, 1), 1.2)); font-weight: 700; }
+.hud-hgt-p .cm small { font-size: calc(11.5px * min(var(--hud-fs, 1), 1.2)); font-weight: 600; color: var(--hgt-muted); }
+.hud-hgt-p:focus-visible { outline: 2px solid var(--hud-text, #fff); outline-offset: -2px; border-radius: 8px; }
+
+/* Пилюли имён — под ногами, столбец в столбец с фигурками. */
+.hud-hgt-names { display: flex; align-items: flex-start; padding: 8px 0 0 var(--rule); }
+.hud-hgt-names > * { flex: 1 1 0; }
+.hud-hgt-name { min-width: 0; max-width: 100%; box-sizing: border-box; padding: 3px 9px; border-radius: 13px; text-align: center; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.3; overflow-wrap: break-word; hyphens: auto;
+  color: color-mix(in srgb, var(--kc) 34%, var(--hud-text, #e6e6ee)); background: color-mix(in srgb, var(--kc) 17%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 48%, transparent); }
+.hud-hgt-names .hud-hgt-name { margin: 0 3px; padding-inline: 5px; }
+.hud-hgt-name small { font-size: calc(11px * var(--hud-fs, 1)); font-weight: 500; }
+.hud-hgt-name.is-ref { background: color-mix(in srgb, var(--kc) 20%, transparent); box-shadow: inset 0 0 0 2px var(--kc); }
+
+/* Разница словами. */
+.hud-hgt-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; padding: 6px 0 0; list-style: none; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.hud-hgt-list > li { margin: 0; padding: 7px 0; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.hud-hgt-list > li:first-child { border-top: 0; }
+.hud-hgt-list .l { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
+.hud-hgt-list .hud-hgt-name { justify-self: start; }
+.hud-hgt-list .t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 10px; min-width: 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.45; }
+.hud-hgt-list .t b { font-variant-numeric: tabular-nums; }
+.hud-hgt-list .t small { font-size: calc(11px * var(--hud-fs, 1)); color: var(--hgt-muted); }
+.hud-hgt-btn { min-height: 32px; padding: 5px 12px; border-radius: 9px; cursor: pointer; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.2; color: inherit; background: color-mix(in srgb, currentColor 6%, transparent); border: 1px solid color-mix(in srgb, currentColor 20%, transparent); transition: scale .12s ease-out, background-color .12s ease-out; }
+.hud-hgt-btn.is-main { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 26%, transparent); border-color: color-mix(in srgb, var(--hud-accent, #8c5ad2) 62%, transparent); font-weight: 600; }
+.hud-hgt-btn.is-ico { width: 34px; min-height: 34px; padding: 0; font-size: calc(14px * var(--hud-fs, 1)); }
+.hud-hgt-btn.is-ico[aria-expanded="true"] { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 24%, transparent); }
+.hud-hgt-btn:active, .hud-hgt-chip:active { scale: .96; }
+.hud-hgt-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 3px; }
+.hud-hgt-form label { display: inline-flex; align-items: center; gap: 7px; font-size: calc(12px * var(--hud-fs, 1)); }
+.hud-hgt .hud-hgt-form input { width: 92px; height: 32px; box-sizing: border-box; margin: 0; padding: 4px 9px; border-radius: 9px; font: inherit; font-size: calc(13px * var(--hud-fs, 1)); color: inherit; background: color-mix(in srgb, currentColor 7%, transparent); border: 1px solid color-mix(in srgb, currentColor 34%, transparent); }
+.hud-hgt .hud-hgt-form input[aria-invalid="true"] { border-color: var(--hud-k-red); }
+.hud-hgt-form small { font-size: calc(11px * var(--hud-fs, 1)); color: var(--hgt-muted); }
+.hud-hgt-form small.is-bad { color: color-mix(in srgb, var(--hud-k-red) 72%, var(--hud-text, #fff)); font-weight: 600; }
+
+/* Кого поставить. */
+.hud-hgt-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 9px 12px; }
+.hud-hgt-pick h4 { margin: 0; font-size: calc(13.5px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.3; color: inherit; }
+.hud-hgt-pick h4 small { margin-left: 5px; font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 500; color: var(--hgt-muted); font-variant-numeric: tabular-nums; }
+.hud-hgt-pick .all { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.hud-hgt-pick .note { grid-column: 1 / -1; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; color: var(--hgt-muted); text-wrap: pretty; }
+.hud-hgt-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px; }
+.hud-hgt-chips .hud-arc-pager, .hud-hgt-chips .hud-arc-empty { flex: 1 0 100%; margin-bottom: 0; }
+.hud-hgt-chip { --kc: var(--hud-grey, #8a8690); display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 32px; box-sizing: border-box; margin: 0; padding: 4px 12px 4px 9px; border-radius: 16px; cursor: pointer; text-align: start; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.3; color: inherit; background: transparent; border: 1px dashed color-mix(in srgb, currentColor 32%, transparent); transition: scale .12s ease-out, background-color .12s ease-out; }
+.hud-hgt-chip > span { min-width: 0; overflow-wrap: break-word; }
+.hud-hgt-chip i { flex: none; width: 1em; text-align: center; font-style: normal; font-weight: 700; }
+.hud-hgt-chip small { flex: none; font-size: calc(11px * var(--hud-fs, 1)); color: var(--hgt-muted); font-variant-numeric: tabular-nums; }
+.hud-hgt-chip.is-on { border: 1px solid color-mix(in srgb, var(--kc) 58%, transparent); background: color-mix(in srgb, var(--kc) 17%, transparent); }
+.hud-hgt .hud-hgt-btn:focus-visible, .hud-hgt .hud-hgt-chip:focus-visible, .hud-hgt .hud-hgt-form input:focus-visible { outline: 2px solid var(--hud-text, #fff); outline-offset: 2px; }
+
+/* Движение — под мышью или по касанию: человек тянется на носочки, планка подпрыгивает
+   и ложится обратно на макушку. В покое — ровно его рост. */
+@media (prefers-reduced-motion: no-preference) {
+  .hud-hgt-p .fig { animation: hud-hgt-stretch 2.2s infinite paused; }
+  .hud-hgt-p .up { animation: hud-hgt-tap 2.2s infinite paused; }
+  .hud-hgt-p.fx-hold.fx-tap .fig, .hud-hgt-p.fx-hold.fx-tap .up { animation-play-state: running; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .hud-hgt-p:hover .fig, .hud-hgt-p:hover .up { animation-play-state: running; }
+  .hud-hgt-p:hover .fig { fill: color-mix(in srgb, var(--kc) 84%, var(--hud-text, #fff)); }
+  .hud-hgt-btn:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
+  .hud-hgt-btn.is-main:hover { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 38%, transparent); }
+  .hud-hgt-chip:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+  .hud-hgt-chip.is-on:hover { background: color-mix(in srgb, var(--kc) 27%, transparent); }
+}
+@keyframes hud-hgt-stretch {
+  0%, 8% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  20% { transform: scale(1.06, .965); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  36%, 50% { transform: scale(.97, 1.03); animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  64% { transform: scale(1.03, .985); animation-timing-function: ease-out; }
+  74%, 100% { transform: none; }
+}
+@keyframes hud-hgt-tap {
+  0%, 8% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  20% { transform: translateY(5px); animation-timing-function: cubic-bezier(.1, .8, .3, 1); }
+  38% { transform: translateY(-15px); animation-timing-function: ease-in-out; }
+  50% { transform: translateY(-11px); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  66% { transform: translateY(2px); animation-timing-function: ease-out; }
+  76%, 100% { transform: none; }
+}
+@media (max-width: 600px) {
+  .hud-hgt-wall { height: 236px; } .hud-hgt-row { --rule: 34px; }
+  .hud-hgt-list .l { grid-template-columns: minmax(0, 1fr) auto; } .hud-hgt-list .l .t { grid-column: 1; grid-row: 2; } .hud-hgt-list .l .hud-hgt-btn { grid-row: 1 / 3; grid-column: 2; }
+  .hud-hgt-pick { grid-template-columns: minmax(0, 1fr); } .hud-hgt-pick .all { justify-content: flex-start; }
+  .hud-hgt .hud-hgt-form input { height: auto; min-height: 36px; font-size: calc(16px * max(var(--hud-fs, 1), 1)); }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .hud-hgt-wall { height: 236px; } .hud-hgt-row { --rule: 34px; }
+  .hud-hgt-list .l { grid-template-columns: minmax(0, 1fr) auto; } .hud-hgt-list .l .t { grid-column: 1; grid-row: 2; } .hud-hgt-list .l .hud-hgt-btn { grid-row: 1 / 3; grid-column: 2; }
+  .hud-hgt-pick { grid-template-columns: minmax(0, 1fr); } .hud-hgt-pick .all { justify-content: flex-start; }
+  .hud-hgt .hud-hgt-form input { height: auto; min-height: 36px; font-size: calc(16px * max(var(--hud-fs, 1), 1)); }
+} }
+/* cq ↑ */
+
 /* Светлые темы: плашка «Назревает» темнее по тексту, клетки календаря с обводкой. */
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-conseq { border-color: rgba(200, 120, 20, .5); background: linear-gradient(120deg, rgba(240, 170, 60, .2), rgba(240, 170, 60, .07)); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-conseq-item { background: var(--glass-sheen, none), rgba(255, 255, 255, .45); }

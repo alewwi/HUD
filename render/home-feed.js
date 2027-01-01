@@ -13,23 +13,23 @@
 //     «жильё уже записано — hm не повторяй».
 // Расчёт — home-logic.js, вид — home.js.
 
-import { сохранитьМету as метаПозже } from '../chat-save.js?v=23.91.41';
-import { разборХода } from './carryover.js?v=23.91.41';
-import { namesLikelySame } from '../names.js?v=23.91.41';
-import { развернутьHUD, загруженоБлоков } from '../offload.js?v=23.91.41';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.41';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.41';
-import { settings } from '../settings.js?v=23.91.41';
-import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.41';
-import { ходыКошелька } from './bank-feed.js?v=23.91.41';
-import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.41';
-import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.41';
-import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.41';
-import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.41';
-import { приОплатеДома } from './home.js?v=23.91.41';
-import { операция } from './home-panel.js?v=23.91.41';
-import { связьПраздников } from './holiday-lore.js?v=23.91.41';
-import { прошлоеЛи } from '../story-time.js?v=23.91.41';
+import { сохранитьМету as метаПозже } from '../chat-save.js?v=23.91.42';
+import { разборХода } from './carryover.js?v=23.91.42';
+import { namesLikelySame } from '../names.js?v=23.91.42';
+import { развернутьHUD, загруженоБлоков } from '../offload.js?v=23.91.42';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.42';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.42';
+import { settings } from '../settings.js?v=23.91.42';
+import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.42';
+import { ходыКошелька } from './bank-feed.js?v=23.91.42';
+import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.42';
+import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.42';
+import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.42';
+import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.42';
+import { приОплатеДома } from './home.js?v=23.91.42';
+import { операция } from './home-panel.js?v=23.91.42';
+import { связьПраздников } from './holiday-lore.js?v=23.91.42';
+import { прошлоеЛи } from '../story-time.js?v=23.91.42';
 
 const ДЕНЬ = 864e5;
 const ГЛУБИНА = 300;

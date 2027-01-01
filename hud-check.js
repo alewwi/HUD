@@ -9,13 +9,13 @@
 // честно бывает 'empty', комментариев может не быть вовсе. Ложная тревога
 // здесь стоит лишнего запроса к модели, поэтому лучше промолчать.
 
-import { settings } from './settings.js?v=23.91.41';
-import { extractHudBlock } from './hud-block.js?v=23.91.41';
-import { HUDвКодах, непусто, внеСцены as ктоВнеСцены } from './hud-snapshot.js?v=23.91.41';
-import { противоречияБыта } from './render/life.js?v=23.91.41';
-import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.91.41';
-import { полеВкл } from './deep-fields.js?v=23.91.41';
-import { естьСлова } from './utils.js?v=23.91.41';
+import { settings } from './settings.js?v=23.91.42';
+import { extractHudBlock } from './hud-block.js?v=23.91.42';
+import { HUDвКодах, непусто, внеСцены as ктоВнеСцены } from './hud-snapshot.js?v=23.91.42';
+import { противоречияБыта } from './render/life.js?v=23.91.42';
+import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.91.42';
+import { полеВкл } from './deep-fields.js?v=23.91.42';
+import { естьСлова } from './utils.js?v=23.91.42';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const МЕТКА = /<\s*new this turn\b[^>]*>/i;

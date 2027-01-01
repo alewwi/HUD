@@ -89,6 +89,9 @@ export function выборЗапасных(тексты, сколько) {
   return номера;
 }
 
+/** Запасные знаки подряд для нескольких незнакомых следов (ведомость следов, vid-body.js). */
+export const запасныеЗнаки = (тексты) => выборЗапасных(тексты, ЗАПАСНЫЕ_ЗНАКИ.length).map(н => `<svg class="hud-ill-svg hud-dcb-any" viewBox="0 0 24 24" aria-hidden="true">${ЗАПАСНЫЕ_ЗНАКИ[н]}</svg>`);
+
 const НЕЗНАКОМЫЙ_СЛЕД = /(<div class="hud-(?:mark|scar) is-other[^>]*>\s*<i class="hud-mark-ico" aria-hidden="true">)[^<]*(<\/i>(?:<div class="hud-mark-body">)?<b>)([^<]*)/g;
 
 /** Готовые карточки следов: у незнакомых вместо общего значка — запасной знак. */

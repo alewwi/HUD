@@ -12,12 +12,12 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.41';
-import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.41';
-import { avaFace } from './phone-common.js?v=23.91.41';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.41';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.41';
-import { первыйВид, адресСообщения, естьПромпт } from '../photo-album.js?v=23.91.41';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.42';
+import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.42';
+import { avaFace } from './phone-common.js?v=23.91.42';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.42';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.42';
+import { первыйВид, адресСообщения, естьПромпт } from '../photo-album.js?v=23.91.42';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».

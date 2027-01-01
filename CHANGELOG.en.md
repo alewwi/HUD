@@ -4,6 +4,25 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.42 — 2027-01-01
+
+- New: “Place”, the “Postcard” and “Key with a tag” views: 72 places with their own picture and 30 spare ones for unfamiliar names. Each is drawn three times: modern, historical and fantasy. In urban fantasy, technical places get the modern drawing with magic around it.
+- New: the HUD recognises 24 more places by name: a spaceship and its medbay, a plane cabin, a lair, a police station, a court, a greenhouse, an observatory, a living room, a dormitory, a hall, a penthouse, a casino, a shopping centre, a lighthouse, a cabin, stables, a gallery, a dressing room, a campus, a guild, a bunker, a villa and a manor.
+- New: Archive, the “Height” tab. Everyone in the chat stands against one wall with a ruler, children too. Tap a figure and the HUD compares the rest with it. Heights come from the HUD, cards, lorebooks and your persona; where there is none, enter it yourself, it is not sent to the model.
+- New: twenty drawings for inventory items that often used to be a plain box: a backpack, a suitcase, a lighter, a radio, a notebook, a mirror, a wine glass, tableware, a toothbrush, cookies and more. An item goes to the pocket that matches its picture: a clutch with keys inside is a bag, a golden lighter is not money.
+- Redrawn: thoughts “Lamp”, subtext “Invisible ink”, weight “Tape measure”, age “Tree rings”, clothing “Tags”, appearance “Distinguishing marks”, physiology “Monitor”, body marks “Lines” and “Watercolor”, goals “Road” and “Ladder”, schedule “Tickets”, relationships “Ivy”, flag monitor “Detective board” and “Bookmarks”, status “Neon” and “Seal”, conflict “Stages”, “Important” “Notepad” and “Scroll”, guns “Fuse” and “Board”.
+- Redrawn: fears “Clouds”. Each strength of fear has its own color, the cloud says what the person is afraid of and how much, and there is a forecast on top. Tap a cloud and it clears.
+- Redrawn: jealousy “Thoughts” and “Triangle”. You can see who is jealous, of whom and over whom, how strong it is and why. The stronger the jealousy, the denser and larger the thorns on the line to the rival.
+- New: “Health”: when there are no wounds or illnesses, all four views show it nicely. A wound the model stopped mentioning stays as “Not healed yet”: an ordinary one for up to three replies and 14 story days, a chronic illness for up to 20 replies.
+- New: “Tags” have a ribbon with care symbols that suit the fabric: wool is washed by hand, leather is not washed. Hover over a symbol to read it.
+- Changed: in “Clothing” everything hangs straight. The hanger fits the shoulders of each garment, clothespins hold trousers, skirts and socks, and hats, glasses and shoes stand on the shelf. Only the hem sways on hover. New drawings: a zip jacket and a denim jacket.
+- Fixed: “Weight and height” had its own solid background under the plate that ignored the “Plates” slider. Now it is the same as in the neighbouring rows.
+- Fixed: “Customization” reaches all the redrawn views: glass, transparency, text color and letter size. In the “Label” and “Diary” skins, headings and plates are readable at any transparency.
+- Fixed: clothes are recognised more precisely. A blazer with shoulder pads or a lining is no longer a puffer jacket, a coat with a fur collar is not a fur coat, a soaked coat is not a raincoat, and the trim color does not paint the whole garment.
+- Fixed: a stitched wound, bandages or a sore throat no longer count as full health.
+- Fixed: when several goals share one deadline, all of them are shown, not just one. Fear strength written by the model as “very low” or “very high” is read correctly.
+- Fixed: inventory: golden bracelets and watches go to jewellery, not money, the counter stands beside the pocket name, and “×12” does not break in two and is readable on light themes. Long words in “Health” and “Status” no longer split in half on phones.
+
 ## 23.91.41 — 2027-01-01
 
 - Changed: letters on buttons of the theme colour are now dark when the colour is light (pink, amber, lilac, mint, light blue) and white when it is dark. They used to be white always and got lost on light colours. The button colours themselves are the same. The number on the bell follows the same rule, and so does the phone: map marks, “Layers”, note ticks, the bottom bar.

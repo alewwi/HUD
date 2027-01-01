@@ -1,0 +1,413 @@
+/* hud-manager/css/vid-things.css
+   Виды: Место — «Ключ с биркой» и «Открытка», Цели — «Дорога» и «Лестница»,
+   Расписание — «Билеты». Рисунки — render/vid-things.js, разметка — render/views-fields.js.
+   Цвета только из темы (--t-acc и токены --f-* из css/views-fields.css), текст и
+   рисунки плотные, прозрачность фонов следует «Фону плашек». Раскладка — по ширине
+   самого вида (container), а не окна. Движение на паузе держит общее правило .hud-v. */
+
+.hud-f-place.is-pin, .hud-f-place.is-sign, .hud-f-goals.is-road, .hud-f-goals.is-ladder, .hud-f-sched.is-tickets {
+  container: vth / inline-size; width: 100%; box-sizing: border-box; hyphens: auto; hyphenate-limit-chars: 11 5 4;
+  --vth-min: calc(11px * var(--hud-fs, 1));
+  --vth-card: var(--hud-card-inner-color, #1c161b);
+  /* Крупный материал вида: цвет плашек с акцентом, плотность — от ползунка. */
+  --vth-a: calc(26% + var(--hud-card-inner-alpha, 15%) * .62);
+  --vth-mat: color-mix(in srgb, color-mix(in srgb, var(--t-acc) 36%, var(--vth-card)) var(--vth-a), transparent);
+  --vth-mat-2: color-mix(in srgb, color-mix(in srgb, var(--t-acc) 20%, var(--vth-card)) var(--vth-a), transparent);
+  /* Металл: светлый, с оттенком темы. */
+  --vth-m0: color-mix(in srgb, var(--t-acc) 12%, #fffaf8); --vth-m1: color-mix(in srgb, var(--t-acc) 26%, #e2d6d6);
+  --vth-m2: color-mix(in srgb, var(--t-acc) 36%, #a89499); --vth-m3: color-mix(in srgb, var(--t-acc) 42%, #55434b); --vth-m4: color-mix(in srgb, var(--t-acc) 34%, #1d1419);
+  /* Ярлык: заливка акцентом и буквы, которые на ней читаются. */
+  --vth-lab: var(--t-acc); --vth-lab-ink: var(--hud-accent-ink, #fff);
+  --vth-emboss: 0 1px 1px rgba(0,0,0,.45);
+  --vth-dim: color-mix(in srgb, var(--f-paper-ink) 74%, var(--hud-grey, #8a8690));
+}
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light, .hud-scheme-light) .hud-f-place.is-pin, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light, .hud-scheme-light) .hud-f-place.is-sign, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light, .hud-scheme-light) .hud-f-goals.is-road, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light, .hud-scheme-light) .hud-f-goals.is-ladder, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light, .hud-scheme-light) .hud-f-sched.is-tickets {
+  --vth-card: var(--hud-card-inner-color, #fff);
+  --vth-mat: color-mix(in srgb, color-mix(in srgb, var(--t-acc) 24%, #fff) var(--vth-a), transparent);
+  --vth-mat-2: color-mix(in srgb, color-mix(in srgb, var(--t-acc) 11%, #fff) var(--vth-a), transparent);
+  --vth-emboss: 0 1px 0 rgba(255,255,255,.7);
+  --vth-dim: color-mix(in srgb, var(--f-paper-ink) 84%, var(--hud-grey, #8a8690));
+}
+.vth-ic { display: block; width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Эпоха: в старину бирка и открытка — кожа и пергамент, в фэнтези — с лиловым отливом. */
+.vth-fob.e-old, .vth-post.e-old { --vth-mat: color-mix(in srgb, color-mix(in srgb, #a06a38 34%, color-mix(in srgb, var(--t-acc) 30%, var(--vth-card))) var(--vth-a), transparent); --vth-mat-2: color-mix(in srgb, color-mix(in srgb, #8a5a30 26%, color-mix(in srgb, var(--t-acc) 18%, var(--vth-card))) var(--vth-a), transparent); --vth-m1: color-mix(in srgb, var(--t-acc) 18%, #dcc092); --vth-m2: color-mix(in srgb, var(--t-acc) 24%, #a8834f); --vth-m3: color-mix(in srgb, var(--t-acc) 26%, #5c4226); --vth-m0: color-mix(in srgb, var(--t-acc) 8%, #fff4dc); }
+.vth-fob.e-magic, .vth-post.e-magic { --vth-mat: color-mix(in srgb, color-mix(in srgb, #6a5cc8 34%, color-mix(in srgb, var(--t-acc) 30%, var(--vth-card))) var(--vth-a), transparent); --vth-mat-2: color-mix(in srgb, color-mix(in srgb, #3f9c9a 20%, color-mix(in srgb, var(--t-acc) 18%, var(--vth-card))) var(--vth-a), transparent); --vth-m1: color-mix(in srgb, var(--t-acc) 20%, #cfd4f4); --vth-m2: color-mix(in srgb, var(--t-acc) 26%, #8b8fc8); --vth-m3: color-mix(in srgb, var(--t-acc) 26%, #444680); }
+
+/* ============================== КЛЮЧ С БИРКОЙ ============================= */
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light, .hud-scheme-light) .vth-fob { --vth-m1: color-mix(in srgb, var(--t-acc) 40%, #b39aa2); }
+
+.vth-fob { display: flex; align-items: flex-start; padding: 2px 0 4px; }
+.vth-key { flex: none; width: 168px; height: auto; margin-left: -2px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.42)); }
+.vth-key .m0 { stop-color: var(--vth-m0); } .vth-key .m1 { stop-color: var(--vth-m1); } .vth-key .m2 { stop-color: var(--vth-m2); } .vth-key .m3 { stop-color: var(--vth-m3); }
+.vth-key .b0 { stop-color: color-mix(in srgb, var(--t-acc) 46%, #3a2f37); } .vth-key .b1 { stop-color: color-mix(in srgb, var(--t-acc) 26%, #151014); }
+.vth-key .met, .vth-key .body { stroke: var(--vth-m4); stroke-width: 1; stroke-linejoin: round; }
+.vth-key .hi { fill: none; stroke: #fff; stroke-opacity: .75; stroke-width: 1.3; stroke-linecap: round; }
+.vth-key .line { fill: none; stroke: var(--vth-m3); stroke-width: 1.3; stroke-linecap: round; }
+.vth-key .cut { fill: var(--vth-m4); stroke: var(--vth-m0); stroke-width: .7; }
+.vth-key .rim { fill: none; stroke: var(--vth-m0); stroke-width: 1; }
+.vth-key .hole { fill: var(--vth-m4); }
+.vth-key .btn { fill: color-mix(in srgb, var(--t-acc) 30%, #453944); stroke: rgba(255,255,255,.3); stroke-width: .7; }
+.vth-key .sym { fill: none; stroke: var(--vth-m0); stroke-width: 1.2; stroke-linecap: round; }
+.vth-key .ring { fill: none; stroke: var(--vth-m3); stroke-width: 4.4; }
+.vth-key .ring-hi { fill: none; stroke: var(--vth-m1); stroke-width: 2; }
+.vth-key .turn { transform-origin: 118px 37px; }
+.vth-chain { flex: none; width: 46px; height: auto; margin: 0 -22px 0 -12px; position: relative; z-index: 2; margin-top: 34px; filter: drop-shadow(0 2px 1px rgba(0,0,0,.4)); }
+.vth-chain .lk { fill: none; stroke: var(--vth-m1); stroke-width: 2.3; }
+.vth-chain .ed { fill: none; stroke: var(--vth-m2); stroke-width: 3; stroke-linecap: round; }
+.vth-swing { flex: 1 1 auto; min-width: 0; margin-top: 14px; transform-origin: 18px 26px; }
+.vth-tag {
+  position: relative; display: flex; align-items: center; gap: 11px; min-height: 52px; box-sizing: border-box; padding: 11px 18px 11px 38px; border-radius: 28px 12px 12px 28px;
+  color: var(--f-paper-ink);
+  background: var(--glass-sheen, none), radial-gradient(rgba(0,0,0,.16) .7px, transparent 1.1px) 0 0 / 4px 4px, radial-gradient(rgba(255,255,255,.07) .6px, transparent 1px) 2px 2px / 5px 5px, linear-gradient(165deg, var(--vth-mat), var(--vth-mat-2));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 3px rgba(0,0,0,.22), inset 0 0 0 1px color-mix(in srgb, var(--t-acc) 44%, transparent), var(--f-shadow);
+}
+.vth-tag::before { content: ''; position: absolute; inset: 5px; border-radius: 23px 8px 8px 23px; border: 1.5px dashed color-mix(in srgb, var(--t-acc) 52%, var(--vth-m1)); pointer-events: none; }
+.vth-eye { position: absolute; left: 10px; top: 18px; width: 9px; height: 9px; border: 4px solid var(--vth-m1); border-radius: 50%; background: color-mix(in srgb, var(--t-acc) 20%, #120d11); box-shadow: 0 1px 2px rgba(0,0,0,.5), inset 0 1px 2px #000, 0 0 0 1px var(--vth-m3); }
+.hud-f .vth-med {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--vth-lab-ink);
+  background: radial-gradient(circle at 34% 24%, rgba(255,255,255,.42), transparent 46%), var(--vth-lab);
+  box-shadow: 0 0 0 2px var(--vth-m1), 0 0 0 3px var(--vth-m3), 0 2px 4px 2px rgba(0,0,0,.35), inset 0 -3px 5px rgba(0,0,0,.3);
+}
+.vth-tag b { min-width: 0; font-family: var(--f-serif); font-weight: 700; font-size: 1.22em; line-height: 1.2; text-wrap: balance; overflow-wrap: break-word; text-shadow: var(--vth-emboss); }
+.vth-tokens { display: flex; flex-wrap: wrap; gap: 0 12px; list-style: none; margin: 0; padding: 0 12px 0 40px; }
+.vth-tokens li {
+  position: relative; min-width: 0; margin-top: 11px; padding: 6px 13px 6px; border-radius: 9px; font-size: max(.95em, var(--vth-min)); line-height: 1.3; color: var(--f-paper-ink); overflow-wrap: break-word;
+  background: var(--glass-sheen, none), linear-gradient(180deg, color-mix(in srgb, var(--vth-m1) 15%, transparent), transparent 60%), var(--vth-mat-2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 1px color-mix(in srgb, var(--vth-m2) 66%, transparent), 0 4px 6px -4px rgba(0,0,0,.6);
+}
+/* Звено, на котором висит жетон. */
+.vth-tokens li::before { content: ''; position: absolute; left: 15px; top: -13px; width: 5px; height: 13px; border: 2px solid var(--vth-m1); border-radius: 5px; box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+@container vth (max-width: 340px) {
+  .vth-fob { flex-direction: column; align-items: stretch; }
+  .vth-key { width: min(100%, 190px); align-self: flex-end; margin: 0; }
+  /* Кольцо — у правого края: цепочка падает с него на люверс. */
+  .vth-chain { width: 40px; align-self: flex-end; margin: -8px 4px -6px; transform: rotate(90deg); }
+  .vth-swing { margin-top: 0; transform-origin: calc(100% - 24px) 23px; }
+  .vth-tag { flex-wrap: wrap; gap: 9px; padding: 13px 15px 14px; border-radius: 12px 26px 12px 12px; }
+  .vth-tag::before { border-radius: 8px 21px 8px 8px; }
+  .vth-eye { left: auto; right: 15px; top: 15px; }
+  .vth-tag b { flex: 1 1 100%; font-size: 1.12em; }
+  .vth-tokens { flex-direction: column; padding: 0 8px; }
+  .vth-tokens li { padding: 6px 10px; }
+}
+
+/* ================================ ОТКРЫТКА ================================ */
+
+.vth-post {
+  position: relative; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); border-radius: 7px; overflow: hidden; color: var(--f-paper-ink);
+  background: var(--glass-sheen, none), radial-gradient(rgba(127,127,127,.09) .6px, transparent .9px) 0 0 / 4px 4px, linear-gradient(160deg, var(--vth-mat-2), var(--vth-mat));
+  box-shadow: inset 0 0 0 1px var(--f-paper-edge), inset 0 1px 0 rgba(255,255,255,.2), var(--f-shadow);
+}
+.vth-view { position: relative; min-height: 158px; margin: 8px; border-radius: 3px; overflow: hidden; cursor: zoom-in; box-shadow: 0 0 0 1px color-mix(in srgb, var(--t-acc) 40%, transparent), 0 2px 7px rgba(0,0,0,.35); }
+/* Раскрытая показывает вид целиком (холст 3:2): шпили и луна у края не срезаются. На телефоне — квадрат: крупнее, середина видна. */
+.vth-view:not(.is-closed) { min-height: 0; aspect-ratio: 3 / 2; width: min(100% - 16px, 560px); margin-inline: auto; cursor: zoom-out; }
+.vth-post:has(> .vth-view:not(.is-closed)) { grid-template-columns: minmax(0, 1fr); }
+.vth-view:focus-visible { outline: 2px solid var(--t-acc); outline-offset: 2px; }
+.hud-f-place.is-sign .vth-scene { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+/* Кромка снимка и блик по глянцу. */
+.vth-view::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(112deg, rgba(255,255,255,.2), transparent 26%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 -24px 26px -20px rgba(0,0,0,.45); }
+.vth-zoom { position: absolute; z-index: 1; right: 7px; top: 7px; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(#fff 0 0) 7px 7px / 5px 1.5px no-repeat, linear-gradient(#fff 0 0) 7px 7px / 1.5px 5px no-repeat, linear-gradient(#fff 0 0) 12px 15.500px / 5px 1.5px no-repeat, linear-gradient(#fff 0 0) 15.500px 12px / 1.5px 5px no-repeat, rgba(20,12,18,.5); }
+/* Небо и слои: пора суток из часов сцены, обличье — из эпохи; всё подкрашено темой.
+   --w1…--w3 — материал планов: современность сизая, средневековье охристое (камень, дерево,
+   огонь), фэнтези сине-лиловое со светящейся магией. */
+.vth-scene {
+  --w1: #4a4152; --w2: #372f3c; --w3: #1e1821; --wood: #6b4f4a; --fire: #ff9a52; --leaf: #5f7d63; --lit: color-mix(in srgb, var(--t-acc) 12%, #ffe0a8); --mag: color-mix(in srgb, var(--t-acc) 24%, #ffc9f0);
+  --a: color-mix(in srgb, var(--t-acc) 46%, #3b3547); --b: color-mix(in srgb, var(--t-acc) 52%, #d9c9cc);
+}
+.vth-scene.t-night { --a: color-mix(in srgb, var(--t-acc) 20%, #10132c); --b: color-mix(in srgb, var(--t-acc) 32%, #41426f); }
+.vth-scene.t-morn { --a: color-mix(in srgb, var(--t-acc) 26%, #6e7aa8); --b: color-mix(in srgb, var(--t-acc) 24%, #f4c3a4); }
+.vth-scene.t-day { --a: color-mix(in srgb, var(--t-acc) 22%, #4f8ab4); --b: color-mix(in srgb, var(--t-acc) 18%, #cfe3e6); }
+.vth-scene.t-eve { --a: color-mix(in srgb, var(--t-acc) 30%, #43325f); --b: color-mix(in srgb, var(--t-acc) 30%, #ef9a72); }
+.vth-scene.e-old { --w1: #6b5338; --w2: #4b3826; --w3: #241a12; --wood: #805632; --fire: #ff9440; --leaf: #75803f; --lit: color-mix(in srgb, var(--t-acc) 8%, #ffc873); }
+.vth-scene.e-magic { --w1: #47508a; --w2: #2f3568; --w3: #15163a; --wood: #64508a; --fire: #b98bff; --leaf: #3f8f86; --lit: color-mix(in srgb, var(--t-acc) 12%, #ffdff6); --mag: color-mix(in srgb, var(--t-acc) 16%, #8ff3ea); }
+.vth-scene.e-magic.is-old { --w1: #4b4f7a; --w2: #35325c; --w3: #191532; --wood: #6f5170; }
+/* Небо эпохи: у средневековья теплее, как на старой гравюре, у фэнтези — с зеленью и лиловым. */
+.vth-scene.e-old { --sk: #c9a06a; } .vth-scene.e-magic { --sk: #5a4fc0; }
+.vth-scene .s0 { stop-color: color-mix(in srgb, var(--sk, var(--a)) 26%, var(--a)); } .vth-scene .s1 { stop-color: color-mix(in srgb, var(--sk, var(--b)) 24%, var(--b)); }
+.vth-scene.e-magic .s1 { stop-color: color-mix(in srgb, #56c9c4 34%, var(--b)); }
+.vth-scene { --l1: color-mix(in srgb, var(--b) 56%, color-mix(in srgb, var(--t-acc) 26%, var(--w1))); --l25: color-mix(in srgb, var(--b) 24%, color-mix(in srgb, var(--t-acc) 30%, var(--w1))); --l2: color-mix(in srgb, var(--b) 14%, color-mix(in srgb, var(--t-acc) 24%, var(--w2))); --l3: color-mix(in srgb, var(--t-acc) 18%, var(--w3)); --rim: color-mix(in srgb, var(--b) 50%, #fff); --pale: color-mix(in srgb, color-mix(in srgb, var(--t-acc) 24%, var(--w1)) 18%, #f6eeea); --cloth: color-mix(in srgb, var(--t-acc) 76%, var(--w2)); }
+.vth-scene .f { fill: var(--l1); } .vth-scene .m { fill: var(--l25); } .vth-scene .m2 { fill: var(--l2); } .vth-scene .n, .vth-scene .tr { fill: var(--l3); } .vth-scene .dk { fill: color-mix(in srgb, var(--l3) 70%, #000); }
+.vth-scene .rl, .vth-scene .wl, .vth-scene .sh, .vth-scene .fu, .vth-scene .bk, .vth-scene .bk2, .vth-scene .ln, .vth-scene .cl2, .vth-scene .fl2, .vth-scene .fl3, .vth-scene .mr, .vth-scene .mo, .vth-scene .sf, .vth-scene .fs, .vth-scene .neon, .vth-scene .ch, .vth-scene .ch2, .vth-scene .fw, .vth-scene .gdl, .vth-scene .mw, .vth-scene .ty, .vth-scene .rt { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.vth-scene .rl, .vth-scene .wl, .vth-scene .sh { stroke: var(--rim); stroke-width: 1.1; stroke-opacity: .5; } .vth-scene .sh { stroke: var(--lit); stroke-width: 1.8; stroke-opacity: .6; } .vth-scene .wl { stroke-opacity: .6; }
+.vth-scene .shf { fill: var(--lit); fill-opacity: .2; } .vth-scene .fu { stroke: var(--l3); stroke-width: 1.2; }
+.vth-scene .bk { stroke: var(--rim); stroke-width: .8; stroke-opacity: .13; } .vth-scene .bk2 { stroke: var(--l3); stroke-width: .9; stroke-opacity: .34; }
+.vth-scene .ln { stroke: var(--l3); stroke-width: 2; } .vth-scene .cl2 { stroke: color-mix(in srgb, var(--l3) 80%, #000); stroke-width: 1.3; stroke-opacity: .5; }
+.vth-scene .fl2 { stroke: var(--pale); stroke-width: 1.6; } .vth-scene .fl3 { stroke: var(--pale); stroke-width: .9; stroke-opacity: .5; }
+.vth-scene .gl { fill: var(--lit); fill-opacity: .2; } .vth-scene .gl2 { fill: var(--lit); fill-opacity: .15; } .vth-scene .w0 { fill: var(--l3); fill-opacity: .6; } .vth-scene .w1 { fill: var(--lit); }
+.vth-scene .in { fill: color-mix(in srgb, var(--t-acc) 26%, color-mix(in srgb, var(--w1) 34%, var(--w2))); } .vth-scene .fo { fill: color-mix(in srgb, var(--t-acc) 20%, var(--w3)); }
+.vth-scene .fr { fill: color-mix(in srgb, var(--w1) 22%, var(--pale)); } .vth-scene .fs { stroke: color-mix(in srgb, var(--w1) 22%, var(--pale)); stroke-width: 4; } .vth-scene .sf { stroke: color-mix(in srgb, var(--l2) 60%, var(--rim)); stroke-width: 4.500; }
+.vth-scene .cu { fill: var(--cloth); } .vth-scene .cu2 { fill: color-mix(in srgb, var(--cloth) 72%, var(--rim)); } .vth-scene .pa, .vth-scene .sn, .vth-scene .st { fill: var(--pale); } .vth-scene .wd { fill: color-mix(in srgb, var(--t-acc) 20%, var(--wood)); }
+.vth-scene .wa { fill: color-mix(in srgb, #3c8298 38%, color-mix(in srgb, var(--a) 66%, var(--b))); } .vth-scene .sa { fill: color-mix(in srgb, var(--b) 30%, color-mix(in srgb, var(--t-acc) 20%, #a98563)); } .vth-scene .sa2 { fill: color-mix(in srgb, var(--b) 14%, color-mix(in srgb, var(--t-acc) 20%, #86664c)); }
+.vth-scene .sc, .vth-scene .ro2 { fill: color-mix(in srgb, var(--t-acc) 50%, color-mix(in srgb, var(--wood) 50%, var(--w2))); } .vth-scene .ro { fill: color-mix(in srgb, var(--t-acc) 14%, var(--w2)); } .vth-scene .da { fill: var(--rim); } .vth-scene .pt { fill: color-mix(in srgb, var(--b) 46%, color-mix(in srgb, var(--t-acc) 20%, var(--wood))); }
+.vth-scene .mi { fill: var(--b); fill-opacity: .26; } .vth-scene .sh2 { fill: var(--l3); fill-opacity: .4; }
+.vth-scene .lf { fill: color-mix(in srgb, var(--t-acc) 24%, var(--leaf)); } .vth-scene .lf2 { fill: color-mix(in srgb, var(--b) 20%, color-mix(in srgb, var(--t-acc) 22%, var(--leaf))); } .vth-scene .fi { fill: var(--fire); } .vth-scene .gd { fill: color-mix(in srgb, var(--t-acc) 16%, #e9bd62); } .vth-scene .gdl { stroke: color-mix(in srgb, var(--t-acc) 16%, #e9bd62); stroke-width: 2; }
+.vth-scene .bo { fill: color-mix(in srgb, var(--t-acc) 18%, #2c4038); } .vth-scene .ch { stroke: #fff; stroke-opacity: .7; stroke-width: 1.300; } .vth-scene .ch2 { stroke: color-mix(in srgb, var(--w1) 50%, #cfc6c8); stroke-width: 1.800; } .vth-scene .ba { fill: color-mix(in srgb, var(--l3) 78%, #8a7f8c); }
+.vth-scene .fw { stroke: var(--pale); stroke-width: 2; } .vth-scene .mw { stroke: color-mix(in srgb, var(--t-acc) 16%, var(--wood)); stroke-width: 2.600; } .vth-scene .ty { stroke: color-mix(in srgb, var(--t-acc) 16%, var(--wood)); stroke-width: 3.400; } .vth-scene .rt { stroke: var(--t-acc); stroke-width: 2.400; stroke-dasharray: 5 4; } .vth-scene .bu { fill: #fff; fill-opacity: .34; }
+.vth-scene .pane2 { fill: color-mix(in srgb, var(--a) 50%, var(--b)); fill-opacity: .6; }
+.vth-scene .neon { stroke: color-mix(in srgb, var(--t-acc) 60%, #fff); stroke-width: 1.800; } .vth-scene .neon2 { fill: color-mix(in srgb, var(--t-acc) 60%, #fff); }
+/* Магия: своё свечение, одно на все сцены. */
+.vth-scene .ma { fill: var(--mag); } .vth-scene .gm { fill: var(--mag); fill-opacity: .2; } .vth-scene .mr { stroke: var(--mag); stroke-width: 1.300; stroke-opacity: .85; } .vth-scene .mo { stroke: color-mix(in srgb, var(--mag) 66%, var(--l2)); stroke-width: 3.600; } .vth-scene .ma + .mr { stroke: #fff; stroke-opacity: .7; stroke-width: .8; }
+.vth-scene .sun, .vth-scene .moon { fill: color-mix(in srgb, var(--t-acc) 8%, #fff3d4); } .vth-scene .sts, .vth-scene .star { fill: #fff; } .vth-scene .cld { fill: #fff; fill-opacity: .42; } .vth-scene.t-night .cld { fill-opacity: .14; }
+/* Оборот. */
+/* Марка справа от названия; длинное слово рядом не помещается — название встаёт под ней целиком. */
+.vth-back { min-width: 0; padding: 13px 16px 14px 14px; display: flex; flex-flow: row-reverse wrap; align-items: flex-start; align-content: flex-start; }
+.vth-frank { flex: none; display: flex; align-items: flex-start; margin: 0 0 6px auto; padding-left: 8px; }
+.vth-stamp {
+  position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 52px; transform: rotate(2.5deg); color: var(--vth-lab-ink); filter: drop-shadow(0 2px 2px rgba(0,0,0,.35));
+  background: radial-gradient(circle at 40% 26%, rgba(255,255,255,.3), transparent 56%) content-box, linear-gradient(170deg, color-mix(in srgb, var(--t-acc) 24%, var(--vth-lab)), var(--vth-lab)) content-box, color-mix(in srgb, var(--t-acc) 14%, #f7f0ec);
+  padding: 5px; box-sizing: border-box;
+  -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - 7px) calc(100% - 7px) no-repeat, radial-gradient(circle, transparent 1.700px, #000 2.100px) -2.750px -2.600px / 5.500px 5.200px; mask: linear-gradient(#000 0 0) center / calc(100% - 7px) calc(100% - 7px) no-repeat, radial-gradient(circle, transparent 1.700px, #000 2.100px) -2.750px -2.600px / 5.500px 5.200px;
+}
+.vth-stamp .vth-ic { position: relative; width: 25px; height: 25px; }
+.vth-mark { position: relative; z-index: 1; width: calc(96px * max(1, var(--hud-fs, 1))); height: auto; margin: 0 -22px 0 0; }
+.vth-mark circle, .vth-mark path { fill: none; stroke: color-mix(in srgb, var(--f-paper-ink) 72%, var(--hud-grey, #8a8690)); stroke-width: 1.5; stroke-linecap: round; }
+.vth-mark .in { stroke-width: .9; } .vth-mark .wv { stroke-width: 1.3; } .vth-mark .star { stroke-width: 1.3; stroke-linejoin: round; }
+.vth-mark text { text-anchor: middle; font-family: var(--f-mono); font-weight: 700; fill: var(--f-paper-ink); font-variant-numeric: tabular-nums; }
+/* Штемпель растёт вместе со шрифтом целиком, буквы внутри — 11px на экране. */
+.vth-mark text { font-size: calc(11.8px * min(1, var(--hud-fs, 1))); }
+.hud-f .vth-msg { flex: 1 1 min-content; margin: 0 0 10px; } .hud-f .vth-msg.is-long { flex-basis: 100%; }
+.vth-msg small { display: block; font-family: var(--f-hand); font-size: max(.9em, var(--vth-min)); color: var(--vth-dim); }
+.vth-msg b { font-family: var(--f-hand); font-weight: 700; font-size: 1.34em; line-height: 1.28; color: var(--f-pen); overflow-wrap: break-word; }
+.vth-lines { flex: 1 0 100%; min-width: 0; list-style: none; margin: 0; padding: 0; }
+.vth-lines li { padding: 5px 2px 3px; border-bottom: 1.5px solid color-mix(in srgb, var(--t-acc) 46%, transparent); font-family: var(--f-hand); font-size: max(.98em, var(--vth-min)); line-height: 1.35; color: var(--f-paper-ink); overflow-wrap: break-word; }
+.vth-blank { flex: 1 0 100%; display: block; height: 42px; background: repeating-linear-gradient(180deg, transparent 0 19.500px, color-mix(in srgb, var(--t-acc) 46%, transparent) 19.500px 21px); }
+@container vth (max-width: 340px) {
+  .vth-post { grid-template-columns: minmax(0, 1fr); }
+  .vth-view { min-height: 112px; margin: 6px 6px 0; }
+  .vth-view:not(.is-closed) { aspect-ratio: 1; width: calc(100% - 12px); }
+  .vth-back { padding: 10px 11px 12px; }
+  .vth-frank { flex: 1 0 100%; justify-content: flex-end; margin: 0 0 4px; }
+  .vth-msg b { font-size: 1.2em; }
+}
+
+/* ================================= ДОРОГА ================================= */
+
+.vth-rd {
+  position: relative; overflow: hidden; border-radius: 12px; --sky: color-mix(in srgb, var(--t-acc) 42%, #e8927a); --gr: color-mix(in srgb, var(--t-acc) 26%, var(--vth-card));
+  background: var(--glass-sheen, none), linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--t-acc) 40%, #2e2545) calc(20% + var(--hud-card-inner-alpha, 15%) * .6), transparent) 0, color-mix(in srgb, var(--sky) calc(18% + var(--hud-card-inner-alpha, 15%) * .5), transparent) 78px, color-mix(in srgb, var(--gr) var(--vth-a), transparent) 130px, color-mix(in srgb, color-mix(in srgb, var(--gr) 78%, #000) var(--vth-a), transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-acc) 34%, transparent), inset 0 1px 0 rgba(255,255,255,.16), var(--f-shadow);
+}
+.hud-f-goals.is-road .vth-far { display: block; width: 100%; height: 88px; overflow: hidden; }
+.vth-far .g0 { stop-color: #fff0c8; stop-opacity: .95; } .vth-far .g1 { stop-color: var(--sky); stop-opacity: .5; } .vth-far .g2 { stop-color: var(--sky); stop-opacity: 0; }
+.vth-far .sun { fill: color-mix(in srgb, var(--sky) 26%, #fff1cc); }
+.vth-far .rays path { stroke: color-mix(in srgb, var(--sky) 40%, #fff1cc); stroke-width: 1.8; stroke-linecap: round; }
+.vth-far .c { fill: color-mix(in srgb, var(--sky) 62%, #fff); fill-opacity: .36; }
+.vth-far .r0 { fill: color-mix(in srgb, var(--sky) 52%, color-mix(in srgb, var(--t-acc) 40%, #4a3d58)); } .vth-far .r1 { fill: color-mix(in srgb, var(--sky) 26%, color-mix(in srgb, var(--t-acc) 36%, #3b3046)); } .vth-far .r2 { fill: color-mix(in srgb, var(--t-acc) 34%, #2e2633); }
+.vth-way { position: relative; display: flex; flex-direction: column-reverse; list-style: none; margin: -2px 0 0; padding: 0; }
+.vth-leg { position: relative; display: grid; grid-template-columns: 48% 1fr 48%; align-items: center; min-height: 88px; box-sizing: border-box; padding: 11px 14px 15px; cursor: pointer; }
+.vth-leg:focus-visible { outline: 2px solid var(--t-acc); outline-offset: -3px; border-radius: 10px; }
+.hud-f-goals.is-road .vth-seg { position: absolute; left: 0; top: -.5px; width: 100%; height: calc(100% + 1px); }
+.vth-seg.is-slim { display: none; }
+.vth-leg { --hz: calc(min(var(--i), 4) * 11%); }
+.vth-seg .sho { fill: color-mix(in srgb, var(--sky) var(--hz), color-mix(in srgb, var(--t-acc) 34%, #6d5f63)); }
+.vth-seg .asp { fill: color-mix(in srgb, var(--sky) var(--hz), color-mix(in srgb, var(--t-acc) 16%, #37313a)); }
+.vth-seg .edg { fill: color-mix(in srgb, var(--t-acc) 26%, #e9dedd); fill-opacity: .7; }
+.vth-seg .dsh { fill: color-mix(in srgb, var(--t-acc) 12%, #fff6e2); }
+/* Нажали на щит — участок дороги в свету фар. */
+.vth-leg:not(.is-closed) .asp { fill: color-mix(in srgb, var(--t-acc) 46%, #6b5a5e); } .vth-leg:not(.is-closed) .dsh, .vth-leg:not(.is-closed) .edg { fill: #fff3cf; fill-opacity: 1; filter: drop-shadow(0 0 2px #ffd98a); }
+.vth-at { position: absolute; left: 76%; top: 50%; width: calc(56px * var(--s)); transform: translate(-50%, -60%); } .vth-leg.is-r .vth-at { left: 24%; }
+.vth-at svg { display: block; width: 100%; height: auto; }
+.vth-at .halo { fill: color-mix(in srgb, var(--t-acc) 50%, #ffdf9a); fill-opacity: .3; }
+.vth-at .disc { fill: color-mix(in srgb, var(--t-acc) 40%, #1b1319); stroke: color-mix(in srgb, var(--t-acc) 40%, #fff); stroke-width: 1.6; }
+.vth-at .thick { fill: color-mix(in srgb, var(--t-acc) 60%, #3b1f28); } .vth-at .arr { fill: color-mix(in srgb, var(--t-acc) 46%, #ffe9cf); } .vth-at .arr2 { fill: #fff8ea; }
+.vth-at .hoop { fill: none; stroke: color-mix(in srgb, var(--t-acc) 26%, #fff); stroke-width: 3; } .vth-at .core { fill: color-mix(in srgb, var(--t-acc) 40%, #fff1d6); }
+.vth-board {
+  position: relative; grid-column: 1; min-width: 0; padding: 8px 11px 9px; border-radius: 9px; color: var(--f-paper-ink);
+  background: var(--glass-sheen, none), color-mix(in srgb, color-mix(in srgb, var(--t-acc) 24%, var(--vth-card)) calc(40% + var(--hud-card-inner-alpha, 15%) * .5), transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--t-acc) 52%, transparent), inset 0 1px 0 1px rgba(255,255,255,.14), 0 5px 9px -5px rgba(0,0,0,.7);
+}
+.vth-leg.is-r .vth-board { grid-column: 3; }
+/* Две стойки щита и его тень на земле. */
+.vth-board::after { content: ''; position: absolute; left: 16px; right: 16px; top: 100%; height: 10px; background: linear-gradient(90deg, var(--vth-m1), var(--vth-m3)) left / 4px 100% no-repeat, linear-gradient(90deg, var(--vth-m1), var(--vth-m3)) right / 4px 100% no-repeat; }
+.vth-board small { display: table; margin: 0 0 4px -3px; padding: 2px 15px 2px 9px; font-size: max(calc(11px * var(--hud-fs, 1)), .74em); line-height: 1.35; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--vth-lab-ink); background: var(--vth-lab); clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+.vth-leg.is-r .vth-board small { padding: 2px 9px 2px 16px; clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); }
+.vth-leg.is-now .vth-board { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--t-acc) 80%, #fff), inset 0 1px 0 1px rgba(255,255,255,.2), 0 0 12px -2px color-mix(in srgb, var(--t-acc) 60%, transparent); }
+.vth-board span { display: block; font-size: max(.95em, var(--vth-min)); line-height: 1.38; overflow-wrap: break-word; text-wrap: pretty; }
+.vth-peg { position: absolute; left: var(--x); top: var(--y); width: 6px; height: 20px; margin: -19px 0 0 -3px; border-radius: 2px 2px 1px 1px; transform: scale(var(--s)); transform-origin: 50% 100%; background: linear-gradient(180deg, transparent 4px, color-mix(in srgb, var(--t-acc) 76%, #d1455a) 4px 8px, transparent 8px), linear-gradient(90deg, #fff, color-mix(in srgb, var(--t-acc) 30%, #b7a9ad)); box-shadow: 2px 1px 2px rgba(0,0,0,.35); }
+.vth-bush { position: absolute; right: 4px; bottom: 30%; width: calc(54px * max(.5, 1 - var(--i) * .2)); height: auto; } .vth-leg.is-r .vth-bush { right: auto; left: 4px; }
+.vth-bush .t0 { fill: color-mix(in srgb, var(--sky) var(--hz), color-mix(in srgb, var(--t-acc) 46%, #3d4a46)); } .vth-bush .t1 { fill: none; stroke: color-mix(in srgb, var(--sky) 50%, #ffe2c0); stroke-width: 1.3; stroke-opacity: .7; stroke-linecap: round; } .vth-bush .t2 { fill: color-mix(in srgb, var(--t-acc) 30%, #2a1f24); } .vth-bush .sd { fill: rgba(0,0,0,.28); }
+.vth-bush path.t1[d^="M41.500"] { fill: rgba(255,255,255,.12); stroke: none; }
+/* Узко: дорога идёт слева вдоль текста. */
+@container vth (max-width: 380px) {
+  .hud-f-goals.is-road .vth-far { height: 64px; }
+  .vth-leg { --lane: clamp(31px, 20cqi, 66px); display: block; min-height: 74px; padding: 8px 6px 12px calc(var(--lane) + 2px); }
+  .vth-seg.is-wide, .vth-side { display: none; } .hud-f-goals.is-road .vth-seg.is-slim { display: block; width: var(--lane); }
+  .vth-at, .vth-leg.is-r .vth-at { left: calc(var(--lane) * .62); width: calc(38px * var(--s)); } .vth-leg.is-r .vth-at { left: calc(var(--lane) * .38); }
+  .vth-board { padding: 7px 7px 8px; }
+  .vth-board small, .vth-leg.is-r .vth-board small { margin-left: -2px; padding: 2px 4px 2px 9px; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: -.01em; clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%); }
+}
+
+/* Нажали — поднимается щит, а не кусок дороги: иначе полотно рвётся на стыках (render/lift.js). */
+.hud-f-goals.is-road .vth-way > .vth-leg.is-lift { translate: none; scale: 1; filter: none; background: none; box-shadow: none; }
+.hud-f-goals.is-road .vth-way > .vth-leg.is-behind { scale: 1; }
+.hud-f-goals.is-road .vth-board { transition: translate .34s cubic-bezier(.2, .9, .3, 1.35), box-shadow .28s ease-out; }
+.hud-f-goals.is-road .vth-leg.is-lift .vth-board { translate: 0 -4px; }
+/* Билет стоит на своём фоне — вторая плашка под ним не нужна. */
+.hud-os-card .hud-f-sched.is-tickets .tk.is-lift.is-bare { background-color: transparent; box-shadow: none; }
+.hud-f-sched.is-tickets .tk, .hud-f-goals.is-road .vth-leg { border-radius: 10px; }
+
+/* ================================ ЛЕСТНИЦА ================================ */
+
+/* Целей может быть сколько угодно: осветление (--k) и сдвиг ступеней делим на их
+   число, иначе верхние белели, а их текст оставался в щели. До пяти целей сдвиг —
+   28px; меньше — только там, где не хватает ширины. */
+.hud-f-goals.is-ladder .stairs { position: relative; isolation: isolate; display: flex; flex-direction: column-reverse; padding: 42px 9px 8px 0; }
+/* Свет падает сверху, от флага; под лестницей — тень. */
+.hud-f-goals.is-ladder .stairs::before { content: ''; position: absolute; z-index: -1; right: 0; top: 0; width: min(190px, 70%); height: 84px; pointer-events: none; background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in srgb, color-mix(in srgb, var(--t-acc) 40%, #ffe9c2) 46%, transparent), transparent); }
+.hud-f-goals.is-ladder .stairs::after { content: ''; order: -1; height: 10px; margin: 0 -6px -12px 4px; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0,0,0,.5), transparent 100%); z-index: -1; }
+.hud-f-goals.is-ladder .step { --k: calc(var(--i) * min(1, 4 / max(1, var(--n) - 1))); --dx: min(calc(var(--i) * 28px), calc(var(--i) / var(--n) * min(50%, 170% / var(--n)))); position: relative; z-index: calc(var(--n) - var(--i)); margin-left: var(--dx); }
+.hud-f-goals.is-ladder .face {
+  /* Лицо ступени — стекло в цвет темы с филёнкой, торец и проступь плотные: на них держится лестница. */
+  position: relative; display: block; padding: 12px 16px 13px; color: var(--f-paper-ink); font-size: .95em; line-height: 1.38; overflow-wrap: break-word;
+  --st: color-mix(in srgb, var(--t-acc) calc(38% + var(--k) * 3%), var(--vth-card)); --st-a: calc(38% + var(--hud-card-inner-alpha, 15%) * .55);
+  --top: color-mix(in srgb, var(--t-acc) calc(54% - var(--k) * 8%), #fff4ea); --side: color-mix(in srgb, var(--t-acc) 50%, #241820);
+  background: var(--glass-sheen, none), repeating-linear-gradient(91deg, rgba(0,0,0,.07) 0 1px, transparent 1px 9px, rgba(255,255,255,.035) 9px 10px, transparent 10px 23px), linear-gradient(180deg, rgba(0,0,0,.34), transparent 11px), linear-gradient(180deg, color-mix(in srgb, var(--st) calc(var(--st-a) + 8%), transparent), color-mix(in srgb, var(--st) var(--st-a), transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-acc) 40%, transparent), var(--f-shadow);
+}
+/* Проступь: верхняя доска с валиком по краю. */
+.hud-f-goals.is-ladder .face::before { content: ''; position: absolute; left: 0; right: 0; top: -9px; height: 9px; transform: skewX(-45deg); transform-origin: bottom; background: linear-gradient(180deg, color-mix(in srgb, var(--top) 82%, var(--t-acc)), var(--top) 62%, #fff 64%, color-mix(in srgb, var(--top) 60%, var(--t-acc)) 88%); }
+.hud-f-goals.is-ladder .face::after { content: ''; position: absolute; right: -9px; top: 0; bottom: 0; width: 9px; transform: skewY(-45deg); transform-origin: left; background: linear-gradient(90deg, rgba(0,0,0,.24), transparent 40%), linear-gradient(180deg, color-mix(in srgb, var(--top) 40%, var(--side)) 3px, var(--side) 4px, color-mix(in srgb, var(--side) 74%, #000)); }
+.hud-f-goals.is-ladder .face small { display: block; margin-bottom: 1px; font-size: max(calc(11px * var(--hud-fs, 1)), .76em); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--f-ink) 60%, var(--f-paper-ink)); }
+/* Филёнка: рамка, вырезанная в подступенке. */
+.hud-f-goals.is-ladder .step::after { content: ''; position: absolute; inset: 6px; border-radius: 3px; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.26), inset 0 0 0 2px rgba(255,255,255,.1); }
+.hud-f-goals.is-ladder .step.is-now .face { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-acc) 70%, #fff), 0 0 14px -4px color-mix(in srgb, var(--t-acc) 70%, transparent), var(--f-shadow); }
+/* Низ ступени закрыт проступью той, что ниже. */
+.hud-f-goals.is-ladder .step:not(.is-now) .face { padding-bottom: 19px; }
+.hud-f-goals.is-ladder .step:not(.is-now)::after { bottom: 14px; }
+/* Перила: балясина на каждой проступи и поручень от одной к другой. */
+.vth-bal { position: absolute; z-index: 2; left: 1px; top: -40px; width: 5px; height: 36px; border-radius: 2px; background: linear-gradient(90deg, var(--vth-m1), var(--vth-m3)); clip-path: polygon(30% 9px, 0 7px, 0 2px, 50% 0, 100% 2px, 100% 7px, 70% 9px, 74% 18px, 100% 24px, 100% 100%, 0 100%, 0 24px, 26% 18px); }
+.hud-f-goals.is-ladder .vth-rail { position: absolute; z-index: 1; left: calc(-1 * min(28px, 100cqi / var(--n) * min(.5, 1.7 / var(--n))) + 3px); top: -36px; width: min(28px, 100cqi / var(--n) * min(.5, 1.7 / var(--n))); height: 100%; }
+.vth-rail path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; } .vth-rail .ra { stroke: var(--vth-m3); stroke-width: 5px; } .vth-rail .rb { stroke: var(--vth-m1); stroke-width: 2px; }
+.hud-f-goals.is-ladder .vth-item { position: absolute; z-index: 3; left: 8px; top: -33px; width: 22px; height: 28px; }
+.vth-item .sd, .flag .sd { fill: rgba(0,0,0,.34); }
+.vth-item .p0 { fill: color-mix(in srgb, var(--t-acc) 62%, #7d5a66); stroke: var(--vth-m4); stroke-width: .8; stroke-linejoin: round; } .vth-item .p1 { fill: none; stroke: #fff; stroke-opacity: .6; stroke-width: 1.1; stroke-linecap: round; }
+.vth-item.is-me .p0 { fill: color-mix(in srgb, var(--t-acc) 24%, #fff3e6); } .vth-item.is-me .p1 { stroke: #fff; stroke-opacity: .95; }
+.vth-item .ln { fill: none; stroke: var(--vth-m1); stroke-width: 1.6; stroke-linecap: round; } .vth-item .gl { fill: rgba(255,255,255,.34); stroke: var(--vth-m1); stroke-width: 1; }
+.vth-item .sn, .vth-item .fm { fill: color-mix(in srgb, var(--t-acc) 16%, #ffdb94); } .vth-item .lg { fill: #ffdb94; fill-opacity: .26; } .vth-item .lf { fill: color-mix(in srgb, var(--t-acc) 26%, #86a884); stroke: var(--vth-m4); stroke-width: .6; } .vth-item .pg { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 1; }
+.hud-f-goals.is-ladder .flag { position: absolute; z-index: 3; right: 2px; top: -43px; width: 34px; height: 40px; overflow: visible; }
+.flag .pole { fill: none; stroke: var(--vth-m3); stroke-width: 3; stroke-linecap: round; } .flag .pole-hi { fill: none; stroke: var(--vth-m0); stroke-width: 1; } .flag .knob { fill: #ffd98a; stroke: var(--vth-m4); stroke-width: .7; }
+.flag .c0 { fill: color-mix(in srgb, var(--t-acc) 14%, #ffcb52); stroke: color-mix(in srgb, var(--t-acc) 30%, #8a5a14); stroke-width: .8; } .flag .c1 { fill: #fff; fill-opacity: .3; } .flag .cloth { transform-origin: 8px 12px; }
+@container vth (max-width: 260px) {
+  .hud-f-goals.is-ladder .face { padding: 11px 9px 12px; } .hud-f-goals.is-ladder .step::after { inset: 4px; } .hud-f-goals.is-ladder .face small { letter-spacing: 0; }
+  .hud-f-goals.is-ladder .step { --dx: calc(var(--i) * min(13px, 34cqi / var(--n))); }
+  .hud-f-goals.is-ladder .vth-rail { width: min(13px, 34cqi / var(--n)); left: calc(-1 * min(13px, 34cqi / var(--n)) + 3px); }
+  .hud-f-goals.is-ladder .step:not(.is-top) .vth-item { left: 3px; width: 18px; height: 24px; top: -29px; }
+}
+
+/* ================================= БИЛЕТЫ ================================= */
+
+.hud-f-sched.is-tickets { display: flex; flex-direction: column; gap: 9px; }
+.hud-f-sched.is-tickets .tk {
+  --st: 84px; --ev: var(--t-acc); --tone: color-mix(in oklab, var(--t-acc) 50%, var(--ev)); --ink2: color-mix(in srgb, var(--tone) 20%, #fff);
+  position: relative; display: flex; flex: none; cursor: pointer; transition: transform .3s;
+  -webkit-mask: radial-gradient(circle at calc(100% - var(--st)) 0, transparent 7px, #000 7.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--st)) 100%, transparent 7px, #000 7.5px) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle at calc(100% - var(--st)) 0, transparent 7px, #000 7.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--st)) 100%, transparent 7px, #000 7.5px) bottom / 100% 51% no-repeat;
+}
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light, .hud-scheme-light) .hud-f-sched.is-tickets .tk { --ink2: color-mix(in srgb, var(--tone) 62%, #1f1218); }
+/* Оттенок рода дела; наполовину он — цвет темы, поэтому билеты держатся вместе. */
+.vth-e-call { --ev: #3f9aa8 !important; } .vth-e-food { --ev: #d08f3c !important; } .vth-e-work { --ev: #5c82bb !important; } .vth-e-trip { --ev: #6c66cc !important; } .vth-e-health { --ev: #48a57c !important; } .vth-e-study { --ev: #8f6bc2 !important; } .vth-e-shop { --ev: #bb62a2 !important; }
+.vth-e-party { --ev: #d9557f !important; } .vth-e-sport { --ev: #cf6a3e !important; } .vth-e-home { --ev: #98904f !important; } .vth-e-rest { --ev: #5f74ae !important; } .vth-e-letter { --ev: #a6785c !important; } .vth-e-papers { --ev: #7f8799 !important; } .vth-e-meet { --ev: #cf4f5c !important; }
+.hud-f-sched.is-tickets .tk:focus-visible { outline: 2px solid var(--t-acc); outline-offset: -3px; border-radius: 10px; }
+.hud-f-sched.is-tickets .main, .hud-f-sched.is-tickets .stub {
+  background: var(--glass-sheen, none), linear-gradient(115deg, color-mix(in srgb, color-mix(in srgb, var(--tone) 43%, var(--vth-card)) calc(34% + var(--hud-card-inner-alpha, 15%) * .6), transparent), color-mix(in srgb, color-mix(in srgb, var(--tone) 30%, var(--vth-card)) calc(28% + var(--hud-card-inner-alpha, 15%) * .6), transparent));
+  color: var(--f-paper-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 52%, transparent), inset 0 1px 0 rgba(255,255,255,.2);
+}
+/* Слева — время и день, посередине — дело. */
+.hud-f-sched.is-tickets .main { flex: 1; min-width: 0; display: grid; grid-template-columns: calc(96px * max(1, var(--hud-fs, 1))) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; padding: 11px 14px 12px; border-radius: 10px 0 0 10px;
+  -webkit-mask: radial-gradient(circle at 100% 50%, transparent 1.8px, #000 2.2px) 0 0 / 100% 8px; mask: radial-gradient(circle at 100% 50%, transparent 1.8px, #000 2.2px) 0 0 / 100% 8px; }
+.hud-f-sched.is-tickets .fields { grid-row: 1 / span 2; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding-right: 12px; border-right: 1.5px solid color-mix(in srgb, var(--tone) 60%, transparent); }
+.hud-f-sched.is-tickets .fields small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vth-when { font-size: 1.72em; line-height: 1.05; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--f-paper-ink); text-wrap: balance; }
+.vth-when.is-word { font-size: 1.12em; line-height: 1.2; letter-spacing: 0; overflow-wrap: break-word; }
+.vth-day { font-size: max(.88em, var(--vth-min)); line-height: 1.25; font-weight: 600; color: var(--vth-dim); overflow-wrap: break-word; }
+.hud-f-sched.is-tickets .head { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; min-height: 16px; margin-bottom: 3px; font-size: max(calc(11px * var(--hud-fs, 1)), .74em); line-height: 1.3; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+.hud-f-sched.is-tickets .ev { align-self: center; min-width: 0; font-family: var(--f-serif); font-weight: 700; font-size: 1.1em; line-height: 1.28; overflow-wrap: break-word; text-wrap: pretty; }
+/* Голограмма: фольга с насечкой, перелив вокруг цвета темы. */
+.hud-f-sched.is-tickets .holo { position: relative; overflow: hidden; margin-left: auto; width: 26px; height: 14px; border-radius: 3px; background: repeating-linear-gradient(115deg, rgba(255,255,255,.5) 0 1px, transparent 1px 3px), linear-gradient(100deg, color-mix(in srgb, var(--tone) 40%, #ffc4ec), color-mix(in srgb, var(--tone) 26%, #b6ecff) 36%, color-mix(in srgb, var(--tone) 24%, #d6ffc9) 64%, color-mix(in srgb, var(--tone) 30%, #ffeab0)); background-size: auto, 180% 100%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.35); }
+.hud-f .vth-next { font-style: normal; padding: 1px 7px; border-radius: 99px; letter-spacing: .02em; text-transform: none; color: var(--vth-lab-ink); background: var(--vth-lab); box-shadow: 0 0 0 1px color-mix(in srgb, var(--t-acc) 60%, #fff); }
+/* Корешок. */
+.hud-f-sched.is-tickets .stub { position: relative; flex: none; width: var(--st); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 10px 12px; border-radius: 0 10px 10px 0; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1);
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 1.8px, #000 2.2px) 0 0 / 100% 8px; mask: radial-gradient(circle at 0 50%, transparent 1.8px, #000 2.2px) 0 0 / 100% 8px; }
+.hud-f-sched.is-tickets .stub .vth-med { width: 27px; height: 27px; background: radial-gradient(circle at 34% 24%, rgba(255,255,255,.4), transparent 46%), color-mix(in srgb, var(--tone) 62%, #1c1318); color: #fff; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--tone) 40%, #fff), 0 2px 4px rgba(0,0,0,.35); }
+.vth-med .hud-v-ico.mz-any { width: 64%; height: 64%; }
+.hud-f-sched.is-tickets .code { display: block; width: 100%; height: 26px; fill: color-mix(in srgb, var(--tone) 18%, var(--f-paper-ink)); }
+.hud-f-sched.is-tickets .tk.is-next .main, .hud-f-sched.is-tickets .tk.is-next .stub { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tone) 50%, #fff), inset 0 0 18px color-mix(in srgb, var(--tone) 46%, transparent); }
+/* Оторванный корешок: отошёл и повернулся. */
+.hud-f-sched.is-tickets .tk:not(.is-closed) { -webkit-mask: none; mask: none; padding-right: 7px; }
+.hud-f-sched.is-tickets .tk:not(.is-closed) .stub { transform: translate(7px, 2px) rotate(3deg); }
+@media (hover: hover) and (pointer: fine) { .hud-f-sched.is-tickets .tk.is-closed:hover .stub { transform: translateX(1.5px) rotate(.8deg); } }
+/* Узко: корешок — внизу, текст — во всю ширину билета. */
+@container vth (max-width: 300px) {
+  .hud-f-sched.is-tickets .tk { --sb: 44px; flex-direction: column;
+    -webkit-mask: radial-gradient(circle at 0 calc(100% - var(--sb)), transparent 7px, #000 7.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% calc(100% - var(--sb)), transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle at 0 calc(100% - var(--sb)), transparent 7px, #000 7.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% calc(100% - var(--sb)), transparent 7px, #000 7.5px) right / 51% 100% no-repeat; }
+  .hud-f-sched.is-tickets .main { display: block; padding: 10px 12px 12px; border-radius: 10px 10px 0 0; -webkit-mask: radial-gradient(circle at 50% 100%, transparent 1.8px, #000 2.2px) 0 0 / 8px 100%; mask: radial-gradient(circle at 50% 100%, transparent 1.8px, #000 2.2px) 0 0 / 8px 100%; }
+  .hud-f-sched.is-tickets .fields { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 0 8px; margin-bottom: 7px; padding: 0 0 6px; border-right: 0; border-bottom: 1.5px solid color-mix(in srgb, var(--tone) 60%, transparent); }
+  .vth-when { font-size: 1.5em; }
+  .hud-f-sched.is-tickets .main { position: relative; } .hud-f-sched.is-tickets .fields:not(:empty) { padding-right: 34px; } .hud-f-sched.is-tickets .fields:empty { display: none; }
+  .hud-f-sched.is-tickets .head .holo { position: absolute; right: 12px; top: 13px; } .hud-f-sched.is-tickets .fields:empty + .head { padding-right: 34px; }
+  .hud-f-sched.is-tickets .head { letter-spacing: .04em; }
+  .hud-f-sched.is-tickets .ev { display: block; font-size: 1.04em; }
+  .hud-f-sched.is-tickets .stub { width: 100%; height: var(--sb); flex-direction: row; gap: 12px; padding: 8px 14px; border-radius: 0 0 10px 10px; -webkit-mask: radial-gradient(circle at 50% 0, transparent 1.8px, #000 2.2px) 0 0 / 8px 100%; mask: radial-gradient(circle at 50% 0, transparent 1.8px, #000 2.2px) 0 0 / 8px 100%; }
+  .hud-f-sched.is-tickets .code { flex: 1; width: auto; min-width: 0; height: 20px; }
+  .hud-f-sched.is-tickets .tk:not(.is-closed) { padding: 0 0 6px; } .hud-f-sched.is-tickets .tk:not(.is-closed) .stub { transform: translate(2px, 6px) rotate(-2deg); }
+}
+
+/* Ступеней много — сдвиг мал, и фишка стояла на словах соседней: слова отступают. */
+.hud-f-goals.is-ladder .stairs.is-many > .step:nth-child(2) .face { padding-left: 30px; }
+/* Кнопка «Ещё» у лестницы стоит над верхней ступенью — выше предметов и перил. */
+.hud-os-card .hud-f-goals.is-ladder .stairs > .hud-cap-more { position: relative; z-index: 4; margin-bottom: 46px; }
+.hud-os-card .hud-f-goals.is-ladder .stairs:has(> .hud-cap-more) { padding-top: 0; }
+.hud-os-card .hud-f-goals.is-ladder .stairs:has(> .hud-cap-more)::before { top: 30px; }
+/* Билеты в эпохах: «Часослов» и «Пропуск через портал» на телефоне. */
+@container vth (max-width: 300px) {
+  .hud-f-sched.fx-portal .tk .head .fx-holo { position: absolute; right: 12px; top: 10px; }
+  .hud-f-sched.fx-portal .tk .fx-code { width: 10px; height: 60px; margin: -25px 30px; transform: rotate(90deg); }
+}
+.hud-row .era-hours { container: vth / inline-size; padding-left: clamp(22px, 14%, 32px); padding-right: clamp(7px, 5%, 14px); }
+@container vth (max-width: 200px) {
+  .hud-row .era-hours::before { left: 12px; } .hud-row .era-hours .what { font-size: calc(13.5px * var(--hud-fs, 1)); hyphens: auto; }
+  .hud-row .era-hours .h { grid-template-columns: 30px minmax(0, 1fr); gap: 4px 8px; } .hud-row .era-hours .h .what { grid-column: 2; grid-row: 1 / span 2; }
+  .hud-row .era-hours .ini { width: 30px; height: 30px; } .hud-row .era-hours .ini i { left: -17px; }
+  .hud-row .era-hours .h > svg { grid-column: 1; grid-row: 2; width: 18px; height: 20px; }
+}
+
+/* Телефон и крупный шрифт: буквы растут, пока слово из десяти букв помещается в строку. */
+@container vth (max-width: 200px) {
+  .hud-f-place.is-pin .vth-tag b, .hud-f-place.is-sign .vth-msg b { font-size: min(1.16em, calc(12.5cqi * max(1, .5 + .5 * var(--hud-fs, 1)))); }
+  .hud-f-place.is-pin .vth-tokens li, .hud-f-place.is-sign .vth-lines li { font-size: min(.97em, calc(11cqi * max(1, .5 + .5 * var(--hud-fs, 1)))); }
+  .hud-f-goals.is-road .vth-board span, .hud-f-goals.is-ladder .face { font-size: min(.95em, calc(9.1cqi * max(1, .5 + .5 * var(--hud-fs, 1)))); } .hud-f-sched.is-tickets .ev { font-size: min(1.04em, calc(11.2cqi * max(1, .5 + .5 * var(--hud-fs, 1)))); }
+}
+
+/* ================================ ДВИЖЕНИЕ ================================ */
+/* На паузе держит общее правило .hud-v (css/views.css): идёт под мышью или после касания. */
+@media (prefers-reduced-motion: no-preference) {
+  .vth-swing { animation: vth-swing 3.6s ease-in-out infinite; }
+  .vth-key .turn { animation: vth-turn 3.6s ease-in-out .12s infinite; }
+  .vth-tokens li { animation: vth-token 3.6s ease-in-out calc(.18s + var(--i) * .14s) infinite; transform-origin: 18px -12px; }
+  .vth-scene .cld { animation: vth-drift 9s ease-in-out calc(var(--i) * 1.3s) infinite; } .vth-scene .sts circle { animation: vth-star 2.4s ease-in-out calc(var(--i) * .31s) infinite; }
+  .vth-scene .sh, .vth-scene .wl { animation: vth-wave 3.2s ease-in-out infinite; } .vth-scene .ma, .vth-scene .gm, .vth-scene .star { animation: vth-star 2.6s ease-in-out calc(var(--i, 1) * -.37s) infinite; } .vth-scene .w1, .vth-scene .fi { animation: vth-flick 2.2s ease-in-out infinite; }
+  .vth-stamp { animation: vth-stamp 4.2s ease-in-out infinite; }
+  .vth-at.is-now svg { animation: vth-go 1.7s cubic-bezier(.3, 0, .3, 1) infinite; }
+  .vth-far .rays { animation: vth-rays 3.4s ease-in-out infinite; transform-origin: 230px 62px; } .vth-far .c { animation: vth-drift 11s ease-in-out infinite; }
+  .vth-seg .dsh { animation: vth-dash 1.5s linear infinite; }
+  .hud-f-goals.is-ladder .flag .cloth { animation: vth-flag 1.5s ease-in-out infinite; }
+  .vth-item.is-me { animation: vth-hop 1.9s ease-in-out infinite; transform-origin: 50% 100%; } .vth-item.is-glass { animation: vth-tip 4s ease-in-out infinite; transform-origin: 50% 96%; } .vth-item .fm, .vth-item .lg { animation: vth-star 1.5s ease-in-out infinite; }
+  .hud-f-sched.is-tickets .holo { animation: vth-foil 2.8s ease-in-out infinite; }
+}
+@keyframes vth-swing { 0%, 100% { transform: rotate(0); } 22% { transform: rotate(1.4deg); } 50% { transform: rotate(-1.1deg); } 76% { transform: rotate(.6deg); } }
+@keyframes vth-turn { 0%, 100% { transform: rotate(0); } 24% { transform: rotate(-3deg); } 54% { transform: rotate(2.2deg); } 80% { transform: rotate(-1deg); } }
+@keyframes vth-token { 0%, 100% { transform: rotate(0); } 26% { transform: rotate(2.6deg); } 56% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); } }
+@keyframes vth-drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
+@keyframes vth-star { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+@keyframes vth-flick { 0%, 100% { opacity: 1; } 40% { opacity: .86; } 62% { opacity: .97; } 74% { opacity: .82; } }
+@keyframes vth-wave { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+@keyframes vth-stamp { 0%, 100% { transform: rotate(2.5deg); } 40% { transform: rotate(-1deg) translateY(-1px); } 60% { transform: rotate(4deg); } }
+@keyframes vth-go { 0%, 100% { transform: translateY(0); } 14% { transform: translateY(2px); } 52% { transform: translateY(-6px); } }
+@keyframes vth-rays { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes vth-dash { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes vth-flag { 0%, 100% { transform: skewY(0) scaleX(1); } 35% { transform: skewY(-7deg) scaleX(.94); } 70% { transform: skewY(5deg) scaleX(.98); } }
+@keyframes vth-hop { 0%, 46%, 100% { transform: translateY(0) scale(1); } 54% { transform: translateY(0) scale(1.08, .9); } 70% { transform: translateY(-7px) scale(.96, 1.05); } 86% { transform: translateY(0) scale(1.06, .93); } }
+@keyframes vth-tip { 0%, 40%, 100% { transform: rotate(0); } 52% { transform: rotate(-9deg); } 64% { transform: rotate(7deg); } 76% { transform: rotate(-3deg); } }
+@keyframes vth-foil { 0%, 100% { background-position: 0 0, 0 0; } 50% { background-position: 0 0, 100% 0; } }

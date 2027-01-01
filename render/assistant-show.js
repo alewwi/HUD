@@ -7,9 +7,9 @@
 // Таверны есть доступ к чатам и ключам. Из интернета рамка ничего не грузит: по адресу картинки
 // наружу можно унести текст чата. allow-same-origin без allow-scripts нужен, чтобы измерить высоту.
 
-import { escapeHtml } from '../utils.js?v=23.91.41';
-import { т } from '../i18n.js?v=23.91.41';
-import { меньшеДвижения } from '../settings.js?v=23.91.41';
+import { escapeHtml } from '../utils.js?v=23.91.42';
+import { т } from '../i18n.js?v=23.91.42';
+import { меньшеДвижения } from '../settings.js?v=23.91.42';
 
 /* --- Что можно показать --- */
 

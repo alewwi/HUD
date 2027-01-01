@@ -11,25 +11,25 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { понятнаяОшибка, failureCode } from './hud-diagnostics.js?v=23.91.41';
-import { settings } from './settings.js?v=23.91.41';
-import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.41';
-import { полеВкл } from './deep-fields.js?v=23.91.41';
-import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.91.41';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.91.41';
-import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени, лимитИгрока, длинаОтветаТаверны } from './utils.js?v=23.91.41';
-import { G_ICONS } from './render/icons.js?v=23.91.41';
-import { контактСНастоящимИменем, имяДляФото } from './render/phone-common.js?v=23.91.41';
-import { настоящееИмяКонтакта, namesLikelySame } from './names.js?v=23.91.41';
-import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.91.41';
-import { разобратьСообщение, проставитьДень } from './render/msg-feed.js?v=23.91.41';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.41';
-import { положитьВАльбом, естьВАльбоме, файлИзАдреса, заменитьВАльбоме, прежниеКартинки, запомнитьПрежнюю, вернутьПрежнюю, скачатьСнимок, адресСообщения, естьПромпт, промптКартинки, вернутьПромпт } from './photo-album.js?v=23.91.41';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.91.41';
-import { развернутьHUD } from './offload.js?v=23.91.41';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.41';
-import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.91.41';
-import { фотоПоИмени, кружокФото } from './avatars.js?v=23.91.41';
+import { понятнаяОшибка, failureCode } from './hud-diagnostics.js?v=23.91.42';
+import { settings } from './settings.js?v=23.91.42';
+import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.42';
+import { полеВкл } from './deep-fields.js?v=23.91.42';
+import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.91.42';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.91.42';
+import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени, лимитИгрока, длинаОтветаТаверны } from './utils.js?v=23.91.42';
+import { G_ICONS } from './render/icons.js?v=23.91.42';
+import { контактСНастоящимИменем, имяДляФото } from './render/phone-common.js?v=23.91.42';
+import { настоящееИмяКонтакта, namesLikelySame } from './names.js?v=23.91.42';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.91.42';
+import { разобратьСообщение, проставитьДень } from './render/msg-feed.js?v=23.91.42';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.42';
+import { положитьВАльбом, естьВАльбоме, файлИзАдреса, заменитьВАльбоме, прежниеКартинки, запомнитьПрежнюю, вернутьПрежнюю, скачатьСнимок, адресСообщения, естьПромпт, промптКартинки, вернутьПромпт } from './photo-album.js?v=23.91.42';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.91.42';
+import { развернутьHUD } from './offload.js?v=23.91.42';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.42';
+import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.91.42';
+import { фотоПоИмени, кружокФото } from './avatars.js?v=23.91.42';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
@@ -37,12 +37,12 @@ import {
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   ответОтложен, отложитьОтвет, строкаОтложено, выключательОтложено,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.91.41';
+} from './user-chat.js?v=23.91.42';
 
-import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.91.41';
-import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.91.41';
-import { пишемЧерезPhoneST, отправитьВPhoneST, печатаетPhoneST } from './phone-st-link.js?v=23.91.41';
-import { сохранитьЧат } from './chat-save.js?v=23.91.41';
+import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.91.42';
+import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.91.42';
+import { пишемЧерезPhoneST, отправитьВPhoneST, печатаетPhoneST } from './phone-st-link.js?v=23.91.42';
+import { сохранитьЧат } from './chat-save.js?v=23.91.42';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,

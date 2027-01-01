@@ -5,16 +5,16 @@
 // текст можно поправить прямо здесь. Что и куда записать — assistant-lore.js и
 // assistant-memory.js; тонкие настройки записи — assistant-lore-fine.js.
 
-import { т } from '../i18n.js?v=23.91.41';
-import * as Лор from '../assistant-lore.js?v=23.91.41';
-import * as Тонко from '../assistant-lore-fine.js?v=23.91.41';
-import * as Память from '../assistant-memory.js?v=23.91.41';
-import * as Фото from '../assistant-photo.js?v=23.91.41';
-import * as Чат from '../assistant-messages.js?v=23.91.41';
-import { разделить } from '../assistant-design.js?v=23.91.41';
-import { рисунок } from './assistant-show.js?v=23.91.41';
-import { нажатьУСнимка } from '../phone-image-gen.js?v=23.91.41';
-import { эл, чужой, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.91.41';
+import { т } from '../i18n.js?v=23.91.42';
+import * as Лор from '../assistant-lore.js?v=23.91.42';
+import * as Тонко from '../assistant-lore-fine.js?v=23.91.42';
+import * as Память from '../assistant-memory.js?v=23.91.42';
+import * as Фото from '../assistant-photo.js?v=23.91.42';
+import * as Чат from '../assistant-messages.js?v=23.91.42';
+import { разделить } from '../assistant-design.js?v=23.91.42';
+import { рисунок } from './assistant-show.js?v=23.91.42';
+import { нажатьУСнимка } from '../phone-image-gen.js?v=23.91.42';
+import { эл, чужой, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.91.42';
 
 /* --- Чем один текст отличается от другого -------------------------------------------------------- */
 

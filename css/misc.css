@@ -8036,7 +8036,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-weight li > svg path { fill: none; stroke: var(--hud-accent, #c31f38); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .hud-weight .kcal { display: block; height: 4px; margin-top: 2px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--hud-text-muted, #c3c2b7) 16%, transparent); }
 .hud-weight .kcal > b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--hud-accent, #c31f38) 45%, transparent), var(--hud-accent, #c31f38)); }
-.hud-body-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 8px; padding: 6px 12px; border-radius: 11px; background: var(--glass-sheen, none), var(--hud-card-inner-bg); border: 1px solid color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, transparent); }
+.hud-body-stats { flex-flow: row wrap; align-items: center; gap: 4px 10px; margin-bottom: 8px; padding: 6px 12px; overflow: visible; border-radius: 11px; border: 1px solid color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, transparent); }
 .hud-body-stats .chips { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; font-size: calc(12.5px * var(--hud-fs, 1)); }
 .hud-body-stats b { font-weight: 600; }
 .hud-body-stats em { font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); color: var(--hud-text-muted, #c3c2b7); }
@@ -9383,15 +9383,13 @@ dialog.hud-avatar-crop {
    Цифры — ровного роста: у Georgia «3» и «7» висят под строкой, поэтому у них свой шрифт.
    ===================================================================== */
 .hud-ob-pockets .tag em, .hud-cb-alt.is-view-chess.is-view-chess .hud-cb-ad em { font-family: var(--hud-font-main, Cambria, 'Times New Roman', serif); }
-.hud-ob-scroll .mark.mark { font-family: 'Playfair Display', Cambria, 'Times New Roman', serif; }
-.hud-route-pin i, .hud-ob-pockets .tag em, .hud-ob-scroll .mark, .hud-cb-alt.is-view-chess .hud-cb-ad em, .hud-life-day-ev b { font-variant-numeric: lining-nums tabular-nums; }
+.hud-route-pin i, .hud-ob-pockets .tag em, .hud-cb-alt.is-view-chess .hud-cb-ad em, .hud-life-day-ev b { font-variant-numeric: lining-nums tabular-nums; }
 @supports (text-box: trim-both cap alphabetic) {
   .hud-route-pin.hud-route-pin i { display: block; text-box: trim-both cap alphabetic; }
   .hud-pet2 .hud-pet2-own i, .hud-life-day-ev.hud-life-day-ev b, .hud-f-role.is-badge.is-badge .mono, .hud-f-role.is-stack.is-stack .mono, .hud-sgrid-ring > .hud-sgrid-face:not(.is-group), .hud-cb-alt.is-view-chess.is-view-chess .hud-cb-ad em, .hud-ob-pockets .group .tag em { display: block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; }
-  .hud-ob-pockets .group .tag em { box-sizing: border-box; min-height: 1.35em; }
+  .hud-ob-pockets .group .tag em { display: inline-block; vertical-align: middle; box-sizing: border-box; min-height: 1.35em; }
   /* У «Д», «Ц», «Щ» хвост под строкой: поднимаем на половину хвоста. */
   .hud-f-role .mono.is-tail { padding-bottom: .14em; box-sizing: border-box; }
-  .hud-ob-scroll .mark.mark { display: block; align-content: center; text-align: center; padding-block: 5px; text-box: trim-both cap alphabetic; } .hud-ob-scroll .mark > small { margin-inline-end: 1px; }
   .hud-cal .hud-cal-nav.hud-cal-nav:not(#_) { display: block; align-content: center; text-align: center; text-box: trim-both ex alphabetic; }
   .hud-cb.hud-cb .hud-cb-people.hud-cb-people li em { text-box: trim-both ex alphabetic; padding-block: 6px; }
   .hud-weight .meta em { text-box: trim-both cap alphabetic; padding-block: 5px; }
