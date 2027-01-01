@@ -5,13 +5,13 @@
 // index.js находит плашки в любом виде блока, даже без своих кнопок у пунктов.
 // Логика удаления — hud-erase.js.
 
-import { escapeHtml } from '../utils.js?v=23.91.40';
-import { settings } from '../settings.js?v=23.91.40';
-import { полеВкл } from '../deep-fields.js?v=23.91.40';
+import { escapeHtml } from '../utils.js?v=23.91.41';
+import { settings } from '../settings.js?v=23.91.41';
+import { полеВкл } from '../deep-fields.js?v=23.91.41';
 
 export const ЗНАЧОК_КОРЗИНЫ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>';
 
-const ЗНАЧОК_ПОДСКАЗКИ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></svg>';
+const ЗНАЧОК_ПОДСКАЗКИ = '<svg viewBox="1.2 .2 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></svg>';
 /**
  * Режим разовой подсказки: нажатая плашка уйдёт модели в следующий ответ.
  * Пункт — строка или { k, t }: k — текст, по которому плашка находится на

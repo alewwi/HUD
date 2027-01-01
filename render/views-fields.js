@@ -12,17 +12,17 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss, снятьКавычки } from '../utils.js?v=23.91.40';
-import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.40';
-import { ИКОНКИ, ико } from './view-icons.js?v=23.91.40';
-import { запаснойЗнак } from './decor-memory.js?v=23.91.40';
-import { вещьРисунком } from './clothes-art.js?v=23.91.40';
-import { вещьНеНаСебе } from './body-layers.js?v=23.91.40';
-import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.40';
-import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.40';
-import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.40';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.40';
-import { settings } from '../settings.js?v=23.91.40';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss, снятьКавычки } from '../utils.js?v=23.91.41';
+import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.41';
+import { ИКОНКИ, ико } from './view-icons.js?v=23.91.41';
+import { запаснойЗнак } from './decor-memory.js?v=23.91.41';
+import { вещьРисунком } from './clothes-art.js?v=23.91.41';
+import { вещьНеНаСебе } from './body-layers.js?v=23.91.41';
+import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.41';
+import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.41';
+import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.41';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.41';
+import { settings } from '../settings.js?v=23.91.41';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());
@@ -328,13 +328,13 @@ function видОдежды(value, вид) {
 
 const ПРИМЕТЫ = [
   ['Пол', /^(?:женщина|мужчина|female|male|woman|man)$/i, 'diamond', [50, 66]],
-  ['Рост', /\d{2,3}\s*см|\bрост|высок|невысок|низк|миниатюр|\d{2,3}\s*cm|\d['’]\s*\d{1,2}|\btall\b|\bshort\b|height|petite|\bfeet\b|\bft\b/i, 'leg', [0, 0]],
+  ['Рост', /\d{2,3}\s*см|(?<![а-яё])рост|высок|невысок|низк|миниатюр|\d{2,3}\s*cm|\d['’]\s*\d{1,2}|\btall\b|\bshort\b|height|petite|\bfeet\b|\bft\b/i, 'leg', [0, 0]],
   ['Сложение', /строй|худ|полн|плотн|широк|хрупк|спортив|мускул|сложен|фигур|изящн|крепк|slim|slender|thin|lean|curvy|plump|stocky|broad|fragile|athletic|muscular|built|figure|physique|graceful|sturdy|toned|lithe|wiry|curves/i, 'torso', [50, 92]],
-  ['Волосы', /волос|стриж|кос[аы]\b|локон|кудр|блонд|брюнет|рыж|шатен|лыс|чёлк|челк|hair|haircut|braid|curls|curly|blond|brunette|redhead|ginger|bald|bangs|fringe|ponytail/i, 'head', [50, 14]],
+  ['Волосы', /волос|стриж|(?<![а-яё])кос[аыу](?![а-яё])|локон|кудр|блонд|брюнет|рыж|шатен|лыс|чёлк|челк|hair|haircut|braid|curls|curly|blond|brunette|redhead|ginger|bald|bangs|fringe|ponytail/i, 'head', [50, 14]],
   ['Глаза', /глаз|взгляд|ресниц|\beyes?\b|gaze|lashes/i, 'eye', [58, 33]],
   ['Кожа', /кож[аеи]|загар|веснуш|бледн|смугл|\bskin\b|tan\b|tanned|freckle|pale|olive|complexion/i, 'drop', [38, 42]],
-  ['Приметы', /шрам|родинк|татуир|тату|пирсинг|ожог|щетин|бород|\bус[ыа]?\b|очки|scar|mole|birthmark|tattoo|piercing|burn|stubble|beard|mustache|moustache|glasses/i, 'star', [56, 48]],
-  ['Лицо', /лиц|губ|скул|нос\b|брови|улыб|\bface\b|\blips?\b|cheekbone|\bnose\b|brows?\b|smile|jaw/i, 'mask', [50, 50]],
+  ['Приметы', /шрам|родинк|татуир|тату|пирсинг|ожог|щетин|бород|(?<![а-яё])ус[ыа]?(?![а-яё])|очки|scar|mole|birthmark|tattoo|piercing|burn|stubble|beard|mustache|moustache|glasses/i, 'star', [56, 48]],
+  ['Лицо', /лиц|губ|скул|(?<![а-яё])нос(?![а-яё])|брови|улыб|\bface\b|\blips?\b|cheekbone|\bnose\b|brows?\b|smile|jaw/i, 'mask', [50, 50]],
 ];
 const примета = (x) => ПРИМЕТЫ.find(([, rx]) => rx.test(x)) || ['Облик', null, 'diamond', [50, 104]];
 function видВнешности(value, вид) {
@@ -382,7 +382,7 @@ function видВнешности(value, вид) {
 function видРоли(value, вид, имя, чьё) {
   const [главное, ...ещё] = куски(value);
   if (!главное) return '';
-  const буква = т(с1(главное).charAt(0));
+  const буква = т(с1(главное).charAt(0)), моно = /^[ДЦЩQ]/.test(с1(главное)) ? 'mono is-tail' : 'mono';
   if (вид === 'badge') {
     // Пропуск на ленте: ремешок, карабин, прорезь, шапка с монограммой,
     // фото-силуэт, штрихкод и QR-узор из названия роли.
@@ -392,7 +392,7 @@ function видРоли(value, вид, имя, чьё) {
       if (угол ? ((x % 6 === 0 || x % 6 === 2 || y % 6 === 0 || y % 6 === 2) || (x % 6 === 1 && y % 6 === 1)) : r() > .52) qr.push(`M${x} ${y}h1v1h-1Z`);
     }
     return обёртка('role', 'badge', `<i class="strap" aria-hidden="true"></i><i class="clasp" aria-hidden="true"></i>`
-      + `<div class="card"><i class="slot" aria-hidden="true"></i><div class="top"><span class="mono">${буква}</span><span>Пропуск<small>доступ разрешён</small></span></div>`
+      + `<div class="card"><i class="slot" aria-hidden="true"></i><div class="top"><span class="${моно}">${буква}</span><span>Пропуск<small>доступ разрешён</small></span></div>`
       + `<div class="mid"><span class="ph" aria-hidden="true"><svg viewBox="0 0 100 120"><path d="${БЮСТ}"/></svg>${снимокВладельца(чьё)}</span><span class="who"><b>${т(с1(главное))}</b>${ещё.map(x => `<small>${т(x)}</small>`).join('')}</span></div>`
       + `<div class="bot" aria-hidden="true"><i class="bars"></i><svg class="qr" viewBox="0 0 9 9"><path d="${qr.join('')}"/></svg></div></div>`);
   }
@@ -413,7 +413,7 @@ function видРоли(value, вид, имя, чьё) {
     // Визитка: плотный картон, фольгированная рамка и монограмма; позади
     // вторая карточка, при наведении верхняя приподнимается.
     return обёртка('role', 'stack', `<div class="cards"><div class="back" aria-hidden="true"><span>${буква}</span></div><div class="front">`
-      + `<span class="mono" aria-hidden="true">${буква}${снимокВладельца(чьё)}</span><b>${т(с1(главное))}</b><i class="hair" aria-hidden="true"></i>`
+      + `<span class="${моно}" aria-hidden="true">${буква}${снимокВладельца(чьё)}</span><b>${т(с1(главное))}</b><i class="hair" aria-hidden="true"></i>`
       + (ещё.length ? `<small>${ещё.map(т).join('<i class="dia" aria-hidden="true">◆</i>')}</small>` : '') + `<i class="orn" aria-hidden="true">❦︎</i></div></div>`);
   }
   return '';

@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.40';
-import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.40';
-import { getSafeUserName, escapeHtml, адресДляCss, flattenFieldValue } from './utils.js?v=23.91.40';
-import { namesLikelySame } from './names.js?v=23.91.40';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.41';
+import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.41';
+import { getSafeUserName, escapeHtml, адресДляCss, flattenFieldValue } from './utils.js?v=23.91.41';
+import { namesLikelySame } from './names.js?v=23.91.41';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -22,7 +22,7 @@ import { namesLikelySame } from './names.js?v=23.91.40';
  * оранжевым и зелёным выбивалась из темы. Светлота умеренная: на кружке
  * белые инициалы. Тон уводим от акцента не дальше, чем секции карточки.
  */
-const тонАватарки = (сдвиг, s, l) => `hsl(calc(var(--hud-tone-base, 330) + ${сдвиг}) ${s}% ${l}%)`;
+const тонАватарки = (сдвиг, s, l) => `hsl(calc(var(--hud-tone-base, 330) + ${сдвиг}) ${s}% calc(${l}% * var(--hud-tone-k, 1)))`;
 export const HUD_AVATAR_COLORS = [
   тонАватарки(0, 62, 42), тонАватарки(-12, 52, 34), тонАватарки(8, 46, 48), тонАватарки(-18, 48, 42),
   тонАватарки(4, 70, 30), тонАватарки(-6, 38, 50), тонАватарки(-14, 64, 46), тонАватарки(10, 56, 36),

@@ -301,9 +301,10 @@
 .hud-phome-row { display: flex; align-items: center; gap: 4px; padding: 3px 4px 3px 8px; border-radius: 9px; font-size: calc(12px * var(--hud-fs, 1)); background: color-mix(in srgb, currentColor 5%, transparent); }
 .hud-phome-row.is-dock { background: color-mix(in srgb, var(--hud-phone-accent, #de859f) 16%, transparent); }
 .hud-phome-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hud-phome-row button { flex: none; min-width: 24px; height: 22px; padding: 0 6px; color: inherit; font: inherit; font-size: calc(11px * var(--hud-fs, 1)); border-radius: 7px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); background: color-mix(in srgb, currentColor 7%, transparent); cursor: pointer; }
+.hud-phome-row button { flex: none; display: inline-grid; place-items: center; min-width: 24px; height: max(22px, calc(22px * var(--hud-fs, 1))); padding: 0 6px 1px; color: inherit; font: inherit; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1; border-radius: 7px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); background: color-mix(in srgb, currentColor 7%, transparent); cursor: pointer; }
+.hud-phome-row button[data-home-move] { padding-bottom: 3px; }
 .hud-phome-row button[disabled] { opacity: .35; cursor: default; }
-.hud-phome-row .hud-phome-dock[aria-pressed="true"] { color: #fff; background: var(--hud-phone-accent, #de859f); border-color: transparent; }
+.hud-phome-row .hud-phome-dock[aria-pressed="true"] { color: var(--hud-phone-ink, #fff); background: var(--hud-phone-accent, #de859f); border-color: transparent; }
 .hud-phome-hint { margin: 6px 0; font-size: calc(11px * var(--hud-fs, 1)); opacity: .6; }
 
 /* Палитры пузырей: входящий и исходящий. */

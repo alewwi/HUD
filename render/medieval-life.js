@@ -23,13 +23,13 @@
 // (hud-expand.js разворачивает из прошлого хода). Показ — карточки во вкладке
 // «Мир» (блокиЭпохи), промт — промптЭпохи и поля к грамотам, письмам, спутникам.
 
-import { settings } from '../settings.js?v=23.91.40';
-import { старина, магияСкрыта, заклинанияВМире, дарыВМире } from '../era.js?v=23.91.40';
-import { escapeHtml } from '../utils.js?v=23.91.40';
-import { сПравкой } from '../edit-mark.js?v=23.91.40';
-import { английский } from '../i18n.js?v=23.91.40';
-import { видБлока } from './views.js?v=23.91.40';
-import { видЖизни, естьВидЖизни } from './world-life-views.js?v=23.91.40';
+import { settings } from '../settings.js?v=23.91.41';
+import { старина, магияСкрыта, заклинанияВМире, дарыВМире } from '../era.js?v=23.91.41';
+import { escapeHtml } from '../utils.js?v=23.91.41';
+import { сПравкой } from '../edit-mark.js?v=23.91.41';
+import { английский } from '../i18n.js?v=23.91.41';
+import { видБлока } from './views.js?v=23.91.41';
+import { видЖизни, естьВидЖизни } from './world-life-views.js?v=23.91.41';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -281,7 +281,7 @@ export function законностьДляДрева(data, имяИгрока = 
   return out;
 }
 
-const блокЗапасов = (р) => `<div class="hud-mlf-chips">${р.map(([что, до]) => `<span class="hud-mlf-chip${/кончил|нет\b|пуст|out|none|empty|сегодня/i.test(до || '') ? ' is-low' : ''}"><b>${э(что)}</b>${до ? ` — ${э(до)}` : ''}</span>`).join('')}</div>`;
+const блокЗапасов = (р) => `<div class="hud-mlf-chips">${р.map(([что, до]) => `<span class="hud-mlf-chip${/кончил|(?<![а-яё])нет(?![а-яё])|пуст|out|none|empty|сегодня/i.test(до || '') ? ' is-low' : ''}"><b>${э(что)}</b>${до ? ` — ${э(до)}` : ''}</span>`).join('')}</div>`;
 
 const СТУПЕНИ_КОЛДОВСТВА = [['whisper', /шепч|шёпот|шепот|слух|whisper|rumou?r/], ['suspicion', /подозр|suspic/], ['accusation', /обвин|донос|accus/], ['trial', /суд|допрос|пытк|костёр|костер|trial|tortur|stake/]];
 const СЛОВО_СТУПЕНИ = { whisper: 'шёпот', suspicion: 'подозрение', accusation: 'обвинение', trial: 'суд' };

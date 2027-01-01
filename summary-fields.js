@@ -16,10 +16,10 @@
 //
 // Модуль чистый: ничего не знает о Таверне и DOM (его гоняют юнит-тесты).
 
-import { КАТАЛОГ as ГЛУБОКИЙ, убратьВыключенное, выключеноВОтвете } from './deep-fields.js?v=23.91.40';
-import { пометка } from './render/day-order.js?v=23.91.40';
-import { толькоСвоиСтаты } from './custom-stats.js?v=23.91.40';
-import { антивсезнание, пометкаЗнания } from './reply-knowledge.js?v=23.91.40';
+import { КАТАЛОГ as ГЛУБОКИЙ, убратьВыключенное, выключеноВОтвете } from './deep-fields.js?v=23.91.41';
+import { пометка } from './render/day-order.js?v=23.91.41';
+import { толькоСвоиСтаты } from './custom-stats.js?v=23.91.41';
+import { антивсезнание, пометкаЗнания } from './reply-knowledge.js?v=23.91.41';
 
 const п = (путь, имя) => [путь, имя];
 

@@ -4,10 +4,10 @@
 // сами виды и их данные живут в своих файлах, цвета и движение — в css/decor-life.css.
 // Детей не рисуем: на снимках и дорожке только игрушки и вещи.
 
-import { hudHashSeed } from '../utils.js?v=23.91.40';
-import { вещьРисунком } from './clothes-art.js?v=23.91.40';
-import { рисунокВещи, знакомаяВещь } from './view-props.js?v=23.91.40';
-import { оружиеРисунком } from './decor-weapons.js?v=23.91.40';
+import { hudHashSeed } from '../utils.js?v=23.91.41';
+import { вещьРисунком } from './clothes-art.js?v=23.91.41';
+import { рисунокВещи, знакомаяВещь } from './view-props.js?v=23.91.41';
+import { оружиеРисунком } from './decor-weapons.js?v=23.91.41';
 
 const ф = (n) => String(Math.round(n * 10) / 10);
 
@@ -293,10 +293,30 @@ export function рисунокОружия(что, взять = раздача(�
   return оружиеРисунком(слова) || битаЛи(имя) || (знакомаяВещь(имя) ? рисунокВещи(имя, 'dagger') : запаснаяВещь(ЗАПАС_ОРУЖИЯ, взять(что)));
 }
 /** Рисунок вещи гардероба: одежда или предмет по слову, незнакомое — запасное. */
+// Рисунки одежды разной длины и стоят в своём поле по-разному (шорты вверху, кеды внизу). Здесь — на сколько
+// процентов сдвинуть рисунок вбок и вверх, чтобы на лежащей бирке он встал ровно посередине (измерено по контурам).
+const СЕРЕДИНА_ВЕЩИ = new Map(('dress 0 -8,dressOpen 0 -8,skirt 0 -2,pants 0 -10,shorts 0 7,tee 0 -1,sweater 0 0,hoodie 0 0,shirt 0 0,jacket 0 1,coat 0 -6,stockings -6 -9,socks -8 4,'
+  + 'scarf 0 -2,tie 0 1,belt 0 -4,armor 0 -4,jumpsuit 0 -6,apron 0 -6,gloves 0 0,heels 3 -7,boots 2 0,sneakers 4 -16,shoes 4 -18,bag 6 -5,hat 6 -4,cap 6 1,'
+  + 'box 6 -6,helmet 6 -5,crown 6 -1,folded 3 -5,mask 6 -9,watch 6 0,glasses 6 -12,pouch 6 -8,vest 0 1,tank 0 1,earrings 0 -3,necklace 0 -3,choker 0 -3,'
+  + 'ring 0 -3,bracelet 0 -3,bow 0 -3,flower 0 -3,umbrella 0 -3,gown 0 -7,weddingdress 0 -2,sheath 0 -5,minidress 0 4,shirtdress 0 -5,sundress 0 -5,'
+  + 'knitdress 0 -3,kirtle 0 -7,kimono 0 -4,qipao 0 -4,maid 0 -2,tutu 0 6,toga 4 -5,kiddress 0 2,miniskirt 0 12,pencilskirt 0 -3,pleatedskirt 0 6,'
+  + 'maxiskirt 0 -10,slitskirt 0 -10,tieredskirt 0 -6,tulleskirt 0 -3,kilt 0 8,widepants 0 -9,leggings 0 -9,joggers 0 -5,cargopants 0 -10,breeches 0 2,'
+  + 'harempants 0 -8,dungarees 0 -3,romper 0 7,snowsuit 0 2,catsuit 0 -4,kigurumi 0 3,suit 0 -6,tuxedo 0 -6,skirtsuit 0 -6,tracksuit 0 -4,sailor 0 0,'
+  + 'uniform 0 2,pyjamas 0 -6,labcoat 0 -6,puffer 0 5,furcoat 0 -5,cloak 0 0,capelet 0 7,poncho 0 -3,raincoat 0 0,parka 0 0,biker 0 5,bomber 0 4,'
+  + 'cardigan 0 1,croptop 0 12,blouse 0 0,poloshirt 0 1,turtleneck 0 5,offshoulder 0 -2,kidtee 0 -1,tunic 0 0,chainmail 0 -2,tabard 0 -4,gambeson 0 3,'
+  + 'doublet 0 6,knighthelm 0 -3,hood 0 -3,hennin 0 -3,veil 0 -3,gauntlets 0 -1,greaves -1 -7,poulaines 0 -4,shield 0 -3,sword 0 -18,quiver 0 -13,'
+  + 'coinpouch 0 -3,laurel 0 -3,brooch 0 -3,sleepsuit 0 -1,babybody 0 4,bib 0 -3,booties 0 -3,bonnet 0 -3,pacifier 0 -3,teddy 0 -2,baseballcap 0 -3,'
+  + 'beret 0 -3,tophat 0 -3,bucket 0 -3,cowboyhat 0 -3,witchhat 0 -2,santahat 0 -3,turban 0 -3,ears 0 -3,horns 0 -3,headphones 0 -3,headband 0 -3,'
+  + 'hairclip 0 -3,sandals 0 -3,flipflops 0 -3,slippers 0 -3,ankleboots 0 -3,kneeboots 0 -2,flats 0 -9,skates 0 -3,pearls 0 -3,cross 0 -3,pocketwatch 0 -3,'
+  + 'medal 0 -2,sunglasses 0 -13,facemask 0 -3,backpack 0 -2,clutch 0 -7,tote 0 -3,beltbag 0 -15,bowtie 0 -8,suspenders 0 -9,shawl 0 0,mittens 0 -6,fan 0 -3,'
+  + 'cane 0 -30,staff -1 -20,wings 0 -3,tail 0 -3,legwarmers 0 -5,harness 0 -3,handkerchief 0 0,robe 0 -5,hanky -1 -4,bandage 0 -4,eyepatch 0 -3,'
+  + 'blindfold 0 -9,armband 0 -3').split(',').map(x => { const [вид, вбок, вверх] = x.split(' '); return [вид, `--wx:${вбок}%;--wy:${вверх}%;`]; }));
 export function рисунокОдежды(что, взять = раздача(ЗАПАС_ОДЕЖДЫ.length)) {
   // Фата и вуаль рисуются своей вуалью (clothes-art-sp.js), а не шарфом с бахромой.
-  const одежда = !/^(?:cover|empty)$/.test(вещьРисунком(String(что ?? ''), 'dkl-w').вид);
-  return одежда || знакомаяВещь(что) ? рисунокВещи(что, 'box') : запаснаяВещь(ЗАПАС_ОДЕЖДЫ, взять(что));
+  const вид = вещьРисунком(String(что ?? ''), 'dkl-w').вид, одежда = !/^(?:cover|empty)$/.test(вид);
+  if (!одежда && !знакомаяВещь(что)) return запаснаяВещь(ЗАПАС_ОДЕЖДЫ, взять(что));
+  const рис = рисунокВещи(что, 'box');
+  return рис.includes('hud-ob-wear') ? рис.replace('style="', `style="${СЕРЕДИНА_ВЕЩИ.get(вид) || ''}`) : рис;
 }
 
 /** Значки без темы: этап боя, выдержка, дело дня, запись дневника, вид сна — когда слова нет в словаре. */

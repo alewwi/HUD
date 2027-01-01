@@ -5,29 +5,29 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.40';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.40';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.40';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.40';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.40';
-import { запомнитьШаг } from './events.js?v=23.91.40';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.40';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.40';
-import { makeFontOptions } from './fonts.js?v=23.91.40';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.40';
-import { пометкаВыключено } from './customize-off.js?v=23.91.40';
-import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.40';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.40';
-import { порядокГрупп } from './tabs-order.js?v=23.91.40';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.40';
-import { разметкаПрищепок, подключитьРазделПрищепок } from './block-pins-ui.js?v=23.91.40';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.40';
-import { hudБлоки } from './hud-block.js?v=23.91.40';
-import { развернутьHUD } from './offload.js?v=23.91.40';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.40';
-import { новыеСверху } from './render/carryover.js?v=23.91.40';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.40';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.40';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.41';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.41';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.41';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.41';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.41';
+import { запомнитьШаг } from './events.js?v=23.91.41';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.41';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.41';
+import { makeFontOptions } from './fonts.js?v=23.91.41';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.41';
+import { пометкаВыключено } from './customize-off.js?v=23.91.41';
+import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.41';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.41';
+import { порядокГрупп } from './tabs-order.js?v=23.91.41';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.41';
+import { разметкаПрищепок, подключитьРазделПрищепок } from './block-pins-ui.js?v=23.91.41';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.41';
+import { hudБлоки } from './hud-block.js?v=23.91.41';
+import { развернутьHUD } from './offload.js?v=23.91.41';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.41';
+import { новыеСверху } from './render/carryover.js?v=23.91.41';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.41';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.41';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
@@ -35,8 +35,8 @@ import { английский, т, строкаТаблицы, ключЯзык�
 // другом (загрузитьПример зовётся перед каждым открытием окна).
 let ПРИМЕР_RU = null, ПРИМЕР_EN = null;
 export async function загрузитьПример() {
-  if (английский()) ПРИМЕР_EN ||= await import('./render/sample-hud-en.js?v=23.91.40');
-  else ПРИМЕР_RU ||= await import('./render/sample-hud.js?v=23.91.40');
+  if (английский()) ПРИМЕР_EN ||= await import('./render/sample-hud-en.js?v=23.91.41');
+  else ПРИМЕР_RU ||= await import('./render/sample-hud.js?v=23.91.41');
 }
 let примерТаблицы = null, ключПримера = '';
 const пример = () => {
@@ -48,17 +48,17 @@ const пример = () => {
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.91.40';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.40';
-import { задатьПримерМета } from './sample-meta.js?v=23.91.40';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.40';
-import { привязатьИсторию } from './render/intimacy.js?v=23.91.40';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.40';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.91.40';
-import { attachHelpMarks } from './help.js?v=23.91.40';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.40';
-import { строкаВидаЧата } from './chat-looks.js?v=23.91.40';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.40';
+import { задатьПримерСемьи } from './render/conception.js?v=23.91.41';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.41';
+import { задатьПримерМета } from './sample-meta.js?v=23.91.41';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.41';
+import { привязатьИсторию } from './render/intimacy.js?v=23.91.41';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.41';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.91.41';
+import { attachHelpMarks } from './help.js?v=23.91.41';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.41';
+import { строкаВидаЧата } from './chat-looks.js?v=23.91.41';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.41';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.

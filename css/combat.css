@@ -54,6 +54,7 @@
 .hud-cb-body ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: var(--hud-fs-md); }
 .hud-cb-body li { display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline; }
 .hud-cb-body li i { font-style: normal; color: #f07a7a; font-weight: 700; }
+.hud-cb-sign { width: 1em; height: 1em; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .hud-cb-sign .f { fill: currentColor; stroke: none; }
 .hud-cb-body li small { color: var(--hud-text-muted, #a8a5ad); font-size: var(--hud-fs-sm); }
 .hud-cb-blood { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; gap: var(--hud-sp-4); align-items: center; font-size: calc(11.5px * var(--hud-fs, 1)); color: var(--hud-text-muted, #a8a5ad); }
 .hud-cb-blood i { height: 6px; border-radius: var(--hud-r-pill); background: linear-gradient(90deg, #b21f2d calc(var(--b) * 100%), rgba(255,255,255,.08) 0); }

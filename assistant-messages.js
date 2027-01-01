@@ -9,12 +9,12 @@
 // него не перешагнёт. Поэтому и правка HUD между делом нашей не мешает.
 // Оформление (HTML со стилями) вставляется целиком: его стили — тоже защищённые куски.
 
-import { т } from './i18n.js?v=23.91.40';
-import { hudБлоки, заглушкиHUD, маскаРассуждений } from './hud-block.js?v=23.91.40';
-import { местаКуска } from './assistant-actions.js?v=23.91.40';
-import { атрибутыТега, безПустыхРамок, МЕСТО } from './assistant-lore.js?v=23.91.40';
-import { записатьВЖурнал, память, отпечаток, найтиСообщение } from './assistant-log.js?v=23.91.40';
-import { кускиОформления, разделить, дляЧата, безРамок, соСкриптами, стилиКБлоку } from './assistant-design.js?v=23.91.40';
+import { т } from './i18n.js?v=23.91.41';
+import { hudБлоки, заглушкиHUD, маскаРассуждений } from './hud-block.js?v=23.91.41';
+import { местаКуска } from './assistant-actions.js?v=23.91.41';
+import { атрибутыТега, безПустыхРамок, МЕСТО } from './assistant-lore.js?v=23.91.41';
+import { записатьВЖурнал, память, отпечаток, найтиСообщение } from './assistant-log.js?v=23.91.41';
+import { кускиОформления, разделить, дляЧата, безРамок, соСкриптами, стилиКБлоку } from './assistant-design.js?v=23.91.41';
 
 const копия = (v) => JSON.parse(JSON.stringify(v));
 

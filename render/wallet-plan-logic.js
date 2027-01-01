@@ -6,8 +6,8 @@
 // пришло ли / оплачено ли, сколько дней до зарплаты, «вес» покупки и
 // напоминания модели о пропущенном.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.40';
-import { моментТранзакции } from './life.js?v=23.91.40';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.41';
+import { моментТранзакции } from './life.js?v=23.91.41';
 
 const ДЕНЬ = 864e5;
 const текст = (v) => String(v ?? '').trim();
@@ -324,7 +324,7 @@ export const КАТЕГОРИИ = [
   ['tax', 'Налоги', '🧾', /налог|пени|штраф|\btax(?:es)?\b|\bfine\b|penalt/i],
   ['link', 'Связь и интернет', '📱', /связь|интернет|мобильн|телефон и|тариф|internet|phone bill|mobile|data plan/i],
   ['food', 'Продукты', '🛒', /продукт|супермарк|магазин у дома|рынок|grocer|supermarket|market/i],
-  ['cafe', 'Кафе', '☕', /кофе|кафе|ресторан|ужин|обед|завтрак|бар\b|пицц|суши|бистро|coffee|caf[eé]|restaurant|dinner|lunch|breakfast|\bbar\b|pizza|sushi|bistro/i],
+  ['cafe', 'Кафе', '☕', /кофе|кафе|ресторан|ужин|обед|завтрак|(?<![а-яё])бар(?![а-яё])|пицц|суши|бистро|coffee|caf[eé]|restaurant|dinner|lunch|breakfast|\bbar\b|pizza|sushi|bistro/i],
   ['move', 'Транспорт', '🚕', /такси|метро|автобус|бензин|парков|поезд|самол|авиа|taxi|uber|subway|metro|\bbus\b|\bgas\b|fuel|parking|train|flight/i],
   ['fun', 'Досуг', '🎬', /кино|театр|концерт|клуб|игр|подписк|музей|выставк|cinema|movie|theat|concert|club|game|subscription|museum|exhibit/i],
   ['care', 'Здоровье', '💊', /аптек|врач|клиник|лекарств|стомат|анализ|pharmac|doctor|clinic|medic|dentist/i],

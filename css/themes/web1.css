@@ -93,3 +93,13 @@
 .hud-theme-web1 .hud-msg-wrapper.outgoing .hud-msg-bubble .hud-msg-time, .hud-theme-web1 .hud-msg-wrapper.outgoing .hud-msg-bubble .msg-status { color: rgba(255,255,255,.8) !important; text-shadow: none; }
 
 .hud-theme-web1 .hud-os-topbar .hud-cm-btn { color: #fff; }
+/* Плеер по центру шапки — 214px: на карточке уже 560px «WELCOME» заходил под него. */
+:root.hud-st-web1.hud-st-img.hud-theme-web1 .hud-os-topbar { container: hud-w1-top / inline-size; }
+@container hud-w1-top (max-width: 560px) { :root.hud-st-web1.hud-st-img.hud-theme-web1 .hud-os-topbar .hud-os-logo::after { content: ' ★'; } }
+/* У расцветок «Синий экран» и «Совершенно секретно» шапка серая и почти белая: белые буквы на ней терялись. */
+@supports (color: oklch(from red l c h)) {
+  .hud-theme-web1 .hud-os-topbar { --w1-ink: oklch(from var(--hud-header-bg, #000080) clamp(.1, calc((.6 - l) * 1000), 1) 0 h); }
+  .hud-theme-web1 .hud-os-topbar, .hud-theme-web1 .hud-os-topbar .hud-os-logo, .hud-theme-web1 .hud-os-topbar .hud-cm-btn { color: var(--w1-ink); }
+  .hud-theme-web1 .hud-os-topbar .hud-os-logo { text-shadow: 1px 1px 0 oklch(from var(--hud-header-bg, #000080) clamp(0, calc((l - .6) * 1000), 1) 0 h); }
+  .hud-theme-web1 .hud-os-topbar .hud-os-logo::after { color: oklch(from var(--hud-header-bg, #000080) clamp(.46, calc((.6 - l) * 1000), .92) clamp(.1, calc((.6 - l) * 1000), .17) 100); }
+}

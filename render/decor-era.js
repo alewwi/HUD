@@ -70,7 +70,7 @@ export function клеймоГрамоты(вид, раздать = null) {
 export const ЗАПАСНЫХ_КЛЕЙМ = ЗАПАС_КЛЕЙМ.length;
 /** Знаки строк «Даёт право», «Действует», «Кто признаёт» и предупреждения. */
 export const ЗНАКИ_ПРАВ = {
-  grants: рис('dce-sign', '24 24', '<path class="n" d="M8.500 12.500a4.500 4.500 0 1 1 3-3L21 19v2.500h-3v-2h-2.500v-2.500H13Z"/><circle class="a" cx="7" cy="7" r="1.700"/>'),
+  grants: рис('dce-sign', '24 24', '<path class="n" d="M8 11.700a4.500 4.500 0 1 1 3-3L20.500 18.200v2.500h-3v-2H15v-2.500h-2.500Z"/><circle class="a" cx="6.500" cy="6.200" r="1.700"/>'),
   where: рис('dce-sign', '24 24', '<path class="n" d="M3 20.500h18M5.500 20.500 7 9.500h10l1.500 11M12 9.500V3"/><path class="a" d="M12 3l6.500 2.200L12 7.400Z"/><path class="n" d="M10 20.500v-4q2-3 4 0v4"/>'),
   who: рис('dce-sign', '24 24', '<path class="n" d="M4 4.500q4.500 1.500 8-1.500 3.500 3 8 1.500V12q0 6-8 9.500Q4 18 4 12Z"/><path class="a" d="M8 9.500h8l-1.200 5H9.200Z"/>'),
   gate: рис('dce-sign', '24 24', '<path class="n" d="M4 21.500V10q0-7 8-7t8 7v11.500Z"/><path class="n" d="M8 21V5.500M12 21V3.500M16 21V5.500M4 11h16M4 16h16"/><circle class="a" cx="12" cy="13.500" r="2.200"/>'),

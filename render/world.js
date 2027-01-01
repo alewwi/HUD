@@ -7,15 +7,15 @@
 // settings.showComments напрямую из замыкания index.js. Теперь флаг
 // приходит четвёртым аргументом — модуль не знает про глобальные настройки.
 
-import { кнопкаПодсказки } from './erase-button.js?v=23.91.40';
-import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.40';
-import { сПравкой, гдеПравка } from '../edit-mark.js?v=23.91.40';
-import { HUD_AVATAR_COLORS, кружокФото } from '../avatars.js?v=23.91.40';
-import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.91.40';
-import { видБлока } from './views.js?v=23.91.40';
-import { settings } from '../settings.js?v=23.91.40';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.40';
-import { разобратьВесть } from './medieval-life.js?v=23.91.40';
+import { кнопкаПодсказки } from './erase-button.js?v=23.91.41';
+import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.41';
+import { сПравкой, гдеПравка } from '../edit-mark.js?v=23.91.41';
+import { HUD_AVATAR_COLORS, кружокФото } from '../avatars.js?v=23.91.41';
+import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.91.41';
+import { видБлока } from './views.js?v=23.91.41';
+import { settings } from '../settings.js?v=23.91.41';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.41';
+import { разобратьВесть } from './medieval-life.js?v=23.91.41';
 
 // Заголовки разделов «Мира» по эпохе: в средневековье нет «новостей»,
 // «афиши» и «комментариев Сети» — есть глашатай, ярмарки и пересуды.
@@ -31,10 +31,10 @@ const СРЕДНЕВЕКОВЬЕ = {
   '💬 Комментарии Сети': '💬 Пересуды',
 };
 const З = (заголовок) => (старина() && СРЕДНЕВЕКОВЬЕ[заголовок]) || заголовок;
-import { знакЗодиака } from '../i18n.js?v=23.91.40';
-import { украшен, запасные, созвездие, ЗНАКОВ, знакЛюбой, РОВНЫХ, стихияЗнака, рисунокДня, шар } from './decor-world.js?v=23.91.40';
-import { ЗНАКИ_ЯВЛЕНИЙ, ЯВЛЕНИЯ, ЯВЛЕНИЯ_ПОСЛЕ, ВЕТЕР_СИЛЬНЫЙ } from './decor-sky.js?v=23.91.40';
-import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.91.40';
+import { знакЗодиака } from '../i18n.js?v=23.91.41';
+import { украшен, запасные, созвездие, ЗНАКОВ, знакЛюбой, РОВНЫХ, стихияЗнака, рисунокДня, шар } from './decor-world.js?v=23.91.41';
+import { ЗНАКИ_ЯВЛЕНИЙ, ЯВЛЕНИЯ, ЯВЛЕНИЯ_ПОСЛЕ, ВЕТЕР_СИЛЬНЫЙ } from './decor-sky.js?v=23.91.41';
+import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.91.41';
 
 // Вид блока «Мира» из «Кастомизации»: новый — если выбран и собрался,
 // иначе прежний (render/world-views.js).
@@ -61,16 +61,16 @@ export const W_ICONS = {
   cloudy: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.2 18h9.4a3.9 3.9 0 0 0 .3-7.8 5.6 5.6 0 0 0-10.8 1.2A3.4 3.4 0 0 0 7.2 18Z"/></svg>',
   rain:   '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 14.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-drop d1" d="M9 17.4 8 20.4"/><path class="ic-drop d2" d="M12.4 17.4l-1 3"/><path class="ic-drop d3" d="M15.8 17.4l-1 3"/></svg>',
   storm:  '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 13.6h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-bolt" d="m12.8 15.4-3 3.4h2.6l-1.2 3 3.4-3.8h-2.5Z"/></svg>',
-  fog:    '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 12.6h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-fogline l1" d="M4.6 16h14.8"/><path class="ic-fogline l2" d="M6.6 19h10.8"/></svg>',
-  wind:   '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-gust g1" d="M3.4 9.2h9.2a2.6 2.6 0 1 0-2.6-2.6"/><path class="ic-gust g2" d="M3.4 14h13a2.6 2.6 0 1 1-2.6 2.6"/><path class="ic-gust g3" d="M3.4 11.6h6.8"/></svg>',
+  fog:    '<svg viewBox="0 -1.5 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 12.6h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-fogline l1" d="M4.6 16h14.8"/><path class="ic-fogline l2" d="M6.6 19h10.8"/></svg>',
+  wind:   '<svg viewBox="-1 -.4 24 24" class="hud-fc-ico"><path class="ic-gust g1" d="M3.4 9.2h9.2a2.6 2.6 0 1 0-2.6-2.6"/><path class="ic-gust g2" d="M3.4 14h13a2.6 2.6 0 1 1-2.6 2.6"/><path class="ic-gust g3" d="M3.4 11.6h6.8"/></svg>',
   snow:   '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 13.8h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><g class="ic-flake f1"><path d="M9 17.6v2.8M7.8 18.4l2.4 1.2M10.2 18.4l-2.4 1.2"/></g><g class="ic-flake f2"><path d="M15 17.6v2.8M13.8 18.4l2.4 1.2M16.2 18.4l-2.4 1.2"/></g></svg>',
   // Морось — редкие короткие капли; ливень — косые длинные струи.
   drizzle: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 14.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-drop d1" d="M9 17.8v.9"/><path class="ic-drop d2" d="M12.4 19.2v.9"/><path class="ic-drop d3" d="M15.8 17.8v.9"/></svg>',
   shower: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 13.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-drop d1" d="M8.6 15.8 6.8 21"/><path class="ic-drop d2" d="M11.8 15.8 10 21"/><path class="ic-drop d3" d="M15 15.8 13.2 21"/><path class="ic-drop d1" d="M18.2 15.8 16.4 21"/></svg>',
   // Переменная облачность — солнце выглядывает из-за облака.
-  partly: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><circle class="ic-sun" cx="8.6" cy="8.4" r="3.2"/><path class="ic-rays" d="M8.6 2.6v1.4M2.8 8.4h1.4M4.5 4.3l1 1M12.7 4.3l-1 1"/><path class="ic-cloud" d="M9.4 19.4h8.2a3.4 3.4 0 0 0 .3-6.8 4.9 4.9 0 0 0-9.4 1 3 3 0 0 0 .9 5.8Z"/></svg>',
+  partly: '<svg viewBox="0 -1 24 24" class="hud-fc-ico"><circle class="ic-sun" cx="8.6" cy="8.4" r="3.2"/><path class="ic-rays" d="M8.6 2.6v1.4M2.8 8.4h1.4M4.5 4.3l1 1M12.7 4.3l-1 1"/><path class="ic-cloud" d="M9.4 19.4h8.2a3.4 3.4 0 0 0 .3-6.8 4.9 4.9 0 0 0-9.4 1 3 3 0 0 0 .9 5.8Z"/></svg>',
   // Пасмурно — сплошные тучи в два слоя.
-  overcast: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M9.6 12.2a4.6 4.6 0 0 1 8.7-1.6 3.2 3.2 0 0 1 1.3 6.1"/><path class="ic-cloud" d="M5.8 19.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/></svg>',
+  overcast: '<svg viewBox=".2 1.7 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M9.6 12.2a4.6 4.6 0 0 1 8.7-1.6 3.2 3.2 0 0 1 1.3 6.1"/><path class="ic-cloud" d="M5.8 19.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/></svg>',
 };
 
 // Порядок важен: гроза содержит и дождь, туман бывает «облачным», ливень и

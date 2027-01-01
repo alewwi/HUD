@@ -19,15 +19,15 @@
 // цветом силуэта: это другая величина. Отходняк после адреналина считает HUD
 // по времени сюжета, а не модель.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.40';
-import { гдеПравка } from '../edit-mark.js?v=23.91.40';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.40';
-import { namesLikelySame } from '../names.js?v=23.91.40';
-import { getAvatarUrl, getUserAvatarUrl, фотоSvg } from '../avatars.js?v=23.91.40';
-import { медаль, ико } from './view-icons.js?v=23.91.40';
-import { видБлока } from './views.js?v=23.91.40';
-import { видБоя } from './views-story.js?v=23.91.40';
-import { АРЕНА, щитокБойца, пульсАдреналина, ЩИТ, раздача, запаснойЗначок, рисунокОружия, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.40';
+import { имяДляВкладки } from '../utils.js?v=23.91.41';
+import { гдеПравка } from '../edit-mark.js?v=23.91.41';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.41';
+import { namesLikelySame } from '../names.js?v=23.91.41';
+import { getAvatarUrl, getUserAvatarUrl, фотоSvg } from '../avatars.js?v=23.91.41';
+import { медаль, ико } from './view-icons.js?v=23.91.41';
+import { видБлока } from './views.js?v=23.91.41';
+import { видБоя } from './views-story.js?v=23.91.41';
+import { АРЕНА, щитокБойца, пульсАдреналина, ЩИТ, раздача, запаснойЗначок, рисунокОружия, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.41';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const пусто = (s) => !s || /^(empty|none|нет|—|-|null)$/i.test(String(s).trim());
@@ -125,6 +125,12 @@ const ВИДЫ_РАН = [
 ].map(([вид, rx, ...ост]) => [вид, new RegExp(`(?<![\\p{L}])(?:${rx.source})`, 'iu'), ...ост]);
 // Вид раны не узнан — один из этих знаков: они ничего не утверждают о ране.
 const ЗНАКИ_ЗАПАС = ['◆', '◎', '▲', '◈', '■'];
+const РИСУНОК_ЗНАКА = {
+  '•': '<circle class="f" cx="12" cy="12" r="5"/>', '/': '<path d="M7 18.500 17 5.500"/>', '≋': '<path d="M4 7q4-3.500 8 0t8 0M4 12q4-3.500 8 0t8 0M4 17q4-3.500 8 0t8 0"/>', '⨯': '<path d="M6 6l12 12M18 6 6 18"/>',
+  '↷': '<path d="M3.500 16.500a8.500 8.500 0 0 1 16-3.500M20.500 7.500v6h-6"/>', '◍': '<circle cx="12" cy="12" r="8"/><path d="M9 8v8M15 8v8"/>', '◆': '<path class="f" d="M12 4l8 8-8 8-8-8Z"/>', '◎': '<circle cx="12" cy="12" r="8.500"/><circle class="f" cx="12" cy="12" r="2.500"/>',
+  '▲': '<path class="f" d="M12 5l8.500 14h-17Z"/>', '◈': '<path d="M12 3.500l8.500 8.500-8.500 8.500L3.500 12Z"/><circle class="f" cx="12" cy="12" r="2"/>', '■': '<path class="f" d="M6 6h12v12H6Z"/>',
+};
+const рисунокЗнака = (з) => РИСУНОК_ЗНАКА[з] ? `<svg class="hud-cb-sign" viewBox="0 0 24 24">${РИСУНОК_ЗНАКА[з]}</svg>` : з;
 const ТРАВМА = /(?<![\p{L}])(?:ран(?:а|ы|у|ен|ени)|травм|ссадин|рассеч|укус|кровоточ|гематом|синяк|ожог|перелом|порез|колот|огнестр|ушиб|вывих|растяж|сотрясен|контуз|царапин|вмятин|разрыв|wound|injur|trauma|graze|abrasion|bite|bleed|bruis|burn|fractur|broken|cut|stab|gunshot|sprain|concussion|scratch|tear|torn)/iu;
 function раныИз(люди) {
   const out = [], взятьЗнак = раздача(ЗНАКИ_ЗАПАС.length);
@@ -275,7 +281,7 @@ export function buildCombatHTML(cb, data, uid, active, время = {}) {
     const метки = мои.map(р => р.точка ? р : { ...р, точка: РЯДОМ[рядом(р.что)], вне: true }).map(р => `<g class="w w-${р.вид}${р.вне ? ' is-near' : ''} t${р.тяжесть}${р.обездвижено ? ' is-immobile' : ''}"><circle cx="${р.точка[0]}" cy="${р.точка[1]}" r="${2.4 + р.тяжесть * 1.3}"/>${р.обездвижено ? `<path d="M${р.точка[0] - 6} ${р.точка[1] - 6}l12 12m0-12l-12 12"/>` : ''}<title>${escapeHtml(р.видСлово + ': ' + р.что + (р.зона ? ' (' + р.зона + ')' : ''))}</title></g>`).join('');
     // Прогноз заживления (render/life-combat.js) — по прошлым ходам.
     const прогноз = (р) => (Array.isArray(время.заживление) ? время.заживление : []).find(з => з.кто === р.кто && String(з.nm).toLowerCase() === String(р.что).toLowerCase());
-    const подписи = мои.map(р => `<li class="t${р.тяжесть}"><i aria-hidden="true">${р.знак}</i>${escapeHtml(р.что)} ${р.зона ? `<small>${escapeHtml(р.зона)}</small> ` : ''}${прогноз(р) ? `<small class="hud-cb-heal">${escapeHtml(прогноз(р).текст)}</small>` : ''}${р.обездвижено ? '<small>обездвижено</small>' : ''}</li>`).join('');
+    const подписи = мои.map(р => `<li class="t${р.тяжесть}"><i aria-hidden="true">${рисунокЗнака(р.знак)}</i>${escapeHtml(р.что)} ${р.зона ? `<small>${escapeHtml(р.зона)}</small> ` : ''}${прогноз(р) ? `<small class="hud-cb-heal">${escapeHtml(прогноз(р).текст)}</small>` : ''}${р.обездвижено ? '<small>обездвижено</small>' : ''}</li>`).join('');
     return `<div class="hud-cb-body"${чьё(кто, 'Ill')}><b>${escapeHtml(кто)}</b><div class="hud-cb-body-row"><svg class="hud-cb-sil" viewBox="0 0 60 132" aria-hidden="true"><path class="sil" d="${СИЛУЭТ}"/>${метки}</svg><ul>${подписи}</ul></div>`
       + (кровь ? `<div class="hud-cb-blood" aria-label="Кровопотеря"><span>Кровопотеря</span><i class="b${кровь}" style="--b:${кровь / 3}"></i><small>${кровь >= 3 ? 'опасная' : 'есть'}</small></div>` : '') + `</div>`;
   }).join('');
