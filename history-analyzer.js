@@ -11,27 +11,28 @@
 // упрощённый парсер здесь был бы третьим по счёту и разошёлся бы с ними на
 // первой же правке схемы.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.41-omega.1';
-import { неНосит, полДляМодели } from './manual-gender.js?v=23.91.41-omega.1';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.41-omega.1';
-import { normalizeJSONData } from './schema.js?v=23.91.41-omega.1';
-import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.91.41-omega.1';
-import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.91.41-omega.1';
-import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.91.41-omega.1';
-import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.91.41-omega.1';
-import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.91.41-omega.1';
-import { createDashboard, времяОтправки } from './chat-stats.js?v=23.91.41-omega.1';
-import { settings } from './settings.js?v=23.91.41-omega.1';
-import { статусРужья } from './codes.js?v=23.91.41-omega.1';
-import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.91.41-omega.1';
-import { историяБеременностей } from './render/conception.js?v=23.91.41-omega.1';
-import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.91.41-omega.1';
-import { летописьЧата, летописьЕсли, дописатьВЛетопись, удалённыеЧата, меткаУдалённых } from './chronicle-store.js?v=23.91.41-omega.1';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.91.41-omega.1';
-import { создатьКарты } from './history-maps.js?v=23.91.41-omega.1';
-import { разобратьФракцию } from './render/factions.js?v=23.91.41-omega.1';
-import { подЗамками } from './render/faction-locks.js?v=23.91.41-omega.1';
-import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.91.41-omega.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.42-omega.1';
+import { неНосит, полДляМодели } from './manual-gender.js?v=23.91.42-omega.1';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.42-omega.1';
+import { normalizeJSONData } from './schema.js?v=23.91.42-omega.1';
+import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.91.42-omega.1';
+import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.91.42-omega.1';
+import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.91.42-omega.1';
+import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.91.42-omega.1';
+import { hudFilled, getSafeUserName, имяБезПриставки, flattenFieldValue } from './utils.js?v=23.91.42-omega.1';
+import { createDashboard, времяОтправки } from './chat-stats.js?v=23.91.42-omega.1';
+import { settings } from './settings.js?v=23.91.42-omega.1';
+import { статусРужья } from './codes.js?v=23.91.42-omega.1';
+import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.91.42-omega.1';
+import { историяБеременностей } from './render/conception.js?v=23.91.42-omega.1';
+import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.91.42-omega.1';
+import { летописьЧата, летописьЕсли, дописатьВЛетопись, удалённыеЧата, меткаУдалённых } from './chronicle-store.js?v=23.91.42-omega.1';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.91.42-omega.1';
+import { создатьКарты } from './history-maps.js?v=23.91.42-omega.1';
+import { разобратьФракцию } from './render/factions.js?v=23.91.42-omega.1';
+import { подЗамками } from './render/faction-locks.js?v=23.91.42-omega.1';
+import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.91.42-omega.1';
+import { учестьРост, ростаИтог, полРебёнка, этоПитомец, обликСРостом, сГодом } from './heights.js?v=23.91.42-omega.1';
 
 // --- Мелкие помощники --------------------------------------------------------
 
@@ -137,13 +138,13 @@ const чистоеИмя = (имя) => имяБезПриставки(текст
 // Извлечение блока [HUD] из текста сообщения. Тот же набор написаний, что и в
 // index.js: модель иногда шлёт < > вместо скобок, а ST успевает заэкранировать.
 // Поиск блока — общий, в hud-block.js. Экспорт оставлен: его берут отсюда.
-import { extractHudBlock } from './hud-block.js?v=23.91.41-omega.1';
-import { единыеИмена, нормаИмени } from './archive-names.js?v=23.91.41-omega.1';
-import { родствоИз } from './render/family-tree.js?v=23.91.41-omega.1';
-import { видПогоды } from './render/summary-card.js?v=23.91.41-omega.1';
+import { extractHudBlock } from './hud-block.js?v=23.91.42-omega.1';
+import { единыеИмена, нормаИмени } from './archive-names.js?v=23.91.42-omega.1';
+import { родствоИз } from './render/family-tree.js?v=23.91.42-omega.1';
+import { видПогоды } from './render/summary-card.js?v=23.91.42-omega.1';
 const ВИДЫ_ПОГОДЫ = { 'weather-storm': 'гроза', 'weather-hail': 'град', 'weather-snow': 'снег', 'weather-rain': 'дождь', 'weather-fog': 'туман', 'weather-wind': 'ветер', 'weather-cloudy': 'облачно', 'weather-clear': 'ясно' };
 const ЯСНО = /ясн|солн|безоблач|чист\S* неб|clear|sunny|cloudless/i;
-import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.91.41-omega.1';
+import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.91.42-omega.1';
 export { extractHudBlock };
 
 // Массив сообщений текущего чата.
@@ -643,6 +644,7 @@ async function разборЧата(startIndex, endIndex, options = {}) {
   const погода = new Map();
   const ружья = new Map();
   const репутация = new Map();
+  const роста = new Map();
   const саундтрек = [];
   const беременности = new Map();
   const исходыБеременностей = исходыЧата();
@@ -697,6 +699,13 @@ async function разборЧата(startIndex, endIndex, options = {}) {
     собратьБеременности(беременности, data, i, игрок, исходыБеременностей);
     карты.учесть(data, i, деньСцены);
     кривые.учесть(data, i, прошлое);
+    const детская = Array.isArray(data.babies) ? data.babies : [], датаСцены = (data.scene || {})['Дата'], деньХода = сГодом(датаСцены) ? parseSceneDate(датаСцены) : null;
+    for (const c of [data.user, ...(Array.isArray(data.characters) ? data.characters : []), ...детская]) {
+      if (!c || typeof c !== 'object') continue;
+      const имя = значимо(c['Имя']) ? чистоеИмя(c['Имя']) : c === data.user ? игрок : '';
+      if (имя) учестьРост(роста, ключИмени(имя), { имя, внешность: обликСРостом(c), тело: flattenFieldValue(c['Тело']), at: i, игрок: c === data.user, прошлое: !!(прошлое && прошлое.past),
+        возраст: flattenFieldValue(c['Возраст']), день: деньХода, пол: полРебёнка(c, flattenFieldValue), малыш: детская.includes(c), питомец: этоПитомец(c) });
+    }
 
     const имена = [];
     if (data.user && значимо(data.user['Имя'])) имена.push(чистоеИмя(data.user['Имя']));
@@ -877,6 +886,8 @@ async function разборЧата(startIndex, endIndex, options = {}) {
     dates: сцена.dates,
     locations: сцена.locations,
     moods: настроенияМассив,
+    // Кто есть в чате и какого роста (heights.js).
+    heights: ростаИтог(роста),
     dashboard: дашборд.finish(),
     guns: ружьяМассив,
     reputation: [...репутация.values()].filter(л => !этоЧеловек(л.name, [...людиАрхива.values()])).sort((a, b) => a.firstSeen - b.firstSeen),
@@ -974,7 +985,8 @@ function ключКэша(from, to) {
 // 10: кривые доверия основных пар (trustCurves).
 // 11: флешбэки (story-time.js): даты и места прошлого с пометкой, дни по настоящему.
 // 12: единые имена (archive-names.js), отношения игрока, погода по видам.
-export const ВЕРСИЯ_ОТЧЁТА = 12;
+// 13: рост людей (heights). 14: и детей. 15: возраст — у всех, не только у детей. 16: флешбэки отмечены.
+export const ВЕРСИЯ_ОТЧЁТА = 16;
 export async function readCache(from, to) {
   const payload = await readEntry(ключКэша(from, to));
   if (!payload || !payload.report) return null;

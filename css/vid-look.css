@@ -1,0 +1,288 @@
+/* hud-manager/css/vid-look.css
+   Украшения видов: «Сантиметр» (вес и рост), «Годовые кольца» (возраст),
+   «Бирки» (одежда), «Приметы» (внешность). Рисунки — render/vid-look.js.
+   Материал (лента, дерево, картон) — с оттенком акцента, фон под текстом —
+   стекло по «Фону плашек», текст и рисунки плотные. Движение держит на паузе
+   общее правило .hud-v (views.css): идёт под мышью или после касания. */
+
+.hud-vp-tape, .hud-f-age.is-rings, .hud-f-clothes.is-tags, .hud-f-looks.is-profile {
+  --vl-a: var(--hud-accent, #d96a8a); --vl-min: calc(11px * var(--hud-fs, 1));
+  --vl-ink: color-mix(in oklab, var(--hud-accent, #d96a8a) 42%, var(--hud-text, #ece6ea));
+  --vl-soft: color-mix(in srgb, var(--hud-text, #ece6ea) 78%, var(--hud-grey, #8a8690));
+  --vl-line: color-mix(in srgb, var(--hud-accent, #d96a8a) 42%, transparent);
+}
+.hud-f-age.is-rings, .hud-f-clothes.is-tags { container-type: inline-size; width: 100%; box-sizing: border-box; }
+
+/* Материалу — акцент средней светлоты: на почти чёрном акценте дерево и фигуры не слепнут. */
+@supports (color: oklch(from red l c h)) { .hud-f-age.is-rings, .hud-f-clothes.is-tags, .hud-f-looks.is-profile { --vl-a: oklch(from var(--hud-accent, #d96a8a) clamp(.62, l, .84) min(c, .14) h); } }
+
+/* Ширину меряем в буквах: крупный шрифт раньше переходит на узкую раскладку, слова не рвутся. */
+.hud-f-clothes.is-tags, .hud-f-looks.is-profile { font-size: calc(13px * var(--hud-fs, 1)); }
+
+/* ============================= САНТИМЕТР ================================= */
+
+.hud-vp-tape {
+  --band: color-mix(in oklab, var(--hud-accent, #d96a8a) 52%, #efe4e2); --band-ink: color-mix(in oklab, var(--hud-accent, #d96a8a) 16%, #1a1216); --hw: calc(104px * var(--hud-fs, 1));
+  container-type: inline-size; display: block; padding: 2px 0 0; color: var(--hud-text, #ece6ea);
+}
+@supports (color: oklch(from red l c h)) { .hud-vp-tape { --band: oklch(from var(--hud-accent, #d96a8a) clamp(.68, l, .8) min(c, .115) h); } }
+.hud-vp-tape .cloth { fill: var(--band); }
+.hud-vp-tape .t1, .hud-vp-tape .t2 { fill: none; stroke: var(--band-ink); stroke-width: 1; } .hud-vp-tape .t2 { stroke-width: 1.7; }
+.hud-vp-tape .stitch { fill: none; stroke: color-mix(in oklab, var(--band) 30%, #fff); stroke-width: 1.1; stroke-dasharray: 4.5 3; stroke-linecap: round; }
+.hud-vp-tape .cast { fill: rgba(0,0,0,.26); }
+.vl-tape-top { position: relative; z-index: 1; height: 62px; }
+.vl-tape-roll { position: absolute; z-index: 2; left: 0; top: 0; width: 62px; height: 62px; overflow: visible; }
+.vl-tape-roll .r0 { stop-color: #000; stop-opacity: .42; } .vl-tape-roll .r1 { stop-color: #fff; stop-opacity: .2; } .vl-tape-roll .r2 { stop-color: #000; stop-opacity: .04; }
+.vl-tape-roll .coil ellipse { stroke-width: 1; } .vl-tape-roll .w0 { fill: color-mix(in oklab, var(--band) 86%, #fff); stroke: color-mix(in oklab, var(--band) 52%, #000); } .vl-tape-roll .w1 { fill: color-mix(in oklab, var(--band) 78%, #000); stroke: color-mix(in oklab, var(--band) 60%, #fff); }
+.vl-tape-roll .hole { fill: color-mix(in oklab, var(--band) 22%, #0c080a); stroke: color-mix(in oklab, var(--band) 55%, #000); stroke-width: .8; }
+.vl-tape-roll .tail { fill: none; stroke: color-mix(in oklab, var(--band) 35%, #fff); stroke-width: 1.1; }
+/* Левый край дорожки — за рулоном: всё, что длиннее карточки, «ещё намотано». */
+.vl-tape-lane { position: absolute; inset: 4px 0 auto 34px; height: 58px; clip-path: inset(-12px -4px -14px 0); }
+.vl-tape-band { position: absolute; top: 0; right: calc(var(--hw) / 2 - 40px); display: block; max-width: none; overflow: visible; }
+.vl-tape-band .g0 { stop-color: #fff; stop-opacity: .26; } .vl-tape-band .g1 { stop-color: #fff; stop-opacity: 0; } .vl-tape-band .g2 { stop-color: #000; stop-opacity: .2; }
+.vl-tape-band .edge { fill: none; stroke: color-mix(in oklab, var(--band) 30%, #fff); stroke-width: 1; } .vl-tape-band .hem { fill: none; stroke: color-mix(in oklab, var(--band) 62%, #000); stroke-width: 1.2; }
+.vl-tape-band text { fill: var(--band-ink); font-family: var(--hud-font-main, system-ui, sans-serif); font-size: min(calc(11px * var(--hud-fs, 1)), 14px); font-weight: 600; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.vl-tape-band text.is-ten { font-weight: 800; font-size: min(calc(12.5px * var(--hud-fs, 1)), 15px); }
+.vl-tape-band .plate { fill: color-mix(in oklab, var(--hud-accent, #d96a8a) 12%, #c3c2c9); stroke: color-mix(in oklab, var(--hud-accent, #d96a8a) 14%, #5b5862); stroke-width: .8; }
+.vl-tape-band .shine { stroke: #fff; stroke-width: 1.6; stroke-opacity: .75; } .vl-tape-band .fold { stroke: rgba(0,0,0,.45); stroke-width: 1.2; }
+.vl-tape-band .rivet { fill: color-mix(in oklab, var(--hud-accent, #d96a8a) 14%, #8d8b95); stroke: #fff; stroke-opacity: .6; stroke-width: .7; }
+/* Булавка: кончик иглы тянет нитку к бирке роста. */
+.vl-tape-pin { position: absolute; top: 0; right: calc(var(--hw) / 2 - 8px); width: 16px; height: 62px; overflow: visible; }
+.vl-tape-pin path { fill: none; stroke-linecap: round; } .vl-tape-pin .ndl { stroke: #e9e7ee; stroke-width: 2; } .vl-tape-pin .in { stroke: var(--band-ink); stroke-width: 2.2; }
+.vl-tape-pin .thread { stroke: var(--vl-ink); stroke-width: 1.2; }
+.vl-tape-pin .ball { fill: color-mix(in oklab, var(--hud-accent, #d96a8a) 74%, #fff); stroke: color-mix(in oklab, var(--hud-accent, #d96a8a) 60%, #000); stroke-width: .8; } .vl-tape-pin .hi { fill: #fff; fill-opacity: .9; }
+
+.vl-tape-low { display: grid; grid-template-columns: auto minmax(0, 1fr) var(--hw); align-items: start; gap: 8px 12px; margin-top: 3px; }
+/* Бирки и чипы — стекло: плотность по «Фону плашек», размытие и блик по «Стеклу». */
+.vl-tape-tag, .vl-tape-chip {
+  background: var(--glass-sheen, none), var(--hud-nest, transparent); border: 1px solid var(--vl-line); box-shadow: var(--glass-chip, none);
+  -webkit-backdrop-filter: blur(min(32px, calc(var(--hud-blur-intensity, 8px) * var(--glass-blur-k, 1)))); backdrop-filter: blur(min(32px, calc(var(--hud-blur-intensity, 8px) * var(--glass-blur-k, 1))));
+}
+.vl-tape-tag { position: relative; box-sizing: border-box; display: flex; align-items: baseline; justify-content: center; gap: 4px; min-width: calc(84px * var(--hud-fs, 1)); padding: 15px 12px 8px; border-radius: 12px; transform-origin: 50% 0; }
+.vl-tape-tag.is-h { grid-column: 3; }
+.hud-body-stats .vl-tape-tag b { font-family: var(--hud-font-headers, inherit); font-size: calc(23px * var(--hud-fs, 1)); font-weight: 700; line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+.hud-v .vl-tape-tag small { font-size: calc(12px * var(--hud-fs, 1)); color: var(--vl-soft); }
+.vl-tape-tag .hole { position: absolute; left: 50%; top: 4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--hud-nest, transparent); box-shadow: inset 0 0 0 1.8px color-mix(in oklab, var(--hud-accent, #d96a8a) 30%, #d9d6de); }
+/* Нитка от люверса веса — к ленте. */
+.vl-tape-tag.is-w::before { content: ''; position: absolute; left: calc(50% - .6px); bottom: calc(100% - 7px); width: 1.2px; height: 20px; background: var(--vl-ink); }
+.vl-tape-facts { align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-width: 0; }
+.vl-tape-chip { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 5px; padding: 4px 11px; border-radius: 14px; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.35; white-space: nowrap; }
+.vl-tape-chip.is-ok { color: color-mix(in oklab, #3fbf7f 42%, var(--hud-text, #eee)); } .vl-tape-chip.is-low { color: color-mix(in oklab, #4fa6e0 42%, var(--hud-text, #eee)); }
+.vl-tape-chip.is-high { color: color-mix(in oklab, #e0a53a 42%, var(--hud-text, #eee)); } .vl-tape-chip.is-over { color: color-mix(in oklab, #e0564a 42%, var(--hud-text, #eee)); }
+.vl-tape-chip.up { --sew: #e39a3f; } .vl-tape-chip.down { --sew: #4fb0c6; }
+.hud-body-stats .vl-tape-chip .hud-vp-shift { padding: 0; border: 0; background: none; font-size: inherit; font-weight: inherit; letter-spacing: 0; color: color-mix(in oklab, var(--sew) 42%, var(--hud-text, #eee)); }
+.vl-tape-sew { flex: none; width: 54px; height: 22px; overflow: visible; }
+.vl-tape-sew .s { fill: none; stroke: color-mix(in oklab, var(--sew) 78%, var(--hud-text, #eee)); stroke-width: 2; stroke-dasharray: 5 3.4; stroke-linecap: round; }
+.vl-tape-sew .k { fill: color-mix(in oklab, var(--sew) 60%, var(--hud-grey, #8a8690)); } .vl-tape-sew .now { fill: color-mix(in oklab, var(--sew) 78%, var(--hud-text, #eee)); }
+.hud-vp-tape.is-noheight .vl-tape-low { grid-template-columns: auto minmax(0, 1fr); } .hud-vp-tape.is-noheight .vl-tape-facts { justify-content: flex-start; }
+@container (max-width: 400px) {
+  .vl-tape-low { grid-template-columns: minmax(0, 1fr) var(--hw); }
+  .vl-tape-facts { grid-row: 2; grid-column: 1 / -1; }
+  .vl-tape-tag.is-h { grid-column: 2; } .vl-tape-tag.is-w { justify-self: start; min-width: var(--hw); }
+}
+@container (max-width: 230px) {
+  .vl-tape-top, .vl-tape-low { --hw: calc(50cqw - 4px); } .vl-tape-low { column-gap: 8px; }
+  .vl-tape-roll { width: 46px; top: 7px; height: 48px; } .vl-tape-lane { left: 24px; }
+  .vl-tape-tag, .vl-tape-tag.is-w { min-width: 0; width: 100%; padding-inline: 4px; }
+  .hud-body-stats .vl-tape-tag b { font-size: min(calc(21px * var(--hud-fs, 1)), 15cqw); }
+}
+
+/* =========================== ГОДОВЫЕ КОЛЬЦА ============================== */
+
+.hud-f-age.is-rings {
+  --a: var(--vl-a); --k: 1;
+  --wood-l: color-mix(in oklab, var(--a) 36%, #e2c39c); --wood-m: color-mix(in oklab, var(--a) 38%, #b98a5e); --wood-d: color-mix(in oklab, var(--a) 38%, #7c5034); --grain: color-mix(in oklab, var(--a) 30%, #4f2f1d); --bark: color-mix(in oklab, var(--a) 26%, #4a3327);
+}
+.hud-f-age.is-rings::before { content: none; }
+.hud-f-age.is-rings { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0; padding-top: 12px; }
+.vl-slice { display: block; width: 192px; height: 180px; overflow: visible; }
+.vl-slice .cast { fill: rgba(0,0,0,.34); filter: blur(4px); }
+.vl-slice .b0 { stop-color: color-mix(in oklab, var(--bark) 62%, #000); } .vl-slice .b1 { stop-color: color-mix(in oklab, var(--bark) 82%, #fff); } .vl-slice .b2 { stop-color: color-mix(in oklab, var(--bark) 48%, #000); }
+.vl-slice .groove, .vl-slice .nick { fill: none; stroke: color-mix(in oklab, var(--bark) 42%, #000); stroke-width: 1.3; stroke-linecap: round; } .vl-slice .nick { stroke-width: 1; }
+.vl-slice .bark { fill: var(--bark); } .vl-slice .bark-hi { fill: none; stroke: color-mix(in oklab, var(--bark) 68%, #fff); stroke-width: .8; }
+.vl-slice .bast { fill: color-mix(in oklab, var(--wood-d) 78%, #000); }
+.vl-slice .h0 { stop-color: var(--wood-d); } .vl-slice .h1 { stop-color: color-mix(in oklab, var(--wood-d) 42%, var(--wood-m)); } .vl-slice .h2 { stop-color: var(--wood-m); } .vl-slice .h3 { stop-color: var(--wood-l); }
+.vl-slice .ray { fill: none; stroke: color-mix(in oklab, var(--wood-l) 70%, #fff); stroke-width: .5; stroke-opacity: .3; }
+.vl-slice .yr { fill: none; stroke: color-mix(in oklab, var(--grain) 72%, var(--wood-m)); stroke-width: var(--w, .8); } .vl-slice .yr.is-ten { stroke: var(--grain); stroke-width: 1.9; }
+.vl-slice .pith { fill: color-mix(in oklab, var(--grain) 80%, #000); }
+.vl-slice .crack { fill: color-mix(in oklab, var(--grain) 46%, #060304); stroke: color-mix(in oklab, var(--wood-l) 70%, #fff); stroke-opacity: .5; stroke-width: .5; } .vl-slice .crack-l { fill: none; stroke: color-mix(in oklab, var(--grain) 50%, #060304); stroke-width: 1; stroke-linecap: round; }
+.vl-slice .last { fill: none; stroke: color-mix(in oklab, var(--a) 40%, #fff); stroke-width: 2; } .vl-slice .last-g { fill: none; stroke: color-mix(in oklab, var(--a) 70%, #fff); stroke-width: 5; stroke-opacity: .34; }
+.vl-slice .dot { fill: color-mix(in oklab, var(--a) 30%, #fff); stroke: var(--grain); stroke-width: 1; }
+.vl-slice .lead { fill: none; stroke: var(--vl-ink); stroke-width: 1.2; }
+.vl-slice .moss { fill: color-mix(in oklab, var(--a) 22%, #7f9a62); } .vl-slice .m2 { fill: color-mix(in oklab, var(--a) 22%, #a9bd86); }
+.vl-slice .twig { fill: none; stroke: color-mix(in oklab, var(--bark) 80%, #fff); stroke-width: 2.2; stroke-linecap: round; }
+.vl-slice .leaf { fill: color-mix(in oklab, var(--a) 40%, #86b274); stroke: color-mix(in oklab, var(--a) 30%, #3e5c38); stroke-width: .7; } .vl-slice .vein { fill: none; stroke: #fff; stroke-opacity: .5; stroke-width: .7; }
+/* Числа десятилетий не мельчают вместе со спилом. */
+.vl-slice .ten { transform: translate(var(--x), var(--y)) scale(calc(1 / var(--k))); }
+.vl-slice .ten rect { fill: color-mix(in oklab, var(--grain) 78%, #000); stroke: color-mix(in oklab, var(--wood-l) 70%, #fff); stroke-width: .9; }
+.vl-slice .ten text { fill: #fdf3ea; font-family: var(--hud-font-main, system-ui, sans-serif); font-size: min(calc(10.5px * var(--hud-fs, 1)), 13px); font-weight: 700; text-anchor: middle; font-variant-numeric: lining-nums tabular-nums; }
+
+/* Линия от последнего кольца делит подпись: сверху возраст, снизу счёт и дата. */
+.vl-age { display: grid; grid-template-rows: 1fr 1fr; align-self: center; min-width: 0; color: var(--hud-text, #ece6ea); }
+.vl-age strong { align-self: end; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 0 0 7px 14px; font-weight: 400; border-bottom: 1.2px solid var(--vl-ink); }
+.vl-age b { font-family: var(--hud-font-headers, inherit); font-size: calc(46px * var(--hud-fs, 1)); font-weight: 700; line-height: .95; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+.vl-age b.is-words { font-size: calc(25px * var(--hud-fs, 1)); line-height: 1.15; letter-spacing: 0; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; min-width: 0; }
+.vl-age strong span { font-size: calc(18px * var(--hud-fs, 1)); color: var(--vl-ink); }
+.vl-age-more { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 5px 14px; padding: 9px 0 0 14px; }
+.vl-age-more small, .vl-age-more em, .vl-age-more .born { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.35; font-style: normal; color: var(--vl-soft); }
+.hud-f .vl-age-more small { display: inline-flex; align-items: center; gap: 7px; color: var(--vl-soft); } .vl-age-more small::before { content: ''; flex: none; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle, var(--vl-ink) 1.5px, transparent 1.8px 3.2px, var(--vl-ink) 3.5px 4.3px, transparent 4.6px 5.3px, var(--vl-ink) 5.6px); }
+.vl-age-more .born { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Дата рождения — проросшее зёрнышко. */
+.vl-age-more .born i { flex: none; width: 9px; height: 13px; border-radius: 60% 60% 50% 50% / 75% 75% 40% 40%; background: linear-gradient(100deg, color-mix(in oklab, var(--wood-l) 80%, #fff), var(--wood-d)); box-shadow: inset -1px 0 0 rgba(0,0,0,.25); }
+@container (max-width: 340px) {
+  .hud-f-age.is-rings > .vl-slice { grid-column: 1 / -1; justify-self: center; } .hud-f-age.is-rings > .vl-age { grid-column: 1 / -1; display: block; }
+  .vl-slice .lead { display: none; }
+  .vl-age strong { justify-content: center; padding: 2px 0 6px; border-bottom-color: var(--vl-line); } .vl-age b.is-words { text-align: center; } .vl-age-more { justify-content: center; padding: 7px 0 0; }
+  .vl-age b { font-size: calc(36px * var(--hud-fs, 1)); } .vl-age b.is-words { font-size: min(calc(21px * var(--hud-fs, 1)), 11cqw); }
+  .is-rings.is-bare .vl-age strong { border-bottom: 0; }
+}
+@container (max-width: 200px) { .hud-f-age.is-rings > .vl-slice { --k: .82; width: 157px; height: 148px; } }
+
+/* =============================== БИРКИ =================================== */
+
+.hud-f-clothes.is-tags .vl-rack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; padding: 4px 2px 6px 13px; }
+.vl-tag {
+  --cl0: var(--c, color-mix(in oklab, var(--vl-a) 62%, #b9adb2)); --cut: 17px;
+  position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr) 26px; align-items: center; gap: 4px 8px; min-height: 78px; box-sizing: border-box; padding: 8px 10px 8px 30px; color: var(--hud-text, #ece6ea);
+  transform-origin: 17px 50%;
+}
+.vl-tag.t2 { --cl0: color-mix(in oklab, var(--vl-a) 40%, #8f95a8); } .vl-tag.t3 { --cl0: color-mix(in oklab, var(--vl-a) 40%, #b79f86); } .vl-tag.t4 { --cl0: color-mix(in oklab, var(--vl-a) 74%, #2c2430); }
+/* Картон — стекло темы со срезанным краем; кромка вырезана рамкой. */
+.vl-tag::before { content: ''; position: absolute; inset: 0; z-index: -1; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+  background: var(--glass-sheen, none), repeating-linear-gradient(94deg, rgba(255,255,255,.045) 0 1px, transparent 1px 4px), linear-gradient(120deg, color-mix(in srgb, #fff 9%, transparent), transparent 46%), color-mix(in srgb, var(--hud-sheet-c, #33282e) calc(var(--hud-sheet-b, 24%) + 8%), transparent); }
+.vl-tag::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: color-mix(in srgb, var(--hud-accent, #d96a8a) 62%, var(--hud-text, #eee));
+  clip-path: polygon(evenodd, var(--cut) 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut), var(--cut) 0, calc(var(--cut) + .5px) 1.2px, 1.2px calc(var(--cut) + .5px), 1.2px calc(100% - var(--cut) - .5px), calc(var(--cut) + .5px) calc(100% - 1.2px), calc(100% - 1.2px) calc(100% - 1.2px), calc(100% - 1.2px) 1.2px, calc(var(--cut) + .5px) 1.2px); }
+.vl-tag { isolation: isolate; }
+.vl-tag .eye { position: absolute; left: 9px; top: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, var(--hud-card-inner-color, #17131a) 0 3.2px, transparent 3.6px), conic-gradient(from 210deg, #f6f3f8, #8f8b97 25%, #e4e0e8 45%, #77737f 70%, #f6f3f8); box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.vl-tag .cord { position: absolute; z-index: 1; left: -10px; top: calc(50% - 23px); width: 34px; height: 46px; fill: none; stroke-linecap: round; pointer-events: none; }
+.vl-tag .c0 { stroke: color-mix(in oklab, var(--hud-accent, #d96a8a) 30%, #1a1216); stroke-width: 3.4; } .vl-tag .c1 { stroke: color-mix(in oklab, var(--hud-accent, #d96a8a) 30%, #efe3d6); stroke-width: 1.9; stroke-dasharray: 3.4 .9; stroke-linecap: butt; } .vl-tag .knot { fill: color-mix(in oklab, var(--hud-accent, #d96a8a) 30%, #efe3d6); stroke: color-mix(in oklab, var(--hud-accent, #d96a8a) 30%, #1a1216); stroke-width: .8; }
+.vl-tag .pic { display: grid; place-items: center; width: 50px; height: 62px; min-width: 0; }
+.vl-tag .pic > svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.38)); } .vl-tag .pic > .hud-ob-wear { --cl: color-mix(in oklab, var(--cl0) 90%, #fff); translate: var(--wx, 0%) var(--wy, -3%); }
+.vl-tag .pic > .hud-ob-wear:is([viewBox^="0 0 126"]) { scale: 1.16; } .vl-tag .pic > .hud-ob-wear.a-heels.a-heels { scale: .92; }
+.vl-tag .txt { min-width: 0; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.35; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 9 3 3; color: var(--vl-soft); }
+/* Вшитая бирка ухода: атласная ленточка цвета вещи, по краям стежки. */
+.vl-tag .pic { grid-row: 1 / span 2; } .vl-tag .txt { align-self: end; }
+.vl-tag .care { grid-row: 2; grid-column: 2 / -1; align-self: start; justify-self: start; display: inline-flex; align-items: center; gap: 7px; max-width: 100%; box-sizing: border-box; padding: 3px 10px; border-radius: 2px; color: color-mix(in oklab, var(--cl0) 16%, var(--hud-text, #ece6ea));
+  background: var(--glass-sheen, none), linear-gradient(180deg, rgba(255,255,255,.1), transparent 45%, rgba(0,0,0,.08)), color-mix(in srgb, color-mix(in oklab, var(--cl0) 60%, var(--hud-sheet-c, #33282e)) calc(22% + var(--hud-card-inner-alpha, 15%) * .6), transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cl0) 50%, transparent); position: relative; }
+.vl-tag .care::before, .vl-tag .care::after { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3.5px; border-left: 1.2px dashed currentColor; } .vl-tag .care::after { left: auto; right: 3.5px; }
+.vl-tag .care i { display: block; flex: 0 1 19px; min-width: 0; color: inherit; } .vl-tag .care svg { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.vl-tag .now { grid-column: 1 / -1; min-width: 0; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 10 3 3; color: var(--vl-soft); } .vl-tag.has-now .swatch { margin-bottom: 4px; }
+.vl-tag b { display: inline-block; max-width: 100%; hyphenate-limit-chars: 6 2 2; font-weight: 700; font-size: 1.1em; color: var(--hud-text, #ece6ea); }
+/* Что с вещью: чип со значком прямо в строке. */
+.vl-tag mark { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; box-sizing: border-box; margin-block: 2px; padding: 2px 8px 2px 6px; border-radius: 9px; font-size: max(.92em, var(--vl-min)); font-weight: 600; line-height: 1.25; vertical-align: middle; color: color-mix(in oklab, var(--st, #e0a050) 34%, var(--hud-text, #eee)); background: color-mix(in srgb, var(--st, #e0a050) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--st, #e0a050) 72%, transparent); }
+.vl-tag mark span { min-width: 0; } .vl-tag .vl-nb { white-space: nowrap; } .vl-tag .vl-nb b, .vl-tag .vl-nb mark { white-space: normal; max-width: calc(100% - .5em); }
+.vl-tag mark svg { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.vl-tag mark.is-off { --st: #8fa0c8; } .vl-tag mark.is-torn, .vl-tag mark.is-dirty { --st: #dd5a4c; } .vl-tag mark.is-wet { --st: #4fa6e0; } .vl-tag mark.is-open { --st: #e0a050; } .vl-tag mark.is-askew { --st: #c58ad0; }
+/* Вещь снята: бирка сорвалась со шнурка и легла косо. */
+.vl-tag.is-off .cord { transform: translate(-3px, 3px) rotate(-16deg); }
+/* Лоскут: зубчатый край, пришит стежками. */
+.vl-tag .swatch { position: relative; align-self: stretch; min-height: 36px; width: 26px; margin-block: 1px; background-color: var(--cl0);
+  -webkit-mask: conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0/4px 8px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0/4px 8px repeat-y, linear-gradient(#000 0 0) 50% 0/calc(100% - 7.6px) 100% no-repeat;
+  mask: conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) 0 0/4px 8px repeat-y, conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) 100% 0/4px 8px repeat-y, linear-gradient(#000 0 0) 50% 0/calc(100% - 7.6px) 100% no-repeat; }
+.vl-tag .swatch::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(255,255,255,.24), transparent 40%, rgba(0,0,0,.24)); }
+.vl-tag .swatch::after { content: ''; position: absolute; inset: 4px 7px; border: 1.2px dashed color-mix(in oklab, var(--cl0) 30%, #fff); border-radius: 2px; }
+.vl-tag .sw-linen { background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 1px, transparent 1px 3px); }
+.vl-tag .sw-twill { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.2) 0 1.2px, transparent 1.2px 3.6px); }
+.vl-tag .sw-herring { background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.2) 0 1.2px, transparent 1.2px 4px), linear-gradient(90deg, rgba(255,255,255,.14) 50%, transparent 0); background-size: auto, 8px 8px; }
+.vl-tag .sw-basket { background-image: conic-gradient(rgba(255,255,255,.2) 25%, rgba(0,0,0,.16) 0 50%, rgba(255,255,255,.2) 0 75%, rgba(0,0,0,.16) 0); background-size: 7px 7px; }
+.vl-tag .sw-silk { background-image: linear-gradient(115deg, rgba(255,255,255,.06) 10%, rgba(255,255,255,.6) 30%, rgba(0,0,0,.14) 52%, rgba(255,255,255,.4) 72%, rgba(0,0,0,.12)); }
+.vl-tag .sw-denim { background-image: repeating-linear-gradient(120deg, rgba(255,255,255,.28) 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px); }
+.vl-tag .sw-knit { background-image: repeating-linear-gradient(60deg, rgba(0,0,0,.26) 0 1.4px, transparent 1.4px 5px), repeating-linear-gradient(-60deg, rgba(255,255,255,.26) 0 1.4px, transparent 1.4px 5px); }
+.vl-tag .sw-leather { background-image: radial-gradient(circle at 30% 40%, rgba(0,0,0,.34) .8px, transparent 1.3px), radial-gradient(circle at 70% 70%, rgba(255,255,255,.22) .8px, transparent 1.3px); background-size: 5px 4px, 6px 5px; }
+.vl-tag .sw-velvet { background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 1px, rgba(255,255,255,.16) 2px 4px); }
+.vl-tag .sw-lace { background-image: radial-gradient(circle, rgba(0,0,0,.42) 1.3px, transparent 1.7px), radial-gradient(circle, transparent 2.4px, rgba(255,255,255,.3) 2.6px 3px, transparent 3.2px); background-size: 8px 8px; background-position: 0 0, 4px 4px; }
+.vl-tag .sw-mesh { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.34) 0 .8px, transparent .8px 4px), repeating-linear-gradient(-45deg, rgba(255,255,255,.34) 0 .8px, transparent .8px 4px); }
+.vl-tag .pt-stripe { background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.66) 0 3px, transparent 3px 8px); background-size: auto; }
+.vl-tag .pt-check { background-image: linear-gradient(0deg, rgba(255,255,255,.34) 40%, transparent 0), linear-gradient(90deg, rgba(255,255,255,.34) 40%, transparent 0), linear-gradient(0deg, transparent 68%, rgba(0,0,0,.45) 0 76%, transparent 0), linear-gradient(90deg, transparent 68%, rgba(0,0,0,.45) 0 76%, transparent 0); background-size: 12px 12px; background-position: 0 0; }
+.vl-tag .pt-dots { background-image: radial-gradient(circle, rgba(255,255,255,.85) 1.8px, transparent 2.2px); background-size: 8px 8px; }
+.vl-tag .pt-floral { background-image: radial-gradient(circle, #f2c94c 1.1px, rgba(255,255,255,.8) 1.4px 2.9px, transparent 3.2px); background-size: 10px 11px; }
+@container (min-width: 30.81em) { .vl-rack > .vl-tag:last-of-type:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); } }
+@container (max-width: 30.8em) { .hud-f-clothes.is-tags .vl-rack { grid-template-columns: minmax(0, 1fr); } }
+/* Узко: рисунок и лоскут рядом, текст под ними на всю бирку — слова не рвутся. */
+@container (max-width: 17.7em) {
+  .vl-tag { --cut: 15px; grid-template-columns: 54px minmax(0, 1fr); gap: 9px 8px; padding: 9px 11px 10px 29px; } .vl-tag .eye { left: 7px; } .vl-tag .cord { left: -12px; }
+  .vl-tag .pic { width: 54px; height: 64px; } .vl-tag .pic > .hud-ob-wear:is([viewBox^="0 0 126"]) { scale: 1; } .vl-tag .pic { grid-row: 1; } .vl-tag .txt { grid-row: 2; grid-column: 1 / -1; } .vl-tag .care { grid-row: 3; grid-column: 1 / -1; gap: 6px; } .vl-tag mark { padding-inline: 5px 3px; } .vl-tag mark svg { display: none; } .vl-tag .swatch { grid-row: 1; grid-column: 2; justify-self: end; width: min(100%, 38px); }
+}
+
+/* ============================== ПРИМЕТЫ ================================== */
+
+.hud-f-looks.is-profile .sheet {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 18px; padding: 12px 14px 14px; border-radius: 4px 14px 12px 12px; color: var(--hud-text, #ece6ea);
+  background: var(--glass-sheen, none), linear-gradient(150deg, color-mix(in srgb, #fff 7%, transparent), transparent 40%), color-mix(in srgb, var(--hud-sheet-c, #33282e) var(--hud-sheet-a, 15%), transparent);
+  box-shadow: var(--glass-plate, 0 0 0 0 transparent), inset 0 0 0 1px var(--vl-line), 0 12px 20px -14px rgba(0,0,0,.8);
+}
+/* Корешок папки: заголовок стоит на язычке. */
+.hud-f-looks.is-profile .hdr { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding-bottom: 9px; border-bottom: 1px solid var(--vl-line); box-shadow: 0 3px 0 -2px var(--vl-line); }
+.hud-f-looks.is-profile .hdr b { font-family: var(--hud-font-headers, inherit); font-size: calc(16px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; }
+.hud-f-looks.is-profile .stamp { flex: none; padding: 3px 10px; border: 1.8px solid currentColor; border-radius: 5px; rotate: -4deg; color: color-mix(in oklab, var(--hud-accent, #d96a8a) 34%, color-mix(in oklab, #ee6a66 50%, var(--hud-text, #eee))); font-size: max(11px, min(var(--vl-min), 7.4cqw)); font-weight: 700; line-height: 1.3; letter-spacing: .09em; text-transform: uppercase; box-shadow: inset 0 0 0 2px transparent, inset 0 0 0 2.8px color-mix(in srgb, currentColor 45%, transparent); }
+
+.vl-shot { position: relative; align-self: start; width: 142px; padding-bottom: 10px; }
+/* Снимок в стеклянной рамке: слева ростомер, справа лицо карточки. */
+.hud-f-looks.is-profile .mug { position: relative; display: flex; height: 124px; border-radius: 6px; rotate: -1.2deg;
+  background: var(--glass-sheen, none), var(--hud-nest, transparent); box-shadow: var(--glass-chip, 0 0 0 0 transparent), inset 0 0 0 1.2px color-mix(in srgb, var(--hud-accent, #d96a8a) 60%, var(--hud-text, #eee)), 0 8px 12px -8px rgba(0,0,0,.8); }
+.hud-f-looks.is-profile .rule { position: relative; flex: none; width: calc(20px + 20px * var(--hud-fs, 1)); overflow: hidden; }
+.hud-f-looks.is-profile .rule i { position: absolute; right: 0; width: 5px; height: 1px; background: var(--vl-soft); } .hud-f-looks.is-profile .rule .is-five { width: 9px; } .hud-f-looks.is-profile .rule .is-ten { width: 13px; height: 1.6px; background: var(--hud-text, #eee); }
+.hud-f-looks.is-profile .rule s { position: absolute; right: 15px; translate: 0 -50%; text-decoration: none; font-size: var(--vl-min); line-height: 1; color: var(--vl-soft); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.hud-f-looks.is-profile .photo { position: relative; flex: 1; min-width: 0; overflow: hidden; margin: 5px 5px 5px 0; border-radius: 3px; background: linear-gradient(180deg, color-mix(in srgb, var(--hud-accent, #d96a8a) 22%, transparent), color-mix(in srgb, var(--hud-accent, #d96a8a) 6%, transparent)); box-shadow: inset 0 0 0 1px var(--vl-line); }
+.hud-f-looks.is-profile .photo .sil { position: absolute; inset: 16px 4px 0; width: calc(100% - 8px); height: calc(100% - 16px); overflow: hidden; }
+.sil .s0 { stop-color: color-mix(in oklab, var(--vl-a) 36%, #efe8ec); } .sil .s1 { stop-color: color-mix(in oklab, var(--vl-a) 46%, #97898f); } .sil .s2 { stop-color: color-mix(in oklab, var(--vl-a) 40%, #3e3238); }
+.sil .neck { fill: #000; fill-opacity: .2; } .sil .rim { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 1.4; stroke-linecap: round; }
+.hud-f-looks.is-profile .photo .face { position: absolute; inset: 0; border-radius: inherit; background-position: 50% 20%; }
+/* Рост: планка ростомера опущена на макушку. */
+.hud-f-looks.is-profile .mark { position: absolute; z-index: 1; left: -5px; right: 5px; height: 0; border-top: 2px solid color-mix(in oklab, var(--hud-accent, #d96a8a) 62%, #fff); filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+.hud-f-looks.is-profile .mark b { position: absolute; left: 0; top: -1px; translate: 0 -50%; padding: 3px 5px; border-radius: 4px; font-size: var(--vl-min); font-weight: 800; line-height: 1; color: var(--hud-accent-ink, #fff); background: var(--hud-accent, #d96a8a); font-variant-numeric: lining-nums tabular-nums; }
+/* Лицо на настоящем снимке планка не перечёркивает: стоит у самого ростомера. */
+.hud-f-looks.is-profile .mug:has(.has-img) .mark { right: auto; width: calc(25px + 20px * var(--hud-fs, 1)); }
+/* Карточка с отпечатком подколота к снимку. */
+.vl-shot .inkpad { position: absolute; right: -8px; bottom: 0; display: grid; place-items: center; width: 40px; height: 48px; rotate: 6deg; border-radius: 4px; background: var(--glass-sheen, none), color-mix(in srgb, var(--hud-sheet-c, #33282e) 82%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hud-accent, #d96a8a) 62%, var(--hud-text, #eee)), 0 5px 9px -4px rgba(0,0,0,.75); }
+.vl-shot .print { width: 27px; height: 32px; fill: none; stroke: var(--vl-ink); stroke-width: .95; }
+
+.hud-f-looks.is-profile dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 9px 14px; align-content: start; align-self: center; min-width: 0; margin: 0; }
+.hud-f-looks.is-profile dl > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 9px; align-items: start; align-content: start; min-height: 40px; }
+.hud-f-looks.is-profile dl > .is-long { grid-column: 1 / -1; }
+.hud-f-looks.is-profile dt { white-space: nowrap; align-self: end; margin: 0; font-size: var(--vl-min); font-weight: 600; line-height: 1.3; letter-spacing: .03em; color: var(--vl-ink); }
+.hud-f-looks.is-profile dd { grid-column: 2; align-self: start; margin: 0; min-width: 0; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.38; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+.hud-f-looks.is-profile dl > div:only-child { grid-column: 1 / -1; }
+.vl-sign { grid-row: 1 / 3; width: 40px; height: 40px; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.34)); --c: var(--pc, color-mix(in oklab, var(--vl-a) 46%, #cbbcc2)); --m: color-mix(in oklab, var(--vl-a) 58%, #a79aa2); stroke-linecap: round; stroke-linejoin: round; }
+.vl-sign .c { fill: var(--c); stroke: color-mix(in oklab, var(--c) 62%, #fff); stroke-width: .8; } .vl-sign .cl { fill: none; stroke: color-mix(in oklab, var(--c) 52%, #fff); stroke-width: 1.4; } .vl-sign .cd { fill: none; stroke: color-mix(in oklab, var(--c) 52%, #000); stroke-width: 1.3; }
+.vl-sign .m { fill: var(--m); stroke: color-mix(in oklab, var(--m) 58%, #fff); stroke-width: .9; } .vl-sign .hole { fill: color-mix(in oklab, var(--m) 26%, #0e0a0c); }
+.vl-sign .g { fill: color-mix(in oklab, var(--vl-a) 14%, #cfcdd5); stroke: #6d6a75; stroke-width: .8; } .vl-sign .gl { fill: none; stroke: #6d6a75; stroke-width: 1.4; }
+.vl-sign .hl { fill: none; stroke: #fff; stroke-opacity: .72; stroke-width: 1.4; } .vl-sign .h { fill: #fff; }
+.vl-sign .kl { fill: none; stroke: color-mix(in oklab, var(--m) 30%, #0e0a0c); stroke-width: 1.4; } .vl-sign .k { fill: #17100f; }
+.vl-sign .ln { fill: none; stroke: color-mix(in oklab, var(--hud-accent, #d96a8a) 30%, var(--hud-text, #eee)); stroke-width: 1.6; } .vl-sign .ln.b { stroke-width: 2.2; }
+.vl-sign .w { fill: #f4eef0; stroke: color-mix(in oklab, var(--vl-a) 40%, #6d6a75); stroke-width: .9; }
+.vl-sign .s { fill: color-mix(in oklab, var(--pc, #e3bfa6) 88%, var(--hud-accent, #d96a8a)); stroke: color-mix(in oklab, var(--pc, #e3bfa6) 50%, #fff); stroke-width: .9; } .vl-sign .f { fill: #8d5634; } .vl-sign .scar { fill: none; stroke: #b04a4a; stroke-width: 2.6; } .vl-sign .s ~ .ln { stroke: #7c3038; stroke-width: 1.4; }
+.vl-sign .mole { fill: #6b3a26; stroke: #4b2517; stroke-width: .7; } .vl-sign .ink { fill: #33405e; fill-opacity: .9; stroke: #33405e; stroke-width: 1.3; }
+.vl-sign .ringm { fill: none; stroke: #c9c6d0; stroke-width: 3.4; } .vl-sign .glass { fill: #bfe0ef; fill-opacity: .34; stroke: color-mix(in oklab, var(--hud-accent, #d96a8a) 30%, var(--hud-text, #eee)); stroke-width: 2; } .vl-sign .glass2 { fill: color-mix(in oklab, var(--vl-a) 16%, #dcebf2); stroke: none; } .vl-sign .lip { fill: #c65a68; stroke: #e9a0a8; stroke-width: .9; }
+
+@container (max-width: 32.3em) {
+  .hud-f-looks.is-profile dl { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@container (max-width: 25.4em) {
+  .hud-f-looks.is-profile .sheet { grid-template-columns: minmax(0, 1fr); padding: 11px 11px 13px; row-gap: 11px; }
+  .hud-f-looks.is-profile .hdr { justify-content: center; } .hud-f-looks.is-profile .hdr b { letter-spacing: .06em; font-size: min(calc(15px * var(--hud-fs, 1)), 8.200cqw); } .hud-f-looks.is-profile .stamp { padding-inline: 7px; letter-spacing: .03em; }
+  .vl-shot { justify-self: center; width: min(100%, 150px); }
+}
+@container (max-width: 14.6em) { .hud-f-looks.is-profile dl > div { grid-template-columns: 34px minmax(0, 1fr); column-gap: 7px; } .vl-sign { width: 34px; height: 34px; } }
+
+/* =============================== ДВИЖЕНИЕ ================================ */
+/* Ленту чуть вытянули и отпустили: рулон отвечает, бирки качаются следом. */
+@keyframes hud-vl-pull { 0%, 46%, 100% { translate: 0 0; } 12% { translate: -3px 0; } 24% { translate: 9px 0; } 33% { translate: -2px 0; } 40% { translate: 1px 0; } }
+@keyframes hud-vl-roll { 0%, 46%, 100% { transform: rotate(0); } 12% { transform: rotate(-1.2deg); } 24% { transform: rotate(3deg); } 33% { transform: rotate(-1deg); } }
+@keyframes hud-vl-hang { 0%, 78%, 100% { rotate: 0deg; } 26% { rotate: 0deg; } 36% { rotate: 2.6deg; } 48% { rotate: -1.8deg; } 60% { rotate: 1deg; } 70% { rotate: -.4deg; } }
+@keyframes hud-vl-sew { to { stroke-dashoffset: -16.8; } }
+@keyframes hud-vl-ring { 0%, 34%, 100% { stroke-opacity: 1; transform: scale(1); } 12% { stroke-opacity: .55; transform: scale(1.022); } }
+@keyframes hud-vl-last { 0%, 42%, 74%, 100% { stroke-opacity: .34; } 54% { stroke-opacity: .85; } }
+@keyframes hud-vl-leaf { 0%, 100% { transform: rotate(0); } 22% { transform: rotate(5deg); } 48% { transform: rotate(-4deg); } 74% { transform: rotate(2.5deg); } }
+@keyframes hud-vl-tag { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(1.5deg); } 45% { transform: rotate(-1.1deg); } 70% { transform: rotate(.6deg); } }
+@keyframes hud-vl-thing { 0%, 100% { transform: rotate(0); } 26% { transform: rotate(-4deg); } 52% { transform: rotate(3deg); } 76% { transform: rotate(-1.2deg); } }
+@keyframes hud-vl-stamp { 0%, 52%, 100% { scale: 1; } 62% { scale: 1.14; } 68% { scale: .95; } 76% { scale: 1.02; } }
+@keyframes hud-vl-gauge { 0%, 60%, 100% { translate: 0 0; } 16% { translate: 0 -9px; } 30% { translate: 0 1.5px; } 38% { translate: 0 -.6px; } }
+@keyframes hud-vl-sign { 0%, 24%, 100% { transform: translateY(0) rotate(0); } 8% { transform: translateY(-3px) rotate(-5deg); } 16% { transform: translateY(.6px) rotate(1.5deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .vl-tape-band { animation: hud-vl-pull 4.2s cubic-bezier(.4,.1,.3,1) infinite; } .vl-tape-roll .coil { animation: hud-vl-roll 4.2s cubic-bezier(.4,.1,.3,1) infinite; transform-origin: 32px 12px; }
+  .vl-tape-tag { animation: hud-vl-hang 4.2s ease-in-out infinite; } .vl-tape-tag.is-w { animation-delay: .12s; } .vl-tape-sew .s { animation: hud-vl-sew 1.6s linear infinite; }
+  .vl-slice .wave { animation: hud-vl-ring 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .16s); transform-origin: 92px 84px; } .vl-slice .last-g { animation: hud-vl-last 3.2s ease-in-out infinite; } .vl-slice .sprig { animation: hud-vl-leaf 3.6s ease-in-out infinite; }
+  .vl-tag { animation: hud-vl-tag 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * .16s); } .vl-tag .pic > svg { animation: hud-vl-thing 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * .16s + .14s); transform-origin: 50% 6%; }
+  .hud-f-looks.is-profile .stamp { animation: hud-vl-stamp 4s ease-in-out infinite; } .hud-f-looks.is-profile .mark { animation: hud-vl-gauge 4s cubic-bezier(.4,0,.3,1) infinite; } .vl-sign { animation: hud-vl-sign 4s ease-in-out infinite; animation-delay: calc(var(--i) * .22s + .5s); transform-origin: 50% 90%; }
+}

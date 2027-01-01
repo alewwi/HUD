@@ -6,20 +6,21 @@
 // Отчёт приходит готовым объектом, поэтому окно одинаково рисует и свежий
 // расчёт, и поднятый из кэша.
 
-import { escapeHtml, guardTouchSwipe, имяБезПриставки } from '../utils.js?v=23.91.41-omega.1';
-import { английский } from '../i18n.js?v=23.91.41-omega.1';
-import { settings } from '../settings.js?v=23.91.41-omega.1';
-import { задатьЕдиницы, htmlВФормате } from '../units.js?v=23.91.41-omega.1';
-import { вкладкаКалендаря, вкладкаАтласа, вкладкаКартыОтношений } from './archive-maps.js?v=23.91.41-omega.1';
-import { кривыеДоверияHTML } from './archive-trust.js?v=23.91.41-omega.1';
-import { выбраннаяЛетопись, выбранныйЧат, свойФайлЛетописи, списокЛетописей, совпаденийСЧатом, выбратьЛетопись, чатыПерсонажа, чатыПерсонажаСразу, летописьИзЧата } from '../chronicle-store.js?v=23.91.41-omega.1';
-import { analyzeChat, getChatMessages, readCache, writeCache, parseSceneDate } from '../history-analyzer.js?v=23.91.41-omega.1';
-import { ссылкиТрека } from './music.js?v=23.91.41-omega.1';
-import { историяБеременностей, ВИДЫ_ПОТЕРИ, дм, журналБеременностей, осложненияБеременности, открытыеЗачатия, датаИзТекста } from './conception.js?v=23.91.41-omega.1';
-import { сдвигиЧата, чистаяПричина } from '../turn-notes.js?v=23.91.41-omega.1';
-import { ико } from './view-icons.js?v=23.91.41-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.41-omega.1';
-import { старина, стариннаяЗабота } from '../era.js?v=23.91.41-omega.1';
+import { escapeHtml, guardTouchSwipe, имяБезПриставки } from '../utils.js?v=23.91.42-omega.1';
+import { английский } from '../i18n.js?v=23.91.42-omega.1';
+import { settings } from '../settings.js?v=23.91.42-omega.1';
+import { задатьЕдиницы, htmlВФормате } from '../units.js?v=23.91.42-omega.1';
+import { вкладкаКалендаря, вкладкаАтласа, вкладкаКартыОтношений } from './archive-maps.js?v=23.91.42-omega.1';
+import { вкладкаРоста, слушатьРост, ширинаРоста } from './archive-height.js?v=23.91.42-omega.1';
+import { кривыеДоверияHTML } from './archive-trust.js?v=23.91.42-omega.1';
+import { выбраннаяЛетопись, выбранныйЧат, свойФайлЛетописи, списокЛетописей, совпаденийСЧатом, выбратьЛетопись, чатыПерсонажа, чатыПерсонажаСразу, летописьИзЧата } from '../chronicle-store.js?v=23.91.42-omega.1';
+import { analyzeChat, getChatMessages, readCache, writeCache, parseSceneDate } from '../history-analyzer.js?v=23.91.42-omega.1';
+import { ссылкиТрека } from './music.js?v=23.91.42-omega.1';
+import { историяБеременностей, ВИДЫ_ПОТЕРИ, дм, журналБеременностей, осложненияБеременности, открытыеЗачатия, датаИзТекста } from './conception.js?v=23.91.42-omega.1';
+import { сдвигиЧата, чистаяПричина } from '../turn-notes.js?v=23.91.42-omega.1';
+import { ико } from './view-icons.js?v=23.91.42-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.42-omega.1';
+import { старина, стариннаяЗабота } from '../era.js?v=23.91.42-omega.1';
 
 let окноОткрыто = false;
 // Дата и время ходов открытого отчёта (history-analyzer.js → moments).
@@ -72,6 +73,7 @@ const ПОЯСНЕНИЯ_ВКЛАДОК = {
   moodcal: 'Настроение героев: сверху — по дням сюжета, цвет клетки — настроение, которое за день преобладало. Ниже — каждая смена настроения по ходам.',
   atlas: 'Места, где бывали герои: сколько раз туда приходили, кто бывал чаще, кто где живёт и у кого ночевал.',
   heat: 'Кто с кем проводил время. Число в клетке — сколько ходов двое были в одном месте. Ниже — пары, у которых падает доверие, и те, кто давно не виделся.',
+  heights: 'Люди чата у одной стены — видно, кто насколько выше. Рост берётся из HUD, из «Веса и роста», из карточек, лорбуков и вашей персоны; где его нет, впишите сами. Дети растут: рост со знаком «≈» посчитан по возрасту. Вписанное нужно только для этой стены: в HUD и в запрос модели оно не уходит.',
   pregnancies: 'Беременности по HUD ходов: срок, кто отец, кто знает, как проходит. Роды и потери — по отметкам в чате.',
   soundtrack: 'Музыка, которую HUD подбирал к сценам («Музыка сцены» в настройках), по главам сюжета.',
   stats: 'Итоги выбранных сообщений по HUD: сколько ходов прочитано, сколько людей, мест, секретов. «HUD не прочитался» — блок, который не удалось разобрать: обычно ответ оборвался посередине HUD.',
@@ -952,6 +954,7 @@ export function openArchiveDialog() {
         <button type="button" data-tab="moodcal">${значок('sun')}<span>Настроение</span></button>
         <button type="button" data-tab="atlas">${значок('pin')}<span>Места</span></button>
         <button type="button" data-tab="heat">${значок('chain')}<span>Кто с кем</span></button>
+        <button type="button" data-tab="heights">${значок('height')}<span>Рост</span></button>
         <button type="button" data-tab="pregnancies">${значок('hearts')}<span>Беременности</span></button>
         <button type="button" data-tab="soundtrack">${значок('music')}<span>Музыка</span></button>
         <button type="button" data-tab="stats">${значок('chart')}<span>Статистика</span></button>
@@ -1046,16 +1049,29 @@ export function openArchiveDialog() {
       : активная === 'moodcal' ? вкладкаКалендаря(отчёт, поиск) + сменыНастроенияHTML(отчёт, поиск)
       : активная === 'atlas' ? вкладкаАтласа(отчёт, поиск)
       : активная === 'heat' ? вкладкаКартыОтношений(отчёт, поиск)
+      : активная === 'heights' ? вкладкаРоста(отчёт, поиск, ширинаРоста(тело))
       : активная === 'pregnancies' ? вкладкаБеременностей(отчёт, поиск)
       : активная === 'soundtrack' ? вкладкаСаундтрека(отчёт, поиск)
       : активная === 'dash' ? buildDashboardHTML(отчёт)
       : вкладкаСтатистики(отчёт)));
     тело.scrollTop = прокрутка;
+    if (активная === 'heights') ждатьЛорРоста();
+  };
+  const ждатьЛорРоста = слушатьРост(тело, показать, () => активная === 'heights');
+  // На телефоне листается всё окно, и первый экран занят кнопками: вкладку
+  // нажали, а новое — ниже края. Подводим нужное место под шапку. На широком
+  // экране листается сам отчёт, окно стоит — там ничего не двигаем.
+  const подвести = (к) => {
+    const окно = $('.hud-arc-modal');
+    if (!к || !к.isConnected || вкладки.hidden || !/auto|scroll/.test(getComputedStyle(окно).overflowY) || окно.scrollHeight - окно.clientHeight < 2) return;
+    const top = окно.scrollTop + к.getBoundingClientRect().top - $('.hud-arc-head').getBoundingClientRect().bottom - 8;
+    окно.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   вкладки.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
     вкладки.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === b));
     активная = b.dataset.tab;
     показать();
+    подвести($('.hud-arc-search')); // над отчётом остаётся поиск, вкладки — чуть выше
   }));
   // Поиск — заново с первой порции.
   $('.hud-arc-search').addEventListener('input', () => { сброситьПоказанное(); показать(); });
@@ -1181,7 +1197,7 @@ export function openArchiveDialog() {
     $('.hud-arc-export').disabled = false;
     показать();
   };
-  $('.hud-arc-run').addEventListener('click', () => запустить(true));
+  $('.hud-arc-run').addEventListener('click', async () => { await запустить(true); подвести(вкладки); });
 
   // --- Летопись: своя и добавленная к ней вручную (chronicle-store.js) ---
   const выборЛетописи = $('.hud-arc-chron-sel');

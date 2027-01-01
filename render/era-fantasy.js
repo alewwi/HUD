@@ -19,7 +19,7 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { эпоха, явнаяМагия, приземлённое, эпохаОблика, магияОблика, блокПодМагию } from '../era.js?v=23.91.41-omega.1';
+import { эпоха, явнаяМагия, приземлённое, эпохаОблика, магияОблика, блокПодМагию } from '../era.js?v=23.91.42-omega.1';
 
   let счёт = 0;
   const id = (п) => `fx-${п}-${(++счёт).toString(36)}`;
@@ -205,18 +205,12 @@ import { эпоха, явнаяМагия, приземлённое, эпоха�
     return блок('fx fx-orbs', html);
   }
 
-  // Тепловизор → аура: фигура в сиянии, ощущения — сгустки чар; вместо
-  // прицела — малый круг, вместо «IR» — руна.
+  // Монитор → зеркало чар: за кривыми на стекле светится круг, на раме вместо динамика — руны.
   function аура(ph) {
-    const svg = ph.querySelector('svg.therm');
-    if (!svg) return null;
-    const контур = svg.querySelector('.outline')?.getAttribute('d') || '';
-    const bl = id('ab');
-    svg.insertAdjacentHTML('afterbegin', `<defs><filter id="${bl}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter></defs><g class="aura" filter="url(#${bl})"><path d="${контур}" class="a1"/><path d="${контур}" class="a2"/></g>`);
-    svg.querySelectorAll('.cross').forEach(e => e.remove());
-    svg.insertAdjacentHTML('beforeend', `<g transform="translate(50 46)" class="sig">${круг(7, хеш(текст(ph)), { лучей: 5, рун: 0, засечек: 16 })}</g>`);
-    const rec = ph.querySelector('.rec'); if (rec) rec.innerHTML = `<svg viewBox="0 0 8 10" aria-hidden="true">${руна(хеш(текст(ph)), 1.5, 0, 1)}</svg> ${esc(текст(rec).replace(/^IR\s*·\s*/, ''))}`;
-    ph.querySelectorAll('.scale s').forEach((s, i) => { s.textContent = i ? 'тихо' : 'сильно'; });
+    const экран = ph.querySelector('.scr'), решётка = ph.querySelector('.vent'), seed = хеш(текст(ph));
+    if (!экран || !решётка) return null;
+    экран.insertAdjacentHTML('afterbegin', svgКруг(40, seed, 'fx-seal', { лучей: 7, рун: 14, засечек: 48 }));
+    решётка.innerHTML = `<svg viewBox="0 0 100 12" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${строкаРун(seed, 9, 4, 1, 9, 1)}</svg>`;
     ph.classList.add('fx-aura');
     return null;
   }

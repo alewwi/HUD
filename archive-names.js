@@ -12,8 +12,8 @@
 // имени счёл бы их одним. Одно имя без фамилии («Вера») идёт к человеку,
 // только если подходит ровно один; иначе остаётся как есть.
 
-import { namesLikelySame, namePhoneticLatin } from './names.js?v=23.91.41-omega.1';
-import { имяБезПриставки } from './utils.js?v=23.91.41-omega.1';
+import { namesLikelySame, namePhoneticLatin } from './names.js?v=23.91.42-omega.1';
+import { имяБезПриставки } from './utils.js?v=23.91.42-omega.1';
 
 // Имя для сверки родни: без регистра, кавычек и скобок, ё как е.
 export const нормаИмени = (s) => имяБезПриставки(String(s || '')).toLowerCase().replace(/ё/g, 'е').replace(/[«»"“”()]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -198,6 +198,23 @@ function слитьСмены(а, б, поле) {
   return все.filter((x, i) => !i || как(x) !== как(все[i - 1]));
 }
 
+// Две записи роста одного человека (heights.js) — в одну: нынешнее главнее флешбэка, среди равных — позднее.
+// Живёт здесь, а не в heights.js: этот файл грузит поток разбора, и тянуть туда весь HUD нельзя.
+function слитьРоста(был, з) {
+  был.turns += з.turns || 0;
+  if (з.user) был.user = 1;
+  const взять = (ключи) => { for (const к of ключи) if (з[к] === undefined) delete был[к]; else был[к] = з[к]; };
+  const пол = з.sex || был.sex;
+  if (был.past && !з.past) взять(['days', 'seen', 'kid', 'past']);
+  else if (!!был.past === !!з.past) {
+    if (з.kid) был.kid = 1;
+    if (з.days !== undefined && (был.days === undefined || (Number(з.seen) || 0) >= (Number(был.seen) || 0))) взять(['days', 'seen']);
+  }
+  if (пол) был.sex = пол;
+  const свежее = !!был.cmPast === !!з.cmPast ? (Number(з.at) || 0) >= (Number(был.at) || 0) : !з.cmPast;
+  if (з.cm !== null && (был.cm === null || свежее)) взять(['cm', 'at', 'cmDays', 'cmPast']);
+}
+
 function обойти(отчёт, f, слить) {
   const имя = (x) => (typeof x === 'string' && x ? f(x) : x);
   const список = (xs) => (Array.isArray(xs) ? xs.map(имя) : xs);
@@ -228,6 +245,19 @@ function обойти(отчёт, f, слить) {
       const по = new Map();
       for (const m of отчёт.moods) { const был = по.get(m.name); if (был) был.changes = слитьСмены(был.changes, m.changes || [], 'mood'); else по.set(m.name, m); }
       отчёт.moods = [...по.values()].sort((a, b) => b.changes.length - a.changes.length);
+    }
+  }
+  if (Array.isArray(отчёт.heights)) {
+    отчёт.heights.forEach(з => { з.name = имя(з.name); });
+    if (слить) {
+      // Одного человека собираем в одну запись: ходы складываются, рост — последний названный.
+      const по = new Map();
+      for (const з of отчёт.heights) {
+        const был = по.get(з.name);
+        if (!был) { по.set(з.name, з); continue; }
+        слитьРоста(был, з);
+      }
+      отчёт.heights = [...по.values()];
     }
   }
   for (const л of отчёт.reputation || []) л.target = имя(л.target);

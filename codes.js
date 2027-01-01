@@ -509,7 +509,9 @@ const СТУПЕНИ_СТРАХА = [
 // тире, скобку, запятую или двоеточие.
 const УРОВЕНЬ_В_НАЧАЛЕ = /^\s*([a-z]+|0|[\p{L}]+?(?:о|е|и|ый|ий|ая|ое))(?=\s*(?:$|[—–(,:;]|\s-\s))\s*(?:[—–,:;]|\s-\s|\()?\s*([\s\S]*?)\)?\s*$/iu;
 export function разобратьСилуСтраха(сырое) {
-  const s = String(сырое ?? '').replace(/^\s*(?:null|undefined|nan|n\/a)(?![\p{L}\d])\s*/iu, '').trim();
+  // «very low», «very high» — крайние ступени, а не незнакомое слово.
+  const s = String(сырое ?? '').replace(/^\s*(?:null|undefined|nan|n\/a)(?![\p{L}\d])\s*/iu, '').trim()
+    .replace(/^(?:very|extremely)[\s-]+(low|high)\b/i, (_, к) => к.toLowerCase() === 'low' ? 'minimal' : 'critical');
   if (!s) return { слово: '', пояснение: '', сила: 0 };
   const ступень = (т) => (СТУПЕНИ_СТРАХА.find(([, rx]) => rx.test(т)) || [3])[0];
   const m = s.match(УРОВЕНЬ_В_НАЧАЛЕ) || s.match(/^\s*([a-z]+|0)\s+([\s\S]+?)\s*$/i);

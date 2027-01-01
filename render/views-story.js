@@ -17,14 +17,15 @@
 // Конечный вид рисуется сразу: анимации HUD держит на паузе, пока на вид не
 // навели мышь или не нажали (css/views.css), — петли и на паузе законченны.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.41-omega.1';
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.41-omega.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.41-omega.1';
-import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.41-omega.1';
-import { normalizeDiaryMood } from './diary.js?v=23.91.41-omega.1';
-import { пометка, календарь, времяСДнём } from './day-order.js?v=23.91.41-omega.1';
-import { relationVisualMeta, classifyRelationVisual, parseRelationList, списокСемьи } from './relations-graph.js?v=23.91.41-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.41-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.42-omega.1';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.42-omega.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.42-omega.1';
+import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.42-omega.1';
+import { normalizeDiaryMood } from './diary.js?v=23.91.42-omega.1';
+import { пометка, календарь, времяСДнём } from './day-order.js?v=23.91.42-omega.1';
+import { relationVisualMeta, classifyRelationVisual, parseRelationList, списокСемьи } from './relations-graph.js?v=23.91.42-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.42-omega.1';
+import { побегПлюща, стволПлюща, запасные } from './vid-ties.js?v=23.91.42-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);
@@ -401,19 +402,14 @@ function отношенияКнижка(связи) {
     + `</div><nav class="tabs" aria-hidden="true">${[...поБуквам.keys()].map((б, i) => `<i style="--i:${i}">${э(б)}</i>`).join('')}</nav></div>`;
 }
 
-// Лист плюща: пятилопастный, у любви — сердцем, у вражды — с шипами.
-const ЛИСТ = {
-  love: 'M16 28C6 22 1 15 1 9a7 7 0 0 1 15-3 7 7 0 0 1 15 3c0 6-5 13-15 19Z',
-  base: 'M16 29C12 24 2 22 2 14c4 1 6 0 7-3-3-3-3-7-1-9 3 2 6 2 8-1 2 3 5 3 8 1 2 2 2 6-1 9 1 3 3 4 7 3 0 8-10 10-14 15Z',
-};
-/** Плющ: по каменной кладке вьётся стебель с усиками, от него к каждому
- *  человеку — лист своего цвета с прожилками и каплей росы; у вражды —
- *  шипы, у любви — лист-сердце. Листья покачиваются. */
+/** Плющ: деревянная шпалера — стойка и рейка под каждым человеком. По стойке
+ *  вьётся общий ствол, от него вдоль рейки тянется побег. Каким он вырос — по
+ *  роду связи (render/vid-ties.js): любовь цветёт, семья в ягодах, дружба в
+ *  звёздочках, вражда высохла до шипов, страх поник, долг наполовину облетел. */
 function отношенияПлющ(связи) {
-  return `<div class="hud-v hud-rl hud-rl-ivy"><ol>` + связи.map((с, i) => `<li class="g-${с.группа}" style="--i:${i}"><svg class="leaf" viewBox="0 0 40 34" aria-hidden="true">`
-    + `<path class="tendril" d="M0 17c4-1 6 1 6 4s-3 4-4 2"/><path class="twig" d="M0 17C5 16 8 16 10 17"/><g transform="translate(8 2)"><path class="blade" d="${с.группа === 'love' ? ЛИСТ.love : ЛИСТ.base}"/>`
-    + `<path class="vein" d="M16 28V8M16 18 8 12M16 18l8-6M16 23l-6-1M16 23l6-1"/>${с.группа === 'hostile' ? '<path class="thorn" d="M4 10 1 6l5 2M28 10l3-4-5 2M16 2l0-3"/>' : ''}<circle class="dew" cx="22" cy="10" r="1.6"/></g></svg>`
-    + `<div class="txt"><b data-i18n-skip>${э(первое(с.кто))}</b><small>${э(с.метка)}</small><p data-i18n-skip>${э(с.что)}</p></div></li>`).join('') + `</ol></div>`;
+  const запас = запасные(связи.map(с => с.кто + с.что), 4);
+  return `<div class="hud-v hud-rl hud-rl-ivy"><ol>` + связи.map((с, i) => `<li class="g-${с.группа} k-${с.тип}" style="--i:${i}">${стволПлюща(с.кто, i)}`
+    + `<div class="txt"><span class="hd"><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b><small>${э(с.метка)}</small></span><p data-i18n-skip>${э(с.что)}</p></div>${побегПлюща(с.тип, с.кто + с.что, запас[i])}</li>`).join('') + `</ol></div>`;
 }
 
 /** Оглавление: страница содержания из книги. Люди собраны в части по роду

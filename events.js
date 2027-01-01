@@ -16,49 +16,49 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.41-omega.1';
-import { раздвинуть, приСменеШириныТелефона } from './phone-width.js?v=23.91.41-omega.1';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.41-omega.1';
-import { уверены } from './confirm-erase.js?v=23.91.41-omega.1';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.41-omega.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.41-omega.1';
+import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.42-omega.1';
+import { раздвинуть, приСменеШириныТелефона } from './phone-width.js?v=23.91.42-omega.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.42-omega.1';
+import { уверены } from './confirm-erase.js?v=23.91.42-omega.1';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.42-omega.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.42-omega.1';
 // X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
-import './render/xray-full.js?v=23.91.41-omega.1';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.41-omega.1';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.41-omega.1';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.41-omega.1';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.41-omega.1';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.41-omega.1';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.41-omega.1';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.41-omega.1';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.41-omega.1';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.41-omega.1';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.41-omega.1';
-import { открытьПолныйHUD, переключитьРаздел, меткиСразу } from './render/summary-card.js?v=23.91.41-omega.1';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.41-omega.1';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.41-omega.1';
-import { общееДляЧата } from './chat-looks.js?v=23.91.41-omega.1';
-import { полеВкл } from './deep-fields.js?v=23.91.41-omega.1';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.41-omega.1';
-import { живойШрифт } from './fonts.js?v=23.91.41-omega.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.41-omega.1';
-import { полныйПорядок } from './tabs-order.js?v=23.91.41-omega.1';
-import { getWorldVotes } from './render/world.js?v=23.91.41-omega.1';
-import { действиеМира } from './render/world-views.js?v=23.91.41-omega.1';
-import { действиеЛинейки } from './render/views-story.js?v=23.91.41-omega.1';
-import { действиеПредметов } from './render/views-things.js?v=23.91.41-omega.1';
-import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.41-omega.1';
-import { действиеМузыки } from './render/music.js?v=23.91.41-omega.1';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.41-omega.1';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.41-omega.1';
-import { подключитьПалитру } from './color-picker.js?v=23.91.41-omega.1';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.41-omega.1';
-import { вКадр, замер } from './utils.js?v=23.91.41-omega.1';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.41-omega.1';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.41-omega.1';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.41-omega.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.41-omega.1';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.41-omega.1';
+import './render/xray-full.js?v=23.91.42-omega.1';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.42-omega.1';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.42-omega.1';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.42-omega.1';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.42-omega.1';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.42-omega.1';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.42-omega.1';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.42-omega.1';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.42-omega.1';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.42-omega.1';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.42-omega.1';
+import { открытьПолныйHUD, переключитьРаздел, меткиСразу } from './render/summary-card.js?v=23.91.42-omega.1';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.42-omega.1';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.42-omega.1';
+import { общееДляЧата } from './chat-looks.js?v=23.91.42-omega.1';
+import { полеВкл } from './deep-fields.js?v=23.91.42-omega.1';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.42-omega.1';
+import { живойШрифт } from './fonts.js?v=23.91.42-omega.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.42-omega.1';
+import { полныйПорядок } from './tabs-order.js?v=23.91.42-omega.1';
+import { getWorldVotes } from './render/world.js?v=23.91.42-omega.1';
+import { действиеМира } from './render/world-views.js?v=23.91.42-omega.1';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.42-omega.1';
+import { действиеПредметов } from './render/views-things.js?v=23.91.42-omega.1';
+import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.42-omega.1';
+import { действиеМузыки } from './render/music.js?v=23.91.42-omega.1';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.42-omega.1';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.42-omega.1';
+import { подключитьПалитру } from './color-picker.js?v=23.91.42-omega.1';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.42-omega.1';
+import { вКадр, замер } from './utils.js?v=23.91.42-omega.1';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.42-omega.1';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.42-omega.1';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.42-omega.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.42-omega.1';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.42-omega.1';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -2698,7 +2698,7 @@ document.addEventListener('click', (e) => {
 // ВБОК — плашки и карточки: пилюли, виды блоков, поля персонажа.
 const ВБОК = '.hud-vertical-container, .hud-inventory-grid, .hud-life-items, .hud-bodymap, .hud-ill-list, .hud-marks, .hud-guns, .hud-schedule-container, .hud-lines, .hud-perc-list, .hud-life-wounds, .hud-life-timers, '
   + '.hud-v-bm-legend, .hud-v-vaults, .hud-v-envs, .hud-v-files, .hud-v-webs, .hud-v-inv.is-cards,.hud-v-trust:not(.is-spectrum):not(.is-orbit), .hud-v-fears, .hud-v-kinks, .hud-v-mem.is-polaroid, .hud-v-board, .hud-v-fuses, .hud-v-imp.is-bookmarks, .hud-v-tickets, '
-  + '.hud-f-clothes, .hud-f-key, .hud-f-sched, .hud-f-lines, .hud-f > .rack, .hud-f > .cork';
+  + '.hud-f-clothes, .hud-f-key, .hud-f-sched, .hud-f-lines, .hud-f > .rack';
 // Только вниз и на широком экране: лист бумаги или ось, которые вбок не лягут.
 // Список карты тела — строки, ощущения и одежда разной ширины: в ленте вбок
 // подписи сжимались в столбик по букве. Он только вниз.
@@ -2706,7 +2706,7 @@ const ВБОК = '.hud-vertical-container, .hud-inventory-grid, .hud-life-items,
 // по слогам) и люди в «Кто что знает» (строки раскрываются).
 const ВНИЗ = '[data-hud-list], .hud-timeline-container, .hud-promises, .hud-sgrid-people, .hud-heat-list, .hud-ob-scroll ol, .hud-ob-lines, .hud-ob-rounds, .hud-ob-secrets, .hud-v-gun-col, .hud-v-receipt ol, .hud-v-menu, .hud-f > ol, .hud-f > ul, .hud-f .page, .hud-f .form, .hud-f .grid ul, .hud-f .subs, .hud-mood-history'
   // Виды таймлайна, эмоций и отношений (render/views-story.js) — как прежние списки памяти.
-  + ', .hud-tl-log .page, .hud-tl-st-list, .hud-tl-board .strip, .hud-tl-ruler ol, .hud-em-gl-list, .hud-em-pl-list, .hud-em-sw-set .fan, .hud-rl-ivy ol, .hud-rl-locket, .hud-rl-book .pages';
+  + ', .hud-tl-log .page, .hud-tl-st-list, .hud-tl-board .strip, .hud-tl-ruler ol, .hud-em-gl-list, .hud-em-pl-list, .hud-em-sw-set .fan, .hud-rl-locket, .hud-rl-book .pages';
 // Виды-предметы и виды «Мира»: записи лежат не прямыми детьми списка (бусины на
 // нитях, кадры на плёнке, кармашки по полкам) или рядом с шапкой и рисунком.
 // Список → что в нём запись. Видно три записи (и что стоит с ними в ряду) на
@@ -2724,16 +2724,26 @@ export const ЗАПИСИ = [
   ['.hud-f-clothes.is-hanger .wardrobe', '.hang'],
   // Книга образцов — лоскуты лесенкой друг под другом: в ленте вбок слоёв не видно.
   ['.hud-f-clothes.is-layers .book', ':scope > .swatch'],
+  ['.hud-f-clothes.is-tags .vl-rack', ':scope > .vl-tag'],
   ['.hud-f-looks.is-sketch .notes', ':scope > li'],
   ['.hud-f-body > ul', ':scope > li'],
   ['.hud-f-status.is-badge .about', ':scope > p'],
   ['.hud-f-status.is-toggles .board', '.tube.sub'],
+  ['.hud-f-status.is-stamp .vk-lines', ':scope > p'],
   ['.era-seal .band', ':scope > .s'],
   ['.hud-f-goals.is-target ol, .era-leech ol', ':scope > li'],
+  // Билеты — друг под другом: в ленте вбок по три слова рвались.
+  ['.hud-f-sched.is-tickets', ':scope > .tk'],
   ['.hud-f-phys.is-sensors', '.tile'],
   ['.hud-f-phys.is-readout .reads', 'li'],
+  // Следы ведомостью и акварелью, мелочи здорового состояния (render/vid-body.js).
+  ['.hud-ved .rows, .hud-akv, .hud-hw-notes', ':scope > li'],
   ['.hud-f-key.is-headlines .blank', '.msg'],
   ['.hud-f-flags.is-lamps .tabs', '.tab'],
+  // Доска расследования: лупа в пустом углу — не улика. Тучи и плющ — по страху и по человеку.
+  ['.hud-f-flags.is-pins .cork', ':scope > .ev'],
+  ['.vt-clouds', ':scope > .vt-storm'],
+  ['.hud-rl-ivy ol', ':scope > li'],
   ['.hud-vp-quipu', '.hud-vp-quipu-row'],
   ['.hud-sgrid-warns', '.hud-sgrid-warn'],
   ['.hud-jv', ':scope > article'],
@@ -2838,6 +2848,10 @@ export const ВНУТРИ = [
   ['.hud-prg-pills', ':scope > li'],
   // Линия метро: прячутся станции в середине, «вы здесь» с поездом остаётся.
   ['.hud-f-place.is-crumbs .line', ':scope > li:not(.is-here)'],
+  // Дорога и лестница растут снизу вверх: «Ещё» стоит выше третьей цели. Жетоны на бирке, строки адреса на открытке.
+  ['.hud-f-goals.is-road .vth-way', ':scope > .vth-leg'],
+  ['.hud-f-goals.is-ladder .stairs', ':scope > .step'],
+  ['.hud-f-place.is-pin .vth-tokens, .hud-f-place.is-sign .vth-lines', ':scope > li'],
 ];
 const СПИСКИ = ВБОК + ', ' + ВНИЗ;
 // Не пункты списка: шапка колонки, шапка листа. Их в счёт не берём.
@@ -3753,6 +3767,17 @@ function переключитьПелену(e) {
 }
 document.addEventListener('click', переключитьПелену, true);
 document.addEventListener('keydown', переключитьПелену, true);
+
+// Кнопка-предмет внутри вида (фитиль «Фонаря», снимок соперника в «Треугольнике»):
+// data-vm-t — класс, который она включает у своего вида
+// (data-vm-in — у записи внутри вида: одна туча, а не всё небо). Живёт до перерисовки карточки.
+document.addEventListener('click', (e) => {
+  const кнопка = e.target?.closest?.('[data-vm-t]');
+  if (!кнопка) return;
+  e.preventDefault();
+  const вид = кнопка.closest(кнопка.dataset.vmIn || '.hud-v');
+  if (вид) кнопка.setAttribute('aria-pressed', String(вид.classList.toggle(кнопка.dataset.vmT)));
+});
 
 /* ---------------------------------------------------------------------
    ВИДЫ ГРАФА ОТНОШЕНИЙ (гербы, рассадка, гобелен, матрица): кто с кем

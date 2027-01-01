@@ -4,10 +4,10 @@
 // сами виды и их данные живут в своих файлах, цвета и движение — в css/decor-life.css.
 // Детей не рисуем: на снимках и дорожке только игрушки и вещи.
 
-import { hudHashSeed } from '../utils.js?v=23.91.41-omega.1';
-import { вещьРисунком } from './clothes-art.js?v=23.91.41-omega.1';
-import { рисунокВещи, знакомаяВещь } from './view-props.js?v=23.91.41-omega.1';
-import { оружиеРисунком } from './decor-weapons.js?v=23.91.41-omega.1';
+import { hudHashSeed } from '../utils.js?v=23.91.42-omega.1';
+import { вещьРисунком } from './clothes-art.js?v=23.91.42-omega.1';
+import { рисунокВещи, знакомаяВещь } from './view-props.js?v=23.91.42-omega.1';
+import { оружиеРисунком } from './decor-weapons.js?v=23.91.42-omega.1';
 
 const ф = (n) => String(Math.round(n * 10) / 10);
 
@@ -295,21 +295,21 @@ export function рисунокОружия(что, взять = раздача(�
 /** Рисунок вещи гардероба: одежда или предмет по слову, незнакомое — запасное. */
 // Рисунки одежды разной длины и стоят в своём поле по-разному (шорты вверху, кеды внизу). Здесь — на сколько
 // процентов сдвинуть рисунок вбок и вверх, чтобы на лежащей бирке он встал ровно посередине (измерено по контурам).
-const СЕРЕДИНА_ВЕЩИ = new Map(('dress 0 -8,dressOpen 0 -8,skirt 0 -2,pants 0 -10,shorts 0 7,tee 0 -1,sweater 0 0,hoodie 0 0,shirt 0 0,jacket 0 1,coat 0 -6,stockings -6 -9,socks -8 4,'
-  + 'scarf 0 -2,tie 0 1,belt 0 -4,armor 0 -4,jumpsuit 0 -6,apron 0 -6,gloves 0 0,heels 3 -7,boots 2 0,sneakers 4 -16,shoes 4 -18,bag 6 -5,hat 6 -4,cap 6 1,'
-  + 'box 6 -6,helmet 6 -5,crown 6 -1,folded 3 -5,mask 6 -9,watch 6 0,glasses 6 -12,pouch 6 -8,vest 0 1,tank 0 1,earrings 0 -3,necklace 0 -3,choker 0 -3,'
-  + 'ring 0 -3,bracelet 0 -3,bow 0 -3,flower 0 -3,umbrella 0 -3,gown 0 -7,weddingdress 0 -2,sheath 0 -5,minidress 0 4,shirtdress 0 -5,sundress 0 -5,'
-  + 'knitdress 0 -3,kirtle 0 -7,kimono 0 -4,qipao 0 -4,maid 0 -2,tutu 0 6,toga 4 -5,kiddress 0 2,miniskirt 0 12,pencilskirt 0 -3,pleatedskirt 0 6,'
-  + 'maxiskirt 0 -10,slitskirt 0 -10,tieredskirt 0 -6,tulleskirt 0 -3,kilt 0 8,widepants 0 -9,leggings 0 -9,joggers 0 -5,cargopants 0 -10,breeches 0 2,'
-  + 'harempants 0 -8,dungarees 0 -3,romper 0 7,snowsuit 0 2,catsuit 0 -4,kigurumi 0 3,suit 0 -6,tuxedo 0 -6,skirtsuit 0 -6,tracksuit 0 -4,sailor 0 0,'
-  + 'uniform 0 2,pyjamas 0 -6,labcoat 0 -6,puffer 0 5,furcoat 0 -5,cloak 0 0,capelet 0 7,poncho 0 -3,raincoat 0 0,parka 0 0,biker 0 5,bomber 0 4,'
-  + 'cardigan 0 1,croptop 0 12,blouse 0 0,poloshirt 0 1,turtleneck 0 5,offshoulder 0 -2,kidtee 0 -1,tunic 0 0,chainmail 0 -2,tabard 0 -4,gambeson 0 3,'
-  + 'doublet 0 6,knighthelm 0 -3,hood 0 -3,hennin 0 -3,veil 0 -3,gauntlets 0 -1,greaves -1 -7,poulaines 0 -4,shield 0 -3,sword 0 -18,quiver 0 -13,'
-  + 'coinpouch 0 -3,laurel 0 -3,brooch 0 -3,sleepsuit 0 -1,babybody 0 4,bib 0 -3,booties 0 -3,bonnet 0 -3,pacifier 0 -3,teddy 0 -2,baseballcap 0 -3,'
+const СЕРЕДИНА_ВЕЩИ = new Map(('dress 0 -9,dressOpen 0 -9,skirt 0 0,pants 0 -8,shorts 0 9,tee 0 -4,sweater 0 -2,hoodie 0 -2,shirt 0 -2,jacket 0 -1,coat 0 -8,stockings 0 -7,socks 0 6,'
+  + 'scarf 0 0,tie 0 -5,belt 0 -4,armor 0 -3,jumpsuit 0 -8,apron 0 -4,gloves 0 2,heels 0 -8,boots 0 1,sneakers 0 -18,shoes 0 -20,bag 0 -7,hat 0 -13,cap 0 -5,'
+  + 'box 0 -8,helmet 0 -4,crown 0 -1,folded 0 -8,mask 0 -18,watch 0 -1,glasses 0 -26,pouch 0 -10,vest 0 -2,tank 0 -1,earrings 0 -3,necklace 0 -3,choker 0 -3,'
+  + 'ring 0 -3,bracelet 0 -3,bow 0 -3,flower 0 -3,umbrella 0 -3,gown 0 -9,weddingdress 0 -5,sheath 0 -8,minidress 0 2,shirtdress 0 -8,sundress 0 -9,'
+  + 'knitdress 0 -4,kirtle 0 -9,kimono 0 -8,qipao 0 -4,maid 0 -3,tutu 0 1,toga 4 -9,kiddress 0 3,miniskirt 0 14,pencilskirt 0 -3,pleatedskirt 0 8,'
+  + 'maxiskirt 0 -10,slitskirt 0 -10,tieredskirt 0 -6,tulleskirt 0 -2,kilt 0 8,widepants 0 -9,leggings 0 -9,joggers 0 -5,cargopants 0 -8,breeches 0 3,'
+  + 'harempants 0 -6,dungarees 0 -8,romper 0 1,snowsuit 0 -5,catsuit 0 -8,kigurumi 0 -5,suit 0 -7,tuxedo 0 -7,skirtsuit 0 -8,tracksuit 0 -5,sailor 0 -4,'
+  + 'uniform 0 0,pyjamas 0 -8,labcoat 0 -8,puffer 0 3,furcoat 0 -7,cloak 0 -5,capelet 0 6,poncho 0 2,raincoat 0 -5,parka 0 -5,biker 0 3,zipjacket 0 2,denimjacket 0 3,bomber 0 2,'
+  + 'cardigan 0 -3,croptop 0 12,blouse 0 -1,poloshirt 0 -1,turtleneck 0 3,offshoulder 0 -2,kidtee 0 -4,tunic 0 -4,chainmail 0 -6,tabard 0 -5,gambeson 0 -1,'
+  + 'doublet 0 4,knighthelm 0 -3,hood 0 -3,hennin 0 -3,veil 0 -3,gauntlets 0 0,greaves 0 -6,poulaines 0 -4,shield 0 -3,sword 0 -18,quiver 0 -13,'
+  + 'coinpouch 0 -3,laurel 0 -3,brooch 0 -3,sleepsuit 0 -6,babybody 0 0,bib 0 2,booties 0 -3,bonnet 0 -3,pacifier 0 -3,teddy 0 -2,baseballcap 0 -3,'
   + 'beret 0 -3,tophat 0 -3,bucket 0 -3,cowboyhat 0 -3,witchhat 0 -2,santahat 0 -3,turban 0 -3,ears 0 -3,horns 0 -3,headphones 0 -3,headband 0 -3,'
   + 'hairclip 0 -3,sandals 0 -3,flipflops 0 -3,slippers 0 -3,ankleboots 0 -3,kneeboots 0 -2,flats 0 -9,skates 0 -3,pearls 0 -3,cross 0 -3,pocketwatch 0 -3,'
-  + 'medal 0 -2,sunglasses 0 -13,facemask 0 -3,backpack 0 -2,clutch 0 -7,tote 0 -3,beltbag 0 -15,bowtie 0 -8,suspenders 0 -9,shawl 0 0,mittens 0 -6,fan 0 -3,'
-  + 'cane 0 -30,staff -1 -20,wings 0 -3,tail 0 -3,legwarmers 0 -5,harness 0 -3,handkerchief 0 0,robe 0 -5,hanky -1 -4,bandage 0 -4,eyepatch 0 -3,'
+  + 'medal 0 -2,sunglasses 0 -13,facemask 0 -3,backpack 0 -2,clutch 0 -7,tote 0 -3,beltbag 0 -15,bowtie 0 -8,suspenders 0 -9,shawl 0 -6,mittens 0 1,fan 0 -3,'
+  + 'cane 0 -30,staff -1 -20,wings 0 -3,tail 0 -3,legwarmers 0 -3,harness 0 -3,handkerchief 0 0,robe 0 -8,hanky -1 -4,bandage 0 -4,eyepatch 0 -3,'
   + 'blindfold 0 -9,armband 0 -3').split(',').map(x => { const [вид, вбок, вверх] = x.split(' '); return [вид, `--wx:${вбок}%;--wy:${вверх}%;`]; }));
 export function рисунокОдежды(что, взять = раздача(ЗАПАС_ОДЕЖДЫ.length)) {
   // Фата и вуаль рисуются своей вуалью (clothes-art-sp.js), а не шарфом с бахромой.

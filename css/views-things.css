@@ -1,6 +1,5 @@
 /* =========================================================================
-   ВИДЫ-ПРЕДМЕТЫ (render/views-things.js): бусины, плёнка, шипы, блокнот,
-   свиток, кармашки, «по важности», барабан, шкалы секретов.
+   ВИДЫ-ПРЕДМЕТЫ (render/views-things.js): бусины, плёнка, шипы, кармашки, «по важности», барабан, шкалы секретов.
    Предмет — главный, текст живёт на нём. Паузу движения держит общее правило
    .hud-v (css/views.css): здесь animation объявлена сразу, первый кадр — покой.
    Узкая карточка — через @container каждого вида.
@@ -216,91 +215,6 @@
 @keyframes hud-ob-petal { 0%, 100% { transform: none; } 50% { transform: scale(1.06) rotate(5deg); } }
 @keyframes hud-ob-vine { 0%, 100% { transform: none; } 50% { transform: rotate(.9deg); } }
 
-/* --- Блокнот ----------------------------------------------------------------------- */
-.hud-ob-note {
-  --page: color-mix(in srgb, var(--v-acc) 9%, #26222a); --page2: color-mix(in srgb, var(--v-acc) 7%, #1b181f); --rule: rgba(190,205,255,.17); --ink: var(--hud-text-on-dark, #f1ecf6); --gel: #ffd57a; --nm: #9fe0f2; --cover: color-mix(in srgb, var(--v-acc) 45%, #3c1424);
-  --plus: rgba(255,255,255,.07); --plus-ink: var(--gel); --plus-line: color-mix(in srgb, var(--gel) 60%, transparent);
-  padding: 10px 0 8px;
-}
-:root:is(.hud-scheme-light, .hud-tavern-light) .hud-ob-note { --page: #fffdf4; --page2: #f3ecd9; --rule: rgba(70,110,180,.24); --ink: var(--hud-text-on-light, #26304f); --gel: #8c1838; --nm: #164e86; --cover: color-mix(in srgb, var(--v-acc) 55%, #7a3a4c); --plus: #fff; }
-/* Обложка-задник, под листом — стопка остальных. */
-.hud-ob-note .board { position: relative; padding: 13px 9px 11px 9px; border-radius: 9px 9px 14px 14px; background: color-mix(in srgb, var(--cover) calc(var(--g) + 6%), transparent); box-shadow: 0 12px 20px -14px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 2px color-mix(in srgb, var(--cover) 75%, transparent); perspective: 900px; }
-.hud-ob-note .under { position: absolute; inset: 15px 5px 6px 12px; border-radius: 3px 3px 8px 8px; background: color-mix(in srgb, var(--page2) var(--g2), transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent); }
-.hud-ob-note .under::after { content: ''; position: absolute; inset: 3px 3px -3px -3px; border-radius: inherit; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-top: 0; border-right: 0; }
-.hud-ob-note .sheet { position: relative; padding: 27px 14px 36px 0; color: var(--ink); border-radius: 3px 3px 0 8px; transform-origin: 50% 0; clip-path: polygon(-20px -30px, calc(100% + 20px) -30px, calc(100% + 20px) calc(100% - 26px), 100% calc(100% - 26px), calc(100% - 26px) 100%, -20px 100%);
-  background: linear-gradient(90deg, transparent 37px, color-mix(in srgb, #ff6f8c 60%, transparent) 37px 38.5px, transparent 38.5px), var(--glare), linear-gradient(color-mix(in srgb, var(--page) var(--g), transparent), color-mix(in srgb, var(--page) var(--g), transparent)); animation: hud-ob-lift 3.2s ease-in-out infinite; }
-/* Пружина: витки проходят сквозь дырочки листа и обложки. */
-.hud-ob-note .coil { position: absolute; left: 8px; right: 8px; top: -21px; height: 40px; z-index: 2;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop stop-color='%2359616d'/%3E%3Cstop offset='.45' stop-color='%23f6f9fc'/%3E%3Cstop offset='1' stop-color='%234a515c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='11' cy='33' r='4' fill='%23060508' fill-opacity='.85'/%3E%3Cpath d='M9 33C5 22 5 8 11 5s7 11 3 17' fill='none' stroke='%23000' stroke-opacity='.45' stroke-width='4.5' transform='translate(1 1.5)'/%3E%3Cpath d='M9 33C5 22 5 8 11 5s7 11 3 17' fill='none' stroke='url(%23g)' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") 50% 0 / 22px 40px repeat-x; }
-.hud-ob-lines { --lh: calc(27px * var(--hud-fs, 1)); position: relative; }
-.hud-ob-lines li { display: flex; align-items: flex-start; gap: 0; background: repeating-linear-gradient(180deg, transparent 0 calc(var(--lh) - 1px), var(--rule) calc(var(--lh) - 1px) var(--lh)); }
-.hud-ob-lines .num { flex: none; width: 38px; box-sizing: border-box; padding-right: 9px; text-align: right; font: 400 calc(23px * var(--hud-fs, 1))/var(--lh) 'Caveat', 'Segoe Print', cursive; color: var(--gel); }
-.hud-ob-lines .ink { position: relative; flex: 0 1 auto; min-width: 0; padding-left: 10px; }
-.hud-ob-lines .ink .hud-lore-text { display: block; color: var(--ink) !important; text-shadow: none !important; font-family: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive; font-size: calc(21px * var(--hud-fs, 1)); line-height: var(--lh); overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 11 4 4; }
-.hud-ob-lines .stroke { position: absolute; left: 10px; right: 0; bottom: 0; height: 2.5px; border-radius: 3px 12px 12px 3px; background: var(--gel); opacity: .85; clip-path: polygon(0 0, 100% 35%, 100% 60%, 0 100%); pointer-events: none; }
-.hud-ob-lines li + li { margin-top: calc(var(--lh) * .5); }
-.hud-os-card .hud-ob-note .hud-ob-lines .hud-remember { margin: 2px 0 0 auto; }
-/* Загнутый уголок и ручка на обложке. */
-.hud-ob-note .curl { position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; background: linear-gradient(135deg, color-mix(in srgb, var(--page) 60%, #fff) 0 12%, color-mix(in srgb, var(--page) 88%, #fff) 30%, color-mix(in srgb, var(--page) 70%, #000) 50%, transparent 50.5%); filter: drop-shadow(-2px -2px 2px rgba(0,0,0,.35)); }
-.hud-ob-note .pen { display: block; width: min(250px, 74%); height: auto; margin: -9px 0 0 auto; position: relative; z-index: 3; transform: rotate(-2.5deg); transform-origin: 100% 50%; filter: drop-shadow(0 5px 4px rgba(0,0,0,.6)); overflow: visible; animation: hud-ob-pen 3.2s ease-in-out infinite; }
-@container (max-width: 379px) {
-  .hud-ob-note .sheet { padding: 25px 8px 18px 0; background: var(--glare), linear-gradient(color-mix(in srgb, var(--page) var(--g), transparent), color-mix(in srgb, var(--page) var(--g), transparent)); }
-  .hud-ob-note .board { padding: 13px 6px 10px 7px; }
-  .hud-ob-lines { --lh: calc(23px * var(--hud-fs, 1)); }
-  .hud-ob-lines li { display: block; padding-left: 9px; }
-  .hud-ob-lines li::after { content: ''; display: block; clear: both; }
-  .hud-ob-lines .num { float: left; width: auto; padding: 0 6px 0 0; font-size: calc(21px * var(--hud-fs, 1)); }
-  .hud-ob-lines .ink { padding: 0; } .hud-ob-lines .ink .hud-lore-text { display: inline; font-size: calc(18.5px * var(--hud-fs, 1)); }
-  .hud-ob-lines .ink { display: block; }
-  .hud-ob-lines .stroke { left: 0; }
-  .hud-os-card .hud-ob-note .hud-ob-lines .hud-remember { position: absolute; right: 0; bottom: calc(var(--lh) * -.9); top: auto; transform: none; margin: 0; }
-  .hud-ob-lines li { position: relative; } .hud-ob-lines li + li { margin-top: var(--lh); }
-  .hud-ob-lines { padding-bottom: 36px !important; }
-}
-@keyframes hud-ob-lift { 0%, 100% { transform: none; } 50% { transform: rotateX(7deg) translateY(-1px); } }
-@keyframes hud-ob-pen { 0%, 100% { transform: rotate(-2.5deg); } 25% { transform: rotate(-4.5deg) translate(-6px, -2px); } 60% { transform: rotate(-1deg) translate(3px, 0); } }
-
-/* --- Свиток ------------------------------------------------------------------------- */
-.hud-ob-scroll { --hide: color-mix(in srgb, var(--v-acc) 30%, #1b1a26); --hide2: color-mix(in srgb, var(--v-acc) 20%, #100f18); --line: color-mix(in srgb, var(--v-acc) 62%, #f2dcae); --ink: var(--hud-text-on-dark, color-mix(in srgb, var(--v-acc) 9%, #f6f0ea)); --nm: color-mix(in srgb, var(--v-acc) 48%, #fff); --plus: color-mix(in srgb, var(--hide2) 70%, transparent); --plus-ink: color-mix(in srgb, var(--v-acc) 34%, #fff); --plus-line: color-mix(in srgb, var(--line) 75%, transparent); --met0: color-mix(in srgb, var(--v-acc) 26%, #fff4d6); --met1: color-mix(in srgb, var(--v-acc) 62%, #e3bd72); --met2: color-mix(in srgb, var(--v-acc) 58%, #4a2c10); padding: 4px 0 22px; }
-:root:is(.hud-scheme-light, .hud-tavern-light) .hud-ob-scroll { --hide: color-mix(in srgb, var(--v-acc) 16%, #fbf4e8); --hide2: color-mix(in srgb, var(--v-acc) 34%, #ecdcc2); --line: color-mix(in srgb, var(--v-acc) 62%, #5c3a14); --ink: var(--hud-text-on-light, color-mix(in srgb, var(--v-acc) 18%, #2a1a14)); --nm: color-mix(in srgb, var(--v-acc) 55%, #2a0a10); --plus: color-mix(in srgb, var(--v-acc) 8%, #fffaf2); --plus-ink: color-mix(in srgb, var(--v-acc) 50%, #2a1206); --plus-line: color-mix(in srgb, var(--v-acc) 60%, #8a6a3a); }
-.hud-ob-scroll .rod { position: relative; z-index: 2; display: flex; align-items: center; height: 34px; filter: drop-shadow(0 6px 6px rgba(0,0,0,.6)); }
-.hud-ob-scroll .rod > i { flex: 1; min-width: 0; height: 24px; margin: 0 -1px; border-radius: 3px;
-  background: repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 1px, transparent 1px 37px), linear-gradient(180deg, color-mix(in srgb, var(--hide) 72%, #fff) 0, color-mix(in srgb, var(--hide) 88%, #fff) 22%, var(--hide) 48%, color-mix(in srgb, var(--hide2) 80%, #000) 88%, var(--hide2)); box-shadow: inset 0 3px 0 -1.5px color-mix(in srgb, var(--line) 80%, transparent), inset 0 -3px 0 -1.5px color-mix(in srgb, var(--line) 70%, transparent); }
-.hud-ob-scroll .knob { flex: none; width: 26px; height: 34px; overflow: visible; } .hud-ob-scroll .rod > .knob:last-child { transform: scaleX(-1); } .hud-ob-scroll .knob .mt { fill: var(--met1); }
-.hud-ob-scroll .rod.is-b { margin-top: -14px; animation: hud-ob-rollup 6s cubic-bezier(.3, .1, .2, 1) infinite; }
-/* Полотно: истёртые волнистые края, тиснёная рамка, тень от валиков. */
-.hud-ob-scroll .skin { position: relative; margin: -13px 25px 0; padding: 26px 26px 28px; color: var(--ink);
-  background: linear-gradient(180deg, rgba(0,0,0,.5) 8px, transparent 17px, transparent calc(100% - 14px), rgba(0,0,0,.4) calc(100% - 5px)), linear-gradient(162deg, rgba(255,255,255,.13), rgba(255,255,255,.04) 28%, transparent 28.3%), linear-gradient(90deg, color-mix(in srgb, color-mix(in srgb, var(--hide) 70%, var(--line)) calc(var(--g) + 26%), transparent), color-mix(in srgb, var(--hide) calc(var(--g) + 10%), transparent) 14% 86%, color-mix(in srgb, color-mix(in srgb, var(--hide) 70%, var(--line)) calc(var(--g) + 26%), transparent));
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='90'%3E%3Cpath d='M10 0H2C5 8 1 14 3 22s-3 12 0 20 4 9 1 17 2 11 0 18-3 7-2 13h8Z'/%3E%3C/svg%3E") 0 0 / 10px 90px repeat-y, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='90'%3E%3Cpath d='M0 0h8c1 7-4 11-1 19s-1 12 1 19-4 10-2 18 3 9 1 16-1 11 1 18H0Z'/%3E%3C/svg%3E") 100% 0 / 10px 90px repeat-y, linear-gradient(#000 0 0) 50% 0 / calc(100% - 19px) 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='90'%3E%3Cpath d='M10 0H2C5 8 1 14 3 22s-3 12 0 20 4 9 1 17 2 11 0 18-3 7-2 13h8Z'/%3E%3C/svg%3E") 0 0 / 10px 90px repeat-y, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='90'%3E%3Cpath d='M0 0h8c1 7-4 11-1 19s-1 12 1 19-4 10-2 18 3 9 1 16-1 11 1 18H0Z'/%3E%3C/svg%3E") 100% 0 / 10px 90px repeat-y, linear-gradient(#000 0 0) 50% 0 / calc(100% - 19px) 100% no-repeat;
-  animation: hud-ob-unroll 6s cubic-bezier(.3, .1, .2, 1) infinite; }
-.hud-ob-scroll .skin::before { content: ''; position: absolute; inset: 15px 13px 13px; border: 1px solid color-mix(in srgb, var(--line) 62%, transparent); outline: 1px solid color-mix(in srgb, var(--line) 30%, transparent); outline-offset: -5px; pointer-events: none; }
-.hud-ob-scroll .corner { position: absolute; width: 27px; height: 27px; } .hud-ob-scroll .corner path { fill: var(--met1); stroke: color-mix(in srgb, var(--v-acc) 40%, #1c0e06); } .hud-ob-scroll .corner circle:first-of-type { fill: var(--met2); } .hud-ob-scroll .corner circle:last-of-type { fill: var(--met0); }
-.hud-ob-scroll .corner:nth-child(1) { left: 11px; top: 13px; } .hud-ob-scroll .corner:nth-child(2) { right: 11px; top: 13px; transform: scaleX(-1); }
-.hud-ob-scroll .corner:nth-child(3) { left: 11px; bottom: 11px; transform: scaleY(-1); } .hud-ob-scroll .corner:nth-child(4) { right: 11px; bottom: 11px; transform: scale(-1); }
-.hud-ob-scroll ol { position: relative; display: flex; flex-direction: column; gap: 6px; }
-.hud-ob-scroll li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 7px 13px; align-items: center; }
-/* Номер — буквица на золочёной плашке. */
-.hud-ob-scroll .mark { display: inline-grid; grid-auto-flow: column; align-items: baseline; justify-content: center; gap: 1px; min-width: 36px; min-height: 34px; box-sizing: border-box; padding: 4px 5px 6px; align-content: center; font: 400 calc(20px * var(--hud-fs, 1))/1 'Playfair Display', Georgia, serif; color: color-mix(in srgb, var(--v-acc) 22%, #160b04); text-shadow: none !important; background: linear-gradient(140deg, var(--met0), var(--met1) 45%, var(--met2)); border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--met2), inset 0 0 0 3px var(--met0), 0 2px 5px rgba(0,0,0,.45); }
-.hud-ob-scroll .mark small { font-size: .7em; color: color-mix(in srgb, var(--v-acc) 26%, #1c0e04) !important; opacity: 1; }
-.hud-ob-scroll .hud-lore-text { min-width: 0; color: var(--ink) !important; text-shadow: none !important; font-family: var(--ob-serif); font-size: calc(15.5px * var(--hud-fs, 1)); line-height: 1.45; overflow-wrap: break-word; hyphens: auto; text-wrap: pretty; }
-.hud-ob-scroll .hud-lore-text::first-letter { color: var(--nm); font-size: 1.35em; line-height: 1; }
-.hud-ob-scroll .orn { grid-column: 1 / -1; justify-self: center; width: 150px; height: 13px; fill: var(--line); stroke: var(--line); stroke-width: 1.3; stroke-linecap: round; }
-.hud-ob-scroll .seal { position: absolute; z-index: 3; left: 50%; bottom: 0; width: 54px; height: 57px; margin-left: -27px; pointer-events: none; transform-origin: 50% 20%; animation: hud-ob-seal 3.4s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(0,0,0,.5)); }
-.hud-ob-scroll .wax { width: 100%; height: 100%; overflow: visible; }
-@container (max-width: 379px) {
-  .hud-ob-scroll .rod { height: 30px; } .hud-ob-scroll .rod > i { height: 21px; } .hud-ob-scroll .knob { width: 17px; height: 26px; }
-  .hud-ob-scroll .skin { margin-inline: 8px; padding: 32px 15px 30px; } .hud-ob-scroll .skin::before { inset: 15px 7px; outline-offset: -4px; }
-  .hud-ob-scroll .corner { width: 20px; height: 20px; } .hud-ob-scroll .corner:nth-child(odd) { left: 6px; } .hud-ob-scroll .corner:nth-child(even) { right: 6px; }
-  .hud-ob-scroll li { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
-  .hud-ob-scroll .mark { justify-self: start; grid-area: 1 / 1; min-height: 30px; } .hud-os-card .hud-ob-scroll .hud-remember { grid-area: 1 / 2; }
-  .hud-ob-scroll .hud-lore-text { grid-column: 1 / -1; font-size: calc(14px * var(--hud-fs, 1)); }
-  .hud-ob-scroll .orn { width: 110px; }
-}
-@keyframes hud-ob-unroll { 0%, 30%, 100% { clip-path: inset(0 -20px 0 -20px); } 11% { clip-path: inset(0 -20px 76% -20px); } }
-@keyframes hud-ob-rollup { 0%, 30%, 100% { transform: none; } 11% { transform: translateY(-20px) scaleY(1.12); } }
-@keyframes hud-ob-seal { 0%, 100% { transform: none; } 30% { transform: rotate(5deg); } 70% { transform: rotate(-5deg); } }
-
 /* --- Кармашки ------------------------------------------------------------------------ */
 .hud-ob-pockets { --cloth: color-mix(in srgb, var(--v-acc) 26%, #322a30); --cloth2: color-mix(in srgb, var(--v-acc) 36%, #3c3138); --thread: color-mix(in srgb, var(--v-acc) 30%, #f3dcc0); --tape: color-mix(in srgb, var(--v-acc) 55%, #5a2c3c); --tag: color-mix(in srgb, var(--v-acc) 22%, #221a20); --tag-ink: color-mix(in srgb, var(--v-acc) 22%, #ffeedd); --tag-line: color-mix(in srgb, var(--v-acc) 40%, #d9b98a); padding-top: 14px; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-ob-pockets { --cloth: color-mix(in srgb, var(--v-acc) 14%, #eadfd0); --cloth2: color-mix(in srgb, var(--v-acc) 10%, #f8f0e4); --thread: color-mix(in srgb, var(--v-acc) 60%, #8a5a48); --tape: color-mix(in srgb, var(--v-acc) 60%, #c98a94); --tag: #fffaf0; --tag-ink: var(--hud-text-on-light, #3a2418); --tag-line: rgba(120,80,40,.55); }
@@ -334,7 +248,8 @@
 .hud-ob-pockets .pill::before { content: ''; position: absolute; inset: 0 3px 3px; border: 1.3px dashed color-mix(in srgb, var(--thread) 60%, transparent); border-top: 0; border-radius: 2px 2px 11px 11px; pointer-events: none; }
 .hud-ob-pockets .nm { display: block; } .hud-ob-pockets li b { font-size: calc(14px * var(--hud-fs, 1)); line-height: 1.25; overflow-wrap: break-word; hyphens: auto; } .hud-ob-pockets .nm::first-letter { text-transform: uppercase; }
 .hud-ob-pockets small { display: block; margin-top: 2px; font: italic 400 calc(12.5px * var(--hud-fs, 1))/1.35 var(--ob-serif); color: color-mix(in srgb, currentColor 84%, var(--hud-grey, #8a8690)); overflow-wrap: break-word; hyphens: auto; }
-:is(.hud-ob-pockets, .hud-ob-case) .qty { margin-left: 4px; font-style: normal; font-weight: 700; color: color-mix(in srgb, var(--v-acc) 45%, var(--ob-hi)); }
+:is(.hud-ob-pockets, .hud-ob-case) .qty { display: inline-block; white-space: nowrap; margin-left: 4px; font-style: normal; font-weight: 700; color: color-mix(in srgb, var(--v-acc) 45%, var(--ob-hi)); }
+:root:is(.hud-scheme-light, .hud-tavern-light) :is(.hud-ob-pockets, .hud-ob-case) .qty { color: color-mix(in srgb, var(--v-acc) 40%, #2a1018); }
 @container (max-width: 379px) {
   /* Узкая карточка: группы друг под другом, вещь выглядывает из пиллюли слева, строка за строкой. */
   .hud-ob-pockets .tier { display: contents; } .hud-ob-pockets .cloth { padding: 12px 7px 10px; gap: 10px; }

@@ -233,26 +233,17 @@
   .hud-os-card .hud-cyc-caps { flex-wrap: wrap; justify-content: space-between; row-gap: 10px; }
   .hud-os-card .hud-cyc-caps .bar { flex: 1 1 100%; order: 3; }
   /* Виды блоков в узкой карточке (обход всех видов, 2026-10-30). */
-  /* Возраст «Годовые кольца»: бирка рядом с кругом сжималась до буквы в строке — бирка под кругом. */
-  .hud-os-card .hud-f-age.is-rings { flex-wrap: wrap; justify-content: center; }
-  .hud-os-card .hud-f-age.is-rings .label { flex: 1 1 100%; }
   /* Ожидание «Поворот»: рельс 84px оставлял тексту ~60px — рельс уже, текст во всю ширину. */
   .hud-os-card .hud-f-exp.is-arrow { grid-template-columns: 40px minmax(0, 1fr); gap: 6px; }
   .hud-os-card .hud-f-exp.is-arrow .rail { width: 40px; height: 64px; }
   /* Роль «Визитка»: капитель 1.08em рвала «Реставр / атор». */
   .hud-os-card .hud-f-role.is-stack .front b { font-size: .92em; letter-spacing: .02em; }
   /* Флаги «Доска детектива»: две записки в ряд — по слогу в строке. Одна. */
-  .hud-os-card .hud-f-flags.is-pins .cork { grid-template-columns: minmax(0, 1fr); padding: 16px 12px 12px; }
-  .hud-os-card .hud-f-flags.is-pins .card::after { display: none !important; }
   /* Инвентарь «Карточки»: бирка группы уходила за край карточки. */
   .hud-os-card .hud-v-item .hud-v-tag { max-width: 100%; white-space: normal; border-radius: 10px; overflow-wrap: anywhere; }
   /* Воспоминания «Бусины»: колонка бусины 26px + отступ — тексту мало. */
   .hud-os-card .hud-v-beads li { grid-template-columns: 16px minmax(0, 1fr); gap: 6px; }
   .hud-os-card .hud-v-beads { padding-left: 0; }
-  /* Расписание «Билеты»: корешок 74px и крупный шрифт — «Перезво / нить». */
-  .hud-os-card .hud-f-sched.is-tickets .stub { width: 50px; padding: 6px 3px; }
-  .hud-os-card .hud-f-sched.is-tickets .main { padding: 8px 10px 9px; }
-  .hud-os-card .hud-f-sched.is-tickets .ev { font-size: .98em; }
   /* Одежда «Слои»: образец ткани слева отнимал треть ширины. */
   .hud-os-card .hud-f-clothes.is-layers .swatch { gap: 8px; margin-left: calc(var(--i) * 8px); padding-right: 10px; }
   .hud-os-card .hud-f-clothes.is-layers .cloth { width: 32px; height: 30px; }
@@ -409,26 +400,17 @@
   .hud-os-card .hud-cyc-caps { flex-wrap: wrap; justify-content: space-between; row-gap: 10px; }
   .hud-os-card .hud-cyc-caps .bar { flex: 1 1 100%; order: 3; }
   /* Виды блоков в узкой карточке (обход всех видов, 2026-10-30). */
-  /* Возраст «Годовые кольца»: бирка рядом с кругом сжималась до буквы в строке — бирка под кругом. */
-  .hud-os-card .hud-f-age.is-rings { flex-wrap: wrap; justify-content: center; }
-  .hud-os-card .hud-f-age.is-rings .label { flex: 1 1 100%; }
   /* Ожидание «Поворот»: рельс 84px оставлял тексту ~60px — рельс уже, текст во всю ширину. */
   .hud-os-card .hud-f-exp.is-arrow { grid-template-columns: 40px minmax(0, 1fr); gap: 6px; }
   .hud-os-card .hud-f-exp.is-arrow .rail { width: 40px; height: 64px; }
   /* Роль «Визитка»: капитель 1.08em рвала «Реставр / атор». */
   .hud-os-card .hud-f-role.is-stack .front b { font-size: .92em; letter-spacing: .02em; }
   /* Флаги «Доска детектива»: две записки в ряд — по слогу в строке. Одна. */
-  .hud-os-card .hud-f-flags.is-pins .cork { grid-template-columns: minmax(0, 1fr); padding: 16px 12px 12px; }
-  .hud-os-card .hud-f-flags.is-pins .card::after { display: none !important; }
   /* Инвентарь «Карточки»: бирка группы уходила за край карточки. */
   .hud-os-card .hud-v-item .hud-v-tag { max-width: 100%; white-space: normal; border-radius: 10px; overflow-wrap: anywhere; }
   /* Воспоминания «Бусины»: колонка бусины 26px + отступ — тексту мало. */
   .hud-os-card .hud-v-beads li { grid-template-columns: 16px minmax(0, 1fr); gap: 6px; }
   .hud-os-card .hud-v-beads { padding-left: 0; }
-  /* Расписание «Билеты»: корешок 74px и крупный шрифт — «Перезво / нить». */
-  .hud-os-card .hud-f-sched.is-tickets .stub { width: 50px; padding: 6px 3px; }
-  .hud-os-card .hud-f-sched.is-tickets .main { padding: 8px 10px 9px; }
-  .hud-os-card .hud-f-sched.is-tickets .ev { font-size: .98em; }
   /* Одежда «Слои»: образец ткани слева отнимал треть ширины. */
   .hud-os-card .hud-f-clothes.is-layers .swatch { gap: 8px; margin-left: calc(var(--i) * 8px); padding-right: 10px; }
   .hud-os-card .hud-f-clothes.is-layers .cloth { width: 32px; height: 30px; }
