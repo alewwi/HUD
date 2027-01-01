@@ -781,8 +781,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.41-species.1**
+Test branch `species` — **23.91.42-species.1**
 
+- 🎨 More than twenty views are redrawn, “Place” has over a hundred pictures in three settings, and the Archive has a “Height” tab. Clothes hang straight, inventory items got twenty new drawings, and wounds that have not healed do not vanish. The background of “Weight and height” follows the slider again.
 - 🎨 Letters on buttons of the theme colour are readable on any colour: dark on light, white on dark. Light themes are no longer muddy at night, and letters and icons sit exactly in the middle of their circles. Secrets no longer lose their words, and the arrow in intercepts is fixed.
 - ⋯ The card buttons are gathered in a labelled “⋯” menu, and the card is shorter on phones. The assistant's paperclip asks first: a file or a sample from the chat. Pumpkins and New Year fireworks come and go on time.
 - 📎 Clothespins: you decide which blocks come first. Memory starts with the newest, and the HUD understands dates in words. “Map”, “Ship's log”, “Traces”, “Stained glass” and “Palette” are redrawn. The HUD loads as one file, and editing a message no longer clashes with a new HUD.

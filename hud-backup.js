@@ -12,9 +12,9 @@
 // чат записала отставшая вкладка: возвращаем то, что выбирает сам игрок (НАСТРОЙКИ);
 // записи по ходам остаются как в чате, они идут за его сообщениями.
 
-import { КЛЮЧ_АССИСТЕНТА } from './assistant-log.js?v=23.91.41-species.1';
-import { КЛЮЧ_ПОДПИСИ, отпечатки, сдвигПоОтпечаткам, применитьСдвиг } from './chat-shift.js?v=23.91.41-species.1';
-import { ключЧата, копииЧатов, сохранитьЧат } from './chat-copy.js?v=23.91.41-species.1';
+import { КЛЮЧ_АССИСТЕНТА } from './assistant-log.js?v=23.91.42-species.1';
+import { КЛЮЧ_ПОДПИСИ, отпечатки, сдвигПоОтпечаткам, применитьСдвиг } from './chat-shift.js?v=23.91.42-species.1';
+import { ключЧата, копииЧатов, сохранитьЧат } from './chat-copy.js?v=23.91.42-species.1';
 
 const ПОЗЖЕ_МС = 4000, СНОВА_МС = 15000, ПОПЫТОК = 5;
 export const МЕТКА = 'tavernosHudCopy';
@@ -22,7 +22,7 @@ const ВИД_ЧАТА = 'tavernOS_hud_look';   // у него своё врем�
 const КЛЮЧ_СТАТОВ = 'tavernosHudStats';   // какие свои статы включены в чате (stats-chat.js)
 const НЕ_НАШИ = new Set([КЛЮЧ_АССИСТЕНТА, КЛЮЧ_ПОДПИСИ, МЕТКА]);
 const НАСТРОЙКИ = new Set(['hud_phone_look', 'hud_phone_wall', 'hud_phone_chat_bg', 'hud_phone_music', 'hud_age_choice', 'tavernosHudGender', 'tavernosHudPins', 'tavernosPhotoEdits',
-  'tavernosHudEdits', 'tavernosHudFamily', 'tavernosHudArms', 'tavernosHudPlaces', КЛЮЧ_СТАТОВ]);
+  'tavernosHudEdits', 'tavernosHudFamily', 'tavernosHudArms', 'tavernosHudPlaces', 'tavernosHudHeights', КЛЮЧ_СТАТОВ]);
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const клон = (v) => JSON.parse(JSON.stringify(v));

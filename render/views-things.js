@@ -6,10 +6,11 @@
 // шкалы (секреты). Разбор данных — в render/views.js, рисунки — в
 // view-props.js и view-props-art.js, оформление — css/views-things.css.
 
-import { escapeHtml, applyTooltips, безБуквицы } from '../utils.js?v=23.91.41-species.1';
-import { ико } from './view-icons.js?v=23.91.41-species.1';
-import { рисунокВещи, холст } from './view-props.js?v=23.91.41-species.1';
-import { бусина, породаБусины, кадрПлёнки, катушка, роза, прутик, барабан, курок, дымок, гильза, замок, голос, ручка, печать, набалдашник } from './view-props-art.js?v=23.91.41-species.1';
+import { escapeHtml, applyTooltips, безБуквицы } from '../utils.js?v=23.91.42-species.1';
+import { ико } from './view-icons.js?v=23.91.42-species.1';
+import { рисунокВещи } from './view-props.js?v=23.91.42-species.1';
+import { пометка, карандаш, сургуч, шишка, нажатиеХранимого } from './vid-keeps.js?v=23.91.42-species.1';
+import { бусина, породаБусины, кадрПлёнки, катушка, роза, прутик, барабан, курок, дымок, гильза, замок, голос } from './view-props-art.js?v=23.91.42-species.1';
 
 const ф = (x) => +x.toFixed(1);
 
@@ -92,16 +93,24 @@ export function видШипов({ сила, деталь, кого, сопер�
 
 /* --- Блокнот и свиток -------------------------------------------------------------- */
 
+// Росчерк ручкой под записью: у соседних записей штрих и цвет чернил разные. .gl — блик, бежит по штриху под мышью.
+const РОСЧЕРКИ = [
+  'M3 8Q10 1 18 8T33 8T48 8T63 8T78 8T93 8T108 8T123 8Q131 3 142 7C158 11 178 9 197 5',
+  'M3 5C50 1 120 8 197 3M24 11C70 8 120 13 166 9',
+  'M3 9C14 9 24 3 20 2S13 11 27 10S46 3 42 2S35 11 49 10S68 3 64 2S57 11 71 10S90 3 86 2S79 11 93 10C120 12 160 5 197 8',
+  'M3 8C30 4 58 10 84 7M116 7C142 10 170 4 197 7M100 1.5V12.5M95 4L105 10M105 4L95 10',
+  'M5 4C70 1 130 3 194 4C130 5 76 6 30 9C80 8 120 8 158 11',
+  'M3 7H15M23 7H35M43 7H55M63 7H75M83 7H95M103 7H115M123 7C146 7 164 12 173 7S160 0 163 6S184 12 197 4',
+];
+const росчерк = (i) => `<svg class="sep" viewBox="0 0 200 14" aria-hidden="true"><path pathLength="100" d="${РОСЧЕРКИ[i % 6]}"/><path class="gl" pathLength="100" d="${РОСЧЕРКИ[i % 6]}"/></svg>`;
 export function видБлокнота(все) {
-  return `<div class="hud-v hud-v-imp hud-ob-note"><div class="board"><i class="under" aria-hidden="true"></i><div class="sheet"><i class="coil" aria-hidden="true"></i><ol class="hud-ob-lines">${все.map((п, i) =>
-    `<li class="hud-lore-item"><span class="num">${i + 1}</span><span class="ink">${текстПункта(п)}<i class="stroke" aria-hidden="true"></i></span>${п.кнопка}</li>`).join('')}</ol><i class="curl" aria-hidden="true"></i></div></div>${ручка()}</div>`;
+  return `<div class="hud-v hud-v-imp hud-ob-note vk"><div class="board"><i class="under" aria-hidden="true"></i><div class="sheet"><i class="coil" aria-hidden="true"></i><ol class="hud-ob-lines">${все.map((п, i) =>
+    `<li class="hud-lore-item pc${i % 5}"><span class="num">${i + 1}${пометка(i, п.текст)}</span><span class="ink">${текстПункта(п)}</span>${п.кнопка}${росчерк(i)}</li>`).join('')}</ol><i class="curl" aria-hidden="true"></i></div></div>${карандаш()}</div>`;
 }
-// Между параграфами — лавровая ветвь, по углам — латунные накладки, как на старых книгах.
-const лавр = '<svg class="orn" viewBox="0 0 160 16" aria-hidden="true"><path fill="none" d="M8 8h144"/>' + Array.from({ length: 12 }, (_, i) => { const л = i < 6, x = л ? 20 + i * 10 : 90 + (i - 6) * 10, д = л ? 1 : -1; return `<path stroke="none" d="M${x} 8q${2 * д}-6 ${9 * д}-6.5q${-1 * д} 5.5 ${-9 * д} 6.5ZM${x} 8q${2 * д} 6 ${9 * д} 6.5q${-1 * д}-5.5 ${-9 * д}-6.5Z"/>`; }).join('') + '</svg>';
-const уголок = () => холст('0 0 40 40', 'corner', ({ л }) => `<path d="M0 0h38L26 12c-8 0-14 6-14 14L0 38Z" fill="${л(['#fff0b8', '#d6a445', '#8f611c'], [0, 0, 1, 1])}" stroke="#5e3c10" stroke-width="1"/><circle cx="8.5" cy="8.5" r="2.8" fill="#7a5216"/><circle cx="7.9" cy="7.9" r="1.5" fill="#ffeeb8"/>`);
+// Каждый параграф начинается буквицей (::first-letter), номер стоит в разрыве росчерка, внизу сургуч в цвет темы.
 export function видСвитка(все) {
-  const валик = (класс) => `<div class="rod${класс}" aria-hidden="true">${набалдашник()}<i></i>${набалдашник()}</div>`;
-  return `<div class="hud-v hud-v-imp hud-ob-scroll">${валик('')}<div class="skin">${уголок() + уголок() + уголок() + уголок()}<ol>${все.map((п, i) => `<li class="hud-lore-item"><span class="mark"><small>§</small>${i + 1}</span>${текстПункта(п)}${п.кнопка}${i < все.length - 1 ? лавр : ''}</li>`).join('')}</ol></div>${валик(' is-b')}<div class="seal" aria-hidden="true">${печать()}</div></div>`;
+  const валик = (класс) => `<div class="rod${класс}" aria-hidden="true">${шишка()}<i></i>${шишка()}</div>`;
+  return `<div class="hud-v hud-v-imp hud-ob-scroll vk">${валик('')}<div class="skin"><ol>${все.map((п, i) => `<li class="hud-lore-item"><span class="par"><small>§</small>${i + 1}</span>${текстПункта(п)}${п.кнопка}</li>`).join('')}</ol></div>${валик(' is-b')}<div class="seal" aria-hidden="true">${сургуч()}</div></div>`;
 }
 
 /* --- Инвентарь: кармашки и «по важности» --------------------------------------------- */
@@ -153,6 +162,8 @@ export function видШкалСекретов(секреты) {
 export function действиеПредметов(e) {
   const узел = e.target && e.target.closest ? e.target : null;
   if (!узел || узел.closest('.hud-remember, a, .hud-help-mark')) return false;
+  // Выключатель вывески и печать с ручкой («Статус»).
+  if (нажатиеХранимого(узел)) return true;
   // Медальон: длинное описание сложено до пяти строк, нажатие раскрывает.
   const описание = узел.closest('.hud-rl-lk [data-rl-more]');
   if (описание) { описание.setAttribute('aria-expanded', String(описание.classList.toggle('is-full'))); return true; }

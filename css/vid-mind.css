@@ -1,0 +1,267 @@
+/* hud-manager/css/vid-mind.css
+   Украшения видов: Мысли («Фонарь»), скрытый подтекст («Симпатические чернила»), ревность («Треугольник», «Мысли»).
+   Рисунки — render/vid-mind.js. Цвета только из темы, текст плотный, фон следует «Фону плашек».
+   Движение: пауза и пуск общие (views.css, .hud-v *). */
+
+/* Общее: металл в цвет темы, огонь и жар. */
+.hud-f-thoughts.is-lamp, .hud-f-subtext.is-ink, .hud-v-jeal.is-triangle, .hud-v-jeal.is-thought {
+  --vm-acc: var(--t-acc, var(--v-acc));
+  --vm-m1: color-mix(in srgb, var(--vm-acc) 24%, #f0e8ec); --vm-m2: color-mix(in srgb, var(--vm-acc) 36%, #978e95);
+  --vm-m3: color-mix(in srgb, var(--vm-acc) 32%, #4b434a); --vm-m4: color-mix(in srgb, var(--vm-acc) 26%, #241e24);
+  --vm-fire: #ffab3d; --vm-core: #fff3c9; --vm-hot: #ff7a2c; --vm-brand: color-mix(in srgb, var(--vm-hot) 27%, color-mix(in srgb, var(--vm-acc) 16%, #42181c)); --vm-brand-ink: color-mix(in srgb, var(--vm-hot) 16%, var(--vm-ink));
+  --vm-ink: var(--hud-text-on-dark, #eee6ea); --vm-warm: color-mix(in srgb, #ffcf8f 62%, var(--vm-ink));
+  container-type: inline-size; width: 100%; box-sizing: border-box;
+}
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-thoughts.is-lamp, :root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-subtext.is-ink, :root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-jeal.is-triangle, :root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-jeal.is-thought {
+  --vm-m1: color-mix(in srgb, var(--vm-acc) 14%, #fff); --vm-m2: color-mix(in srgb, var(--vm-acc) 34%, #c9bfc5); --vm-m3: color-mix(in srgb, var(--vm-acc) 40%, #85787f); --vm-m4: color-mix(in srgb, var(--vm-acc) 36%, #574b52);
+  --vm-brand: color-mix(in srgb, var(--vm-hot) 34%, #fff4ee); --vm-brand-ink: color-mix(in srgb, var(--vm-hot) 24%, var(--vm-ink)); --vm-ink: var(--hud-text-on-light, #2c2428); --vm-warm: color-mix(in srgb, #7c3a0c 78%, var(--vm-ink));
+}
+:is(.hud-f-thoughts.is-lamp, .hud-f-subtext.is-ink, .hud-v-jeal.is-triangle, .hud-v-jeal.is-thought) .m1 { stop-color: var(--vm-m1); } :is(.hud-f-thoughts.is-lamp, .hud-f-subtext.is-ink, .hud-v-jeal.is-triangle, .hud-v-jeal.is-thought) .m2 { stop-color: var(--vm-m2); } :is(.hud-f-thoughts.is-lamp, .hud-f-subtext.is-ink, .hud-v-jeal.is-triangle, .hud-v-jeal.is-thought) .m3 { stop-color: var(--vm-m3); } :is(.hud-f-thoughts.is-lamp, .hud-f-subtext.is-ink, .hud-v-jeal.is-triangle, .hud-v-jeal.is-thought) .m4 { stop-color: var(--vm-m4); }
+
+/* ================================ ФОНАРЬ ================================== */
+/* Темнота — стекло в цвет темы; свет от огня и мягкое пятно ровно под мыслью. */
+.hud-f-thoughts.is-lamp .dark {
+  --lit: 1; --glow: #ffb65a; --dusk: color-mix(in srgb, var(--vm-acc) 16%, #120d13);
+  position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 26px; padding: 12px 30px 14px 20px; border-radius: 14px;
+  background: var(--glass-sheen, none), color-mix(in srgb, var(--dusk) calc(34% + var(--hud-card-inner-alpha, 15%) * .5), transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vm-acc) 26%, transparent), inset 0 0 44px 12px color-mix(in srgb, var(--dusk) 86%, transparent), var(--f-shadow);
+}
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-thoughts.is-lamp .dark { --glow: #ffdc8c; --dusk: color-mix(in srgb, var(--vm-acc) 46%, #b9a9b6); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vm-acc) 34%, transparent), inset 0 0 26px color-mix(in srgb, var(--dusk) 60%, transparent), var(--f-shadow); }
+.hud-f-thoughts.is-lamp .post { position: relative; display: block; width: 104px; grid-area: 1 / 1; align-self: start; }
+.hud-f-thoughts.is-lamp .lantern { position: relative; z-index: 2; display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; cursor: pointer; transform-origin: 50% 4px; }
+.hud-f-thoughts.is-lamp .lantern:focus-visible { outline: 1.5px solid var(--vm-acc); outline-offset: 2px; border-radius: 12px; }
+.hud-f-thoughts.is-lamp .body { display: block; width: 100%; height: auto; overflow: visible; }
+/* Свет расходится от огня; тёмные спицы — тени от боковых трубок. */
+.hud-f-thoughts.is-lamp .rays {
+  position: absolute; left: 50%; top: 61%; width: 960px; height: 480px; translate: -50% -50%; z-index: 0; pointer-events: none; opacity: var(--lit); transition: opacity .5s, scale .5s cubic-bezier(.2, .8, .2, 1);
+  background: conic-gradient(from 90deg, transparent 0 4deg, #0000 9deg, color-mix(in srgb, var(--dusk) 38%, transparent) 26deg 34deg, #0000 48deg 132deg, color-mix(in srgb, var(--dusk) 38%, transparent) 146deg 154deg, #0000 171deg 189deg, color-mix(in srgb, var(--dusk) 38%, transparent) 206deg 214deg, #0000 228deg 312deg, color-mix(in srgb, var(--dusk) 38%, transparent) 326deg 334deg, #0000 351deg),
+    radial-gradient(closest-side, color-mix(in srgb, var(--glow) 74%, transparent), color-mix(in srgb, var(--glow) 34%, transparent) 11%, color-mix(in srgb, var(--glow) 15%, transparent) 27%, color-mix(in srgb, var(--glow) 6%, transparent) 56%, transparent 84%);
+  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent 96%); mask: radial-gradient(closest-side, #000 30%, transparent 96%);
+}
+.hud-f-thoughts.is-lamp .pool { grid-area: 1 / 2; align-self: stretch; margin: -4px -14px; position: relative; z-index: 0; pointer-events: none; }
+.hud-f-thoughts.is-lamp .pool::before {
+  content: ''; position: absolute; inset: 2px 0; border-radius: 44px; filter: blur(13px); opacity: var(--lit); transition: opacity .5s, scale .5s; transform-origin: 0 50%;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--glow) 24%, transparent), color-mix(in srgb, var(--glow) 21%, transparent) 60%, color-mix(in srgb, var(--glow) 14%, transparent));
+}
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-thoughts.is-lamp .pool::before { background: linear-gradient(90deg, #fff0c6, #fff4d8 60%, color-mix(in srgb, #fff6e2 82%, transparent)); }
+.hud-f-thoughts.is-lamp .mote { position: absolute; width: calc(3px * var(--s)); height: calc(3px * var(--s)); border-radius: 50%; background: color-mix(in srgb, var(--glow) 70%, #fff); box-shadow: 0 0 5px var(--glow); opacity: .8; }
+.hud-f-thoughts.is-lamp .dark > p {
+  grid-area: 1 / 2; position: relative; z-index: 1; margin: 0; padding: 14px 0; font-family: var(--f-serif); font-size: 1.12em; line-height: 1.55; text-wrap: pretty; overflow-wrap: break-word;
+  --hud-accent-text: color-mix(in srgb, #ffc877 74%, var(--vm-ink)); color: color-mix(in srgb, #ffe3b3 40%, var(--vm-ink)); transition: color .5s;
+}
+:root:not(.hud-scheme-light, .hud-tavern-light) .hud-f-thoughts.is-lamp .dark > p { text-shadow: 0 1px 2px color-mix(in srgb, var(--dusk) 80%, transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-thoughts.is-lamp .dark > p { --hud-accent-text: #8a4a10; color: color-mix(in srgb, #5a2c08 34%, var(--vm-ink)); }
+/* Сам фонарь. */
+.hud-f-thoughts.is-lamp .hook { fill: none; stroke: var(--vm-m3); stroke-width: 3; stroke-linecap: round; }
+.hud-f-thoughts.is-lamp .ring { fill: none; stroke: var(--vm-m2); stroke-width: 2.8; }
+.hud-f-thoughts.is-lamp .bail { fill: none; stroke: var(--vm-m3); stroke-width: 3; stroke-linecap: round; }
+.hud-f-thoughts.is-lamp .tube { fill: none; stroke: var(--vm-m3); stroke-width: 7.5; stroke-linecap: round; }
+.hud-f-thoughts.is-lamp .hi { fill: none; stroke: var(--vm-m1); stroke-width: 1.3; stroke-linecap: round; }
+.hud-f-thoughts.is-lamp .ln { stroke: var(--vm-m4); stroke-width: 1; stroke-linejoin: round; }
+.hud-f-thoughts.is-lamp .slit { fill: none; stroke: var(--vm-m4); stroke-width: 2.2; stroke-linecap: round; }
+.hud-f-thoughts.is-lamp .seam { fill: none; stroke: var(--vm-m1); stroke-width: 1; opacity: .7; }
+.hud-f-thoughts.is-lamp .b1 { stop-color: color-mix(in srgb, var(--vm-acc) 18%, #ffe2a6); } .hud-f-thoughts.is-lamp .b2 { stop-color: color-mix(in srgb, var(--vm-acc) 26%, #c69249); } .hud-f-thoughts.is-lamp .b3 { stop-color: color-mix(in srgb, var(--vm-acc) 24%, #5c3c1c); }
+.hud-f-thoughts.is-lamp .g1 { stop-color: #ffe7a8; stop-opacity: .95; } .hud-f-thoughts.is-lamp .g2 { stop-color: #ffb04a; stop-opacity: .62; } .hud-f-thoughts.is-lamp .g3 { stop-color: color-mix(in srgb, var(--vm-acc) 40%, #ffd9a0); stop-opacity: .26; }
+.hud-f-thoughts.is-lamp .globe { stroke: color-mix(in srgb, var(--vm-m1) 80%, transparent); stroke-width: 1.2; filter: drop-shadow(0 0 9px color-mix(in srgb, #ffb65a 75%, transparent)); transition: opacity .5s, filter .5s; }
+.hud-f-thoughts.is-lamp .shine { fill: none; stroke: #fff; stroke-opacity: .75; stroke-width: 2.4; stroke-linecap: round; } .hud-f-thoughts.is-lamp .s2 { stroke-width: 1.4; stroke-opacity: .5; }
+.hud-f-thoughts.is-lamp .wire { fill: none; stroke: var(--vm-m3); stroke-width: 1.5; }
+.hud-f-thoughts.is-lamp .wick { fill: #5b4030; } .hud-f-thoughts.is-lamp .shaft { fill: none; stroke: var(--vm-m2); stroke-width: 2.4; }
+.hud-f-thoughts.is-lamp .kn { fill: color-mix(in srgb, var(--vm-acc) 24%, #d8a558); stroke: var(--vm-m4); stroke-width: 1; } .hud-f-thoughts.is-lamp .nt { fill: none; stroke: color-mix(in srgb, var(--vm-acc) 24%, #5c3c1c); stroke-width: 1.1; }
+:is(.hud-f-thoughts.is-lamp, .hud-f-subtext.is-ink) .size { transform-box: fill-box; transform-origin: 50% 100%; transition: scale .5s cubic-bezier(.3, 1.3, .5, 1); } :is(.hud-f-thoughts.is-lamp, .hud-f-subtext.is-ink) .fire { transform-box: fill-box; transform-origin: 50% 100%; }
+:is(.hud-f-thoughts.is-lamp, .hud-f-subtext.is-ink) .size .flame { fill: var(--vm-fire); } :is(.hud-f-thoughts.is-lamp, .hud-f-subtext.is-ink) .size .core { fill: var(--vm-core); }
+.hud-f-thoughts.is-lamp .knob { transform-box: fill-box; transform-origin: 50% 50%; transition: rotate .5s cubic-bezier(.3, 1.3, .5, 1); }
+.hud-f-thoughts.is-lamp .moth { position: absolute; z-index: 3; right: -12px; top: 30%; width: 27px; height: 20px; overflow: visible; rotate: -28deg; transition: opacity .5s, translate .7s cubic-bezier(.5, 0, .7, .4); pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)); }
+.hud-f-thoughts.is-lamp .w1 { fill: color-mix(in srgb, var(--vm-acc) 26%, #d9bd94); stroke: color-mix(in srgb, var(--vm-acc) 30%, #5a3d2a); stroke-width: .7; } .hud-f-thoughts.is-lamp .w2 { fill: color-mix(in srgb, var(--vm-acc) 42%, #a98459); stroke: color-mix(in srgb, var(--vm-acc) 30%, #5a3d2a); stroke-width: .6; }
+.hud-f-thoughts.is-lamp .moth .eye { fill: color-mix(in srgb, var(--vm-acc) 50%, #6a4a34); } .hud-f-thoughts.is-lamp .bug { fill: #5b4133; } .hud-f-thoughts.is-lamp .ant { fill: none; stroke: #8a6a50; stroke-width: .7; stroke-linecap: round; }
+.hud-f-thoughts.is-lamp .wings { transform-box: fill-box; transform-origin: 50% 50%; }
+/* Фитиль прикручен: огонёк с ноготь, свет красный и тесный, мотылёк улетел. */
+.hud-f-thoughts.is-lamp.is-low .dark { --lit: .42; --glow: #ff8a4a; }
+.hud-f-thoughts.is-lamp.is-low .size { scale: .5; } .hud-f-thoughts.is-lamp.is-low .size .flame { fill: #ff8230; }
+.hud-f-thoughts.is-lamp.is-low .rays { scale: .62; } .hud-f-thoughts.is-lamp.is-low .globe { filter: drop-shadow(0 0 4px color-mix(in srgb, #ff8a4a 60%, transparent)); }
+.hud-f-thoughts.is-lamp.is-low .knob { rotate: -140deg; } .hud-f-thoughts.is-lamp.is-low .moth { opacity: 0; translate: 46px -44px; }
+.hud-f-thoughts.is-lamp.is-low .g1 { stop-opacity: .55; } .hud-f-thoughts.is-lamp.is-low .g2 { stop-opacity: .3; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-thoughts.is-lamp.is-low .dark { --lit: .7; --glow: #ffc18c; }
+@container (max-width: 330px) {
+  .hud-f-thoughts.is-lamp .dark { grid-template-columns: minmax(0, 1fr); gap: 2px 0; padding: 10px 16px 14px; }
+  .hud-f-thoughts.is-lamp .post { width: 92px; justify-self: center; } .hud-f-thoughts.is-lamp .pool, .hud-f-thoughts.is-lamp .dark > p { grid-area: 2 / 1; }
+  .hud-f-thoughts.is-lamp .pool { margin: -6px -8px; } .hud-f-thoughts.is-lamp .rays { height: 620px; width: 760px; }
+  .hud-f-thoughts.is-lamp .pool::before { border-radius: 30px; transform-origin: 50% 0; background: linear-gradient(180deg, color-mix(in srgb, var(--glow) 20%, transparent), color-mix(in srgb, var(--glow) 15%, transparent)); }
+  .hud-f-thoughts.is-lamp .dark > p { font-size: 1.05em; }
+}
+
+/* ========================= СИМПАТИЧЕСКИЕ ЧЕРНИЛА ========================== */
+/* Лист — стекло цвета темы. Строки обычного письма — маской по всему листу, тайные стоят ровно между ними. */
+.hud-f-subtext.is-ink .sheet {
+  --row: calc(34px * var(--hud-fs, 1)); --pen: color-mix(in srgb, var(--vm-acc) 46%, var(--hud-grey, #8a8690));
+  position: relative; overflow: hidden; isolation: isolate; min-height: 128px; padding: 14px 116px 16px 22px; border-radius: 3px; color: var(--vm-ink);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  background: var(--glass-sheen, none), linear-gradient(180deg, transparent 49.500%, color-mix(in srgb, #000 20%, transparent) 50%, color-mix(in srgb, #fff 12%, transparent) 50.600%, transparent 53%), linear-gradient(135deg, var(--f-glass), var(--f-glass-2));
+  box-shadow: inset 0 0 0 1px var(--f-paper-edge);
+}
+/* Загнутый уголок. */
+.hud-f-subtext.is-ink .sheet::after { content: ''; position: absolute; right: 0; top: 0; width: 20px; height: 20px; background: linear-gradient(225deg, transparent 50%, color-mix(in srgb, var(--vm-acc) 42%, var(--f-paper)) 50% 74%, color-mix(in srgb, var(--vm-acc) 20%, var(--f-paper-2))); filter: drop-shadow(-2px 2px 2px rgba(0, 0, 0, .35)); }
+.hud-f-subtext.is-ink .lines { position: relative; z-index: 1; padding-top: calc(var(--row) * .5); }
+.hud-f-subtext.is-ink .rows {
+  position: absolute; left: 0; right: -14px; top: 0; bottom: calc(var(--row) * -1.5); pointer-events: none; background: var(--pen);
+  --pismo: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='720'%20height='216'%20viewBox='0%200%20720%20216'%3E%3Cdefs%3E%3Cpath%20id='a'%20d='M0%200c2.6-2%204.5-12%202.9-12s-2.6%2012%20.6%2012c2.6-1%203.6-6%201.9-6s-2.1%206%201.5%206c1-1%201.6-4%201.8-6l-.9%206c.6-3%201.6-6%202.8-6s0%206%201.2%206q1.6-1%202.2-6q-1%206%201%206c.4-3%201.4-6%203-6s1%206-1%206-1.4-6%201-6q.4%206%202%206'/%3E%3Cpath%20id='b'%20d='M0%200c1-1%201.6-4%201.8-6l-.9%206c.5-3%201.4-6%202.4-6s.2%204-.3%206c.5-3%201.4-6%202.4-6s0%206%201.2%206c.6-3%201.6-6%202.8-6q.4%205-1%206t1.2-5c0%205-1%2011-2.7%2010s1-4.400%203.700-5c1-2%202-6%202.400-9l-1%208q0%201%201.400%201c2.6-1%203.6-6%201.9-6s-2.1%206%201.5%206q1.6-1%202.2-6q-1%206%201%206'/%3E%3Cpath%20id='c'%20d='M0%200c1-1%201.6-4%201.8-6l-.9%206c.6-3%201.6-6%202.8-6s0%206%201.2%206q1.6-1%202.2-6q-1%206%201%206c.4-3%201.4-6%203-6s1%206-1%206-1.4-6%201-6q.4%206%202%206'/%3E%3Cpath%20id='d'%20d='M0%200c1-2%202-6%202.400-9l-1%208q0%201%201.400%201c.4-3%201.4-6%203-6s1%206-1%206-1.4-6%201-6q.4%206%202%206c2.6-2%204.5-12%202.9-12s-2.6%2012%20.6%2012c1-1%201.6-4%201.8-6l-.9%206c.6-3%201.6-6%202.8-6s0%206%201.2%206c2.6-1%203.6-6%201.9-6s-2.1%206%201.5%206c1-1%201.6-4%201.8-6l-.9%206c.5-3%201.4-6%202.4-6s.2%204-.3%206c.5-3%201.4-6%202.4-6s0%206%201.2%206'/%3E%3Cpath%20id='e'%20d='M0%200c2.6-1%203.6-6%201.9-6s-2.1%206%201.5%206q1.6-1%202.2-6q-1%206%201%206'/%3E%3Cpath%20id='f'%20d='M0%200c.6-3%201.6-6%202.8-6q.4%205-1%206t1.2-5c0%205-1%2011-2.7%2010s1-4.400%203.700-5c1-1%201.6-4%201.8-6l-.9%206c.6-3%201.6-6%202.8-6s0%206%201.2%206q1.6-1%202.2-6q-1%206%201%206c2.6-2%204.5-12%202.9-12s-2.6%2012%20.6%2012c.4-3%201.4-6%203-6s1%206-1%206-1.4-6%201-6q.4%206%202%206c1-2%202-6%202.400-9l-1%208q0%201%201.400%201c2.6-1%203.6-6%201.9-6s-2.1%206%201.5%206'/%3E%3Cpath%20id='g'%20d='M0%200c1-1%201.6-4%201.8-6l-.9%206c.5-3%201.4-6%202.4-6s.2%204-.3%206c.5-3%201.4-6%202.4-6s0%206%201.2%206c2.6-1%203.6-6%201.9-6s-2.1%206%201.5%206q1.6-1%202.2-6q-1%206%201%206'/%3E%3Cpath%20id='h'%20d='M0%200c2.6-2%204.5-12%202.9-12s-2.6%2012%20.6%2012c.4-3%201.4-6%203-6s1%206-1%206-1.4-6%201-6q.4%206%202%206c1-2%202-6%202.400-9l-1%208q0%201%201.400%201q1.6-1%202.2-6q-1%206%201%206c1-1%201.6-4%201.8-6l-.9%206c.6-3%201.6-6%202.8-6s0%206%201.2%206'/%3E%3Cpath%20id='i'%20d='M0%200c2.6-1%203.6-6%201.9-6s-2.1%206%201.5%206c1-1%201.6-4%201.8-6l-.9%206c.6-3%201.6-6%202.8-6s0%206%201.2%206c.6-3%201.6-6%202.8-6q.4%205-1%206t1.2-5c0%205-1%2011-2.7%2010s1-4.400%203.700-5c1-1%201.6-4%201.8-6l-.9%206c.5-3%201.4-6%202.4-6s.2%204-.3%206c.5-3%201.4-6%202.4-6s0%206%201.2%206q1.6-1%202.2-6q-1%206%201%206c2.6-2%204.5-12%202.9-12s-2.6%2012%20.6%2012'/%3E%3C/defs%3E%3Cg%20fill='none'%20stroke='%23000'%20stroke-width='1.1'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cuse%20href='%23c'%20x='8'%20y='21'/%3E%3Cuse%20href='%23i'%20x='27'%20y='21'/%3E%3Cuse%20href='%23e'%20x='59'%20y='21'/%3E%3Cuse%20href='%23i'%20x='72'%20y='21'/%3E%3Cuse%20href='%23b'%20x='103'%20y='21'/%3E%3Cuse%20href='%23i'%20x='128'%20y='21'/%3E%3Cuse%20href='%23d'%20x='159'%20y='21'/%3E%3Cuse%20href='%23a'%20x='190'%20y='21'/%3E%3Cuse%20href='%23i'%20x='216'%20y='21'/%3E%3Cuse%20href='%23g'%20x='249'%20y='21'/%3E%3Cuse%20href='%23f'%20x='267'%20y='21'/%3E%3Cuse%20href='%23b'%20x='300'%20y='21'/%3E%3Cuse%20href='%23a'%20x='327'%20y='21'/%3E%3Cuse%20href='%23b'%20x='353'%20y='21'/%3E%3Cuse%20href='%23g'%20x='378'%20y='21'/%3E%3Cuse%20href='%23h'%20x='398'%20y='21'/%3E%3Cuse%20href='%23g'%20x='424'%20y='21'/%3E%3Cuse%20href='%23d'%20x='442'%20y='21'/%3E%3Cuse%20href='%23f'%20x='473'%20y='21'/%3E%3Cuse%20href='%23c'%20x='506'%20y='21'/%3E%3Cuse%20href='%23h'%20x='525'%20y='21'/%3E%3Cuse%20href='%23b'%20x='550'%20y='21'/%3E%3Cuse%20href='%23f'%20x='577'%20y='21'/%3E%3Cuse%20href='%23c'%20x='609'%20y='21'/%3E%3Cuse%20href='%23f'%20x='629'%20y='21'/%3E%3Cuse%20href='%23g'%20x='662'%20y='21'/%3E%3Cuse%20href='%23d'%20x='681'%20y='21'/%3E%3Cuse%20href='%23a'%20x='5'%20y='57'/%3E%3Cuse%20href='%23e'%20x='31'%20y='57'/%3E%3Cuse%20href='%23c'%20x='44'%20y='57'/%3E%3Cuse%20href='%23a'%20x='62'%20y='57'/%3E%3Cuse%20href='%23b'%20x='89'%20y='57'/%3E%3Cuse%20href='%23h'%20x='114'%20y='57'/%3E%3Cuse%20href='%23f'%20x='140'%20y='57'/%3E%3Cuse%20href='%23c'%20x='174'%20y='57'/%3E%3Cuse%20href='%23d'%20x='192'%20y='57'/%3E%3Cuse%20href='%23g'%20x='225'%20y='57'/%3E%3Cuse%20href='%23b'%20x='243'%20y='57'/%3E%3Cuse%20href='%23a'%20x='270'%20y='57'/%3E%3Cuse%20href='%23g'%20x='295'%20y='57'/%3E%3Cuse%20href='%23d'%20x='314'%20y='57'/%3E%3Cuse%20href='%23e'%20x='346'%20y='57'/%3E%3Cuse%20href='%23c'%20x='358'%20y='57'/%3E%3Cuse%20href='%23f'%20x='377'%20y='57'/%3E%3Cuse%20href='%23h'%20x='409'%20y='57'/%3E%3Cuse%20href='%23e'%20x='435'%20y='57'/%3E%3Cuse%20href='%23h'%20x='447'%20y='57'/%3E%3Cuse%20href='%23b'%20x='471'%20y='57'/%3E%3Cuse%20href='%23g'%20x='497'%20y='57'/%3E%3Cuse%20href='%23a'%20x='516'%20y='57'/%3E%3Cuse%20href='%23i'%20x='541'%20y='57'/%3E%3Cuse%20href='%23f'%20x='573'%20y='57'/%3E%3Cuse%20href='%23i'%20x='606'%20y='57'/%3E%3Cuse%20href='%23c'%20x='638'%20y='57'/%3E%3Cuse%20href='%23e'%20x='657'%20y='57'/%3E%3Cuse%20href='%23h'%20x='669'%20y='57'/%3E%3Cuse%20href='%23e'%20x='9'%20y='93'/%3E%3Cuse%20href='%23d'%20x='22'%20y='93'/%3E%3Cuse%20href='%23h'%20x='54'%20y='93'/%3E%3Cuse%20href='%23d'%20x='79'%20y='93'/%3E%3Cuse%20href='%23i'%20x='112'%20y='93'/%3E%3Cuse%20href='%23b'%20x='145'%20y='93'/%3E%3Cuse%20href='%23d'%20x='170'%20y='93'/%3E%3Cuse%20href='%23b'%20x='201'%20y='93'/%3E%3Cuse%20href='%23h'%20x='228'%20y='93'/%3E%3Cuse%20href='%23e'%20x='252'%20y='93'/%3E%3Cuse%20href='%23b'%20x='264'%20y='93'/%3E%3Cuse%20href='%23f'%20x='291'%20y='93'/%3E%3Cuse%20href='%23i'%20x='325'%20y='93'/%3E%3Cuse%20href='%23g'%20x='356'%20y='93'/%3E%3Cuse%20href='%23h'%20x='374'%20y='93'/%3E%3Cuse%20href='%23c'%20x='399'%20y='93'/%3E%3Cuse%20href='%23a'%20x='418'%20y='93'/%3E%3Cuse%20href='%23d'%20x='445'%20y='93'/%3E%3Cuse%20href='%23f'%20x='476'%20y='93'/%3E%3Cuse%20href='%23i'%20x='509'%20y='93'/%3E%3Cuse%20href='%23a'%20x='541'%20y='93'/%3E%3Cuse%20href='%23f'%20x='567'%20y='93'/%3E%3Cuse%20href='%23g'%20x='599'%20y='93'/%3E%3Cuse%20href='%23a'%20x='618'%20y='93'/%3E%3Cuse%20href='%23e'%20x='645'%20y='93'/%3E%3Cuse%20href='%23h'%20x='657'%20y='93'/%3E%3Cuse%20href='%23b'%20x='683'%20y='93'/%3E%3Cuse%20href='%23a'%20x='6'%20y='129'/%3E%3Cuse%20href='%23g'%20x='31'%20y='129'/%3E%3Cuse%20href='%23f'%20x='51'%20y='129'/%3E%3Cuse%20href='%23d'%20x='82'%20y='129'/%3E%3Cuse%20href='%23b'%20x='115'%20y='129'/%3E%3Cuse%20href='%23f'%20x='141'%20y='129'/%3E%3Cuse%20href='%23c'%20x='174'%20y='129'/%3E%3Cuse%20href='%23b'%20x='193'%20y='129'/%3E%3Cuse%20href='%23a'%20x='220'%20y='129'/%3E%3Cuse%20href='%23b'%20x='247'%20y='129'/%3E%3Cuse%20href='%23a'%20x='273'%20y='129'/%3E%3Cuse%20href='%23d'%20x='299'%20y='129'/%3E%3Cuse%20href='%23a'%20x='332'%20y='129'/%3E%3Cuse%20href='%23b'%20x='356'%20y='129'/%3E%3Cuse%20href='%23a'%20x='382'%20y='129'/%3E%3Cuse%20href='%23c'%20x='409'%20y='129'/%3E%3Cuse%20href='%23b'%20x='427'%20y='129'/%3E%3Cuse%20href='%23e'%20x='453'%20y='129'/%3E%3Cuse%20href='%23i'%20x='466'%20y='129'/%3E%3Cuse%20href='%23f'%20x='498'%20y='129'/%3E%3Cuse%20href='%23c'%20x='530'%20y='129'/%3E%3Cuse%20href='%23g'%20x='550'%20y='129'/%3E%3Cuse%20href='%23a'%20x='569'%20y='129'/%3E%3Cuse%20href='%23g'%20x='595'%20y='129'/%3E%3Cuse%20href='%23b'%20x='613'%20y='129'/%3E%3Cuse%20href='%23c'%20x='639'%20y='129'/%3E%3Cuse%20href='%23f'%20x='658'%20y='129'/%3E%3Cuse%20href='%23e'%20x='692'%20y='129'/%3E%3Cuse%20href='%23b'%20x='7'%20y='165'/%3E%3Cuse%20href='%23e'%20x='34'%20y='165'/%3E%3Cuse%20href='%23g'%20x='46'%20y='165'/%3E%3Cuse%20href='%23f'%20x='66'%20y='165'/%3E%3Cuse%20href='%23h'%20x='100'%20y='165'/%3E%3Cuse%20href='%23i'%20x='124'%20y='165'/%3E%3Cuse%20href='%23h'%20x='156'%20y='165'/%3E%3Cuse%20href='%23i'%20x='183'%20y='165'/%3E%3Cuse%20href='%23e'%20x='215'%20y='165'/%3E%3Cuse%20href='%23g'%20x='227'%20y='165'/%3E%3Cuse%20href='%23f'%20x='244'%20y='165'/%3E%3Cuse%20href='%23i'%20x='276'%20y='165'/%3E%3Cuse%20href='%23h'%20x='307'%20y='165'/%3E%3Cuse%20href='%23a'%20x='333'%20y='165'/%3E%3Cuse%20href='%23e'%20x='359'%20y='165'/%3E%3Cuse%20href='%23d'%20x='370'%20y='165'/%3E%3Cuse%20href='%23h'%20x='401'%20y='165'/%3E%3Cuse%20href='%23i'%20x='427'%20y='165'/%3E%3Cuse%20href='%23h'%20x='458'%20y='165'/%3E%3Cuse%20href='%23e'%20x='484'%20y='165'/%3E%3Cuse%20href='%23f'%20x='495'%20y='165'/%3E%3Cuse%20href='%23a'%20x='528'%20y='165'/%3E%3Cuse%20href='%23b'%20x='553'%20y='165'/%3E%3Cuse%20href='%23c'%20x='579'%20y='165'/%3E%3Cuse%20href='%23i'%20x='598'%20y='165'/%3E%3Cuse%20href='%23f'%20x='630'%20y='165'/%3E%3Cuse%20href='%23i'%20x='664'%20y='165'/%3E%3Cuse%20href='%23a'%20x='8'%20y='201'/%3E%3Cuse%20href='%23e'%20x='33'%20y='201'/%3E%3Cuse%20href='%23f'%20x='47'%20y='201'/%3E%3Cuse%20href='%23b'%20x='79'%20y='201'/%3E%3Cuse%20href='%23h'%20x='105'%20y='201'/%3E%3Cuse%20href='%23d'%20x='131'%20y='201'/%3E%3Cuse%20href='%23b'%20x='162'%20y='201'/%3E%3Cuse%20href='%23g'%20x='189'%20y='201'/%3E%3Cuse%20href='%23f'%20x='207'%20y='201'/%3E%3Cuse%20href='%23c'%20x='240'%20y='201'/%3E%3Cuse%20href='%23h'%20x='258'%20y='201'/%3E%3Cuse%20href='%23a'%20x='284'%20y='201'/%3E%3Cuse%20href='%23d'%20x='309'%20y='201'/%3E%3Cuse%20href='%23h'%20x='342'%20y='201'/%3E%3Cuse%20href='%23b'%20x='366'%20y='201'/%3E%3Cuse%20href='%23g'%20x='391'%20y='201'/%3E%3Cuse%20href='%23e'%20x='410'%20y='201'/%3E%3Cuse%20href='%23c'%20x='423'%20y='201'/%3E%3Cuse%20href='%23i'%20x='443'%20y='201'/%3E%3Cuse%20href='%23f'%20x='476'%20y='201'/%3E%3Cuse%20href='%23h'%20x='509'%20y='201'/%3E%3Cuse%20href='%23e'%20x='535'%20y='201'/%3E%3Cuse%20href='%23a'%20x='548'%20y='201'/%3E%3Cuse%20href='%23i'%20x='573'%20y='201'/%3E%3Cuse%20href='%23f'%20x='606'%20y='201'/%3E%3Cuse%20href='%23c'%20x='638'%20y='201'/%3E%3Cuse%20href='%23f'%20x='658'%20y='201'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask: var(--pismo) 0 0 / auto calc(var(--row) * 6); mask: var(--pismo) 0 0 / auto calc(var(--row) * 6);
+}
+.hud-f-subtext.is-ink .sheet p {
+  position: relative; font-family: var(--f-hand); font-size: 1.1em; line-height: var(--row); overflow-wrap: break-word; color: var(--vm-warm);
+  text-shadow: 0 0 1px color-mix(in srgb, var(--vm-hot) 80%, transparent), 0 0 9px color-mix(in srgb, var(--vm-hot) 55%, transparent);
+  -webkit-mask: linear-gradient(to left top, #000 46%, transparent 54%) 100% 100% / 220% 220% no-repeat; mask: linear-gradient(to left top, #000 46%, transparent 54%) 100% 100% / 220% 220% no-repeat;
+  transition: -webkit-mask-position 1.5s cubic-bezier(.3, .2, .3, 1), mask-position 1.5s cubic-bezier(.3, .2, .3, 1);
+}
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-subtext.is-ink .sheet p { text-shadow: 0 0 1px #c8641c, 0 0 7px rgba(240, 150, 60, .5); }
+.hud-f-subtext.is-ink.is-closed .sheet p { -webkit-mask-position: 0 0; mask-position: 0 0; user-select: none; }
+/* Жар на бумаге: светлое пятно над огнём и подпалина вокруг него. */
+.hud-f-subtext.is-ink .heat {
+  position: absolute; right: -97px; bottom: -62px; width: 320px; height: 300px; z-index: 0; pointer-events: none; transition: opacity .9s, scale .9s; transform-origin: 50% 50%;
+  background: radial-gradient(closest-side, rgba(255, 206, 120, .8), rgba(255, 156, 66, .46) 18%, rgba(190, 88, 30, .3) 36%, rgba(120, 52, 18, .26) 58%, transparent 94%);
+}
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-f-subtext.is-ink .heat { background: radial-gradient(closest-side, rgba(255, 206, 110, .95), rgba(255, 178, 92, .6) 22%, rgba(236, 148, 78, .32) 46%, rgba(190, 106, 52, .2) 64%, transparent 94%); }
+.hud-f-subtext.is-ink.is-closed .heat { opacity: .5; scale: .55; }
+.hud-f-subtext.is-ink .candle { position: absolute; z-index: 2; right: 18px; bottom: 6px; width: 82px; height: auto; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .4)); }
+.hud-f-subtext.is-ink .w1 { stop-color: color-mix(in srgb, var(--vm-acc) 10%, #fff8e6); } .hud-f-subtext.is-ink .w2 { stop-color: color-mix(in srgb, var(--vm-acc) 24%, #ecd9bb); } .hud-f-subtext.is-ink .w3 { stop-color: color-mix(in srgb, var(--vm-acc) 36%, #a98a6e); }
+.hud-f-subtext.is-ink .wax { stroke: none; } .hud-f-subtext.is-ink .melt { fill: color-mix(in srgb, var(--vm-acc) 8%, #fffaf0); } .hud-f-subtext.is-ink .pool-wax { fill: #ffd894; }
+.hud-f-subtext.is-ink .wick { fill: none; stroke: #40291c; stroke-width: 2; stroke-linecap: round; }
+.hud-f-subtext.is-ink .ln { stroke: var(--vm-m4); stroke-width: .8; stroke-linejoin: round; } .hud-f-subtext.is-ink .well { fill: var(--vm-m3); } .hud-f-subtext.is-ink .loop { fill: none; stroke: var(--vm-m2); stroke-width: 3.4; stroke-linecap: round; }
+.hud-f-subtext.is-ink .flame { filter: drop-shadow(0 0 7px rgba(255, 170, 70, .9)); }
+.hud-f-subtext.is-ink.is-closed .size { scale: .62; }
+.hud-f-subtext.is-ink .hint { position: relative; z-index: 2; width: fit-content; max-width: 100%; margin-top: 6px; padding: 3px 9px; border-radius: 3px; color: var(--vm-ink); background: color-mix(in srgb, var(--f-paper) 88%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vm-hot) 50%, var(--f-paper-edge)); }
+.hud-f-subtext.is-ink:not(.is-closed) .hint { padding: 0; box-shadow: none; } .hud-f-subtext.is-ink.is-closed .hint { margin-top: calc(var(--row) * .6); }
+.hud-f-subtext.is-ink.is-closed .rows.rows { bottom: calc(var(--row) * -.45); }
+@container (max-width: 330px) {
+  .hud-f-subtext.is-ink .sheet { padding: 12px 12px max(88px, calc(var(--row) * 2.6)) 14px; } .hud-f-subtext.is-ink .lines { padding-right: 0; } .hud-f-subtext.is-ink .rows { right: -6px; bottom: calc(var(--row) * -2.45); }
+  .hud-f-subtext.is-ink .candle { width: 68px; right: 10px; } .hud-f-subtext.is-ink .heat { right: -112px; bottom: -76px; }
+  .hud-f-subtext.is-ink .hint.hint { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 90px); margin: 0; letter-spacing: 0; line-height: 1.35; text-transform: none; overflow-wrap: normal; } .hud-f-subtext.is-ink.is-closed .hint.hint { min-width: min-content; padding: 3px 7px; }
+  .hud-f-subtext.is-ink .sheet p { font-size: 1.04em; }
+}
+
+/* =============================== ТРЕУГОЛЬНИК ============================== */
+.hud-v-jeal.is-triangle { --love: color-mix(in oklab, var(--vm-acc) 16%, #ff6fa8); --love-2: color-mix(in oklab, var(--love) 62%, #fff); --sting: color-mix(in srgb, var(--vm-acc) 26%, #d9485a);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px clamp(8px, 4%, 16px); border-radius: 16px; background: var(--v-surf); border: 1px solid var(--v-line); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-jeal.is-triangle { --love: color-mix(in oklab, var(--vm-acc) 14%, #e8307c); --love-2: var(--love); --sting: color-mix(in srgb, var(--vm-acc) 24%, #8a1a2c); }
+.hud-v-jeal.is-triangle .scene { flex: 0 1 262px; width: 262px; max-width: 100%; min-width: 0; margin: 0 auto; display: grid; gap: 5px; }
+.hud-v-jeal.is-triangle .nm { min-width: 0; max-width: 100%; font-size: max(.9em, calc(11px * var(--hud-fs, 1))); line-height: 1.25; text-align: center; overflow-wrap: break-word; hyphens: auto; color: inherit; }
+.hud-v-jeal.is-triangle .ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; } .hud-v-jeal.is-triangle .ends .nm { min-width: 25%; } .hud-v-jeal.is-triangle .ends .is-rival { margin-left: auto; color: color-mix(in srgb, var(--vm-hot) 46%, currentColor); }
+.hud-v-jeal.is-triangle .field { position: relative; aspect-ratio: 240 / 214; } .hud-v-jeal.is-triangle .threads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* Медальон: кованый ободок, внутри — снимок или буквы. */
+.hud-v-jeal.is-triangle .fr {
+  position: absolute; z-index: 1; display: block; width: 25%; aspect-ratio: 1; margin: 0; padding: 5px; border: 0; border-radius: 50%; translate: -50% -50%; color: inherit;
+  background: conic-gradient(from 210deg, var(--vm-m1), var(--vm-m3) 22%, var(--vm-m2) 38%, var(--vm-m1) 50%, var(--vm-m3) 72%, var(--vm-m2) 86%, var(--vm-m1));
+  box-shadow: 0 0 0 1px var(--vm-m4), inset 0 0 0 1px color-mix(in srgb, var(--vm-m4) 60%, transparent), 0 6px 10px -2px rgba(0, 0, 0, .6);
+}
+.hud-v-jeal.is-triangle .fr .hud-v-face { width: 100%; height: 100%; font-size: calc(18px * var(--hud-fs, 1)); box-shadow: 0 0 0 1px var(--vm-m4), inset 0 2px 6px rgba(0, 0, 0, .5); }
+.hud-v-jeal.is-triangle .fr.is-owner { left: 50%; top: 16%; width: 27%; } .hud-v-jeal.is-triangle .fr.is-dear { left: 14.2%; top: 82.2%; }
+.hud-v-jeal.is-triangle .fr.is-rival { left: 85.8%; top: 82.2%; cursor: pointer; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, 1.2, .5, 1); }
+.hud-v-jeal.is-triangle .fr.is-rival:focus-visible { outline: 1.5px solid var(--vm-acc); outline-offset: 3px; }
+.hud-v-jeal.is-triangle .back { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; transform: rotateY(180deg); }
+.hud-v-jeal.is-triangle .bd { fill: var(--vm-m3); stroke: var(--vm-m4); stroke-width: 1; } .hud-v-jeal.is-triangle .tp { fill: color-mix(in srgb, var(--vm-acc) 30%, var(--vm-m3)); stroke: var(--vm-m1); stroke-width: 1; } .hud-v-jeal.is-triangle .cd { fill: var(--vm-m1); stroke: var(--vm-m4); stroke-width: .8; stroke-linejoin: round; }
+.hud-v-jeal.is-triangle .fr.is-rival .hud-v-face { backface-visibility: hidden; } .hud-v-jeal.is-triangle.is-turned .fr.is-rival { transform: perspective(300px) rotateY(180deg); }
+/* Кого ревнуют: розовая сторона с сердечками и розовый ободок. */
+.hud-v-jeal.is-triangle .love-halo { fill: none; stroke: color-mix(in srgb, var(--love) 24%, transparent); stroke-width: 15; } .hud-v-jeal.is-triangle .love-line { fill: none; stroke: var(--love); stroke-width: 3; }
+.hud-v-jeal.is-triangle .love { fill: var(--love-2); stroke: var(--love); stroke-width: 1.6; stroke-linejoin: round; } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-jeal.is-triangle .love { stroke: #fff; stroke-width: 1.2; }
+.hud-v-jeal.is-triangle .fr.is-dear { background: linear-gradient(150deg, var(--love-2), var(--love)); box-shadow: 0 0 0 1px var(--love), 0 0 12px color-mix(in srgb, var(--love) 50%, transparent), 0 6px 10px -2px rgba(0, 0, 0, .5); }
+/* К сопернику — колючий стебель; между теми двумя — самая тихая. */
+.hud-v-jeal.is-triangle .stem { fill: none; stroke: var(--sting); stroke-width: 3; } .hud-v-jeal.is-triangle .spikes { fill: var(--sting); } .hud-v-jeal.is-triangle:is(.s4, .s5) { --sting: color-mix(in srgb, var(--vm-hot) 62%, #d9303a); } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-jeal.is-triangle:is(.s4, .s5) { --sting: color-mix(in srgb, var(--vm-hot) 40%, #a81e24); }
+.hud-v-jeal.is-triangle .pair { fill: none; stroke: color-mix(in srgb, currentColor 46%, var(--hud-grey, #8a8690)); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: .1 7; }
+/* Сердце ревнующего: та же линия, что у сторон, и лёгкая заливка. */
+.hud-v-jeal.is-triangle .line-heart { fill: color-mix(in srgb, var(--sting) 20%, transparent); stroke: var(--sting); stroke-width: 3; stroke-linejoin: round; } .hud-v-jeal.is-triangle .cut { fill: none; stroke: var(--sting); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .hud-v-jeal.is-triangle .warm { fill: var(--vm-hot); }
+/* Отвернули снимок соперника — шипы спрятались. */
+.hud-v-jeal.is-triangle .spikes { transition: fill-opacity .4s ease-out; } .hud-v-jeal.is-triangle.is-turned .spikes { fill-opacity: 0; }
+/* Слово силы — бирка с прямым левым краем. */
+.hud-v-jeal.is-triangle .hud-v-jeal-text { flex: 1 1 150px; gap: 7px; } .hud-v-jeal.is-triangle .hud-v-jeal-text p { font-size: 1em; line-height: 1.5; text-wrap: pretty; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+.hud-v-jeal:is(.is-triangle, .is-thought) .hud-v-tag { padding: 3px 10px; white-space: nowrap; color: var(--vm-brand-ink); border: 0; }
+.hud-v-jeal.is-triangle .hud-v-tag { border-radius: 2px 99px 99px 2px; }
+@container (max-width: 330px) { .hud-v-jeal.is-triangle .scene { flex-basis: 100%; } .hud-v-jeal.is-triangle .hud-v-jeal-text { flex-basis: 100%; } .hud-v-jeal.is-triangle .fr .hud-v-face { font-size: calc(14px * var(--hud-fs, 1)); } .hud-v-jeal.is-triangle .fr { padding: 4px; } }
+
+/* =========================== МЫСЛИ (РЕВНОСТЬ) ============================= */
+/* Цвет силы: розовый, янтарный, рыжий, алый, малиновый — с каплей акцента темы. */
+.hud-v-jeal.is-thought, .hud-v-jeal.is-triangle { --lv: color-mix(in oklab, var(--vm-acc) 10%, #ff9c55); } :is(.hud-v-jeal.is-thought, .hud-v-jeal.is-triangle).s1 { --lv: color-mix(in oklab, var(--vm-acc) 10%, #f79cc4); } :is(.hud-v-jeal.is-thought, .hud-v-jeal.is-triangle).s2 { --lv: color-mix(in oklab, var(--vm-acc) 10%, #f5bf4f); } :is(.hud-v-jeal.is-thought, .hud-v-jeal.is-triangle).s4 { --lv: color-mix(in oklab, var(--vm-acc) 10%, #ff6a4a); } :is(.hud-v-jeal.is-thought, .hud-v-jeal.is-triangle).s5 { --lv: color-mix(in oklab, var(--vm-acc) 10%, #f23a68); }
+.hud-v-jeal.is-thought.is-calm { --lv: color-mix(in oklab, var(--vm-acc) 10%, #6fcdb2); }
+.hud-v-jeal.is-thought, .hud-v-jeal.is-triangle { --deep: #2a1520; } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-jeal.is-thought, :root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-jeal.is-triangle { --deep: #fff; }
+/* Белая «Этикетка»: облако плотнее, у треугольника чернила тёмные. */
+:root.hud-skin-label .hud-v-jeal.is-thought { --cl-a: 94%; color: var(--vm-ink); } :root.hud-skin-label .hud-v-jeal.is-thought .thinker { color: #111; }
+:root.hud-skin-label .hud-v-jeal.is-triangle { --vm-ink: #111; --deep: #fff; } :root.hud-skin-label .hud-v-jeal.is-triangle .ends .is-rival { color: #3a1606; }
+/* Пилюли: сила сердечками, роли под именами, поводы со значками. */
+.hud-v-jeal.hud-v-jeal .is-hearts { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1px 6px; white-space: normal; text-transform: none; letter-spacing: 0; text-align: center; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; max-width: 100%; box-sizing: border-box; padding: 3px 10px; color: color-mix(in srgb, var(--lv) 14%, var(--vm-ink)); background: var(--glass-sheen, none), color-mix(in srgb, color-mix(in oklab, var(--lv) 53%, var(--deep)) calc(26% + var(--hud-card-inner-alpha, 15%) * .4), transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lv) 64%, transparent), var(--glass-chip, 0 0 0 0 transparent); }
+.hud-v-jeal .is-hearts .pips { display: inline-flex; gap: 2px; } .hud-v-jeal .is-hearts svg { display: block; width: 10px; height: 9.2px; fill: none; stroke: color-mix(in oklab, var(--lv) 74%, var(--vm-ink)); stroke-width: 1.3; } .hud-v-jeal .is-hearts .is-on { fill: color-mix(in oklab, var(--lv) 90%, var(--vm-ink)); }
+.hud-v-jeal .role, .hud-v-jeal .why { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; box-sizing: border-box; border-radius: 99px; font-weight: 700; line-height: 1.4; color: color-mix(in srgb, var(--tn) 14%, var(--vm-ink)); background: var(--glass-sheen, none), color-mix(in srgb, color-mix(in oklab, var(--tn) 53%, var(--deep)) calc(22% + var(--hud-card-inner-alpha, 15%) * .4), transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tn) 54%, transparent), var(--glass-chip, 0 0 0 0 transparent); }
+.hud-v-jeal .role { padding: 1px 8px; font-size: calc(11px * var(--hud-fs, 1)); text-align: center; } .hud-v-jeal .role.is-dear { --tn: #ff7db4; } .hud-v-jeal .role.is-rival { --tn: #ffa64a; } .hud-v-jeal .role.is-owner { --tn: #b49bff; }
+.hud-v-jeal .why-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; } .hud-v-jeal .why-row .cap { font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .04em; color: color-mix(in srgb, var(--vm-acc) 28%, var(--vm-ink)); }
+.hud-v-jeal .why { padding: 2px 10px 2px 7px; font-size: calc(11.5px * var(--hud-fs, 1)); } .hud-v-jeal .why svg { flex: none; width: 13px; height: 13px; stroke-width: 2; color: color-mix(in oklab, var(--tn) 78%, var(--vm-ink)); } .hud-v-jeal .k0 { --tn: #6fb8f2; } .hud-v-jeal .k1 { --tn: #b99bff; } .hud-v-jeal .k2 { --tn: #63cdb0; } .hud-v-jeal .k3 { --tn: #f2c14e; }
+
+/* Плоское облако: ровный низ и три шапки вырезаны маской, светлая кромка — тень всего слоя. Фон следует «Плашкам». */
+.hud-v-jeal.is-thought { --burn: 10%; --burn-c: var(--lv); --cl-hi: color-mix(in srgb, var(--lv) 42%, color-mix(in srgb, var(--vm-acc) 30%, #f0e0ec)); --cl-c: color-mix(in srgb, var(--burn-c) var(--burn), color-mix(in srgb, var(--vm-acc) 24%, #453243)); --cl-a: calc(50% + var(--hud-card-inner-alpha, 15%) * .5); }
+.hud-v-jeal.is-thought .sky { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: end; padding: 8px 4px 2px; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-jeal.is-thought { --cl-hi: color-mix(in srgb, var(--lv) 60%, color-mix(in srgb, var(--vm-acc) 40%, #8d7886)); --cl-c: color-mix(in srgb, var(--burn-c) calc(var(--burn) * .7), color-mix(in srgb, var(--vm-acc) 9%, #fff)); --cl-a: calc(62% + var(--hud-card-inner-alpha, 15%) * .38); }
+.hud-v-jeal.is-thought.s3 { --burn: 14%; } .hud-v-jeal.is-thought.s4 { --burn: 18%; } .hud-v-jeal.is-thought.s5 { --burn: 24%; }
+.hud-v-jeal.is-thought .cloud { position: relative; grid-area: 1 / 2; isolation: isolate; margin: 4px 0 14px; }
+.hud-v-jeal.is-thought .fluff { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--cl-a); filter: drop-shadow(0 0 .7px var(--cl-hi)) drop-shadow(0 -1px 0 var(--cl-hi)) drop-shadow(0 5px 7px rgba(0, 0, 0, .26)); }
+.hud-v-jeal.is-thought .skin { --o: #000 calc(100% - .7px), transparent; --r: clamp(31px, 10.5cqi, 48px); --d: calc(var(--r) * 2); --b: clamp(54px, 25cqi, 124px); --s: clamp(44px, 19cqi, 92px); position: absolute; inset: 0; background: var(--glass-sheen, none), linear-gradient(180deg, color-mix(in srgb, var(--cl-hi) 16%, var(--cl-c)), var(--cl-c) 70%);
+  --m: linear-gradient(#000 0 0) 0 calc(28px + var(--r)) / 100% calc(100% - 28px - var(--d)) no-repeat, linear-gradient(#000 0 0) 50% 28px / calc(100% - var(--d)) calc(100% - 28px) no-repeat, radial-gradient(closest-side, var(--o)) 0 28px / var(--d) var(--d) no-repeat, radial-gradient(closest-side, var(--o)) 100% 28px / var(--d) var(--d) no-repeat, radial-gradient(closest-side, var(--o)) 0 100% / var(--d) var(--d) no-repeat, radial-gradient(closest-side, var(--o)) 100% 100% / var(--d) var(--d) no-repeat,
+    radial-gradient(closest-side, var(--o)) 14% 12px / var(--s) var(--s) no-repeat, radial-gradient(closest-side, var(--o)) 42% 0 / var(--b) var(--b) no-repeat, radial-gradient(closest-side, var(--o)) 80% 9px / var(--s) var(--s) no-repeat;
+  -webkit-mask: var(--m); mask: var(--m); }
+.hud-v-jeal.is-thought .in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px 14px; padding: 36px 26px 18px; }
+.hud-v-jeal.is-thought .who { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; text-align: center; font-size: max(.94em, calc(11px * var(--hud-fs, 1))); line-height: 1.25; } .hud-v-jeal.is-thought .who b { min-width: 0; overflow-wrap: break-word; hyphens: auto; color: var(--vm-ink); }
+.hud-v-jeal.is-thought .who.is-rival b { color: color-mix(in srgb, var(--vm-fire) 20%, var(--vm-ink)); }
+.hud-v-jeal.is-thought .who .hud-v-face { width: 50px; height: 50px; font-size: calc(17px * var(--hud-fs, 1)); box-shadow: 0 0 0 2px var(--cl-hi), 0 0 0 5px color-mix(in srgb, var(--cl-hi) 35%, transparent), 0 4px 8px rgba(0, 0, 0, .35); }
+.hud-v-jeal.is-thought .is-long .who { align-self: start; }
+.hud-v-jeal.is-thought .hurt { display: grid; justify-items: center; gap: 3px; } .hud-v-jeal.is-thought .heart { width: 56px; height: auto; overflow: visible; margin-top: -2px; }
+.hud-v-jeal.is-thought .hud-v-tag { align-self: center; border-radius: 99px; } .hud-v-jeal.is-thought .why-row { grid-column: 1 / -1; justify-content: center; position: relative; z-index: 1; } .hud-v-jeal.is-thought .me { display: grid; justify-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.hud-v-jeal.is-thought .in p { grid-column: 1 / -1; font-size: 1em; line-height: 1.5; font-style: italic; text-align: center; text-wrap: pretty; hyphens: auto; hyphenate-limit-chars: 10 4 4; color: var(--vm-ink); }
+.hud-v-jeal.is-thought .in.is-half { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hud-v-jeal.is-thought .is-half .hurt { justify-self: end; } .hud-v-jeal.is-thought .is-half .who { justify-self: start; }
+.hud-v-jeal.is-thought .in.is-alone { grid-template-columns: auto minmax(0, 1fr); } .hud-v-jeal.is-thought .in.is-alone p { grid-column: 2; text-align: start; }
+/* Сердце той же выделки: плоское, с такой же кромкой; знак внутри — сила ревности. */
+.hud-v-jeal.is-thought .body { fill: color-mix(in oklab, var(--lv) 72%, #ffe3ee); transition: fill .35s ease-out; stroke: color-mix(in srgb, var(--lv) 22%, #fff); stroke-width: 1.4; stroke-linejoin: round; } :root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-jeal.is-thought .body { fill: color-mix(in oklab, var(--lv) 70%, #fff); stroke: color-mix(in oklab, var(--lv) 62%, #5a2338); }
+/* Сердце — кнопка: нажали, и оно успокоилось — трещина сошлась, облако посветлело. */
+.hud-v-jeal.is-thought .beat { display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 14px; } .hud-v-jeal.is-thought .beat:focus-visible { outline: 1.5px solid var(--lv); outline-offset: 3px; }
+.hud-v-jeal.is-thought .crk, .hud-v-jeal.is-thought .bolt { transition: opacity .3s ease-out; } .hud-v-jeal.is-thought.is-calm .crk, .hud-v-jeal.is-thought.is-calm .bolt { opacity: 0; } .hud-v-jeal.is-thought .half { transform: var(--t); transition: transform .5s cubic-bezier(.3, 1.3, .5, 1); } .hud-v-jeal.is-thought.is-calm .half { transform: none; }
+.hud-v-jeal.is-thought .hi { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; } .hud-v-jeal.is-thought .mini { fill: none; stroke: #8d2c50; stroke-width: 2.2; stroke-linejoin: round; } .hud-v-jeal.is-thought .crk { fill: none; stroke: #7a2242; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .hud-v-jeal.is-thought .bolt { fill: #ffe29a; stroke: #7a2242; stroke-width: 1.6; stroke-linejoin: round; }
+.hud-v-jeal.is-thought .who, .hud-v-jeal.is-thought .hud-v-tag, .hud-v-jeal.is-thought .in p { position: relative; z-index: 1; }
+/* Тот, кто ревнует, и пузырьки от него к облаку. */
+.hud-v-jeal.is-thought .thinker { grid-area: 1 / 1; position: relative; display: grid; justify-items: center; align-content: end; gap: 5px; min-width: 0; height: 100%; padding-right: 10px; text-align: center; }
+.hud-v-jeal.is-thought .thinker b { max-width: 100%; font-size: max(.86em, calc(11px * var(--hud-fs, 1))); line-height: 1.2; overflow-wrap: break-word; hyphens: auto; } .hud-v-jeal.is-thought .thinker .hud-v-face { width: 48px; height: 48px; font-size: calc(17px * var(--hud-fs, 1)); }
+/* Дорожка мысли: облачка от головы к облаку, каждое больше прежнего. */
+.hud-v-jeal.is-thought .trail { position: relative; width: 100%; height: 58px; margin-bottom: 2px; } .hud-v-jeal.is-thought .puff { position: absolute; border-radius: 50%; opacity: var(--cl-a); background: color-mix(in srgb, var(--cl-hi) 12%, var(--cl-c)); box-shadow: 0 0 0 1px var(--cl-hi), 0 3px 4px rgba(0, 0, 0, .26); }
+.hud-v-jeal.is-thought .p1 { width: 7px; height: 7px; left: 46%; bottom: 2px; } .hud-v-jeal.is-thought .p2 { width: 13px; height: 13px; left: 52%; bottom: 15px; } .hud-v-jeal.is-thought .p3 { width: 21px; height: 21px; left: 62%; bottom: 35px; }
+@container (max-width: 400px) {
+  .hud-v-jeal.is-thought .sky { grid-template-columns: minmax(0, 1fr); padding: 4px 0 0; }
+  .hud-v-jeal.is-thought .who { font-size: max(.86em, calc(11px * var(--hud-fs, 1))); }
+  .hud-v-jeal.is-thought .cloud { grid-area: auto; margin: 2px 0 30px; } .hud-v-jeal.is-thought .in { gap: 6px 4px; padding: 32px 14px 18px; }
+  .hud-v-jeal.is-thought .who .hud-v-face { width: 36px; height: 36px; }
+  .hud-v-jeal.is-thought .hurt { display: contents; } .hud-v-jeal.is-thought .heart { width: clamp(38px, 21cqi, 58px); margin-top: 0; } .hud-v-jeal.is-thought .in:not(.is-alone, .is-half, .is-long) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hud-v-jeal.is-thought .in:not(.is-alone) .hud-v-tag { grid-area: 3 / 1 / 4 / -1; justify-self: center; } .hud-v-jeal.is-thought .in:not(.is-alone) .beat { grid-area: 2 / 1 / 3 / -1; justify-self: center; } .hud-v-jeal.is-thought .in:not(.is-alone) .who { grid-row: 1; align-self: start; } .hud-v-jeal.is-thought .in:not(.is-alone, .is-long) .who.is-rival { grid-column: 2; }
+  .hud-v-jeal.is-thought .in.is-alone p { grid-column: 1 / -1; text-align: center; } .hud-v-jeal.is-thought .in.is-alone { justify-items: center; } .hud-v-jeal.is-thought .in.is-alone .beat { justify-self: end; } .hud-v-jeal.is-thought .in.is-alone .hud-v-tag { justify-self: start; }
+  .hud-v-jeal.is-thought .in.is-alone { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
+  .hud-v-jeal.is-thought .in.is-half.is-half:not(.is-long) .beat { grid-area: 1 / 1; justify-self: end; } .hud-v-jeal.is-thought .in.is-half.is-half:not(.is-long) .who.is-rival { grid-column: 2; }
+  .hud-v-jeal.is-thought .in.is-long { grid-template-columns: minmax(0, 1fr); } .hud-v-jeal.is-thought .in.is-long .who { justify-self: center; } .hud-v-jeal.is-thought .in.is-long .who.who { grid-row: auto; }
+  .hud-v-jeal.is-thought .in.is-long .hurt { display: flex; flex-direction: column; align-items: center; gap: 2px; justify-self: center; align-self: center; } .hud-v-jeal.is-thought .in.is-long .hud-v-tag { grid-area: auto; }
+  .hud-v-jeal.is-thought .me { justify-items: start; } .hud-v-jeal.is-thought .thinker { grid-area: auto; height: auto; display: flex; align-items: center; gap: 9px; padding: 0 0 2px 6px; text-align: start; } .hud-v-jeal.is-thought .thinker .hud-v-face { width: 40px; height: 40px; font-size: calc(14px * var(--hud-fs, 1)); }
+  .hud-v-jeal.is-thought .trail { position: absolute; left: 26px; bottom: 44px; width: 60px; height: 34px; margin: 0; } .hud-v-jeal.is-thought .p1 { left: 0; bottom: 0; } .hud-v-jeal.is-thought .p2 { left: 12px; bottom: 6px; } .hud-v-jeal.is-thought .p3 { width: 18px; height: 18px; left: 34px; bottom: 14px; }
+}
+
+/* ================================ ДВИЖЕНИЕ ================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .hud-f-thoughts.is-lamp .lantern { animation: hud-vm-sway 5.2s ease-in-out infinite; }
+  .hud-f-thoughts.is-lamp .rays { animation: hud-vm-sway-light 5.2s ease-in-out infinite; }
+  .hud-f-thoughts.is-lamp .fire { animation: hud-vm-fire 1.5s ease-in-out infinite; } .hud-f-subtext.is-ink .fire { animation: hud-vm-fire 1.7s ease-in-out infinite; }
+  .hud-f-thoughts.is-lamp .moth { animation: hud-vm-moth 5.8s linear infinite; } .hud-f-thoughts.is-lamp .wings { animation: hud-vm-wings .24s ease-in-out infinite alternate; }
+  .hud-f-thoughts.is-lamp .mote { animation: hud-vm-mote 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .hud-f-subtext.is-ink .heat { animation: hud-vm-heat 1.7s ease-in-out infinite; }
+  .hud-v-jeal.is-triangle .love-run { animation: hud-vm-run 1.5s linear infinite; } .hud-v-jeal.is-triangle .spikes { animation: hud-vm-heat 2.2s ease-in-out infinite; }
+  .hud-v-jeal.is-thought .fluff { animation: hud-vm-drift 6s ease-in-out infinite; }
+  .hud-v-jeal.is-thought .puff { animation: hud-vm-rise 2.8s ease-in-out infinite; } .hud-v-jeal.is-thought .p2 { animation-delay: -.5s; } .hud-v-jeal.is-thought .p3 { animation-delay: -1s; }
+  :is(.hud-v-jeal.is-triangle, .hud-v-jeal.is-thought) .hb { animation: hud-vm-beat 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 60%; }
+}
+@keyframes hud-vm-sway { 0%, 100% { rotate: 0deg; } 24% { rotate: 2.600deg; } 50% { rotate: 0deg; } 74% { rotate: -2.600deg; } }
+@keyframes hud-vm-sway-light { 0%, 100% { rotate: 0deg; } 27% { rotate: 1.800deg; } 50% { rotate: 0deg; } 77% { rotate: -1.800deg; } }
+@keyframes hud-vm-fire { 0%, 100% { scale: 1 1; rotate: 0deg; } 22% { scale: .93 1.1; rotate: -3deg; } 48% { scale: 1.06 .93; rotate: 1deg; } 70% { scale: .95 1.07; rotate: 3deg; } }
+@keyframes hud-vm-moth { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 18% { transform: translate(8px, -20px) rotate(24deg); } 38% { transform: translate(-6px, -34px) rotate(-30deg); } 55% { transform: translate(-2px, -12px) rotate(10deg); } 78% { transform: translate(10px, 14px) rotate(36deg); } }
+@keyframes hud-vm-wings { from { transform: scaleX(1); } to { transform: scaleX(.45); } }
+@keyframes hud-vm-mote { 0%, 100% { translate: 0 0; opacity: .8; } 50% { translate: 10px -7px; opacity: .35; } }
+@keyframes hud-vm-heat { 0%, 100% { filter: brightness(1); } 35% { filter: brightness(1.22); } 65% { filter: brightness(.94); } }
+@keyframes hud-vm-run { from { transform: translate(0, 0); } to { transform: translate(var(--sx), var(--sy)); } }
+@keyframes hud-vm-drift { 0%, 100% { translate: 0 0; scale: 1; } 30% { translate: 2px -2px; scale: 1.012; } 70% { translate: -2px 1px; scale: .995; } }
+@keyframes hud-vm-rise { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2px, -4px) scale(1.08); } }
+@keyframes hud-vm-beat { 0%, 46%, 100% { scale: 1; } 14% { scale: 1.07; } 26% { scale: .98; } 34% { scale: 1.04; } }

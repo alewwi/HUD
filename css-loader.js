@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.41-species.1';
-import { естьПодМагию } from './era.js?v=23.91.41-species.1';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.42-species.1';
+import { естьПодМагию } from './era.js?v=23.91.42-species.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -67,6 +67,12 @@ export const ЧАСТИ = [
   ['decor-memory'],
   ['decor-life'],
   ['decor-body'],
+  ['vid-mind'],
+  ['vid-look'],
+  ['vid-body'],
+  ['vid-things'],
+  ['vid-ties'],
+  ['vid-keeps'],
   // Виды блоков в обличье эпохи (render/era-medieval.js) — только в средневековье
   // и средневековом фэнтези; поверх — фэнтезийный слой обеих фэнтези-эпох (era.js).
   ['era-medieval', (s) => s.era === 'medieval' || s.era === 'fantasy-medieval'],

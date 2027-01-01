@@ -5,24 +5,31 @@
 // реальность, цели, расписание, флаг-монитор, глубина конфликта, реплики.
 // Первый вид у каждого поля — «как было» и рисуется прежним кодом
 // (render/character.js); здесь только новые. У каждого вида свой предмет —
-// паспорт, срез дерева, бирки, скетчбук, орден, бокал, тепловизор,
+// паспорт, срез дерева, бирки, скетчбук, орден, бокал, монитор,
 // телеграммы, стрелочный перевод, мишень с дротиками, отрывной календарь,
 // доска детектива, закладки, ключ с биркой, открытка, голосовые, неон,
 // печать, перекидной счётчик… Данные те же — модель ничего нового не пишет.
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss, снятьКавычки } from '../utils.js?v=23.91.41-species.1';
-import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.41-species.1';
-import { ИКОНКИ, ико } from './view-icons.js?v=23.91.41-species.1';
-import { запаснойЗнак } from './decor-memory.js?v=23.91.41-species.1';
-import { вещьРисунком } from './clothes-art.js?v=23.91.41-species.1';
-import { вещьНеНаСебе } from './body-layers.js?v=23.91.41-species.1';
-import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.41-species.1';
-import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.41-species.1';
-import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.41-species.1';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.41-species.1';
-import { settings } from '../settings.js?v=23.91.41-species.1';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss, снятьКавычки } from '../utils.js?v=23.91.42-species.1';
+import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.42-species.1';
+import { ИКОНКИ, ико } from './view-icons.js?v=23.91.42-species.1';
+import { монитор } from './vid-body.js?v=23.91.42-species.1';
+import { запаснойЗнак } from './decor-memory.js?v=23.91.42-species.1';
+import { вещьРисунком } from './clothes-art.js?v=23.91.42-species.1';
+import { вещьНеНаСебе } from './body-layers.js?v=23.91.42-species.1';
+import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.42-species.1';
+import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.42-species.1';
+import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.42-species.1';
+import { родМеста, знакМеста, видНаОткрытке, эпохаКласс } from './vid-places.js?v=23.91.42-species.1';
+import { ключНаКольце, ЦЕПОЧКА, штемпель, участокПути, дальДороги, предметыСтупеней, ФЛАГ, делаБилетов, штрихкод, ближайшееДело } from './vid-things.js?v=23.91.42-species.1';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.42-species.1';
+import { settings } from '../settings.js?v=23.91.42-species.1';
+import { БУМАГИ, сдвигУлики, наклонУлики, нитьУлик, ШАПКА_ГАЗЕТЫ, МЕТКА_МАРКЕРОМ, ЛУПА, ЗАКЛАДКИ, КИСТОЧКА, СЦЕНЫ, чужаяСцена } from './vid-ties.js?v=23.91.42-species.1';
+import { вывескаСтатуса, оттискСтатуса } from './vid-keeps.js?v=23.91.42-species.1';
+import { спилДерева, счётКолец, летИзСлов, биркиОдежды, силуэт, ОТПЕЧАТОК, ростИзПримет, ростомер, знакиПримет } from './vid-look.js?v=23.91.42-species.1';
+import { фонарь, МОТЫЛЁК, свеча } from './vid-mind.js?v=23.91.42-species.1';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());
@@ -188,8 +195,18 @@ function разобратьВозраст(value) {
   const остаток = д ? хвост.replace(д[0], '').replace(/^[\s,;—–-]+|[\s,;—–-]+$/g, '') : '';
   return { n, хвост, д, знак, остаток, слово, малыш };
 }
+// Годовые кольца: спил дерева, по кольцу на год (render/vid-look.js). Возраст словом
+// («бессмертный») — спил без счёта, слово целиком; «около 300 лет» — число из слов.
+function годовыеКольца(value, в) {
+  const слова = String(value ?? '').trim(), лет = в ? в.n : летИзСлов(слова);
+  const счёт = лет ? счётКолец(лет) : '';
+  const крупно = в && !в.малыш ? `<b>${в.n}</b> <span>${годы(в.n)}</span>` : `<b class="is-words">${т(в ? в.слово : слова)}</b>`;
+  const хвост = !в ? '' : в.д ? `<span class="born"><i aria-hidden="true"></i><span>${т(в.д[0])}</span></span>${в.остаток ? `<em>${т(в.остаток)}</em>` : ''}` : в.хвост ? `<em>${т(в.хвост)}</em>` : '';
+  return обёртка('age', 'rings', `${спилДерева(лет, слова)}<div class="vl-age"><strong>${крупно}</strong><div class="vl-age-more">${счёт ? `<small>${счёт}</small>` : ''}${хвост}</div></div>`, счёт || хвост ? '' : ' is-bare');
+}
 function видВозраста(value, вид, имя, чьё) {
   const в = разобратьВозраст(value);
+  if (вид === 'rings') return годовыеКольца(value, в);
   if (!в) return '';
   const { n, хвост, д, знак, остаток, слово, малыш } = в;
   if (вид === 'id') {
@@ -228,33 +245,11 @@ function видВозраста(value, вид, имя, чьё) {
       + `<span class="elem el-${эл}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ИКОНКИ[знач] || знач}"/></svg>${стихия}</span>`
       + `<em>${т(слово)}${д ? ' · <span class="hud-nowrap">' + т(д[0]) + '</span>' : ''}</em>${остаток ? `<em>${т(остаток)}</em>` : ''}</span></div>`);
   }
-  if (вид === 'rings') {
-    // Срез дерева: по кольцу на год, кольца неровные и смещены, как у живого
-    // ствола; в середине тёмная сердцевина, сбоку трещина и бирка.
-    const колец = огр(n, 3, 48), r = генератор('rings' + n);
-    const кольцо = (R, k, класс) => {
-      let p = '';
-      for (let i = 0; i <= 48; i++) {
-        const a = i / 48 * Math.PI * 2;
-        const rr = R * (1 + .045 * Math.sin(3 * a + k) + .03 * Math.sin(5 * a + k * 2.1) + .015 * Math.sin(9 * a + k));
-        p += `${i ? 'L' : 'M'}${ф(52 + Math.cos(a) * rr * 1.04 + R * .06)} ${ф(52 + Math.sin(a) * rr)}`;
-      }
-      return `<path class="${класс}" d="${p}Z"/>`;
-    };
-    const кольца = Array.from({ length: колец }, (_, i) => кольцо(4 + (i + 1) * (38 / колец), i * .7 + r() * .4, 'yr' + (i % 5 === 4 ? ' is-5' : ''))).join('');
-    return обёртка('age', 'rings', `<svg class="slice" viewBox="0 0 104 104" aria-hidden="true">${кольцо(49, 0, 'bark')}${кольцо(45, .3, 'wood')}${кольца}${кольцо(6, 1, 'heart')}`
-      + `<path class="crack" d="M57 52 72 41l3 2 9-9M66 46l2 6"/><circle class="knot" cx="34" cy="64" r="2.4"/></svg>`
-      + `<span class="label"><i class="pin" aria-hidden="true"></i>${малыш ? `<b>${т(слово.match(/^\d+/)[0])}</b><small>${т(слово.replace(/^\d+\s*/, ''))}</small>` : `<b>${n}</b><small>${годы(n)} · ${колец === n ? `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'кольцо' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'кольца' : 'колец'}` : 'кольца'}</small>`}${хвост ? `<em>${т(хвост)}</em>` : ''}</span>`);
-  }
   return '';
 }
 
 /* =============================== ОДЕЖДА ================================== */
 
-const УХОД = [
-  'M4 9h16l-2 9H6Z M7 12c1.6-1 3.4-1 5 0s3.4 1 5 0', 'M12 4 21 19H3Z M6 8l12 10 M18 8 6 18', 'M4 17h16l-1-5c-1-3-3-4-6-4H8l-2 3 M13 13h.01 M16 13h.01',
-  'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0', 'M4 4h16v16H4Z M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0',
-];
 // «платье, туфли, сумка; накидка сдана в гардероб»: из-за одной «;» всё до неё
 // ложилось одним слоем. После запятой новая вещь — только если там названа
 // другая одежда («платье, расстёгнутое на спине» и «рубашка, заправленная в
@@ -286,7 +281,7 @@ function видОдежды(value, вид) {
   if (вид === 'hanger') {
     // Шкаф с подсветкой: на штанге сами вещи на плечиках и прищепках, внизу
     // полка с обувью, сумкой, шкатулкой (render/clothes-art.js). Описание — на
-    // бирке с верёвочкой, вещь в нём выделена. Качается только .swing: штангу и
+    // бирке с верёвочкой, вещь в нём выделена. Качается только сам рисунок: штангу и
     // полку рисует каждая ячейка своим куском, встык. Две короткие подряд
     // («чулки; юбка») на узкой карточке стоят парой.
     const вещи = в.map((x) => ({ x, ...вещьРисунком(x, новыйId('cl')) }));
@@ -300,7 +295,7 @@ function видОдежды(value, вид) {
     };
     вещи.forEach((о, i) => {
       const s = с1(о.x), имя = о.имя ? `${т(s.slice(0, о.имя[0]))}${/\s$/.test(s.slice(0, о.имя[0])) ? ' ' : ''}<b>${т(s.slice(...о.имя))}</b>${escapeHtml(s.slice(о.имя[1]))}` : т(s);
-      о.html = (пара) => `<div class="hang${о.криво ? ' is-askew' : ''}${пара}" style="--i:${i}${о.цвет ? `;--c:${о.цвет}` : ''}"><div class="swing">${о.svg}</div>`
+      о.html = (пара) => `<div class="hang${пара}" style="--i:${i}${о.цвет ? `;--c:${о.цвет}` : ''}"><div class="swing">${о.svg}</div>`
         + `<div class="tag"><i class="eyelet" aria-hidden="true"></i><span>${имя}</span></div></div>`;
     });
     const зона = (где) => вещи.filter(о => о.где === где), r = зона('r'), s = зона('s');
@@ -315,12 +310,8 @@ function видОдежды(value, вид) {
     return обёртка('clothes', 'layers', `<div class="book">${в.map((x, i) => `<div class="swatch f-${ткань(x)}" style="--i:${i};--h:${(i * 61) % 300 - 150}">`
       + `<span class="cloth" aria-hidden="true"></span><span class="lbl"><small>${слои[i]} · ${ИМЕНА[ткань(x)]}</small><b>${т(с1(x))}</b></span></div>`).join('')}</div>`);
   }
-  if (вид === 'tags') {
-    // Вшивные бирки: атласная лента с петлёй, тканая строка, значки ухода.
-    return обёртка('clothes', 'tags', в.map((x, i) => `<div class="label" style="--h:${(i * 83) % 320 - 160};--r:${[-1.5, 1, -.5, 1.8][i % 4]}deg">`
-      + `<i class="loop" aria-hidden="true"></i><span class="woven">${т(x)}</span>`
-      + `<span class="care" aria-hidden="true">${[0, 1, 2, 3, 4].filter((_, k) => (k + i) % 5 !== 4).slice(0, 3 + (i % 2)).map(k => `<svg viewBox="0 0 24 24"><path d="${УХОД[(k + i) % 5]}"/></svg>`).join('')}</span></div>`).join(''));
-  }
+  // Бирки на шнурках: рисунок вещи, её лоскут и что с ней сейчас (render/vid-look.js).
+  if (вид === 'tags') return обёртка('clothes', 'tags', `<div class="vl-rack">${биркиОдежды(в)}</div>`);
   return '';
 }
 
@@ -337,7 +328,7 @@ const ПРИМЕТЫ = [
   ['Лицо', /лиц|губ|скул|(?<![а-яё])нос(?![а-яё])|брови|улыб|\bface\b|\blips?\b|cheekbone|\bnose\b|brows?\b|smile|jaw/i, 'mask', [50, 50]],
 ];
 const примета = (x) => ПРИМЕТЫ.find(([, rx]) => rx.test(x)) || ['Облик', null, 'diamond', [50, 104]];
-function видВнешности(value, вид) {
+function видВнешности(value, вид, имя, чьё) {
   const в = куски(value);
   if (!в.length) return '';
   if (вид === 'traits') {
@@ -356,16 +347,12 @@ function видВнешности(value, вид) {
       + колонка('r', бок.slice(пол)) + колонка('wide', низ));
   }
   if (вид === 'profile') {
-    // Ориентировка: пожелтевший бланк, рост-линейка за силуэтом, отпечаток.
-    const строки = new Map();
-    for (const x of в) { const [имя] = примета(x); if (!строки.has(имя)) строки.set(имя, []); строки.get(имя).push(x); }
-    // Папиллярные дуги друг в друге: ножки тем короче, чем дальше от середины, — выходит овал пальца.
-    const отпечаток = [1.4, 3, 4.6, 6.2, 7.8, 9.4, 11].map((r, k) => { const низ = (13 + 12 * Math.sqrt(1 - (r / 11.6) ** 2)).toFixed(1);
-      return `<path d="M${(12 - r).toFixed(1)} ${низ}V${12 - k % 2 * .6}a${r} ${(r * 1.06).toFixed(1)} 0 0 1 ${2 * r} 0V${низ}"/>`; }).join('') + '<path d="M12 11.6v13.6"/>';
+    // Ориентировка: лист картотеки, снимок у ростомера, у каждой приметы — свой
+    // знак, цвет волос и глаз — образцом (render/vid-look.js).
+    const знаки = знакиПримет(в), рост = ростИзПримет(в);
     return обёртка('looks', 'profile', `<div class="sheet"><div class="hdr"><b>Ориентировка</b><span class="stamp">разыскивается</span></div>`
-      + `<div class="mug" aria-hidden="true">${[190, 180, 170, 160, 150].map(h => `<i><s>${h}</s></i>`).join('')}<svg viewBox="0 0 100 120"><path d="${БЮСТ}"/></svg></div>`
-      + `<dl>${[...строки].map(([имя, что]) => `<div><dt>${имя}</dt><dd>${что.map(т).join(', ')}</dd></div>`).join('')}</dl>`
-      + `<svg class="print" viewBox="0 -1 24 27" aria-hidden="true">${отпечаток}</svg></div>`);
+      + `<div class="vl-shot" aria-hidden="true"><div class="mug">${ростомер(рост)}<span class="photo">${силуэт()}${снимокВладельца(чьё)}</span></div><span class="inkpad">${ОТПЕЧАТОК}</span></div>`
+      + `<dl>${в.map((x, i) => `<div${x.length > 27 ? ' class="is-long"' : ''} style="--i:${i}${знаки[i].цвет ? `;--pc:${знаки[i].цвет}` : ''}">${знаки[i].знак}<dt>${знаки[i].имя}</dt><dd>${т(с1(x))}</dd></div>`).join('')}</dl></div>`);
   }
   if (вид === 'sketch') {
     // Скетчбук: пружина сверху, к каждой примете — свой набросок цветным
@@ -464,9 +451,6 @@ function кривая(знач, s, сид) {
   }
   return p;
 }
-const ТОЧКИ_ТЕЛА = { head: [50, 14], mouth: [50, 22], chest: [50, 44], belly: [50, 62], pelvis: [50, 78], arms: [26, 56] };
-// Фигура для тепловизора: симметричная, ось — x = 50.
-const ФИГУРА = 'M50 4a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z M38 30H62C68 30 72 34 73 40L78 70L72 72L66 48V76L69 118H60L56 82H44L40 118H31L34 76V48L28 72L22 70L27 40C28 34 32 30 38 30Z';
 // Физиология — перечень ощущений, и модель почти всегда пишет его через запятую:
 // «тупая пульсация у левого виска, холод в пальцах». Каждое ощущение — свой пункт
 // во всех трёх видах. Есть «;» — режем только по нему.
@@ -518,17 +502,8 @@ function видФизиологии(value, вид) {
       + `<g class="up"><circle class="b2" style="--i:0" cx="62" cy="22" r="5"/><circle class="b2" style="--i:2" cx="84" cy="13" r="7"/><circle class="b2" style="--i:4" cx="72" cy="4" r="3.500"/></g></svg></div>`);
   }
   if (вид === 'readout') {
-    // Тепловизор: фигура в тепловых пятнах там, где ощущение живёт в теле,
-    // сбоку шкала температур, поверх прицел и развёртка.
-    const id = новыйId('th');
-    const пятна = в.map((x, i) => { const [, , где] = ощущение(x), s = силаОщущения(x), [px, py] = ТОЧКИ_ТЕЛА[где];
-      return `<circle cx="${где === 'arms' && i % 2 ? 100 - px : px}" cy="${py}" r="${10 + s * 6}" fill="url(#${id}h${s})"/>`; }).join('');
-    return обёртка('phys', 'readout', `<div class="cam"><svg class="therm" viewBox="0 0 100 130" aria-hidden="true"><defs><clipPath id="${id}c"><path d="${ФИГУРА}"/></clipPath>`
-      + [1, 2, 3].map(s => `<radialGradient id="${id}h${s}"><stop offset="0" class="t${s}a"/><stop offset=".55" class="t${s}b"/><stop offset="1" class="t0"/></radialGradient>`).join('')
-      + `</defs><path class="cold" d="${ФИГУРА}"/><g clip-path="url(#${id}c)">${пятна}</g><path class="outline" d="${ФИГУРА}"/>`
-      + `<path class="cross" d="M50 40v-10M50 52v10M40 46h-10M60 46h10"/><circle class="cross" cx="50" cy="46" r="5"/></svg>`
-      + `<i class="scale" aria-hidden="true"><s>HI</s><s>LO</s></i><span class="hud-corner tl" aria-hidden="true"></span><span class="hud-corner br" aria-hidden="true"></span><span class="rec" aria-hidden="true">IR · ${String(в.length).padStart(2, '0')}</span></div>`
-      + `<ul class="reads">${в.map(x => { const s = силаОщущения(x); return `<li class="s${s}"><i aria-hidden="true"></i><span>${т(с1(x))}</span><b>${['', '+', '++', '+++'][s]}</b></li>`; }).join('')}</ul>`);
+    // Прикроватный монитор: каждое ощущение — свой канал (render/vid-body.js). Старина читает отсюда .reads li.
+    return обёртка('phys', 'readout', монитор(в.map(x => ({ текст: x, сила: силаОщущения(x) }))));
   }
   return '';
 }
@@ -550,7 +525,7 @@ function участкиМеста(value) {
   });
   return итог;
 }
-function видМеста(value, вид) {
+function видМеста(value, вид, имя = '', { дата = null, часы = '' } = {}) {
   const в = участкиМеста(value);
   if (!в.length) return '';
   if (вид === 'crumbs') {
@@ -560,24 +535,21 @@ function видМеста(value, вид) {
     return обёртка('place', 'crumbs', `${ТОННЕЛЬ}<i class="portal" aria-hidden="true"></i>${ВЫХОД}${ПЛАТФОРМА}<div><ol class="line">${в.map((x, i) => `<li class="${i === в.length - 1 ? 'is-here' : i === 0 ? 'is-start' : ''}" style="--i:${i};--g:${Math.min(7, Math.max(2, Math.round(x.length / 12)))}">${вагон(i === в.length - 1)}<i class="st" aria-hidden="true">${i === в.length - 1 ? поезд() : ''}</i><span>${т(с1(x))}${i === в.length - 1 ? '<small>вы здесь</small>' : ''}</span></li>`).join('')}</ol></div>`);
   }
   if (вид === 'pin') {
-    // Ключ с биркой: латунный ключ на кольце, на нитке — картонная бирка
-    // с укреплённой дырочкой; на бирке — место, ниже — где именно.
-    const [где, ...ещё] = в;
-    const id = новыйId('ky');
-    return обёртка('place', 'pin', `<svg class="key" viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="k0"/><stop offset=".5" class="k1"/><stop offset="1" class="k2"/></linearGradient></defs>`
-      + `<circle class="ring" cx="16" cy="30" r="12"/><path class="bow" fill="url(#${id})" d="M40 30a12 12 0 1 1-24 0a12 12 0 1 1 24 0Zm-6 0a6 6 0 1 0-12 0a6 6 0 1 0 12 0Z"/>`
-      + `<path class="shaft" fill="url(#${id})" d="M39 27h58l4 3-4 3H86v5h-4v-3h-4v5h-4v-5h-4v3h-4v-3H39Z"/><path class="groove" d="M46 30h46"/>`
-      + `<path class="string" d="M16 18C26 2 60 2 112 12"/></svg>`
-      + `<div class="tag"><i class="hole" aria-hidden="true"></i><b>${т(с1(где))}</b>${ещё.length ? `<ul>${ещё.map(x => `<li>${т(x)}</li>`).join('')}</ul>` : ''}</div>`);
+    // Ключ с биркой: ключ на кольце, на цепочке — кожаная бирка с люверсом и
+    // строчкой, на ней место; под биркой на звеньях — жетоны: где именно.
+    // Форма ключа и знак на бирке — по роду места (render/vid-things.js).
+    const [где, ...ещё] = в, род = родМеста(value), старина = ['medieval', 'fantasy-medieval'].includes(settings.era);
+    return обёртка('place', 'pin', `<div class="vth-fob ${эпохаКласс()}">${ключНаКольце(род, value, старина)}${ЦЕПОЧКА}<div class="vth-swing"><div class="vth-tag"><i class="vth-eye" aria-hidden="true"></i><i class="vth-med" aria-hidden="true">${знакМеста(род, value)}</i><b>${т(с1(где))}</b></div>`
+      + `${ещё.length ? `<ul class="vth-tokens">${ещё.map((x, i) => `<li style="--i:${i}">${т(с1(x))}</li>`).join('')}</ul>` : ''}</div></div>`);
   }
   if (вид === 'sign') {
-    // Открытка: слева — место от руки, справа — марка с домиком, штемпель
-    // и строчки адреса с уточнениями.
-    const [где, ...ещё] = в;
-    return обёртка('place', 'sign', `<div class="card"><div class="msg"><small>привет из</small><b>${т(с1(где))}</b><i class="sig" aria-hidden="true">— здесь и сейчас</i></div>`
-      + `<div class="addr"><span class="stamp" aria-hidden="true"><svg viewBox="0 0 40 46"><rect class="sky" width="40" height="46"/><circle class="sun" cx="30" cy="12" r="5"/><path class="hill" d="M0 38c10-8 22-8 40-2v10H0Z"/><path class="house" d="M10 36V24l8-7 8 7v12Z"/><path class="roof" d="M8 25l10-9 10 9"/><rect class="win" x="15" y="27" width="5" height="5"/></svg></span>`
-      + `<svg class="post" viewBox="0 0 70 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="12"/><text x="20" y="23">${String(зерно(где) % 28 + 1).padStart(2, '0')}·${String(зерно(где + 'm') % 12 + 1).padStart(2, '0')}</text><path d="M38 12c6-4 12 4 18 0s10-4 14 0M38 20c6-4 12 4 18 0s10-4 14 0M38 28c6-4 12 4 18 0s10-4 14 0"/></svg>`
-      + `<ul class="lines">${(ещё.length ? ещё : [где]).map(x => `<li>${т(x)}</li>`).join('')}</ul></div></div>`);
+    // Открытка развёрнута обеими сторонами: слева вид места (небо — по часам
+    // сцены), справа оборот: марка, штемпель с датой сцены, строки адреса.
+    // Нажали на картинку — она во всю открытку (.hud-sv, events.js).
+    const [где, ...ещё] = в, род = родМеста(value);
+    return обёртка('place', 'sign', `<div class="vth-post ${эпохаКласс()}"><div class="vth-view hud-sv is-closed" role="button" tabindex="0" aria-expanded="false" aria-label="Рассмотреть вид" title="Рассмотреть вид">${видНаОткрытке(род, value, часы)}<i class="vth-zoom" aria-hidden="true"></i></div>`
+      + `<div class="vth-back"><div class="vth-frank">${штемпель(дата, часы)}<span class="vth-stamp" aria-hidden="true">${знакМеста(род, value)}</span></div>`
+      + `<p class="vth-msg${String(где).length > 18 ? ' is-long' : ''}"><small>привет из</small><b>${т(с1(где))}</b></p>${ещё.length ? `<ul class="vth-lines">${ещё.map(x => `<li>${т(с1(x))}</li>`).join('')}</ul>` : '<i class="vth-blank" aria-hidden="true"></i>'}</div></div>`);
   }
   return '';
 }
@@ -606,20 +578,17 @@ function видСтатуса(value, вид, имя, чьё) {
       + (ещё.length ? `<div class="about">${ещё.map(x => `<p>${т(с1(x))}</p>`).join('')}<i class="tick" aria-hidden="true">✓✓</i></div>` : ''));
   }
   if (вид === 'stamp') {
-    // Круглая печать: надпись по кругу, звёзды, статус поперёк; чернила
-    // неровные, сама печать чуть повернута.
-    const id = новыйId('st'), круг = 'СТАТУС ЗАВЕРЕН ✦ ЛИЧНОЕ ДЕЛО ✦ ';
-    return обёртка('status', 'stamp', `<svg class="seal" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="${id}" d="M80 80m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/>`
-      + `<filter id="${id}f"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${зерно(главное) % 50}"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs>`
-      + `<g filter="url(#${id}f)"><circle class="o" cx="80" cy="80" r="72"/><circle class="o2" cx="80" cy="80" r="66"/><circle class="o2" cx="80" cy="80" r="46"/>`
-      + `<text class="ring"><textPath href="#${id}">${круг}${круг}</textPath></text><path class="star" d="M80 40l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/><path class="star" d="M80 106l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></g></svg>`
-      + `<span class="band"><b>${т(главное)}</b></span>${ещё.length ? `<small class="note">${ещё.map(т).join(' · ')}</small>` : ''}`);
+    // Бланк: оттиск со словом статуса, рядом стоит сама печать с ручкой
+    // (нажать — поставить заново), подробности — строками бланка.
+    return обёртка('status', 'stamp', `<div class="vk-doc${ещё.length ? '' : ' is-solo'}${главное.length > 30 ? ' is-wide' : ''}"><i class="vk-leaf" aria-hidden="true"></i><div class="vk-sheet">${оттискСтатуса(т(главное), главное)}`
+      + (ещё.length ? `<div class="vk-lines">${ещё.map((x, i) => `<p><i aria-hidden="true">${i + 1}</i><span>${т(с1(x))}</span></p>`).join('')}</div>` : '') + '</div></div>', ' vk');
   }
   if (вид === 'toggles') {
-    // Неоновая вывеска: главный статус — стеклянной трубкой цвета темы,
-    // остальные — тонкими трубками соседних оттенков; держатели и провод.
-    return обёртка('status', 'toggles', `<div class="board"><i class="wire" aria-hidden="true"></i><span class="tube main"><i class="clip l" aria-hidden="true"></i><i class="clip r" aria-hidden="true"></i>${т(с1(главное))}</span>`
-      + ещё.map((x, i) => `<span class="tube sub" style="--h:${[60, -60, 120, -120][i % 4]}">${т(с1(x))}</span>`).join('') + `</div>`);
+    // Неоновая вывеска на кирпичной стене: фигура по смыслу, главный статус —
+    // толстой трубкой цвета темы, остальные — тонкими; сбоку выключатель.
+    const н = вывескаСтатуса(главное, ещё);
+    return обёртка('status', 'toggles', `<div class="board${н.класс}" style="--w:${н.слово}">${н.стена}<i class="wire" aria-hidden="true"></i>${н.фигура}<div class="vk-words"><span class="tube main"><i class="clip l" aria-hidden="true"></i><i class="clip r" aria-hidden="true"></i>${т(с1(главное))}</span>`
+      + ещё.map((x, i) => `<span class="tube sub t${i % 3}">${т(с1(x))}</span>`).join('') + `</div>${н.выключатель}</div>`, ' vk');
   }
   return '';
 }
@@ -697,8 +666,9 @@ function видОжидания(value, вид) {
 /* ================================= ЦЕЛИ =================================== */
 
 function разобратьЦели(value) {
-  const о = метки(value);
-  const ц = [['Сейчас', взять(о, 'nw', 'сейчас', 'now')], ['Скоро', взять(о, 'sn', 'скоро', 'soon')], ['Когда-нибудь', взять(о, 'lt', 'будущее', 'потом', 'когда-нибудь', 'later', 'мечта')]].filter(([, x]) => x);
+  // На один срок бывает несколько целей («nw: … ; nw: …») — показываем каждую.
+  const все = (имя, ...ключи) => разбитьСписок(value).map(к => String(к).match(/^\s*([a-zа-яё][a-zа-яё\s-]{0,18}?)\s*[:：]\s*(.+)$/i)).filter(m => m && ключи.includes(m[1].trim().toLowerCase()) && !пусто(m[2])).map(m => [имя, m[2].trim()]);
+  const ц = [...все('Сейчас', 'nw', 'сейчас', 'now'), ...все('Скоро', 'sn', 'скоро', 'soon'), ...все('Когда-нибудь', 'lt', 'будущее', 'потом', 'когда-нибудь', 'later', 'мечта')];
   if (ц.length) {
     for (const x of прочееМеток(value, ['nw', 'сейчас', 'now', 'sn', 'скоро', 'soon', 'lt', 'будущее', 'потом', 'когда-нибудь', 'later', 'мечта'])) {
       const m = x.match(/^\s*([^:：]{1,20})[:：]\s*(.+)$/);
@@ -712,12 +682,11 @@ function видЦелей(value, вид) {
   const ц = разобратьЦели(value);
   if (!ц.length) return '';
   if (вид === 'ladder') {
-    // Ступени в объёме: на нижней — человечек, на верхней — флаг.
-    const n = ц.length;
-    return обёртка('goals', 'ladder', `<div class="stairs">${ц.map(([когда, что], i) => `<div class="step" style="--i:${i};--n:${n}">`
-      + (i === 0 ? `<svg class="me" viewBox="0 0 24 26" aria-hidden="true"><path d="${СИЛУЭТ}"/></svg>` : '')
-      + (i === n - 1 ? `<svg class="flag" viewBox="0 0 24 30" aria-hidden="true"><path class="pole" d="M5 2v28"/><path class="cloth" d="M5 3h15l-4 5 4 5H5Z"/></svg>` : '')
-      + `<span class="face"><small>${escapeHtml(когда)}</small>${т(с1(что))}</span></div>`).join('')}</div>`);
+    // Лестница в свете сверху: фишка на нижней ступени, флаг на верхней, на
+    // остальных — предмет срока (render/vid-things.js). По краю — перила.
+    const n = ц.length, предметы = предметыСтупеней(ц);
+    return обёртка('goals', 'ladder', `<div class="stairs${n > 5 ? ' is-many' : ''}">${ц.map(([когда, что], i) => `<div class="step${i === 0 ? ' is-now' : ''}${i === n - 1 ? ' is-top' : ''}" style="--i:${i};--n:${n}">${i ? '<svg class="vth-rail" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path class="ra" d="M0 10 10 0"/><path class="rb" d="M0 10 10 0"/></svg>' : ''}<i class="vth-bal" aria-hidden="true"></i>`
+      + `${n > 5 && i && i < n - 1 ? '' : предметы[i]}${i === n - 1 ? ФЛАГ : ''}<span class="face"><small>${escapeHtml(когда)}</small>${т(с1(что))}</span></div>`).join('')}</div>`);
   }
   if (вид === 'target') {
     // Стрельбище: соломенный щит на козлах, бумажный лист с кольцами и очками.
@@ -742,17 +711,11 @@ function видЦелей(value, вид) {
       + `<ol>${ц.map(([когда, что], i) => `<li class="d${i} hud-sv is-closed" role="button" tabindex="0" aria-expanded="false" style="--i:${i}"><i class="no" aria-hidden="true">${i + 1}</i><span class="aim"><small>${escapeHtml(когда)}</small><i class="line" aria-hidden="true"></i></span><span class="say">${т(с1(что))}</span></li>`).join('')}</ol></div>`);
   }
   if (вид === 'road') {
-    // Карта пути: извилистая дорога, ёлки и горы, булавки с номерами,
-    // в конце — звёздный флаг. Подписи под картой.
-    const n = ц.length, xs = ц.map((_, i) => 30 + i * (260 / Math.max(1, n - 1)));
-    const y = (x) => 60 + Math.sin((x - 30) / 260 * Math.PI * 2.2) * 26;
-    let дорога = `M0 ${ф(y(0))}`; for (let x = 10; x <= 320; x += 10) дорога += ` L${x} ${ф(y(x))}`;
-    const ёлки = [[60, 18], [96, 96], [150, 20], [214, 100], [270, 24], [18, 100]].map(([x, yy]) => `<path class="tree" d="M${x} ${yy - 10}l6 10h-4l5 8H${x - 5}l5-8h-4Z"/>`).join('');
-    return обёртка('goals', 'road', `<svg class="map" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect class="land" width="320" height="120" rx="12"/>`
-      + `<path class="mount" d="M110 40l16-26 10 14 8-10 18 22Z"/><path class="snow" d="M126 14l5 8-5-2-4 3Z"/>${ёлки}`
-      + `<path class="road" d="${дорога}"/><path class="mid" d="${дорога}"/>`
-      + xs.map((x, i) => `<g class="stop s${i}${i === n - 1 ? ' is-end' : ''}" transform="translate(${ф(x)} ${ф(y(x))})"><ellipse class="sh" cy="1" rx="5" ry="1.6"/>${i === n - 1 ? '<path class="pole" d="M0 0V-26"/><path class="banner" d="M0-26h16l-4 5 4 5H0Z"/>' : `<path class="pin" d="M0 0s-8-8.4-8-14a8 8 0 0 1 16 0c0 5.6-8 14-8 14Z"/><text y="-11.4">${i + 1}</text>`}</g>`).join('')
-      + `</svg><ol class="legend">${ц.map(([когда, что], i) => `<li><b>${i === n - 1 ? '★' : i + 1}</b><span><small>${escapeHtml(когда)}</small>${т(с1(что))}</span></li>`).join('')}</ol>`);
+    // Дорога уходит к солнцу: ближний участок — «сейчас», дальний — у горизонта.
+    // У каждой цели свой участок (они сходятся на стыках), рядом с ним —
+    // дорожный щит с текстом. Нажали на щит — участок освещён (.hud-sv, events.js).
+    return обёртка('goals', 'road', `<div class="vth-rd">${дальДороги()}<ol class="vth-way">${ц.map(([когда, что], i) => `<li class="vth-leg ${i % 2 ? 'is-r' : 'is-l'}${i === 0 ? ' is-now' : ''} hud-sv is-closed" role="button" tabindex="0" aria-expanded="false" style="--i:${i}">${участокПути(i)}`
+      + `<div class="vth-board"><small>${escapeHtml(когда)}</small><span>${т(с1(что))}</span></div></li>`).join('')}</ol></div>`);
   }
   return '';
 }
@@ -799,6 +762,11 @@ function часПункта(время) {
   if (m) return +m[1] % 24;
   return /полноч|midnight/.test(s) ? 0 : /полд|noon$|день|днём|днем|обед/.test(s) ? 13 : /утр|morning/.test(s) ? 8 : /веч|evening/.test(s) ? 19 : /ноч|night/.test(s) ? 23 : null;
 }
+// Минуты от полуночи: «10:30» → 630; часть дня словом — по её часу; null — времени нет.
+function минутыПункта(время) {
+  const ч = часПункта(время), м = String(время || '').match(/\d{1,2}:(\d{2})/);
+  return ч === null ? null : ч * 60 + (м ? +м[1] : 0);
+}
 // Рисунок на листе: небо в час события — солнце или месяц на своём месте,
 // холмы и домик, ночью в нём свет.
 function небоПункта(время, номер) {
@@ -826,7 +794,7 @@ export function крупноПункта(x) {
   if (д) return { день: д[1].trim(), крупно: д[2], год: д[3] || '', слово: false };
   return { день: x.день ? '' : 'в течение дня', крупно: с1(x.день), год: '', слово: true };
 }
-function видРасписания(value, вид) {
+function видРасписания(value, вид, имя = '', { дата = null, часы = '' } = {}) {
   const с = разобратьРасписание(value);
   if (!с.length) return '';
   if (вид === 'calendar') {
@@ -843,11 +811,20 @@ function видРасписания(value, вид) {
       + с.map(x => `<div class="line"><span class="when">${времяЦеликом(x.время || '·')}</span>${другойДень(x) ? `<span class="day">${времяЦеликом(другойДень(x))}</span>` : ''}<span class="what">${т(с1(x.что))}</span><i class="ck" aria-hidden="true"></i></div>`).join('') + `</div></div>`);
   }
   if (вид === 'tickets') {
-    // Входные билеты: шапка, поля «день / время / №», голографическая полоса,
-    // перфорация и корешок со штрихкодом.
-    return обёртка('sched', 'tickets', с.map((x, i) => `<div class="tk" style="--h:${(i * 97) % 300 - 150}"><div class="main"><span class="head">Входной билет<i class="holo" aria-hidden="true"></i></span>`
-      + `<b class="ev">${т(с1(x.что))}</b><span class="fields">${x.день || x.до ? `<span><small>день</small>${[x.день, x.до].filter(Boolean).map(т).join(' → ')}</span>` : ''}${x.время ? `<span><small>время</small>${времяЦеликом(x.время)}</span>` : ''}<span><small>№</small>${String(i + 1).padStart(3, '0')}</span></span></div>`
-      + `<div class="stub" aria-hidden="true"><span class="code"></span><small>${времяЦеликом(((к) => к.крупно && к.крупно.length < 12 ? к.крупно : '№ ' + (i + 1))(крупноПункта(x)))}</small></div></div>`).join(''));
+    // Билеты: слева крупно время и день, посередине дело, за перфорацией —
+    // корешок со знаком и штрихкодом. Слово на билете, знак и оттенок — по роду
+    // дела (render/vid-things.js). Ближайшее выделено. Нажали — корешок оторван.
+    // .head, .ev, .fields, .holo, .code читают эпохи (era-medieval.js, era-fantasy.js).
+    const дела = делаБилетов(с.map(x => x.что));
+    const первое = с.length > 1 ? ближайшееДело(с.map(x => ({ день: x.день, час: минутыПункта(x.время) })), дата, часы) : -1;
+    return обёртка('sched', 'tickets', с.map((x, i) => {
+      const к = крупноПункта(x), дни = [x.время ? x.день : [к.день, к.год].filter(Boolean).join(' '), x.до].filter(Boolean).map(времяЦеликом).join(' → ');
+      const крупно = x.время ? `<span class="vth-when${к.слово ? ' is-word' : ''}"><small>время</small>${времяЦеликом(x.время)}</span>` : к.крупно ? `<span class="vth-when${к.слово ? ' is-word' : ''}"><small>день</small>${т(к.крупно)}</span>` : '';
+      return `<div class="tk vth-e-${дела[i].род}${i === первое ? ' is-next' : ''} hud-sv is-closed" role="button" tabindex="0" aria-expanded="false" title="Оторвать корешок" style="--i:${i}"><div class="main">`
+        + `<span class="fields">${крупно}${дни ? `<span class="vth-day"><small>${x.время ? 'день' : 'дата'}</small>${дни}</span>` : ''}</span>`
+        + `<span class="head">${дела[i].имя}${i === первое ? '<em class="vth-next">ближайшее</em>' : ''}<i class="holo" aria-hidden="true"></i></span><b class="ev">${т(с1(x.что))}</b></div>`
+        + `<div class="stub" aria-hidden="true"><i class="vth-med">${дела[i].знак}</i>${штрихкод(x.когда + x.что)}</div></div>`;
+    }).join(''));
   }
   return '';
 }
@@ -864,13 +841,22 @@ function видФлагов(value, вид) {
     return обёртка('flags', 'checklist', `<div class="grid">${СКРЕПКА}<b class="ttl">Не забыть:${РОСЧЕРК}</b><ul>${в.map((x, i) => { const з = знаки[i]; return `<li class="w${з.сила}" style="--i:${i}">${ГАЛОЧНИК}<span><mark>${т(с1(x))}</mark></span>${з.знак}</li>`; }).join('')}</ul></div>`);
   }
   if (вид === 'pins') {
-    // Доска детектива: пробка, карточки на кнопках, красная нить между ними.
-    return обёртка('flags', 'pins', `<div class="cork">${в.map((x, i) => `<div class="card c${i % 3}" style="--r:${[-2.4, 1.6, -1, 2.2, -1.8][i % 5]}deg;--i:${i}"><i class="pin" aria-hidden="true"></i><span>${т(с1(x))}</span></div>`).join('')}</div>`);
+    // Доска расследования: улики на разной бумаге, каждая на своей кнопке, от
+    // кнопки к кнопке натянута красная нить. Знак по смыслу пункта — маркером;
+    // опасное им обведено, тайна и срок подчёркнуты. Рисунки — render/vid-ties.js.
+    const знаки = знакиФлагов(в);
+    return обёртка('flags', 'pins', `<div class="vt-board"><ol class="cork" data-n="${Math.min(в.length, 9)}">${в.map((x, i) => {
+      const з = знаки[i], б = БУМАГИ[i % БУМАГИ.length], знак = `<span class="sg">${з.знак}${МЕТКА_МАРКЕРОМ[з.сила] || ''}</span>`;
+      return `<li class="ev k-${б} w${з.сила}" style="--i:${i};--dy:${сдвигУлики(i)}px;--r:${наклонУлики(i)}deg">${нитьУлик(i, в.length)}<div class="paper"><div class="sheet">${б === 'clip' ? ШАПКА_ГАЗЕТЫ : ''}${б === 'photo' ? `<span class="shot">${знак}</span>` : ''}<span class="say">${т(с1(x))}</span>${б === 'photo' ? '' : знак}</div></div><i class="pin" aria-hidden="true"></i></li>`;
+    }).join('')}<li class="rest" aria-hidden="true">${ЛУПА}</li></ol></div>`);
   }
   if (вид === 'lamps') {
-    // Закладки в книге: обрез страниц слева, из него торчат цветные
-    // язычки-закладки с текстом, каждая своего оттенка темы.
-    return обёртка('flags', 'lamps', `<div class="book"><i class="pages" aria-hidden="true"></i><div class="tabs">${в.map((x, i) => `<span class="tab" style="--h:${(i * 53) % 260 - 130};--i:${i}">${т(с1(x))}</span>`).join('')}</div></div>`);
+    // Раскрытая книга: две страницы, корешок с ляссе, обрез и переплёт; пункты —
+    // закладки, которые торчат за край: атласная лента, клейкий язычок, кожа с
+    // кисточкой, бумажная полоска. Цвет — по тому, насколько горит сам пункт.
+    const знаки = знакиФлагов(в);
+    return обёртка('flags', 'lamps', `<div class="vt-book"><i class="cover" aria-hidden="true"></i><i class="edge l" aria-hidden="true"></i><i class="edge r" aria-hidden="true"></i><i class="leaf-l" aria-hidden="true"></i><i class="leaf-r" aria-hidden="true"></i><i class="lasse" aria-hidden="true"></i>`
+      + `<ol class="tabs" data-n="${Math.min(в.length, 9)}">${в.map((x, i) => { const б = ЗАКЛАДКИ[i % ЗАКЛАДКИ.length]; return `<li class="tab k-${б} w${знаки[i].сила}" style="--i:${i}"><span class="strip">${знаки[i].знак}<span class="say">${т(с1(x))}</span></span>${б === 'hide' ? КИСТОЧКА : ''}</li>`; }).join('')}</ol></div>`);
   }
   return '';
 }
@@ -893,10 +879,13 @@ function видКонфликта(value, вид) {
   const ещё = хвостик(прочееМеток(value, ['wy', 'причина', 'why', 'dys', 'дней', 'days', 'sg', 'стадия', 'stage']));
   const днейТекст = Number.isFinite(дней) ? `${дней} ${дней % 10 === 1 && дней % 100 !== 11 ? 'день' : [2, 3, 4].includes(дней % 10) && ![12, 13, 14].includes(дней % 100) ? 'дня' : 'дней'}` : '';
   if (вид === 'stages') {
-    // Шкала эскалации: четыре цветных отрезка, над текущим — стрелка с
-    // днями; причина — в облачке со значком молнии.
-    return обёртка('conflict', 'stages', `<div class="scale">${СТАДИИ.map(([к, имя], i) => `<span class="seg st-${к}${i === ст ? ' is-now' : ''}">${i === ст ? `<i class="needle" aria-hidden="true">${днейТекст ? `<b>${днейТекст}</b>` : ''}</i>` : ''}<small>${имя}</small></span>`).join('')}</div>`
-      + (причина ? `<p class="why"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ИКОНКИ.bolt}"/></svg>${т(с1(причина))}</p>` : '') + ещё);
+    // Одна полоса земли через всю ссору: искра у бочонка, костёр, лёд, росток.
+    // Нынешняя стадия — крупная и в цвете, на ней табличка с днями; пройденные
+    // и будущие приглушены. Слово не из словаря — своя сценка впереди полосы.
+    const день = Number.isFinite(дней) ? `<span class="days"><b>${дней}</b> <span>${днейТекст.replace(/^-?\d+\s*/, '')}</span></span>` : '';
+    const зона = (к, имя, рисунок, где) => `<li class="zone st-${к} is-${где}"${где === 'now' ? ' aria-current="step"' : ''}>${рисунок}<i class="soil" aria-hidden="true"></i>${где === 'now' ? день : ''}<small>${имя}</small></li>`;
+    return обёртка('conflict', 'stages', `<div class="road${ст < 0 && сырое ? ' is-five' : ''}"><ol class="scale">${ст < 0 && сырое ? зона(чужаяСцена(сырое)[0], т(сырое), чужаяСцена(сырое)[1], 'now') : ''}${СТАДИИ.map(([к, имя], i) => зона(к, имя, СЦЕНЫ[к], i === ст ? 'now' : i < ст ? 'past' : 'next')).join('')}</ol></div>`
+      + (причина ? `<div class="why st-${ст < 0 ? чужаяСцена(сырое)[0] : кл}${ст < 0 && !сырое ? ' is-lone' : ''}" style="--at:${Math.max(ст, 0)}">${ст < 0 && !сырое ? день : ''}<p>${т(с1(причина))}</p></div>` : '') + ещё);
   }
   if (вид === 'counter') {
     // Перекидное табло: корпус с винтами, створки на осях, под ними стопка
@@ -1004,12 +993,11 @@ function видМыслей(value, вид) {
       + `<span class="e2">${звучит ? escapeHtml(чист(конец)) : т(последнее)}…</span><span class="e3">…${т(последнее)}…</span><span class="e4">…${т(слог)}…</span></div></div>`);
   }
   if (вид === 'lamp') {
-    // Фонарь: тёмная комната, над мыслью висит лампа под жестяным абажуром.
-    // Конус света падает на текст, в нём кружат пылинки, на «столе» — круг света.
+    // Фонарь: керосиновый фонарь светит в темноте, мысль целиком лежит в его свете.
+    // Нажатие на фонарь прикручивает фитиль: огонь меньше, свет гуще, мотылёк улетает.
     const r = генератор(текст);
-    const пылинки = Array.from({ length: 10 }, () => `<i class="mote" style="left:${ф(32 + r() * 36)}%;top:${ф(22 + r() * 60)}%;--d:${ф(r() * -6)}s;--s:${ф(.6 + r() * .9)}"></i>`).join('');
-    const лампа = `<svg class="shade" viewBox="0 0 64 40" aria-hidden="true"><path class="cap" d="M27 2h10v6H27z"/><path class="shell" d="M25 8h14l21 24H4z"/><path class="shine" d="M24 11 9 29"/><path class="rim" d="M3 32h58"/><ellipse class="glow" cx="32" cy="34" rx="13" ry="5"/><ellipse class="bulb" cx="32" cy="33.5" rx="7" ry="4.2"/></svg>`;
-    return обёртка('thoughts', 'lamp', `<div class="dark"><div class="swing" aria-hidden="true"><i class="cord"></i>${лампа}<i class="cone"></i></div>${пылинки}<i class="pool" aria-hidden="true"></i><p class="${безБуквицы(текст).trim()}">${т(текст)}</p></div>`);
+    const пылинки = Array.from({ length: 9 }, (_, i) => `<i class="mote" style="left:${ф(4 + i * 11 + r() * 6)}%;${i % 2 ? 'top' : 'bottom'}:${ф(1 + r() * 7)}px;--d:${ф(r() * -6)}s;--s:${ф(.7 + r() * .8)}"></i>`).join('');
+    return обёртка('thoughts', 'lamp', `<div class="dark"><span class="post"><i class="rays" aria-hidden="true"></i><button type="button" class="lantern" data-vm-t="is-low" aria-pressed="false" aria-label="${т('Прикрутить огонь')}" title="${т('Прикрутить огонь')}">${фонарь()}</button>${МОТЫЛЁК}</span><span class="pool" aria-hidden="true">${пылинки}</span><p class="${безБуквицы(текст).trim()}">${т(текст)}</p></div>`);
   }
   if (вид === 'fog') {
     // Запотевшее стекло: окно в деревянной раме, за ним размытые огни города.
@@ -1037,16 +1025,9 @@ function видПодтекста(value, вид) {
   const оболочка = (тело) => `<div class="hud-v hud-f hud-f-subtext is-${вид} hud-sv${закрыт ? ' is-closed' : ''}" role="button" tabindex="0" aria-expanded="${!закрыт}">${тело}</div>`;
   const подсказка = `<span class="hint">${т(ПОДСКАЗКА_ПОДТЕКСТА[вид])}</span>`;
   if (вид === 'ink') {
-    // Симпатические чернила: лист старой бумаги, буквы почти не видны; тепло
-    // свечи проявляет их бурым, снизу — подпалина.
-    const r = генератор(текст);
-    // Рваный край бумаги: неровная ломаная по всем четырём сторонам.
-    const край = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n, r()));
-    const рваный = [...край(14, (t, j) => `${ф(t * 100)}% ${ф(j * 3)}px`), ...край(8, (t, j) => `calc(100% - ${ф(j * 3)}px) ${ф(t * 100)}%`), ...край(14, (t, j) => `${ф(100 - t * 100)}% calc(100% - ${ф(j * 3)}px)`), ...край(8, (t, j) => `${ф(j * 3)}px ${ф(100 - t * 100)}%`)].join(',');
-    const свеча = `<svg class="candle" viewBox="0 0 30 52" aria-hidden="true"><circle class="halo" cx="15" cy="10" r="10"/><g class="fire"><path class="flame" d="M15 1c3.4 4.2 4.8 7 4.8 9.6A4.8 4.8 0 0 1 15 15.4a4.8 4.8 0 0 1-4.8-4.8C10.2 8 11.6 5.2 15 1z"/><path class="core" d="M15 7c1.4 1.8 2 3 2 4.2a2 2 0 0 1-4 0c0-1.2.6-2.4 2-4.2z"/></g>`
-      + `<path class="wick" d="M15 15v3"/><path class="stick" d="M10 18h10v24H10z"/><path class="drip" d="M10 18h10v3c-1 0-1 4-2 4s-1-3-2-3-1 6-2.4 6S12.4 21 10 21z"/><path class="shine" d="M12 22v17"/>`
-      + `<path class="dish" d="M2 44c0-1.6 5.8-3 13-3s13 1.4 13 3-5.8 4-13 4-13-2.4-13-4z"/><path class="ring" d="M26 44c3 0 4 2 2.4 3.6"/></svg>`;
-    return оболочка(`<div class="sheet" style="clip-path:polygon(${рваный})"><i class="stain" aria-hidden="true"></i><i class="scorch" aria-hidden="true"></i><p>${т(текст)}</p><svg class="flourish" viewBox="0 0 120 18" aria-hidden="true"><path d="M4 12c10-8 18-8 20-2s-6 8-4 2 14-10 26-6 8 8 18 6 18-8 30-4 14 4 20 0"/></svg>${подсказка}<i class="blot" aria-hidden="true"></i>${свеча}</div>`);
+    // Симпатические чернила: обычное письмо, а между его строк тепло свечи
+    // проявляет тайные — волной от огня. Закрыто: видны только обычные строки.
+    return оболочка(`<div class="sheet"><i class="heat" aria-hidden="true"></i><div class="lines"><i class="rows" aria-hidden="true"></i><p>${т(текст)}</p></div>${подсказка}${свеча()}</div>`);
   }
   if (вид === 'uv') {
     // Ультрафиолет: улика на тёмном столе — бирка с номером, линейка вдоль края,

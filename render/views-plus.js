@@ -6,12 +6,13 @@
 // прежний, его рисуют сами блоки; здесь только новые. Данные те же —
 // модель ничего нового не пишет. Оформление — css/views-plus.css.
 
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.41-species.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.41-species.1';
-import { ико } from './view-icons.js?v=23.91.41-species.1';
-import { шовНиткой } from './views-scenes.js?v=23.91.41-species.1';
-import { безПовтора, пунктыЗнания, фразы, абзацы } from './know-lines.js?v=23.91.41-species.1';
-import { ВЕНЗЕЛЬ, УГОЛКИ, стрелаОбещания, оттискиОбещаний } from './decor-memory.js?v=23.91.41-species.1';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.42-species.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.42-species.1';
+import { ико } from './view-icons.js?v=23.91.42-species.1';
+import { шовНиткой } from './views-scenes.js?v=23.91.42-species.1';
+import { безПовтора, пунктыЗнания, фразы, абзацы } from './know-lines.js?v=23.91.42-species.1';
+import { ВЕНЗЕЛЬ, УГОЛКИ, стрелаОбещания, оттискиОбещаний } from './decor-memory.js?v=23.91.42-species.1';
+import { лентаСантиметра, рулонЛенты, БУЛАВКА, стежкиВеса } from './vid-look.js?v=23.91.42-species.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -263,17 +264,16 @@ function весСилуэт(з, имт, сдвиг, срок) {
     + (имт ? `<span class="hud-vp-cap"><span>ИМТ</span> — <span>${слово}</span></span>${полоса}` : '') + чипСдвига(сдвиг, срок) + `</div></div></div>`;
 }
 
-/** Сантиметр: жёлтая портновская лента прокручена к росту, красная метка; вес — на бирке. */
-function весСантиметр(з, имт, сдвиг, срок) {
+/** Сантиметр: портновская лента сходит с рулона, рост приколот булавкой, вес — на бирке, сдвиг — стежками (render/vid-look.js). */
+function весСантиметр(з, имт, сдвиг, срок, история) {
   const рост = Math.round(Number(з.рост) || 0);
-  const центр = рост || 170, от = центр - 15, до = центр + 15;
-  const x = (см) => ф((см - от) / (до - от) * 100);
-  // Числа — не у самых краёв ленты (их резало пополам) и не под красной меткой; is-half (пятёрки и соседи метки) на узкой карточке прячет css.
-  const деления = Array.from({ length: до - от + 1 }, (_, k) => от + k).map(см => '<i class="' + (см % 10 === 0 ? 'is-big' : см % 5 === 0 ? 'is-mid' : '') + '" style="left:' + x(см) + '%"></i>' + (см % 5 === 0 && Math.abs(см - центр) <= 12 && !(рост && Math.abs(см - рост) <= 1) ? '<b' + (см % 10 || (рост && Math.abs(см - рост) <= 3) ? ' class="is-half"' : '') + ' style="left:' + x(см) + '%">' + см + '</b>' : '')).join('');
   const [, , слово, класс] = имт ? зонаИМТ(имт) : [0, 0, '', ''];
-  return '<div class="hud-v hud-vp-tape"><div class="hud-vp-tape-row"><svg class="hud-vp-tape-case" viewBox="0 0 40 40" aria-hidden="true"><circle class="body" cx="20" cy="20" r="18"/><circle class="ring" cx="20" cy="20" r="12"/><circle class="hub" cx="20" cy="20" r="3.4"/><path class="slot" d="M36 14 V26"/></svg>'
-    + '<div class="hud-vp-tape-lane"><div class="hud-vp-tape-band">' + деления + '</div>' + (рост ? '<span class="hud-vp-tape-mark"><em>' + рост + ' см</em></span>' : '') + '</div></div>'
-    + '<div class="hud-vp-tape-tag"><i class="hole" aria-hidden="true"></i><b>' + э(з.вес) + '<small> кг</small></b>' + (имт ? '<span class="' + класс + '"><span>ИМТ ' + имт + '</span> · <span>' + слово + '</span></span>' : '') + чипСдвига(сдвиг, срок) + '</div></div>';
+  const факты = (имт ? '<span class="vl-tape-chip ' + класс + '"><span>ИМТ ' + имт + '</span> · <span>' + слово + '</span></span>' : '')
+    + (сдвиг ? '<span class="vl-tape-chip ' + (сдвиг > 0 ? 'up' : 'down') + '">' + стежкиВеса(история) + чипСдвига(сдвиг, срок) + '</span>' : '');
+  return '<div class="hud-v hud-vp-tape' + (рост ? '' : ' is-noheight') + '"><div class="vl-tape-top">' + рулонЛенты() + '<div class="vl-tape-lane">' + лентаСантиметра(рост) + (рост ? БУЛАВКА : '') + '</div></div>'
+    + '<div class="vl-tape-low"><div class="vl-tape-tag is-w"><i class="hole" aria-hidden="true"></i><b>' + э(з.вес) + '</b><small>кг</small></div>'
+    + (факты ? '<div class="vl-tape-facts">' + факты + '</div>' : '')
+    + (рост ? '<div class="vl-tape-tag is-h"><i class="hole" aria-hidden="true"></i><b>' + рост + '</b><small>см</small></div>' : '') + '</div></div>';
 }
 
 export function видВеса(з, вид, { сдвиг = 0, срок = '', история = [] } = {}) {
@@ -281,7 +281,7 @@ export function видВеса(з, вид, { сдвиг = 0, срок = '', ис
   const имт = з.рост ? Math.round(з.вес / (з.рост / 100) ** 2 * 10) / 10 : null;
   if (вид === 'scale') return весВесы(з, имт, сдвиг, срок);
   if (вид === 'silhouette') return весСилуэт(з, имт, сдвиг, срок);
-  if (вид === 'tape') return весСантиметр(з, имт, сдвиг, срок);
+  if (вид === 'tape') return весСантиметр(з, имт, сдвиг, срок, история);
   return '';
 }
 

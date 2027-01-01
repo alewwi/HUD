@@ -461,25 +461,7 @@
 .hud-rl-book .entry .tag:not(#_) { background: none !important; box-shadow: none !important; backdrop-filter: none !important; }
 .hud-rl-book .entry p { margin-top: 1px; font-family: var(--hud-font-diary, 'Caveat', cursive); font-size: 1.04em; line-height: 1.2; }
 
-/* ОТНОШЕНИЯ · ПЛЮЩ — кладка, стебель, листья */
-.hud-rl-ivy { padding: 8px; border-radius: 12px; border: 1px solid var(--v-line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -10px 20px -14px rgba(0, 0, 0, .5), 0 8px 18px -12px rgba(0, 0, 0, .7);
-  background: linear-gradient(0deg, color-mix(in srgb, currentColor 6%, transparent) 1px, transparent 1px) 0 0 / 100% 18px, linear-gradient(90deg, color-mix(in srgb, currentColor 6%, transparent) 1px, transparent 1px) 0 0 / 36px 36px, linear-gradient(90deg, color-mix(in srgb, currentColor 6%, transparent) 1px, transparent 1px) 18px 18px / 36px 36px, var(--v-surf); }
-.hud-rl-ivy ol { position: relative; display: grid; gap: 6px; padding-left: 6px; }
-.hud-rl-ivy ol::before { content: ''; position: absolute; left: 5px; top: -4px; bottom: -4px; width: 5px; border-radius: 3px; background: repeating-linear-gradient(180deg, #4f7a34 0 14px, #3a5e26 14px 16px); box-shadow: 1px 0 0 rgba(255, 255, 255, .1), 0 0 6px rgba(0, 0, 0, .5); }
-.hud-rl-ivy li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 5px; align-items: start; }
-.hud-rl-ivy .leaf { width: 34px; height: 29px; overflow: visible; transform-origin: 0 50%; animation: hud-rl-leaf 4s ease-in-out infinite; animation-delay: calc(var(--i) * -.6s); }
-@keyframes hud-rl-leaf { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
-.hud-rl-ivy .twig, .hud-rl-ivy .tendril { fill: none; stroke: #4f7a34; stroke-width: 2; stroke-linecap: round; }
-.hud-rl-ivy .tendril { stroke-width: 1; }
-.hud-rl-ivy .blade { fill: color-mix(in srgb, var(--rc) 60%, #1f4a16); stroke: color-mix(in srgb, var(--rc) 40%, #0b1a06); stroke-width: 1; }
-.hud-rl-ivy .vein { fill: none; stroke: rgba(255, 255, 255, .4); stroke-width: .8; }
-.hud-rl-ivy .thorn { fill: none; stroke: #1a0a08; stroke-width: 1.6; stroke-linejoin: round; }
-.hud-rl-ivy .dew { fill: rgba(220, 240, 255, .9); animation: hud-rl-dew 3s ease-in-out infinite; animation-delay: calc(var(--i) * -.4s); }
-@keyframes hud-rl-dew { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
-.hud-rl-ivy .txt { min-width: 0; padding: 4px 9px 5px; border-radius: 2px 12px 12px 12px; background: linear-gradient(135deg, color-mix(in srgb, var(--rc) 14%, transparent), color-mix(in srgb, var(--rc) 3%, transparent) 80%); border-left: 3px solid color-mix(in srgb, var(--rc) 70%, transparent); }
-.hud-rl-ivy .txt b { font: 700 .94em Georgia, serif; }
-.hud-rl-ivy .txt small { display: inline-block; margin-left: 6px; font-size: max(calc(11px * var(--hud-fs, 1)), .62em); letter-spacing: .03em; text-transform: uppercase; color: var(--rc); }
-.hud-rl-ivy .txt p { font-size: .84em; line-height: 1.32; margin-top: 1px; }
+/* ОТНОШЕНИЯ · ПЛЮЩ — css/vid-ties.css */
 
 /* =============================================================================
    ГРАФ — общая легенда

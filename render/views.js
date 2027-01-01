@@ -7,24 +7,28 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.41-species.1';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.41-species.1';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.41-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.41-species.1';
-import { календарь, времяСДнём } from './day-order.js?v=23.91.41-species.1';
-import { картаМаршрута } from './route-map.js?v=23.91.41-species.1';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.41-species.1';
-import { settings } from '../settings.js?v=23.91.41-species.1';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.41-species.1';
-import { точкиПоТексту } from './look.js?v=23.91.41-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.41-species.1';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.41-species.1';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.41-species.1';
-import { подписиСтарины } from './era-dress.js?v=23.91.41-species.1';
-import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.41-species.1';
-import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.41-species.1';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.41-species.1';
-import { разобратьМаску } from './notice-dice.js?v=23.91.41-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.42-species.1';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.42-species.1';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.42-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.42-species.1';
+import { календарь, времяСДнём } from './day-order.js?v=23.91.42-species.1';
+import { картаМаршрута } from './route-map.js?v=23.91.42-species.1';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.42-species.1';
+import { settings } from '../settings.js?v=23.91.42-species.1';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.42-species.1';
+import { точкиПоТексту } from './look.js?v=23.91.42-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.42-species.1';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.42-species.1';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.42-species.1';
+import { подписиСтарины } from './era-dress.js?v=23.91.42-species.1';
+import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.42-species.1';
+import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.42-species.1';
+import { видВещи } from './view-props.js?v=23.91.42-species.1';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.42-species.1';
+import { разобратьМаску } from './notice-dice.js?v=23.91.42-species.1';
+import { вещиНаДоске, крючья, фитиль } from './vid-keeps.js?v=23.91.42-species.1';
+import { треугольник, ОБОРОТ, ОБЛАКО_МЫСЛИ, сердцеОблаком, силаСердцами, рольРевности, поводыРевности } from './vid-mind.js?v=23.91.42-species.1';
+import { небоСтрахов } from './vid-ties.js?v=23.91.42-species.1';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.
@@ -206,14 +210,6 @@ function лицо(имя, класс = 'hud-v-face', текст = инициал
 }
 // Для блоков вне views.js (спутник, его хозяин): то же лицо и тот же поиск фото.
 export { лицо as лицоЧеловека, аватарка as аватаркаПоИмени };
-// То же лицо внутри SVG: кружок с инициалами, поверх — картинка по кругу.
-function лицоSvg(имя, x, y, r, класс = '') {
-  const url = аватарка(имя), id = новыйId('fc');
-  return `<g class="hud-v-sface${класс ? ' ' + класс : ''}${url ? ' has-img' : ''}" style="${тон(имя)}"><circle class="disc" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/><text x="${x.toFixed(1)}" y="${(y + r * .34).toFixed(1)}" style="font-size:${(r * .9).toFixed(1)}px">${escapeHtml(инициалы(имя))}</text>`
-    + (url ? `<clipPath id="${id}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r - .6).toFixed(1)}"/></clipPath><image href="${escapeHtml(url)}" x="${(x - r).toFixed(1)}" y="${(y - r).toFixed(1)}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>` : '')
-    + `<circle class="ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r - .3).toFixed(1)}"/><title>${escapeHtml(имя)}</title></g>`;
-}
-
 // Сердца-сосуды: жидкость поднимается снизу, верх — волной; поверх блик.
 function сердцаСосуды(v, id, всего = 5) {
   const шаг = 100 / всего;
@@ -411,7 +407,6 @@ function разобратьСтрахи(value) {
     return { что: п.имя, слово: с.слово, пояснение: с.пояснение, сила: с.сила || 3, значок: пара ? пара[1] : 'ghost' };
   });
 }
-const ТУЧА = 'M9 30h28a9 9 0 0 0 .8-18A13 13 0 0 0 13.3 14.6 8 8 0 0 0 9 30Z';
 
 // Череп шкалы: кость, глазницы и угли в них (горят у набранных).
 const ЧЕРЕП = '<svg class="hud-v-skull" viewBox="0 0 24 24" aria-hidden="true"><path class="bone" d="M12 2.6c-5.3 0-9 3.5-9 8.2 0 2.7 1.3 4.7 3.3 5.9v2.5c0 1 .8 1.8 1.8 1.8h7.8c1 0 1.8-.8 1.8-1.8v-2.5c2-1.2 3.3-3.2 3.3-5.9 0-4.7-3.7-8.2-9-8.2Z"/>'
@@ -436,15 +431,8 @@ export function видСтрахов(value, вид) {
       + `<span class="hud-v-skulls" aria-label="${с.сила} из 5">${[1, 2, 3, 4, 5].map(i => `<i style="--i:${i}"${i <= с.сила ? ' class="is-on"' : ''}>${ЧЕРЕП}</i>`).join('')}</span></div>`).join('')}</div>`;
   }
   if (вид === 'storm') {
-    return `<div class="hud-v hud-v-fears is-storm">${страхи.map(с => {
-      const id = новыйId('cl'), верх = 32 - с.сила * 4.6;
-      const капли = с.сила >= 3 ? Array.from({ length: с.сила - 1 }, (_, i) => `<path class="drop" style="--d:${(i * .23).toFixed(2)}s" d="M${13 + i * 6.5} 34l-1.6 5"/>`).join('') : '';
-      return `<div class="hud-v-card hud-v-storm s${с.сила}" title="${титул(с)}"><svg viewBox="0 0 46 44" aria-hidden="true">`
-        + `<defs><clipPath id="${id}c"><path d="${ТУЧА}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>`
-        + `<path class="bg" d="${ТУЧА}"/><rect class="fill" x="0" y="${верх.toFixed(1)}" width="46" height="40" fill="url(#${id}g)" clip-path="url(#${id}c)"/><path class="rim" d="${ТУЧА}"/>${капли}`
-        + (с.сила >= 4 ? '<path class="bolt" d="m24 27-5 8h4.4l-2.2 7 7-9.4h-4.6Z"/>' : '')
-        + `</svg><b>${escapeHtml(с.что)}</b>${бирка(с)}${почему(с)}</div>`;
-    }).join('')}</div>`;
+    // Небо страхов: туча на каждый, вода и цвет — по силе. Рисунок и пилюли — render/vid-ties.js.
+    return небоСтрахов(страхи, титул, почему);
   }
   if (вид === 'dark') {
     // Во тьме: коридор с приоткрытой дверью. Каждый страх — тень в нём: чем
@@ -931,13 +919,13 @@ export function видПоказателей(value, вид) {
 // \b в JS не видит кириллицу, поэтому конец слова — (?![а-яё]).
 const ВЕЩИ = [
   ['Интимное', 'heart', /презерватив|кондом|смазк|лубрикант|вибратор|секс-игрушк|condom|lube/i],
-  ['Оружие', 'dagger', /пистолет|револьвер|ружь|меч(?![а-яё])|кинжал|клинок|нож(?!ниц)|бит[аы](?![а-яё])|кастет|патрон|обойм|электрошок|перцов|оружи|топор|секир|арбалет|стрел[аыу](?![а-яё])|(?:лук|щит)(?![а-яё])|посох|(?:hand|shot)?guns?(?![a-z])|knife|sword|shield|crossbow/i],
+  ['Оружие', 'dagger', /пистолет|револьвер|ружь|меч(?![а-яё])|кинжал|клинок|нож(?!ниц)|бит[аы](?![а-яё])|кастет|патрон(?!ус|аж)|обойм|электрошок|перцов|оружи|топор|секир|арбалет|стрел[аыу](?![а-яё])|(?:лук|щит)(?![а-яё])|посох|(?:hand|shot)?guns?(?![a-z])|knife|sword|shield|crossbow/i],
   ['Связь и техника', 'phone', /телефон|смартфон|ноутбук|планшет|рация|наушник|headphone|earbud|(?:смарт|умн[а-яё]*)[ -]?час|smart ?watch|(?:видео|веб-?)?камер|заряд|пауэрбанк|флешк|плеер|гаджет|phone|laptop/i],
-  ['Деньги и ценности', 'coins', /деньг|кошел|бумажник|банковск|кредитк|карт[аы]? банк|монет|золот|купюр|наличн|чек(?![а-яё])|money|wallet|cash/i],
+  ['Деньги и ценности', 'coins', /деньг|кошел|бумажник|банковск|кредитк|карт[аы]? банк|монет|золот|купюр|наличн(?!ик)|чек(?![а-яё])|money|wallet|cash(?![a-z])/i],
   ['Документы и письма', 'letter', /письм|записк|документ|паспорт|договор|удостовер|пропуск|справк|карт(?:[ауы]|ой|оч)|фото|снимок|билет|конверт|letter|note(?!book)|ticket/i],
   ['Книги и записи', 'book', /книг|блокнот|дневник|тетрад|журнал|ручк|карандаш|(?:note)?book/i],
-  ['Украшения', 'gem', /кольц|серьг|серёж|цепоч|кулон|браслет|ожерел|брош|украш|запонк|час(?:ы|ики)(?![а-яё])|(?:wrist)?watch|ring|necklace/i],
-  ['Ключи и доступ', 'key', /ключ|брелок|отмычк|key/i],
+  ['Украшения', 'gem', /кольц|серьг|серёж|цепоч|кулон|браслет|ожерел|жемч|хронограф|брош(?!ен|ур)|украш|запонк|час(?:ы|ики)(?![а-яё])|(?:wrist)?watch|ring|necklace/i],
+  ['Ключи и доступ', 'key', /ключ|брелок|отмычк|key(?!board|pad|note)/i],
   ['Лекарства', 'pill', /таблет|лекарств|бинт|марл|(?:марлев|стерильн|давящ|тугая|тугую|окровавлен)[а-яё]* повязк|повязк[а-яё]* на (?:[а-яё]+ )?(?:ладон|рук(?!ав)|ног|плеч|запяст|предплеч|ран|палец|пальц|колен|груд|живот|ше[ея]|бедр|лодыжк|кист|локт)|gauze|bandag|аптечк|шприц|пластыр|антисептик|ингалятор|обезбол|витамин|pill|meds/i],
   ['Еда и напитки', 'cup', /вод[аыу](?![а-яё])|ед[аыу](?![а-яё])|бутер|сэндвич|шоколад|конфет|печень|яблок|вин[оа](?![а-яё])|бутылк|фляг|кофе|чай|термос|жвачк|перекус|food|drink/i],
   ['Курение', 'smoke', /сигарет|сигар|зажигал|спичк|трубк|вейп|табак|smoke|lighter/i],
@@ -947,8 +935,21 @@ const ВЕЩИ = [
   ['Инструменты', 'tool', /инструмент|отвёртк|отвертк|фонар|верёвк|веревк|скотч|изолент|молот|плоскогуб|мультитул|tool|flashlight/i],
   ['Памятное', 'star', /амулет|талисман|оберег|медальон|игрушк|сувенир|памят|подарок|плюшев|открытк|засушен|реликви|медаль|keepsake/i],
 ].map(([имя, значок, rx]) => [имя, значок, new RegExp(`(?<![а-яёa-z])(?:${rx.source})`, 'i')]);
+// Узнали саму вещь — кармашек тот же, что и рисунок: «клатч с телефоном» — сумка, «золотая зажигалка» — не деньги,
+// «папка: в сумке» — документы. Чего тут нет, раскладывают слова выше.
+const ГРУППА_ВЕЩИ = Object.fromEntries(Object.entries({
+  'Связь и техника': 'phone radio laptop headphones camera powerbank', 'Сумки': 'bag case backpack', 'Ключи и доступ': 'key', 'Курение': 'lighter smoke',
+  'Документы и письма': 'folder paper doc ticket', 'Книги и записи': 'notebook pen', 'Деньги и ценности': 'wallet coins', 'Украшения': 'cufflinks ring earring',
+  'Еда и напитки': 'goblet can cookie cutlery plate cup bottle thermos', 'Косметика и уход': 'mirror napkin toothbrush soap comb perfume',
+  'Оружие': 'ammo pistol', 'Инструменты': 'pin thread scissors tool torch', 'Прочее': 'palette',
+}).flatMap(([г, имена]) => имена.split(' ').map(и => [и, ВЕЩИ.find(([имя]) => имя === г) || [г, 'box']])));
+// «Золотой браслет» — украшение, «золотые часы» — часы: золото — деньги, только когда больше зацепиться не за что.
+const ЗОЛОТОЙ = /(?<![а-яё])золот(?:о[йе]|ая|ую|ые|ого|ому|ым|ых|ыми)(?![а-яё])/gi;
+const поНазванию = (имя) => ВЕЩИ.find(([, , rx]) => rx.test(имя));
 function вещь(п) {
-  const г = ВЕЩИ.find(([, , rx]) => rx.test(п.имя)) || ВЕЩИ.find(([, , rx]) => rx.test(п.текст));
+  const вид = видВещи(п.имя), одежда = ВЕЩИ.find(([имя]) => имя === 'Одежда');
+  // «Кофейное пальто» — в одежду, а не к кофе; часы и украшения из гардероба ищут свой кармашек по словам.
+  const г = ГРУППА_ВЕЩИ[вид] || (вид === 'shirt' && одежда[2].test(п.имя) ? одежда : null) || поНазванию(п.имя.replace(ЗОЛОТОЙ, '')) || поНазванию(п.имя) || (вид === 'shirt' ? одежда : null) || ВЕЩИ.find(([, , rx]) => rx.test(п.текст));
   const кол = (п.текст.match(/[×x]\s*(\d+)|(\d+)\s*(?:шт|pcs|pieces)/i) || []).slice(1).find(Boolean);
   return { ...п, группа: г ? г[0] : 'Прочее', значок: г ? г[1] : 'box', кол };
 }
@@ -1140,14 +1141,17 @@ function разобратьРужья(guns, добавки = []) {
     return { завязка, кто, ключ: с.ключ, текст: с.текст, метки, кнопка: кнопка ? `<div class="hud-v-lore">${кнопка}</div>` : '' };
   }).filter(Boolean);
 }
-const ЭТАП = { open: 0, building: 1, fired: 2 };
+const ф1 = (n) => +n.toFixed(1);
 
 export function видРужей(guns, вид, добавки = []) {
   const все = разобратьРужья(guns, добавки);
   if (!все.length) return '';
   if (вид === 'board') {
-    return `<div class="hud-v hud-v-board">${все.map(р => `<div class="hud-v-note-card is-${р.ключ}" style="--r:${((hudHashSeed(р.завязка) % 7) - 3) * 0.9}deg"><i class="pin" aria-hidden="true"></i>`
-      + `<p>${applyTooltips(р.завязка)}</p>${р.кто ? `<small>${escapeHtml(р.кто)}</small>` : ''}${р.метки}<em class="stamp">${escapeHtml(р.текст)}</em>${р.кнопка}</div>`).join('')}</div>`;
+    // Бутафорский щит: вещь завязки (или ружьё) на крючьях, под ней на нитке —
+    // записка. Выстрелило — крючья пусты, на дереве светлый след и дымок.
+    const вещи = вещиНаДоске(все.map(р => р.завязка));
+    return `<div class="hud-v hud-v-board vk">${все.map((р, i) => `<div class="vk-peg is-${р.ключ}" style="--r:${ф1(((hudHashSeed(р.завязка) % 5) - 2) * 0.5)}deg">${крючья(вещи[i], р.ключ)}<div class="vk-note"><p>${applyTooltips(р.завязка)}</p>`
+      + `${р.кто ? пилюлиИмён(именаИзСтроки(р.кто)) : ''}${р.метки}<div class="vk-foot"><em class="stamp">${escapeHtml(р.текст)}</em>${р.кнопка}</div></div></div>`).join('')}</div>`;
   }
   if (вид === 'timeline') {
     const колонки = [['open', 'Висит', 'target'], ['building', 'Назревает', 'hourglass'], ['fired', 'Выстрелило', 'burst']];
@@ -1162,14 +1166,11 @@ export function видРужей(guns, вид, добавки = []) {
     return видБарабана(все);
   }
   if (вид === 'progress') {
-    // Фитиль: от «висит» до «выстрелило» он догорает, искра — там, где
-    // сейчас нить; в конце — заряд.
-    return `<div class="hud-v hud-v-fuses">${все.map(р => {
-      const д = [14, 56, 100][ЭТАП[р.ключ] ?? 0];
-      return `<div class="hud-v-card hud-v-fuse is-${р.ключ}" style="--p:${д}%"><p>${applyTooltips(р.завязка)}</p>${р.кто ? пилюлиИмён(именаИзСтроки(р.кто)) : ''}${р.метки}`
-        + `<div class="hud-v-fuse-line" aria-label="${escapeHtml(р.текст)}"><i class="rope"></i><i class="burnt"></i>${р.ключ === 'fired' ? `<i class="boom" aria-hidden="true">${ико('burst')}</i>` : `<i class="spark" aria-hidden="true"></i><i class="charge" aria-hidden="true">${ико('bomb')}</i>`}</div>`
-        + `<div class="hud-v-fuse-scale" aria-hidden="true"><span${р.ключ === 'open' ? ' class="is-on"' : ''}>висит</span><span${р.ключ === 'building' ? ' class="is-on"' : ''}>назревает</span><span${р.ключ === 'fired' ? ' class="is-on"' : ''}>выстрелило</span></div>${р.кнопка}</div>`;
-    }).join('')}</div>`;
+    // Фитиль: витой шнур тянется через карточку к заряду, огонь стоит там, где
+    // сейчас нить; позади шнур обуглен, в конце — вспышка и копоть.
+    return `<div class="hud-v hud-v-fuses vk">${все.map((р, i) => `<div class="hud-v-card hud-v-fuse is-${р.ключ}"><p>${applyTooltips(р.завязка)}</p>${р.кто ? пилюлиИмён(именаИзСтроки(р.кто)) : ''}${р.метки}`
+      + `<div class="hud-v-fuse-line" role="img" aria-label="${escapeHtml(р.текст)}">${фитиль(р.ключ, i)}</div>`
+      + `<div class="vk-foot"><div class="hud-v-fuse-scale" aria-hidden="true">${[['open', 'висит'], ['building', 'назревает'], ['fired', 'выстрелило']].map(([к, имя]) => `<span${р.ключ === к ? ' class="is-on"' : ''}>${имя}</span>`).join('')}</div>${р.кнопка}</div></div>`).join('')}</div>`;
   }
   return '';
 }
@@ -1379,7 +1380,7 @@ export function разобратьРевность(value) {
   if (!m) { const м = t.match(р(String.raw`^(?:ревну\S*|ревност\S*|jealous\S*)\s+(?:к|of)\s+(.+?)${КОН}`)); if (м && коротко(м[1])) m = [м[0], '', м[1]]; }
   const деталь = m ? t.slice(t.indexOf(m[0]) + m[0].length).replace(/^[\s—–:;,.)-]+/, '') : t;
   const s = t.toLowerCase();
-  const сила = /бешен|ярост|безумн|сходит с ума|до дрожи|невыносим|не контролир|furious|rage|insane|crazy|losing (?:it|control)|trembling|unbearable|can'?t control/.test(s) ? 5 : /сильн|очень|жгуч|остро|каждое|каждый|постоянно|strong|very|burning|sharp|every|constant/.test(s) ? 4 : /слегка|чуть|немного|тихо|скрыва|почти не|slight|a little|a bit|quiet|hides?|barely/.test(s) ? 2 : 3;
+  const сила = /бешен|ярост|безумн|сходит с ума|до дрожи|невыносим|не контролир|сжига|furious|rage|insane|crazy|losing (?:it|control)|trembling|unbearable|can'?t control/.test(s) ? 5 : /сильн|очень|жгуч|жжёт|жжет|остро|каждое|каждый|постоянно|strong|very|burning|sharp|every|constant/.test(s) ? 4 : /лёгк\S* укол|легк\S* укол|мимолётн|мимолетн|faint|twinge/.test(s) ? 1 : /слегка|тлеет|чуть|немного|тихо|скрыва|почти не|slight|a little|a bit|quiet|hides?|barely/.test(s) ? 2 : 3;
   const снять = (x) => String(x || '').trim().replace(/^(?:ревну\S*|ревност\S*|jealous\S*(?:\s+(?:over|about))?)\s+/iu, '').trim();
   return { кого: m ? снять(m[1]) : '', кКому: m ? снять(m[2]) : '', деталь, сила };
 }
@@ -1406,26 +1407,19 @@ const имяИз = (фраза) => {
 export function видРевности(value, вид, владелец = '') {
   if (пусто(value)) return '';
   const р = разобратьРевность(value);
-  // Без второго имени («ревнует к Мире») — только глаз и соперник.
-  const заголовок = р.кКому ? `${р.кого ? `<span class="who">${лицо(р.кого)}<b>${escapeHtml(р.кого)}</b></span>` : ''}<i class="to" aria-hidden="true">${ико('eye')}</i><span class="who is-rival">${лицо(имяИз(р.кКому))}<b>${escapeHtml(р.кКому)}</b></span>` : '';
   const уровень = `<span class="hud-v-tag s${р.сила}">${СЛОВО_РЕВНОСТИ[р.сила]}</span>`;
+  const сердцами = силаСердцами(р.сила, СЛОВО_РЕВНОСТИ[р.сила]);
   if (вид === 'triangle' && р.кого) {
-    // Треугольник: владелец наверху, объект и соперник внизу. К объекту —
-    // тёплая линия с сердцем, к сопернику — колючая, между ними — пунктир.
-    // Имена — обычным текстом вокруг рисунка: в рисунке, сжатом до телефона,
-    // они становились нечитаемыми.
-    const W = 156, H = 104, A = [78, 19], B = [20, 84], C = [136, 84];
-    // Колючая линия: прямой стебель к сопернику, шипы — треугольниками по
-    // обе стороны, через один.
-    const дл = Math.hypot(C[0] - A[0], C[1] - A[1]), ux = (C[0] - A[0]) / дл, uy = (C[1] - A[1]) / дл;
-    const колючки = Array.from({ length: 5 }, (_, i) => { const t = .3 + i * .1, px = A[0] + (C[0] - A[0]) * t, py = A[1] + (C[1] - A[1]) * t, s = i % 2 ? 1 : -1, nx = -uy * s, ny = ux * s;
-      return `M${(px - ux * 2).toFixed(1)} ${(py - uy * 2).toFixed(1)}L${(px + nx * 5 + ux * 1.5).toFixed(1)} ${(py + ny * 5 + uy * 1.5).toFixed(1)}L${(px + ux * 2).toFixed(1)} ${(py + uy * 2).toFixed(1)}Z`; }).join('');
-    return `<div class="hud-v hud-v-jeal is-triangle s${р.сила}"><div class="hud-v-tri-box">${владелец ? `<b class="is-owner">${escapeHtml(владелец)}</b>` : ''}<svg class="hud-v-tri" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(value)}">`
-      + `<path class="warm" d="M${A}L${B}"/><path class="thorn" d="M${A}L${C}"/><path class="spikes" d="${колючки}"/><path class="between" d="M${B}L${C}"/>`
-      + `<g class="mid" transform="translate(${(A[0] + B[0]) / 2 - 7} ${(A[1] + B[1]) / 2 - 7}) scale(.6)"><path d="${СЕРДЦЕ}"/></g>`
-      + лицоSvg(владелец || '?', A[0], A[1], 18, 'is-owner') + лицоSvg(р.кого, B[0], B[1], 17) + лицоSvg(имяИз(р.кКому), C[0], C[1], 17, 'is-rival')
-      + `</svg><span class="ends"><b>${escapeHtml(р.кого)}</b><b class="is-rival">${escapeHtml(р.кКому)}</b></span></div>`
-      + `<div class="hud-v-jeal-text">${уровень}${р.деталь ? `<p>${applyTooltips(р.деталь)}</p>` : ''}</div></div>`;
+    // Треугольник: три медальона и три линии. Розовая с сердечками ведёт к тому, кого
+    // ревнуют, колючая — к сопернику, между теми двумя — тихий пунктир. В середине —
+    // сердце ревнующего. Имена — текстом вокруг рисунка. Медальон соперника нажатием
+    // переворачивается, и шипы на линии прячутся.
+    const рамка = (имя, класс) => `<span class="fr ${класс}">${лицо(имя)}</span>`, отвернуть = escapeHtml('Отвернуть снимок');
+    return `<div class="hud-v hud-v-jeal is-triangle s${р.сила}"><div class="scene">${владелец ? `<b class="nm is-owner">${escapeHtml(владелец)}</b>` : ''}<div class="field">${треугольник(р.сила, escapeHtml(value))}`
+      + рамка(владелец || '?', 'is-owner') + рамка(р.кого, 'is-dear')
+      + `<button type="button" class="fr is-rival" data-vm-t="is-turned" aria-pressed="false" aria-label="${отвернуть}" title="${отвернуть}">${лицо(имяИз(р.кКому))}${ОБОРОТ}</button></div>`
+      + `<span class="ends"><b class="nm">${escapeHtml(р.кого)}</b><b class="nm is-rival">${escapeHtml(р.кКому)}</b></span></div>`
+      + `<div class="hud-v-jeal-text">${сердцами}${р.деталь ? `<p>${applyTooltips(р.деталь)}</p>${поводыРевности(р.деталь)}` : ''}</div></div>`;
   }
   if (вид === 'thorns') {
     // Роза на колючем стебле: чем сильнее ревность, тем шире и темнее цветок и чаще шипы.
@@ -1433,9 +1427,12 @@ export function видРевности(value, вид, владелец = '') {
     return видШипов({ сила: р.сила, слово: СЛОВО_РЕВНОСТИ[р.сила], деталь: р.деталь, кого: р.кого ? лицоИмя(р.кого, р.кого) : '', соперник: р.кКому ? лицоИмя(имяИз(р.кКому), р.кКому) : '' });
   }
   if (вид === 'thought') {
-    // Мысли: облачко над головой владельца — ревность изнутри.
-    return `<div class="hud-v hud-v-jeal is-thought s${р.сила}"><div class="hud-v-cloud-bubble">${заголовок ? `<div class="hud-v-jeal-head">${заголовок}</div>` : ''}<p>${applyTooltips(р.деталь || String(value))}</p>${уровень}</div>`
-      + `<div class="hud-v-thinker"><i class="puff p1" aria-hidden="true"></i><i class="puff p2" aria-hidden="true"></i>${владелец ? лицо(владелец) : ''}</div></div>`;
+    // Мысли: облако над тем, кто ревнует. Внутри — кого видит рядом с кем, между
+    // ними его сердце: целое, с трещиной, с молнией, расколотое — по силе ревности.
+    const вижу = (имя, фото, роль) => `<span class="who is-${роль}">${лицо(фото)}<b>${escapeHtml(имя)}</b>${рольРевности(роль)}</span>`, мысль = р.деталь || String(value);
+    return `<div class="hud-v hud-v-jeal is-thought s${р.сила}"><div class="sky"><div class="cloud">${ОБЛАКО_МЫСЛИ}`
+      + `<div class="in${р.кКому ? ([р.кого, р.кКому].join(' ').split(/\s+/).some(с => с.length > 9) || Math.max(р.кого.length, р.кКому.length) > 16 ? ' is-long' : '') + (р.кого ? '' : ' is-half') : ' is-alone'}">${р.кого ? вижу(р.кого, р.кого, 'dear') : ''}<span class="hurt"><button type="button" class="beat" data-vm-t="is-calm" aria-pressed="false" aria-label="Успокоить сердце" title="Успокоить сердце">${сердцеОблаком(р.сила)}</button>${сердцами}</span>${р.кКому ? вижу(р.кКому, имяИз(р.кКому), 'rival') : ''}<p>${applyTooltips(мысль)}</p>${поводыРевности(мысль)}</div></div>`
+      + `<div class="thinker"><span class="trail" aria-hidden="true"><i class="puff p3"></i><i class="puff p2"></i><i class="puff p1"></i></span>${владелец ? `${лицо(владелец)}<span class="me"><b>${escapeHtml(владелец)}</b>${рольРевности('owner')}</span>` : ''}</div></div></div>`;
   }
   return '';
 }

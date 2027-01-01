@@ -9,7 +9,7 @@
 // Оформление — css/pregnancy-plus.css.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.91.41-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.42-species.1';
 
 const РИСУНОК = {
   // Щит с пульсом; живот в профиль с сердцем; спелёнутый малыш без лица.

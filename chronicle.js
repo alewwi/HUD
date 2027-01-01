@@ -8,7 +8,7 @@
 // HUD, кодов и разметки — промпт легче, файл меньше, — и архив после этого
 // видит только то, что осталось: дни считались с последнего уцелевшего HUD.
 // Теперь каждый разобранный HUD оставляет в летописи то, что нужно архиву:
-// дату, время, место, погоду, настроения, отношения, секреты и ружья. Чистка
+// дату, время, место, погоду, настроения, отношения, рост, секреты и ружья. Чистка
 // сообщений летопись не трогает.
 //
 // Хранится только изменившееся: секреты и отношения повторяются из хода в
@@ -19,6 +19,9 @@
 // Отдельно — даты из тегов самого текста: <time> 20:03|30.10.24 среда|…,
 // <clock>, <date>. Это запасной источник дней, когда HUD нет ни в
 // сообщении, ни в летописи.
+
+import { ростДляЛетописи, сГодом } from './heights.js?v=23.91.42-species.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.42-species.1';
 
 export const КЛЮЧ_ЛЕТОПИСИ = 'tavernosHudChronicle';
 
@@ -34,13 +37,15 @@ export function ключСообщения(m, i) {
 
 // Человек: только то, что читает архив и его сводка.
 // игрок — блок игрока: имени у него в HUD часто нет, архив возьмёт имя персоны.
-function человек(c, игрок = false) {
+function человек(c, игрок = false, день = null) {
   if (!c || typeof c !== 'object') return null;
   const имя = или(c['Имя'] || c.N || c.name);
   if (!имя && !игрок) return null;
   const о = имя ? { Имя: имя } : {};
   // Беременность — для вкладки архива: срок, отец, исход.
   for (const [к, ч] of [['Настроение', c['Настроение'] || c.Md], ['Отношения', c['Отношения'] || c.Rel], ['Место', c['Место']], ['Беременность', c['Беременность']]]) if (или(ч)) о[к] = или(ч).slice(0, к === 'Беременность' ? 400 : 4000);
+  // Рост — для вкладки «Рост»: без него люди из вычищенных ходов стояли бы без числа.
+  Object.assign(о, ростДляЛетописи(c, { день }));
   if (игрок && !Object.keys(о).length) return null;
   // Близость — только признак: сам текст архиву не нужен.
   if (или(c['Фаза близости']) || или(c['NSFW']) || или(c['NSFW (Юзер)'])) о.NSFW = '1';
@@ -55,8 +60,11 @@ export function выжимкаHUD(data, музыка = null) {
   const sc = data.scene && typeof data.scene === 'object' ? data.scene : {};
   const scene = {};
   for (const к of ['Дата', 'Время', 'Место', 'Погода']) if (или(sc[к])) scene[к] = или(sc[к]);
-  const user = человек(data.user, true);
-  const characters = (Array.isArray(data.characters) ? data.characters : []).map(человек).filter(Boolean);
+  const день = сГодом(sc['Дата']) ? parseSceneDate(sc['Дата']) : null;
+  const user = человек(data.user, true, день);
+  const characters = (Array.isArray(data.characters) ? data.characters : []).map(c => человек(c, false, день)).filter(Boolean);
+  // Дети — только для роста: имя, рост, возраст, пол.
+  const babies = (Array.isArray(data.babies) ? data.babies : []).filter(c => c && typeof c === 'object' && или(c['Имя'])).map(c => ({ Имя: или(c['Имя']), ...ростДляЛетописи(c, { день, малыш: true }) }));
   const mem = data.memory && typeof data.memory === 'object' ? data.memory : {};
   const secrets = (Array.isArray(mem.secrets) ? mem.secrets : []).filter(s => s && или(s.fact)).map(s => {
     const о = { fact: т(s.fact) };
@@ -75,6 +83,7 @@ export function выжимкаHUD(data, музыка = null) {
   const выжимка = { scene };
   if (user) выжимка.user = user;
   выжимка.characters = characters;
+  if (babies.length) выжимка.babies = babies;
   выжимка.memory = { secrets, guns, mood };
   if (музыка) выжимка.music = музыка;
   return выжимка;
@@ -82,9 +91,9 @@ export function выжимкаHUD(data, музыка = null) {
 
 // Части выжимки, которые хранятся разницей: меняется одна — пишется одна.
 // Музыка (mu) одна на всю сцену — пишется, только когда сменилась подборка.
-const ЧАСТИ = { sc: (в) => в.scene, us: (в) => в.user || null, cs: (в) => в.characters, sec: (в) => в.memory.secrets, gun: (в) => в.memory.guns, md: (в) => в.memory.mood || {}, mu: (в) => в.music || null };
+const ЧАСТИ = { sc: (в) => в.scene, us: (в) => в.user || null, cs: (в) => в.characters, bb: (в) => в.babies || null, sec: (в) => в.memory.secrets, gun: (в) => в.memory.guns, md: (в) => в.memory.mood || {}, mu: (в) => в.music || null };
 function собрать(части) {
-  return { scene: части.sc || {}, ...(части.us ? { user: части.us } : {}), characters: части.cs || [], memory: { secrets: части.sec || [], guns: части.gun || [], mood: части.md || {} }, ...(части.mu ? { music: части.mu } : {}) };
+  return { scene: части.sc || {}, ...(части.us ? { user: части.us } : {}), characters: части.cs || [], ...(части.bb ? { babies: части.bb } : {}), memory: { secrets: части.sec || [], guns: части.gun || [], mood: части.md || {} }, ...(части.mu ? { music: части.mu } : {}) };
 }
 
 /** Летопись из метаданных чата: Map ключ → выжимка, в порядке ходов. */
@@ -135,7 +144,7 @@ export function дописатьЛетопись(meta, новые, порядо�
     const разница = {};
     for (const [имя, взять] of Object.entries(ЧАСТИ)) {
       const ч = взять(выж);
-      if (JSON.stringify(ч) !== JSON.stringify(прошлые[имя] ?? (имя === 'us' || имя === 'mu' ? null : undefined))) разница[имя] = ч;
+      if (JSON.stringify(ч) !== JSON.stringify(прошлые[имя] ?? (имя === 'us' || имя === 'mu' || имя === 'bb' ? null : undefined))) разница[имя] = ч;
       прошлые[имя] = ч;
     }
     ходы.push([к, разница]);
