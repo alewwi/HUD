@@ -181,7 +181,7 @@ const шапка = (мс.match(/<div class="hud-phone-header">[^]*?hud-phone-opt
   const мг = M.buildMessengerHTML(группа, 'u8', 'Тимур Лесной', '10.04.2031', кг).replace(/[\u200B\u2060]/g, '');
   проверить('группа: подпись отправителя — «Котёнок» чёрточками, настоящее в подсказке', /<span class="hud-msg-sender"[^>]*><span class="hud-nick-name" title="Ника">Котёнок<\/span><\/span>/.test(мг));
   проверить('группа: фото по настоящему имени, буква по записи', /hud-msg-avatar[^>]*data-ava-name="Майя Лесная"[^>]*>С/.test(мг));
-  проверить('группа: участники как записаны, «▾» с пробелом', /Участники: Тимур Лесной, <span class="hud-nick-name" title="Ника"[^>]*>Котёнок<\/span>, <span class="hud-nick-name" title="Майя Лесная"[^>]*>Сестрёнка<\/span>/.test(мг) && /Семья <span style/.test(мг));
+  проверить('группа: участники в окошке — как записаны', /<b[^>]*>Тимур Лесной<\/b>[^]*<b[^>]*><span class="hud-nick-name" title="Ника"[^>]*>Котёнок<\/span><\/b>[^]*<b[^>]*><span class="hud-nick-name" title="Майя Лесная"[^>]*>Сестрёнка<\/span><\/b>/.test(мг.split('hud-pgi-men')[1] || '') && !/hud-phone-participants-list/.test(мг));
 }
 
 // --- группы с персонажем и игроком — на обоих телефонах ---------------------------------

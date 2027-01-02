@@ -231,8 +231,8 @@
 .hud-ob-pockets summary::before { content: none; }
 .hud-ob-pockets summary::after { content: ''; position: absolute; right: 4px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid var(--thread); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
 .hud-ob-pockets .group:not([open]) summary::after { transform: rotate(-45deg); margin-top: -4px; }
-.hud-ob-pockets .tag { flex: none; max-width: 100%; min-width: 0; padding: 2px 8px 3px; box-sizing: border-box; border-radius: 2px; background: repeating-linear-gradient(90deg, rgba(90,60,30,.09) 0 1px, transparent 1px 3px), var(--tag); color: var(--tag-ink) !important; font: 400 calc(11.5px * var(--hud-fs, 1))/1.3 var(--ob-serif); letter-spacing: .02em; text-shadow: none !important; box-shadow: 0 2px 3px rgba(0,0,0,.4), inset 0 0 0 1px color-mix(in srgb, var(--tag-line) 70%, transparent); }
-.hud-ob-pockets .tag em { margin-left: 5px; padding: 0 5px; border-radius: 9px; background: var(--tape); color: var(--hud-text-on-dark, #fff); font-style: normal; font-variant-numeric: tabular-nums; }
+.hud-ob-pockets .tag { display: block; flex: none; text-wrap: balance; max-width: 100%; min-width: 0; padding: 2px 8px 3px; box-sizing: border-box; border-radius: 2px; background: repeating-linear-gradient(90deg, rgba(90,60,30,.09) 0 1px, transparent 1px 3px), var(--tag); color: var(--tag-ink) !important; font: 400 calc(11.5px * var(--hud-fs, 1))/1.3 var(--ob-serif); letter-spacing: .02em; text-shadow: none !important; box-shadow: 0 2px 3px rgba(0,0,0,.4), inset 0 0 0 1px color-mix(in srgb, var(--tag-line) 70%, transparent); }
+.hud-ob-pockets .tag em { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 9px; background: var(--tape); color: var(--hud-text-on-dark, #fff); font-style: normal; font-variant-numeric: tabular-nums; }
 /* От нашивки до края — шов; у свёрнутой группы на его месте список. */
 .hud-ob-pockets .brief { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: italic 400 calc(12.5px * var(--hud-fs, 1))/1.35 var(--ob-serif); }
 .hud-ob-pockets .group:not([open]) summary { flex-wrap: wrap; } .hud-ob-pockets .group:not([open]) .brief { flex: 1 1 130px; white-space: normal; overflow-wrap: break-word; }
@@ -242,7 +242,7 @@
 .hud-ob-pockets .is-tight summary { min-height: calc(30px * var(--hud-fs, 1) + 6px); align-items: flex-end; } .hud-ob-pockets .is-tight summary::after { top: auto; bottom: 9px; }
 .hud-ob-pockets ul { display: flex; flex-wrap: wrap; gap: 8px 7px; } .hud-ob-pockets li { flex: 1 1 82px; min-width: 0; display: flex; flex-direction: column; text-align: center; }
 .hud-ob-pockets .pic { display: flex; justify-content: center; height: 50px; clip-path: inset(-24px -12px 0 -12px); }
-.hud-ob-pockets .hud-ob-thing { flex: none; width: 66px; height: 66px; overflow: visible; transform-origin: 50% 100%; animation: hud-ob-peek 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.5s); filter: drop-shadow(0 3px 3px rgba(0,0,0,.5)); }
+.hud-ob-pockets .hud-ob-thing { flex: none; width: 66px; height: 66px; overflow: visible; transform-origin: 50% 100%; animation: hud-ob-peek 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.5s); filter: drop-shadow(0 3px 3px rgba(0,0,0,.5)); } .hud-ob-pockets .is-flat { margin-top: -10px; }
 .hud-ob-pockets .pill { position: relative; z-index: 1; flex: 1; display: block; padding: 5px 4px 10px; hyphenate-limit-chars: 7 3 3; border-radius: 4px 4px 14px 14px; border: 0 solid var(--tape); border-top-width: 5px;
   background: repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 1px, transparent 1px 3px), var(--glare), linear-gradient(color-mix(in srgb, var(--cloth2) calc(var(--g) + 8%), transparent), color-mix(in srgb, var(--cloth2) calc(var(--g) + 8%), transparent)); background-origin: border-box; box-shadow: 0 -3px 6px -3px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.1); }
 .hud-ob-pockets .pill::before { content: ''; position: absolute; inset: 0 3px 3px; border: 1.3px dashed color-mix(in srgb, var(--thread) 60%, transparent); border-top: 0; border-radius: 2px 2px 11px 11px; pointer-events: none; }
@@ -251,12 +251,13 @@
 :is(.hud-ob-pockets, .hud-ob-case) .qty { display: inline-block; white-space: nowrap; margin-left: 4px; font-style: normal; font-weight: 700; color: color-mix(in srgb, var(--v-acc) 45%, var(--ob-hi)); }
 :root:is(.hud-scheme-light, .hud-tavern-light) :is(.hud-ob-pockets, .hud-ob-case) .qty { color: color-mix(in srgb, var(--v-acc) 40%, #2a1018); }
 @container (max-width: 379px) {
-  /* Узкая карточка: группы друг под другом, вещь выглядывает из пиллюли слева, строка за строкой. */
+  /* Узкая карточка: группы друг под другом, вещь выглядывает из пиллюли слева, строка за строкой.
+     Крупный шрифт рядом с рисунком не помещается — пиллюля сама уходит под него. */
   .hud-ob-pockets .tier { display: contents; } .hud-ob-pockets .cloth { padding: 12px 7px 10px; gap: 10px; }
-  .hud-ob-pockets .tier summary { min-height: 30px; align-items: center; } .hud-ob-pockets .tier summary::after { top: 50%; bottom: auto; } .hud-ob-pockets .tag { flex: 0 1 auto; } .hud-ob-pockets .group:not([open]) .tag { flex: 0 1 auto; }
-  .hud-ob-pockets ul { gap: 7px; } .hud-ob-pockets li { flex: 1 1 100%; position: relative; min-height: 44px; justify-content: center; text-align: start; }
-  .hud-ob-pockets .pic { position: absolute; left: -2px; top: 50%; width: 44px; height: 44px; margin-top: -22px; clip-path: inset(-12px 8px -12px -6px); } .hud-ob-pockets .hud-ob-thing { width: 44px; height: 44px; transform-origin: 100% 50%; animation-name: hud-ob-peek-side; }
-  .hud-ob-pockets .pill { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; margin-left: 34px; padding: 5px 8px 6px 8px; border-radius: 4px 13px 13px 4px; border-width: 0 0 0 4px; }
+  .hud-ob-pockets .tier summary { min-height: 30px; align-items: center; column-gap: 2px; padding-right: 13px; } .hud-ob-pockets .tier summary::after { top: 50%; bottom: auto; } .hud-ob-pockets .tag { flex: 0 1 auto; padding-inline: 6px 4px; letter-spacing: 0; } .hud-ob-pockets .tag em { margin-left: 3px; padding: 0 4px; } .hud-ob-pockets .group:not([open]) .tag { flex: 0 1 auto; }
+  .hud-ob-pockets ul { gap: 7px; } .hud-ob-pockets li { flex: 1 1 100%; flex-flow: row wrap; align-items: center; text-align: start; }
+  .hud-ob-pockets .pic { flex: none; width: 40px; height: 40px; margin: 0 1px 0 -4px; clip-path: none; } .hud-ob-pockets .hud-ob-thing { margin-top: 0; width: 40px; height: 40px; transform-origin: 100% 50%; animation-name: hud-ob-peek-side; }
+  .hud-ob-pockets .pill { flex: 1 1 calc(79px * var(--hud-fs, 1)); min-width: 0; min-height: 44px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 5px 6px 6px 7px; border-radius: 4px 13px 13px 4px; border-width: 0 0 0 4px; }
   .hud-ob-pockets .pill::before { inset: 3px 3px 3px 0; border: 1.3px dashed color-mix(in srgb, var(--thread) 60%, transparent); border-left: 0; border-radius: 2px 10px 10px 2px; }
   .hud-ob-pockets li b { font-size: calc(13.5px * var(--hud-fs, 1)); } .hud-ob-pockets small { margin-top: 1px; line-height: 1.3; }
 }
@@ -289,7 +290,7 @@
 .hud-ob-case .rank { position: absolute; z-index: 2; left: 0; top: 0; min-width: 22px; padding: 4px 4px 10px; box-sizing: border-box; text-align: center; font: 400 calc(17px * var(--hud-fs, 1))/1 'Playfair Display', Georgia, serif; color: color-mix(in srgb, var(--v-acc) 16%, #0e0508); text-shadow: none !important; background: linear-gradient(150deg, var(--met0), color-mix(in srgb, var(--met1) 82%, #fff) 60%, color-mix(in srgb, var(--met1) 78%, #fff)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
 .hud-ob-case .star .rank { font-size: calc(25px * var(--hud-fs, 1)); min-width: 32px; padding: 6px 6px 15px; }
 .hud-ob-case .label { position: relative; z-index: 1; min-width: 0; max-width: 100%; box-sizing: border-box; }
-.hud-ob-case b { font-weight: 700; overflow-wrap: break-word; hyphens: auto; } .hud-ob-case .nm { display: block; } .hud-ob-case .nm::first-letter { text-transform: uppercase; }
+.hud-ob-case b { font-weight: 700; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 7 3 3; } .hud-ob-case .nm { display: block; } .hud-ob-case .nm::first-letter { text-transform: uppercase; }
 .hud-ob-case small { display: block; margin-top: 2px; font: italic 400 calc(12.5px * var(--hud-fs, 1))/1.35 var(--ob-serif); overflow-wrap: break-word; hyphens: auto; }
 .hud-ob-case .star .label { padding: 7px 13px 8px; text-align: center; color: var(--plaq-ink) !important; border-radius: 3px; background: var(--plaq); box-shadow: var(--plaq-edge); }
 .hud-ob-case .star .label b, .hud-ob-case .star .label small, .hud-ob-case .star .label em { color: var(--plaq-ink) !important; text-shadow: var(--plaq-sh) !important; }
@@ -312,10 +313,13 @@
 @container (max-width: 379px) {
   .hud-ob-case .hud-ob-in { display: flex; flex-direction: column; }
   .hud-ob-case .star .hud-ob-thing { width: 104px; height: 104px; }
+  /* Крупный шрифт: подпись уходит под рисунок, полка делится на две — слова не рвутся посреди. */
+  .hud-ob-case .shelf { flex-wrap: wrap; row-gap: 14px; } .hud-ob-case .item { flex: 1 1 calc(88px * var(--hud-fs, 1)); }
+  .hud-ob-case .bit { flex-wrap: wrap; } .hud-ob-case .bit .label { flex: 1 1 calc(72px * var(--hud-fs, 1)); }
 }
 @container (max-width: 209px) {
-  .hud-ob-case .star { padding-inline: 8px; }
-  .hud-ob-case .shelf { flex-direction: column; gap: 14px; }
+  .hud-ob-case .star { padding-inline: 8px; } .hud-ob-case .star .label { padding-inline: 5px; }
+  .hud-ob-case .shelf { flex-flow: column; gap: 14px; } .hud-ob-case .item { flex: none; width: 100%; }
   .hud-ob-case .item .label { max-width: 100%; }
 }
 @keyframes hud-ob-lamp { 0%, 100% { opacity: 1; } 45% { opacity: .55; } 55% { opacity: .9; } 70% { opacity: .65; } }

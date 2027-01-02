@@ -49,6 +49,8 @@ __webpack_require__.r(__webpack_exports__);
   var _phone_draft_chat_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__("./phone-draft-chat.js");
   var _phone_st_link_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__("./phone-st-link.js");
   var _chat_save_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__("./chat-save.js");
+  var _render_phone_depth_js__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__("./render/phone-depth.js");
+
 
 
 
@@ -222,9 +224,17 @@ function собеседники(место, hud, найдено, данные, �
 }
 
 
+
+
+
 function прежниеСтроки(номер, место) {
+  const близкие = строкиПереписки(номер, место, true);
+  if (близкие.length || !(0,_render_phone_depth_js__WEBPACK_IMPORTED_MODULE_24__  .hk)()) return близкие;
+  return строкиПереписки(номер, место, false).slice(-Math.max(1, Number(_settings_js__WEBPACK_IMPORTED_MODULE_1__  .W0.carryMaxMessages) || 60));
+}
+function строкиПереписки(номер, место, мелко) {
   try {
-    const данные = основа.разборНомера(номер);
+    const данные = основа.разборНомера(номер, { мелко });
     if (!данные) return [];
     if (место.где === 'tp') {
       const п = (данные.intercepts || []).find(x => x && (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_19__  .ZJ)(String(x.target || ''), место.цель) && (!место.чат || String(x.chatName || '').trim().toLowerCase() === место.чат.toLowerCase()));

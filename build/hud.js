@@ -1,4 +1,4 @@
-/* TavernOS HUD 23.91.42-species.1, sources e1424b4a4389080f. Built from index.js by build.mjs - edit the sources, not this file. */ const __hudUrl = (n) => new URL('../' + n + new URL(import.meta.url).search, import.meta.url).href; globalThis.__hudUrl = __hudUrl;
+/* TavernOS HUD 23.91.43-species.1, sources b110ada964c0fead. Built from index.js by build.mjs - edit the sources, not this file. */ const __hudUrl = (n) => new URL('../' + n + new URL(import.meta.url).search, import.meta.url).href; globalThis.__hudUrl = __hudUrl;
   var __webpack_modules__ = ({
 
   "./age-check.js"
@@ -1439,6 +1439,8 @@ async function очиститьФото(settings, unused) {
   var _settings_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./settings.js");
   var _utils_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./utils.js");
   var _names_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./names.js");
+  var _group_look_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./group-look.js");
+
 
 
 
@@ -2146,9 +2148,12 @@ const неЧеловек = (имя) => НЕ_ЧЕЛОВЕК.test(String(имя ||
 
 
 
+
 function фотоТочно(имя) {
   const н = normName(имя);
   if (!н) return '';
+  const группы = (0,_group_look_js__WEBPACK_IMPORTED_MODULE_4__  .Jj)(имя);
+  if (группы) return группы;
   const набор = (0,_settings_js__WEBPACK_IMPORTED_MODULE_1__  .Tz)();
   if (namesOf(набор.avatarCharNames).includes(н) && живоеФото(набор.avatarCharImg)) return набор.avatarCharImg;
   const ручное = живоеФото(строкаПортрета(имя, true)?.img);
@@ -3239,7 +3244,7 @@ function открытьОкноПравки({ заголовок, пояснен
 
     if (!фон.isConnected) { document.removeEventListener('keydown', клавиши, true); return; }
 
-    if (e.target?.closest?.('.hud-as-win, .hud-as-view')) return;
+    if (e.target?.closest?.('.hud-as-win, .hud-as-view, .hud-as-full')) return;
 
     if (фон.classList.contains('is-folded')) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); закрыть(); }
@@ -3299,6 +3304,7 @@ __webpack_require__.d(__webpack_exports__, {
   dc: () => (  взять),
   YN: () => (  заголовокБлока),
   V2: () => (  ключПути),
+  ap: () => (  переименоватьЗаписиИгрока),
   sy: () => (  переименоватьПереписку),
   i3: () => (  подписьКлюча),
   b: () => (  подписьСоседа),
@@ -4259,6 +4265,35 @@ function убратьПеренесённое(hud, цели, { тотЖеСле�
 }
 
 
+
+
+
+function новыйАдресат(строка, старое, новое) {
+  const м = typeof строка === 'string' && !новое.includes(':') && /^[^:\n]*?(?:->|→)\s*/.exec(строка);
+  if (!м) return строка;
+  const имя = старое.trim(), дальше = строка.slice(м[0].length), хвост = дальше.slice(имя.length);
+  return имя && дальше.slice(0, имя.length).toLowerCase() === имя.toLowerCase() && /^\s*:/.test(хвост) ? м[0] + новое + хвост : строка;
+}
+
+
+
+
+
+
+function переименоватьЗаписиИгрока(message, старое, новое) {
+  if (!объект(message?.extra)) return;
+  const строки = (с) => (Array.isArray(с) ? с.map(s => новыйАдресат(s, старое, новое)) : с);
+  const запись = (з) => (!объект(з) || з.где === 'tp' || з.чат !== старое ? з
+    : { ...з, чат: новое, ...Object.fromEntries(['строки', 'до', 'ответ'].filter(п => п in з).map(п => [п, строки(з[п])])), ...(з.записьДо ? { записьДо: запись(з.записьДо) } : {}) });
+  const свайп = Array.isArray(message.swipe_info) ? message.swipe_info[message.swipe_id] : null;
+  for (const поле of ['hud_user_chat', 'hud_uc_regen']) {
+    if (!Array.isArray(message.extra[поле])) continue;
+    message.extra[поле] = message.extra[поле].map(запись);
+    if (объект(свайп)) свайп.extra = { ...свайп.extra, [поле]: message.extra[поле] };
+  }
+}
+
+
 function переименоватьПереписку(hud, старое, новое) {
   const имя = безЧерты(новое).replace(/\n+/g, ' ').trim();
   if (!объект(hud) || !объект(hud.cm) || !(старое in hud.cm) || !имя) return false;
@@ -4266,6 +4301,8 @@ function переименоватьПереписку(hud, старое, нов�
   if (Object.prototype.hasOwnProperty.call(hud.cm, имя)) return false;
   const новыйСписок = {};
   for (const [к, v] of Object.entries(hud.cm)) новыйСписок[к === старое ? имя : к] = v;
+  const чат = новыйСписок[имя];
+  for (const п of ['ms', 'messages']) if (Array.isArray(чат?.[п])) чат[п] = чат[п].map(s => новыйАдресат(s, старое, имя));
   hud.cm = новыйСписок;
   return true;
 }
@@ -4857,11 +4894,15 @@ function имяПлашки(ключ, s = _settings_js__WEBPACK_IMPORTED_MODULE_
   __webpack_require__.d(__webpack_exports__, {
     A5: () => (  фазаБлизости),
     Bg: () => (  общееСцены),
+    LY: () => (  кончилВТексте),
+    O4: () => (  кровьВТексте),
+    OX: () => (  ролиБлизости),
     Px: () => (  девственностьЧеловека),
     Tm: () => (  размерИзHUD),
     Us: () => (  режимВнеСцены),
     WU: () => (  строкаРазмера),
     Xw: () => (  шансБолиРазмера),
+    eD: () => (  девственностьУшлаВТексте),
     fQ: () => (  парыРазмера),
     fS: () => (  девственность),
     hR: () => (  ощущенияРазмера),
@@ -5213,6 +5254,67 @@ function больВТексте(...тексты) {
 
 
 
+const КРОВЬ_СЛОВО = /(?<![\p{L}])(?:кровь|крови|кровью|кровав\p{L}*|кровян\p{L}*|окровавл\p{L}*|кровоточ\p{L}*|кровинк\p{L}*|blood(?:y|ied|stained|-stained)?|bleed(?:s|ing)?|bled)(?![\p{L}])/iu;
+const КРОВЬ_НЕТ = /без (?:\p{L}+ )?крови|(?:крови|кровь) (?:\p{L}+ ){0,2}(?:не было|нет|не видно|не оказалось|не выступил\p{L}*|не пошл\p{L}*|не появил\p{L}*|не потекл\p{L}*)|(?:крови|кровь|кровью)[^.!?]{0,30}(?:но|однако) (?:её|ее) не (?:было|оказалось)|ни (?:капли|следа|пятнышка) (?:\p{L}+ )?крови|не кровоточ|no blood|without (?:any )?(?:blood|bleeding)|(?:didn.t|did not|doesn.t|does not|never|wasn.t|was not) bleed|no bleeding|not (?:a drop|a trace) of blood/iu;
+
+
+
+const КРОВЬ_ТОК = /налит\p{L}*\s+(?:\p{L}+\s+){0,3}?(?:кровью|крови)|(?:кровью|крови)\s+(?:\p{L}+\s+)?(?:налит|налив|наполн)|(?:кровь|крови|кровью)[^.!?]{0,60}?(?:скаплива|прилил|прилива|прихлын|отхлын|отлил)|(?:прилил|прилива|прихлын|отхлын|отлил)\p{L}*[^.!?]{0,30}?(?:кровь|крови)|(?:кровь|крови|кровью)\s+(?:\p{L}+\s+)?(?:стуч|шум|кипе|кипит|бурл|пульсир|бь[её]т|бил[аи]?(?![\p{L}])|гуд|звен|застыл|стыл|зашум|ударил)|(?:стуч|зашум|шумел|бурл|вскипел|пульсир|стыл)\p{L}*\s+(?:\p{L}+\s+)?(?:кровь|крови)|прилив\p{L}* крови|(?:гул|шум|стук|пульс|звон)\p{L}*\s+(?:\p{L}+\s+)?крови|кровав\p{L}*\s+(?:\p{L}+\s+)?(?:бан|бойн|драк|разбор|скандал|репутац|точк|пелен|подробност|расправ|месть|мест)|(?:кровь|крови|кровью)\s+(?:\p{L}+\s+){0,3}?(?:к|в|по)(?:щекам|лицу|вискам|висках|ушах|паху|члену|венам|жилам|жилах|венах)|(?:в|по) (?:жилах|венах|венам|жилам)\s+(?:\p{L}+\s+)?(?:кровь|крови)|кровь с молоком|blood (?:\S+ ){0,2}?(?:rush|pound|roar|boil|surg|pump|sang|sing|thrum|ran cold|runs cold|went cold|heat)|(?:rushing|rushed|pounding|roaring|surging|pumping|boiling) (?:\S+ )?blood|rush of blood|blood in (?:his|her|their|my) (?:ears|veins|cheeks)/giu;
+const КРОВЬ_СЛОВА = new RegExp(КРОВЬ_СЛОВО.source, 'giu');
+
+const КРОВЬ_НЕ_ТА = /губ|подбородк|ногт|ладон|ладош|щек|щёк|скул|зуб|дёсн|десн|костяш|нос[аеу]?(?![\p{L}])|носом|(?<![\p{L}])(?:chin|cheeks?|teeth|tooth|knuckles?)(?![\p{L}])|укус|прокус|царап|порез|ран[аыуе](?![\p{L}])|раной|ранен\p{L}*|ссадин|рассеч|(?<![\p{L}])lip|nose|bite|bitten|scratch|(?<![\p{L}])cut|wound|graze/iu;
+
+
+
+const КРОВЬ_ЕЁ = /простын|постел|покрывал|бёдр|бедр|между (?:\p{L}+ )?ног|(?<![\p{L}])лон[аеоу]?(?![\p{L}])|плев|член|головк|девствен|(?<![\p{L}])(?:sheets?|bed|thighs?|hymen|cock|shaft)(?![\p{L}])|between (?:her|his|my) legs|virgin/iu;
+
+
+const КРОВЬ_РАНА = /укус|прокус|царап|порез|ран[аыуе](?![\p{L}])|раной|ранен\p{L}*|ссадин|рассеч|(?<![\p{L}])(?:bite|bitten|scratch\p{L}*|cut|wound\p{L}*|graze\p{L}*)(?![\p{L}])/iu;
+const КРОВЬ_ЕЁ_ТОЧНО = /простын|постел|покрывал|между (?:\p{L}+ )?ног|(?<![\p{L}])лон[аеоу]?(?![\p{L}])|плев|девствен|(?<![\p{L}])(?:sheets?|bed|hymen)(?![\p{L}])|between (?:her|his|my) legs|virgin/iu;
+const КРОВЬ_ДОГАДКА =/боял|боит|боюсь|страш|опаса|пуга|волнова|пережива|слышал|говорят|рассказыва|бывает|обычно|(?<![\p{L}])(?:afraid|scared|fears?|feared|worried|worries|heard|usually)(?![\p{L}])|what if/iu;
+
+const ПРОБЕЛЫ = /[\u00A0\u1680\u2000-\u200B\u202F\u205F\u2800\u3000]/g;
+const текстДляПоиска = (тексты, шов = '\n') => тексты.map(стр).join(шов).replace(ПРОБЕЛЫ, ' ');
+function кровьВТексте(...тексты) {
+  let есть = false, нет = false;
+  for (const фр of текстДляПоиска(тексты).split(/[.!?…\n;]+/)) {
+    if (!КРОВЬ_СЛОВО.test(фр)) continue;
+    if (КРОВЬ_НЕТ.test(фр)) { нет = true; continue; }
+    const чисто = фр.replace(/половы\p{L}* губ\p{L}*|нижни\p{L}* губ\p{L}*|labia/giu, ' ');
+    const сл = чисто.split(/\s+/).filter(Boolean);
+
+
+    if (КРОВЬ_ДОГАДКА.test(фр)) continue;
+    const другая = КРОВЬ_НЕ_ТА.test(чисто), рана = КРОВЬ_РАНА.test(чисто);
+    const ток = [...чисто.matchAll(КРОВЬ_ТОК)].map(m => [m.index, m.index + m[0].length]);
+    for (const m of чисто.matchAll(КРОВЬ_СЛОВА)) {
+      if (ток.some(([а, б]) => m.index >= а && m.index < б)) continue;
+      const i = чисто.slice(0, m.index).split(/\s+/).filter(Boolean).length;
+      const окно = сл.slice(Math.max(0, i - 4), i + 5).join(' ');
+      if ((рана ? КРОВЬ_ЕЁ_ТОЧНО : КРОВЬ_ЕЁ).test(окно) || !другая) { есть = true; break; }
+    }
+    if (есть) break;
+  }
+  return есть ? true : нет ? false : null;
+}
+
+
+
+const ПОТЕРЯ = /(?:лишил|лишив|потерял|потеряв)\p{L}*\s+(?:(?!оральн|орал)\p{L}+\s+)?девствен|дефлорир\p{L}*|дефлорац\p{L}*|(?:порвал|разорвал|надорвал|порвав|разорвав|надорвав)\p{L}*\s+(?:\p{L}+\s+)?плев|плев\p{L}*\s+(?:\p{L}+\s+)?(?:порван|разорван|надорван|лопнул)|(?:lost|losing|took|taking|taken) (?:her|his|my|their) virginity|deflower(?:ed|ing)?|hymen (?:tore|torn|broke|broken|gave)/iu;
+const ПОТЕРЯ_НЕ = /перед |до (?:\p{L}+ )?(?:дефлор|потер)|жд[её]т|скоро|вот-вот|хоч|хотел|мечта|боял|боит|боюсь|готов|ещ[её] не|(?<![\p{L}])не (?:\p{L}+ )?(?:лишил|лишив|потерял|порвал|разорвал|надорвал)|about to|before|(?<![\p{L}])(?:wants?|wanted|ready|afraid|yet)(?![\p{L}])|not (?:\p{L}+ )?(?:lost|taken|took)|still (?:a )?virgin/iu;
+function девственностьУшлаВТексте(...тексты) {
+  return текстДляПоиска(тексты).split(/[.!?…\n;]+/).some(фр => ПОТЕРЯ.test(фр) && !ПОТЕРЯ_НЕ.test(фр));
+}
+
+
+const КОНЧИЛ = /(?<![\p{L}])(?:кончил(?:и|а|о)?|излил(?:ся|ась|ись)|изверг(?:ся|лось)|разрядил(?:ся|ась)|climaxed|orgasmed)(?![\p{L}])|(?<![\p{L}])came(?![\p{L}])(?!\s+(?:to|in|into|back|over|closer|home|up|down|out|from|across|with|along|around|through|near|for|here|there|by|off|after|again)(?![\p{L}]))|(?<![\p{L}])сперм\p{L}* (?:\p{L}+ )?(?:на|по|стека|теч|капа|размаза|блест)|(?<![\p{L}])(?:semen|cum) (?:on|over|drips|dripping|runs|running|smeared|glistens)/iu;
+const НЕ_КОНЧИЛ = /(?:не|ещ[её] не|почти|вот-вот|чуть не|едва не|чтобы не|боится|сдерживается,? чтобы не)\s+(?:\p{L}+\s+)?(?:кончил|кончит|излил|изверг)\p{L}*|(?:not|never|almost|nearly|about to|hasn.t|didn.t|did not|trying not to|so as not to)\s+(?:\S+\s+)?(?:came|come|cum|finish\p{L}*|climax\p{L}*)/giu;
+function кончилВТексте(...тексты) {
+  return КОНЧИЛ.test(текстДляПоиска(тексты, ' ; ').replace(НЕ_КОНЧИЛ, ' '));
+}
+
+
+
 const число = (v) => { const m = стр(v).match(/^\s*(\d{1,3})(?!\d)/); return m ? +m[1] : null; };
 const ниже = (v, пороги) => (v === null ? 0 : пороги.filter(п => v <= п).length);
 const выше = (v, пороги) => (v === null ? 0 : пороги.filter(п => v >= п).length);
@@ -5269,6 +5371,77 @@ function строкаБоли(с) {
   const зона = б.зона && !вНазвании ? ` (${б.зона})` : '';
   return `show ${с.имя}'s reaction to ${что}${зона} in ${с.имя}'s own character; pain level ${уровень}%`;
 }
+
+
+
+
+
+function рольПервого(с) {
+  const р = с.общее.роль?.(с) || (с.муж ? { принимает: '', входит: true, членом: true, партнёр: '', партнёрПол: '' }
+    : с.жен ? { принимает: 'vaginal', входит: false, членом: false, партнёр: '', партнёрПол: '' } : null);
+
+
+
+  const л = р?.ласки || { получает: [], даёт: [] };
+  const вид = !р ? 'none' : р.принимает === 'vaginal' ? 'lb' : р.принимает === 'anal' ? 'as' : р.входит && р.куда !== 'oral' ? 'in'
+    : р.принимает === 'oral' || р.куда === 'oral' || л.получает.length || л.даёт.length ? 'caress' : 'none';
+  const кто = р?.партнёр || (р?.партнёрПол === 'm' ? 'he' : р?.партнёрПол === 'f' ? 'she' : '');
+  return { вид, р, кто, ласки: л };
+}
+const его = (с) => (с.муж ? 'his' : с.жен ? 'her' : 'their');
+
+const доПервого = (с) => с.первый?.до || null;
+
+const послеПальцев = (с) => !!(с.первый?.член && с.первый.пальцы && с.первый.вошла && с.первый.вошла < с.первый.член);
+
+const ужеКончил = (с) => !!(с.первый?.кончил || доПервого(с)?.кончил);
+
+
+const крайПервого = (с) => выше(вкл('enableIntimacyExtras') && с.пол('Org') ? число(с.з.Org) : null, ужеКончил(с) ? [55, 75, 90] : [40, 60, 80]);
+const сдержаться = (с) => {
+  const к = крайПервого(с);
+  return `physically it is hard to hold back the first time${ужеКончил(с) ? ' — a little easier since he already finished once, but it is all still new, so he can still finish fast' : ''}${к >= 3 ? ' (right at the edge, about to finish sooner than he wanted)' : к === 2 ? ' (has to slow down or stop to last)' : к === 1 ? ' (already closer to the edge than he would like)' : ''}`;
+};
+
+const новыеЛаски = (с, л) => {
+  const до = доПервого(с);
+  const было = (сторона, x) => !!до && (до[сторона] || []).includes(x);
+  return { получает: л.получает.filter(x => !было('получает', x)), даёт: л.даёт.filter(x => !было('даёт', x)) };
+};
+
+
+
+
+function строкаПервого(с) {
+  const { вид, р, ласки } = рольПервого(с);
+  if (с.фаза !== 2 || !с.первый) return '';
+  const и = с.имя, с_кем = р.партнёр || 'the partner';
+
+  const по = `show in ${и}'s actions, in ${и}'s own character (not as thoughts about being a virgin)`;
+  if (вид === 'in') {
+    const впервые = доПервого(с) ? `${его(с)} first time all the way (before this only hands and mouth)` : послеПальцев(с) ? `${его(с)} first time all the way (only fingers before)` : `${его(с)} first time`;
+    let s = `${впервые} — ${по}, what turns out new and unfamiliar: finding the angle and the pace, how ${с_кем} actually feels and responds, how fast it builds`;
+    if (с.муж && р.членом) s += `, and ${сдержаться(с)}`;
+    return s;
+  }
+  if (вид !== 'caress') return '';
+  const н = новыеЛаски(с, ласки);
+  const части = [];
+  if (н.даёт.includes('oral')) части.push(`using ${его(с)} mouth on ${с_кем} — unsure how and how much, careful, learning from every reaction`);
+  if (н.даёт.includes('hand')) части.push(`touching ${с_кем} like this — unsure of the grip, the pressure and the rhythm, learning from every reaction`);
+  if (н.получает.length) части.push(`being touched like this${н.получает.includes('oral') ? ' with a mouth' : ''} — new and overwhelming sensations, shy and too aware of it, surprised how fast it builds`);
+  if (!части.length) return '';
+  let s = `${его(с)} first time ${части.join(', and ')} — ${по}`;
+  if (с.муж && н.получает.length) s += `, and ${сдержаться(с)}`;
+  return s;
+}
+
+
+const болитПосле = (с) => {
+  const б = с.первыйБыл;
+  if (!б || !б.боль) return false;
+  return б.принимала === undefined ? !!с.жен : !!б.принимала;
+};
 const холодИЖара = (с) => с.общее.температура?.(с) ?? null;
 
 function часовБезКормления(с) {
@@ -5676,18 +5849,54 @@ const ПРИМЕТЫ = [
 
 
 
-  { к: 'first', гр: 'cx', что: (с) => (с.муж ? 'his first time — hard to hold back'
-      : с.жен ? (с.первый?.боль ? 'her first time — it hurts at first' : 'her first time — less pain than she feared') : 'their first time'),
+
+
+
+  { к: 'first', гр: 'cx', что: (с) => {
+      const { вид } = рольПервого(с);
+      const боль = с.первый?.боль ? 'it hurts at first' : 'less pain than feared';
+
+      const впервые = доПервого(с) ? `${его(с)} first time all the way (before this only hands and mouth)` : послеПальцев(с) ? `${его(с)} first time all the way (only fingers before)` : `${его(с)} first time`;
+      if (вид === 'lb') return `${впервые} — ${боль}`;
+      if (вид === 'as') return `${впервые}, taken from behind — ${боль}`;
+      if (вид === 'none' && с.муж) return 'his first time — hard to hold back';
+      return впервые;
+    },
     где: ['sex'], сила: (с) => {
       if (с.фаза !== 2 || !с.первый) return 0;
-      if (с.муж) return Math.max(2, выше(вкл('enableIntimacyExtras') && с.пол('Org') ? число(с.з.Org) : null, [40, 60, 80]));
-      return с.жен && с.первый.боль ? 2 : 1;
+      const { вид, р, ласки } = рольПервого(с);
+
+
+      if (вид === 'lb' || вид === 'as') return (с.первый.боль ? 2 : 1) + (с.первый.сейчас ? 1 : 0);
+      if (с.муж && вид === 'in' && р.членом) return Math.max(2, крайПервого(с));
+
+
+      if (вид === 'caress') {
+        const н = новыеЛаски(с, ласки);
+        if (!н.получает.length && !н.даёт.length) return 0;
+        return с.муж && н.получает.length ? Math.max(2, крайПервого(с)) : 1;
+      }
+      if (вид === 'none' && доПервого(с)) return 0;
+      if (с.муж && вид === 'none') return Math.max(2, крайПервого(с));
+      return 1;
     },
-    прим: (с) => (с.муж
-      ? [['nervous, unsure hands', 'too aware of everything at once'], ['has to stop moving to keep from finishing', 'breath ragged, fighting to last'], ['can’t hold it, finishes sooner than he wanted', 'everything at once, no control left']]
-      : с.жен && с.первый.боль
-        ? [['tense with nerves', 'holds her breath at the first touch'], [`a sharp sting as he first pushes in; she tenses and needs a moment${с.первый.кровь ? ', a little blood' : ''}`, 'fingers digging in, breath held until it eases']]
-        : [[`tense with nerves more than pain${с.жен && с.первый?.кровь ? ', a little blood' : ''}`, 'surprised it is easier than feared', 'unsure, watching the other’s face for every sign']]) },
+    строка: строкаПервого,
+
+    слово: (с, сила) => (сила === 3 && с.первый?.сейчас && ['lb', 'as'].includes(рольПервого(с).вид) ? 'strong' : ''),
+    прим: (с) => {
+      const { вид, кто } = рольПервого(с);
+      if (вид === 'lb' || вид === 'as') {
+
+        const кровь = (вид === 'lb' || с.первый?.кровьТекстом) && с.первый?.кровь ? ', a little blood' : '';
+        const вход = `${вид === 'as' ? ' and a deep pressure' : ''} ${кто ? `as ${кто} first pushes in` : 'at the first push inside'}`;
+        return с.первый?.боль
+          ? [['tense with nerves', 'holds the breath at the first touch'], [`a sharp sting${вход}; tenses and needs a moment${кровь}`, 'fingers digging in, breath held until it eases']]
+          : [[`tense with nerves more than pain${кровь}`, 'surprised it is easier than feared', 'unsure, watching the other’s face for every sign']];
+      }
+      if (с.муж && вид === 'none') return [['nervous, unsure hands', 'too aware of everything at once'], ['has to stop moving to keep from finishing', 'breath ragged, fighting to last'], ['can’t hold it, finishes sooner than he wanted', 'everything at once, no control left']];
+      if (вид === 'in' || вид === 'caress') return [['']];
+      return [['tense with nerves, unsure what to do', 'surprised by how it actually feels', 'unsure, watching the other’s face for every sign']];
+    } },
 
 
   { к: 'org', гр: 'cx', что: 'close to climax', где: ['sex'], сила: (с) => {
@@ -5719,11 +5928,19 @@ const ПРИМЕТЫ = [
     прим: [['milk beading at the nipples', 'breasts tender and full under touch']] },
 
 
-  { к: 'firstafter', гр: 'cx', что: (с) => (с.жен ? 'after her first time' : с.муж ? 'after his first time' : 'after their first time'), где: ['after', 'calm'], пауза: 4,
-    сила: (с) => (!с.первыйБыл || !(с.фаза === 3 || (с.фаза === 1 && с.общее.недавноБыло?.(с))) ? 0 : с.жен && с.первыйБыл.боль ? 2 : 1),
-    прим: (с) => (с.жен && с.первыйБыл.боль
-      ? [[], [`sore and tender inside, moves carefully${с.первыйБыл.кровь ? ', a smear of blood' : ''}`, 'a dull ache low down when she sits', 'winces at a wrong step, then hides it']]
-      : [[`quiet, turning it over in ${с.жен ? 'her' : с.муж ? 'his' : 'their'} mind${с.жен && с.первыйБыл.кровь ? ', a smear of blood' : ''}`, 'shy and too aware of the other one', 'wants to be held — or to be alone for a moment']]) },
+
+
+  { к: 'firstafter', гр: 'cx', что: (с) => (с.первыйБыл?.ласки ? `after ${его(с)} first intimacy (only hands and mouth, still a virgin)` : с.жен ? 'after her first time' : с.муж ? 'after his first time' : 'after their first time'), где: ['after', 'calm'], пауза: 4,
+
+
+
+    сила: (с) => (!с.первыйБыл || !(с.фаза === 3 || (с.фаза === 1 && с.общее.недавноБыло?.(с))) ? 0 : болитПосле(с) ? 2 : 1),
+    прим: (с) => {
+      const кровь = с.первыйБыл.кровь && (!с.муж || с.первыйБыл.кровьТекстом) ? ', a smear of blood' : '';
+      return болитПосле(с)
+        ? [[], [`sore and tender inside, moves carefully${кровь}`, `a dull ache low down when ${с.муж ? 'he sits' : с.жен ? 'she sits' : 'sitting'}`, 'winces at a wrong step, then hides it']]
+        : [[`quiet, turning it over in ${его(с)} mind${кровь}`, 'shy and too aware of the other one', 'wants to be held — or to be alone for a moment']];
+    } },
 
 
   { к: 'after', гр: 'cx', что: 'after intimacy', где: ['after', 'calm'], пауза: 4, сила: (с) => (с.фаза === 3 && с.пол('ND') ? 2 : с.фаза === 1 && с.общее.недавноБыло?.(с) ? 1 : 0),
@@ -5764,7 +5981,7 @@ function приметыЧеловека(з, игрок, имя, общее, мо
     const сила = Math.min(3, п.сила(с) || 0);
     if (!сила) continue;
     const наборы = typeof п.прим === 'function' ? п.прим(с) : п.прим;
-    итог.push({ к: п.к, гр: п.гр || 'cue', семья: п.семья || '', что: typeof п.что === 'function' ? п.что(с) : п.что, сила, деталь: п.деталь ? п.деталь(с) : '', строка: п.строка ? п.строка(с) : '', примеры: наборы[Math.min(сила, наборы.length) - 1], пауза: п.пауза, после: п.к === 'after' || п.к === 'firstafter' });
+    итог.push({ к: п.к, гр: п.гр || 'cue', семья: п.семья || '', что: typeof п.что === 'function' ? п.что(с) : п.что, сила, деталь: п.деталь ? п.деталь(с) : '', строка: п.строка ? п.строка(с) : '', слово: п.слово ? п.слово(с, сила) : '', примеры: наборы[Math.min(сила, наборы.length) - 1], пауза: п.пауза, после: п.к === 'after' || п.к === 'firstafter' });
   }
   return итог;
 }
@@ -5801,7 +6018,10 @@ function общееСцены(снимок, люди, { бой = false, nsfw = f
   const режим = режимВнеСцены();
 
   const рядомС = (с, ч) => ч && ч.з && ч.з !== с.з && !короткий(ч) && вместе(место(с), место(ч));
+  let роли = null;
   return {
+
+    роль: (с) => (роли ??= ролиБлизости(люди)).get(с.имя) || null,
     внеСцены: { fetish: режим === 'both' || режим === 'fetishes', kink: режим === 'both' || режим === 'kinks' },
 
 
@@ -5872,7 +6092,228 @@ function полЛица(ч) {
 const партнёрИз = (nsfw) => ((стр(nsfw).match(/(?:^|;)\s*pr\s*[:：]\s*([^;(,—–]+)/i) || [])[1] || '').trim();
 const членВнутри = (ч) => (0,_render_scene_body_js__WEBPACK_IMPORTED_MODULE_7__  ._s)(ч.т.nsfw, ч.т.поза, ч.т.оргазм)
   .find(п => п.чем === 'penis' && КАНАЛЫ.includes(п.куда) && !п.снаружи && !п.лижет) || null;
-const ГЛУБОКО = /до упора|до конца|на всю длину|глубок|до основания|до корня|в шейку|упира|сзади|раком|по-собачьи|ноги на (?:его |её |ее )?плеч|насажива|deep|to the hilt|full length|balls[- ]deep|doggy|from behind|legs on (?:his |her )?shoulders|bottom(?:s|ed|ing)? out|cervix/iu;
+
+
+
+
+
+
+
+
+
+
+const ВНУТРИ_КАНАЛА = /внутр|вош[её]л|вход(?:ит|ят|я|ил)|вв[её]л|ввод|введ|вдвига|вталкива|заполн|растяг|растян|погруж|толч|проник|насажив|(?:сжима|обхват|пульсир)\p{L}*\s+(?:\p{L}+\s+)?вокруг|(?<![\p{L}])в (?:ней|неё|нее|нём|нем)(?![\p{L}])|inside|fill|stretch|thrust|enter|penetrat|(?:slides?|slid|push(?:es|ed)?|sinks?|sank)\s+in(?![\p{L}])|(?<![\p{L}])in (?:her|him)(?![\p{L}])|around (?:his|her|the)/iu;
+
+
+const ЕЩЁ_НЕ_ВНУТРИ = /(?:ещ[её]|пока) не (?:\p{L}+ )?(?:вош|вход|внутр|проник|вв[её]л|введ)|не (?:входил|был[аио]? внутри)|жд[её]т,? (?:когда|пока|его|её|ее)|(?:хоч|хот|жажд|жд|ожида|мол|прос|мечта)\p{L}*\s+(?:\p{L}+\s+){0,2}(?:внутр|в себ|заполн|войд|вош)|пуст\p{L}* внутри|not (?:yet )?inside|not yet (?:in|entered)|waiting for (?:him|her|it|his|the)|(?:wants?|wanting|craves?|craving|needs?|needing|begs?|begging|aches?|aching|longs?|longing)\s+(?:\S+\s+){0,2}(?:inside|in her|in him|to be filled|filled)|empty inside/iu;
+const кусокКода = (nsfw, код) => стр(nsfw).split(';').filter(к => new RegExp('^\\s*' + код + '\\s*[:：]', 'i').test(к)).map(к => к.replace(/^[^:：]*[:：]/, '')).join(' ; ');
+const вНём = (nsfw, код) => { const к = кусокКода(nsfw, код); return !!к && ВНУТРИ_КАНАЛА.test(к) && !ЕЩЁ_НЕ_ВНУТРИ.test(к); };
+const РОТ_В_PN = /(?<![\p{L}])(?:рот|рта|рту|ртом|губ|горл|глотк|язык)|mouth|lips|throat|tongue/iu;
+
+
+const ПАЛЬЦЫ = /(?<![\p{L}])(?:пал(?:ец|ьц|ьчик)\p{L}*|кулак\p{L}*|игрушк\p{L}*|дилдо|вибратор\p{L}*|страпон\p{L}*|fingers?|fist(?:ing|ed)?|toys?|dildo|vibrator|strap-?on)(?![\p{L}])/iu;
+const СЗАДИ_КУСОК = /(?<![\p{L}])(?:анал\p{L}*|анус\p{L}*|задниц\p{L}*|попк\p{L}*|кольц[оеау]|ass|anus|asshole|anal)(?![\p{L}])/iu;
+const В_ЗАД = /(?<![\p{L}])(?:в|во) (?:её |его |ее |\p{L}+ )?(?:задниц|анус|попк|зад(?![\p{L}])|кольц)|(?:in|into|inside) (?:her |his |the )?(?:ass|anus|asshole)(?![\p{L}])/iu;
+const ВНУТРИ_КУСКА = new RegExp(ВНУТРИ_КАНАЛА.source + '|(?<![\\p{L}])трах\\p{L}*|(?<![\\p{L}])fuck(?:s|ed|ing)?(?![\\p{L}])|(?<![\\p{L}])(?:в|во) (?:\\p{L}+ )?(?:влагалищ|лон[еоа]|вагин|киск)|(?:in|into) (?:her |his )?(?:vagina|pussy|cunt)', 'iu');
+const СНАРУЖИ_КУСКА = /снаружи|outside|не входя|без проникнов/iu;
+
+
+
+
+const вошлоВКусках = (текст, годится, вКого = null, куда = null) => {
+  for (const поле of стр(текст).split(';')) for (const к of поле.split(',')) {
+    if (!ПАЛЬЦЫ.test(к) || СНАРУЖИ_КУСКА.test(к) || ЕЩЁ_НЕ_ВНУТРИ.test(к) || !годится(к)) continue;
+    if (куда) куда.кусок = поле;
+    if (СЗАДИ_КУСОК.test(к) && (В_ЗАД.test(к) || ВНУТРИ_КУСКА.test(к))) return 'anal';
+    if (ВНУТРИ_КУСКА.test(к) || (вКого && вКого.test(к))) return 'vaginal';
+  }
+  return '';
+};
+
+
+
+const РОТ_ЛАСКА = /(?<![\p{L}])(?:рот|рта|рту|ртом|губ\p{L}*|язык\p{L}*|лиж\p{L}*|лиза\p{L}*|облиз\p{L}*|сос[её]т|сосал\p{L}*|посас\p{L}*|отсос\p{L}*|минет\p{L}*|куннилингус\p{L}*|mouth|lips?|tongue\p{L}*|lick\p{L}*|suck\p{L}*|blow ?job|oral|cunnilingus)(?![\p{L}])/iu;
+const РУКА_ЛАСКА = /(?<![\p{L}])(?:рук\p{L}*|ладон\p{L}*|пал(?:ец|ьц|ьчик)\p{L}*|кулак\p{L}*|дроч\p{L}*|гладит|гладя|поглажива\p{L}*|тереб\p{L}*|тр[её]т|массир\p{L}*|hands?|palms?|fingers?|fist\p{L}*|jerk\p{L}*|hand ?job|strok(?:es|ing)|rubb?(?:s|ing)?)(?![\p{L}])/iu;
+const ЖЕН_МЕСТО = /клитор|(?<![\p{L}])лон[оеау](?![\p{L}])|киск|вульв|влагалищ|складк|между (?:её |ее |\p{L}+ )?ног|(?<![\p{L}])(?:clit\p{L}*|pussy|vulva|vagina|folds|labia|slit)(?![\p{L}])|between her (?:legs|thighs)/iu;
+const МУЖ_МЕСТО = /(?<![\p{L}])(?:член\p{L}*|ствол\p{L}*|головк\p{L}*|яичк\p{L}*|мошонк\p{L}*|уздечк\p{L}*|cock|dick|shaft|balls|penis|glans)(?![\p{L}])|between his (?:legs|thighs)/iu;
+const НЕ_ЛАСКА = /(?:ещ[её] |пока )?не (?:\p{L}+ )?(?:каса|трога|дотраг|лиж|ласка|гладит)|хоч\p{L}*|хотел\p{L}*|жажд|мечта|жд[её]т|предвкуш|(?<![\p{L}])(?:wants?|craves?|waiting|longs? for|not (?:yet )?(?:touch|lick)\p{L}*|hasn.t|without touching)(?![\p{L}])/iu;
+const чемЛаска = (к) => { const б = к.replace(/половы\p{L}* губ\p{L}*|нижни\p{L}* губ\p{L}*|labia/giu, ' '); return РОТ_ЛАСКА.test(б) ? 'oral' : РУКА_ЛАСКА.test(б) ? 'hand' : ''; };
+function ласкиЧеловека(ч, п) {
+  const получает = new Set(), даёт = new Set();
+  for (const код of ['lb', 'pn']) for (const к of кусокКода(ч.т.nsfw, код).split(',')) {
+    if (!к.trim() || НЕ_ЛАСКА.test(к) || ЕЩЁ_НЕ_ВНУТРИ.test(к)) continue;
+    const ч_ = чемЛаска(к); if (ч_) получает.add(ч_);
+  }
+
+  if (п && ч.пол && п.пол && ч.пол !== п.пол) for (const к of кусокКода(ч.т.nsfw, 'tch').split(',')) {
+    if (!к.trim() || НЕ_ЛАСКА.test(к)) continue;
+    const ч_ = чемЛаска(к); if (!ч_) continue;
+    const её = ЖЕН_МЕСТО.test(к), его = МУЖ_МЕСТО.test(к);
+    if (её === его) continue;
+    ((её ? 'f' : 'm') === ч.пол ? получает : даёт).add(ч_);
+  }
+  return { получает, даёт };
+}
+const вИмя = (кто) => {
+  const имя = стр(кто.имя).split(/\s+/)[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return имя.length >= 3 ? new RegExp(`(?<![\\p{L}])(?:в|во|внутр\\p{L}*|in|into|inside)\\s+${имя.slice(0, имя.length - 1)}\\p{L}*(?![\\p{L}])`, 'iu') : null;
+};
+
+
+
+const ПАЛЕЦ_СЛОВО = '(?:пал(?:ец|ьц|ьчик)|кулак|игрушк|дилдо|вибратор|страпон|fing|fist|toy|dildo|vibrator|strap)';
+const пальцыЧьи = (кто, другой) => {
+  const имя = стр(кто.имя).split(/\s+/)[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const корень = имя.length >= 3 ? имя.slice(0, имя.length - 1) + '\\p{L}*' : '';
+  const части = [];
+
+  const слово = '(?:(?!(?:в|во|на|к|ко|по|из|у|in|into|inside|on|to)\\s)\\p{L}+\\s+)?';
+  if (корень) части.push(`${ПАЛЕЦ_СЛОВО}\\p{L}*\\s+${слово}${корень}(?![\\p{L}])`, `(?<![\\p{L}])${корень}(?:'s)?\\s+${ПАЛЕЦ_СЛОВО}`);
+  if (кто.пол && другой.пол && кто.пол !== другой.пол) части.push(`(?<![\\p{L}])(?:${кто.пол === 'm' ? 'его|his' : 'её|ее|her'})\\s+${слово}${ПАЛЕЦ_СЛОВО}`);
+  if (!части.length) return () => false;
+  const р = new RegExp(части.join('|'), 'iu');
+  return (к) => р.test(к);
+};
+
+const ПРИНЯЛА = /дефлор(?:ир|ац)\p{L}*|лишил\p{L}* (?:\p{L}+ )?девствен|плев\p{L}* (?:\p{L}+ )?(?:порван|разорван|надорван|лопнул)|(?:порвал|разорвал|надорвал|порвав|разорвав|надорвав)\p{L}* (?:\p{L}+ )?плев|took (?:her|his) virginity|(?<![\p{L}])принял\p{L}* (?:\p{L}+ )?(?:член|его внутр|в себя)|deflower(?:ed|ing)|hymen (?:tore|torn|broke|broken|gave)|took (?:him|his cock) (?:inside|in)/iu;
+const приняла = (текст) => {
+  for (const к of стр(текст).split(/[;,]/)) {
+    if (!ПРИНЯЛА.test(к) || ЕЩЁ_НЕ_ВНУТРИ.test(к) || /ждёт|ждет|перед |до (?:\p{L}+ )?дефлор|скоро|вот-вот|about to|before/iu.test(к)) continue;
+    return СЗАДИ_КУСОК.test(к) ? 'anal' : 'vaginal';
+  }
+  return '';
+};
+
+
+
+
+
+function ролиБлизости(люди) {
+  const в2 = (люди || []).filter(ч => ч && ч.з && фазаБлизости(ч.з) === 2).map(ч => ({ ...ч, т: null }));
+  const роли = new Map();
+  if (!в2.length || в2.some(ч => несовершеннолетний(ч.з.A))) return роли;
+  в2.forEach(ч => { ч.т = текстыБлизости(ч); ч.пол = полЛица(ч); });
+  const партнёрДля = (ч) => {
+    const другие = в2.filter(д => д !== ч);
+    const имя = партнёрИз(ч.т.nsfw);
+    return (имя ? другие.find(д => (0,_names_js__WEBPACK_IMPORTED_MODULE_5__  .xu)(д.имя, имя)) : null) || другие.find(д => (0,_names_js__WEBPACK_IMPORTED_MODULE_5__  .xu)(партнёрИз(д.т.nsfw), ч.имя)) || (другие.length === 1 ? другие[0] : null);
+  };
+  for (const ч of в2) {
+    const п = партнёрДля(ч);
+    роли.set(ч.имя, { принимает: вНём(ч.т.nsfw, 'lb') ? 'vaginal' : вНём(ч.т.nsfw, 'as') ? 'anal' : '', входит: false, членом: false, партнёр: п ? п.имя : '', партнёрПол: п ? п.пол : '', пол: ч.пол, догадка: false });
+  }
+
+
+
+  for (const ч of в2) {
+    const р = роли.get(ч.имя);
+    if (р.принимает) continue;
+    const п = в2.find(д => д.имя === р.партнёр);
+    const вн = п && ЕСТЬ_PN.test(п.т.nsfw) ? членВнутри(п) : null;
+    if (!вн || вн.куда === 'oral' || роли.get(п.имя).принимает) continue;
+    if (ЕСТЬ_PN.test(ч.т.nsfw) && членВнутри(ч)) continue;
+    р.принимает = вн.куда === 'anal' ? 'anal' : ч.пол === 'm' ? 'anal' : 'vaginal';
+    р.чем = 'penis';
+  }
+
+
+  for (const ч of в2) {
+    const р = роли.get(ч.имя);
+    if (!р.принимает || р.чем) continue;
+    const п = в2.find(д => д.имя === р.партнёр);
+    const кусок = кусокКода(ч.т.nsfw, р.принимает === 'anal' ? 'as' : 'lb');
+    const член = п && ЕСТЬ_PN.test(п.т.nsfw) && ['vaginal', 'anal'].includes(членВнутри(п)?.куда);
+    р.чем = !член && (ПАЛЬЦЫ.test(кусок) || (п && п.пол === 'f' && !ЕСТЬ_PN.test(п.т.nsfw))) ? 'fingers' : 'penis';
+    if (р.чем === 'fingers') р.грубо = ЖЁСТКО.test(кусок);
+  }
+
+
+
+  for (const ч of в2) {
+    const р = роли.get(ч.имя);
+    if (р.принимает) continue;
+    const п = в2.find(д => д.имя === р.партнёр);
+    if (п && роли.get(п.имя).принимает) continue;
+
+    const своиПальцы = п ? пальцыЧьи(ч, п) : () => false, егоПальцы = п ? пальцыЧьи(п, ч) : () => false;
+    const где = {};
+    const чужое = п ? вошлоВКусках(п.т.nsfw + ' ; ' + п.т.поза, (к) => !своиПальцы(к), вИмя(ч), где) : '';
+    const пальцами = чужое || вошлоВКусках(ч.т.nsfw, (к) => егоПальцы(к) && !своиПальцы(к), null, где);
+
+
+    const былЧлен = !!п && ЕСТЬ_PN.test(п.т.nsfw) && ч.пол !== 'm' && (КРОВЬ_СЛОВО.test(кусокКода(п.т.nsfw, 'pn')) || !!приняла(п.т.nsfw));
+    const куда = пальцами || приняла(ч.т.nsfw) || (былЧлен ? 'vaginal' : '');
+
+
+    if (куда) {
+      р.принимает = куда === 'anal' || ч.пол === 'm' ? 'anal' : 'vaginal';
+      р.чем = !былЧлен && (пальцами || !(п && ЕСТЬ_PN.test(п.т.nsfw))) ? 'fingers' : 'penis';
+      if (р.чем === 'fingers' && пальцами) р.грубо = ЖЁСТКО.test(где.кусок || '');
+    }
+  }
+
+
+  for (const ч of в2) {
+    const р = роли.get(ч.имя);
+    if (р.принимает) continue;
+    const п = в2.find(д => д.имя === р.партнёр);
+    if (!п || !ЕСТЬ_PN.test(п.т.nsfw)) continue;
+    const свой = ЕСТЬ_PN.test(ч.т.nsfw);
+    if (свой && !(РОТ_В_PN.test(кусокКода(п.т.nsfw, 'pn')) && !РОТ_В_PN.test(кусокКода(ч.т.nsfw, 'pn')))) continue;
+    const рот = [ч, п].some(д => (0,_render_scene_body_js__WEBPACK_IMPORTED_MODULE_7__  ._s)(д.т.nsfw, д.т.поза, д.т.оргазм).some(x => x.чем === 'penis' && x.куда === 'oral'));
+    if (рот) р.принимает = 'oral';
+  }
+
+
+
+  for (const ч of в2) {
+    const р = роли.get(ч.имя);
+    if (!р.принимает || !р.партнёр) continue;
+    const рп = роли.get(р.партнёр);
+    if (!рп) continue;
+    рп.входит = true;
+    const д = в2.find(x => x.имя === р.партнёр);
+    рп.членом ||= ЕСТЬ_PN.test(д.т.nsfw) && (р.чем !== 'fingers' || !!членВнутри(д));
+
+    if (!рп.куда || рп.куда === 'oral') рп.куда = р.принимает;
+  }
+
+  for (const ч of в2) {
+    const р = роли.get(ч.имя);
+    const вн = !р.партнёр && !р.принимает && ЕСТЬ_PN.test(ч.т.nsfw) ? членВнутри(ч) : null;
+    if (вн) { р.входит = true; р.членом = true; р.куда = вн.куда === 'oral' ? 'oral' : вн.куда === 'anal' ? 'anal' : 'vaginal'; }
+  }
+
+
+
+  const ласки = new Map(в2.map(ч => [ч.имя, ласкиЧеловека(ч, в2.find(д => д.имя === роли.get(ч.имя).партнёр))]));
+  for (const ч of в2) {
+    const р = роли.get(ч.имя), л = ласки.get(ч.имя), лп = ласки.get(р.партнёр);
+    if (р.принимает === 'oral') { л.даёт.add('oral'); if (лп) лп.получает.add('oral'); }
+    if (р.чем === 'fingers' && лп) { л.получает.add('hand'); лп.даёт.add('hand'); }
+    if (лп) { for (const x of л.получает) лп.даёт.add(x); for (const x of л.даёт) лп.получает.add(x); }
+  }
+  for (const ч of в2) {
+    const р = роли.get(ч.имя), л = ласки.get(ч.имя);
+    р.ласки = { получает: [...л.получает].sort(), даёт: [...л.даёт].sort() };
+    if (ч.пол === 'm' && кончилВТексте(кусокКода(ч.т.nsfw, 'pn'), кусокКода(ч.т.nsfw, 'flu'), ч.т.оргазм)) р.кончил = true;
+  }
+
+
+
+
+  const безТела = в2.every(ч => !/(?:^|;)\s*(?:pn|lb|as)\s*[:：]\s*(?!empty|none|null|нет(?![\p{L}]))[\p{L}\d]/iu.test(ч.т.nsfw));
+
+  if (безТела && [...роли.values()].every(р => !р.принимает && !р.входит && !р.ласки.получает.length && !р.ласки.даёт.length)) {
+    for (const ч of в2) {
+      const р = роли.get(ч.имя);
+      if (ч.пол === 'm') Object.assign(р, { входит: true, членом: true, куда: 'vaginal', догадка: true });
+      else if (ч.пол === 'f' && (!р.партнёр || р.партнёрПол !== 'f')) Object.assign(р, { принимает: 'vaginal', чем: 'penis', догадка: true });
+    }
+  }
+  return роли;
+}
+const ГЛУБОКО =/до упора|до конца|на всю длину|глубок|до основания|до корня|в шейку|упира|сзади|раком|по-собачьи|ноги на (?:его |её |ее )?плеч|насажива|deep|to the hilt|full length|balls[- ]deep|doggy|from behind|legs on (?:his |her )?shoulders|bottom(?:s|ed|ing)? out|cervix/iu;
 const ГЛУБОКО_В_ГОРЛО = /горл|глотк|до основания|до корня|deep ?throat|throat|to the base|to the root/iu;
 const ЖЁСТКО = /жёстк|жестк|грубо|грубы|быстр|резк|сильн\p{L}* толч|вбива|вколачива|долб|тарани|hard(?:er)?(?![\p{L}])|rough|fast|pound|slam/iu;
 const РВОТА_ДА = /рвотн|давит?ся|подавил|поперхн|закашл|слёзы из-за|gag|chok/iu;
@@ -9867,6 +10308,148 @@ async function уверены({ что = '', текст = '', итог = 'Это
 
   },
 
+  "./contact-names.js"
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+  __webpack_require__.d(__webpack_exports__, {
+    $b: () => (  чистоеИмя),
+    Ct: () => (  именаВСнимке),
+    Cz: () => (  своиКонтакты),
+    Oq: () => (  своиЧаты),
+    dO: () => (  имяЗанято),
+    h3: () => (  записатьИмя),
+    tL: () => (  прежнееИмя)
+  });
+  var _phone_owner_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./phone-owner.js");
+  var _names_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./names.js");
+
+
+
+
+
+
+
+
+
+
+
+
+
+const МЕТА = 'hud_phone_contact_names';
+const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const строка = (v) => String(v ?? '').trim();
+const ключ = (v) => строка(v).toLowerCase().replace(/ё/g, 'е');
+const метаЧата = () => { try { const c = globalThis.SillyTavern?.getContext?.(); return c?.chatMetadata ?? c?.chat_metadata ?? null; } catch (_) { return null; } };
+const свой = (о, к) => (объект(о) && Object.prototype.hasOwnProperty.call(о, к) ? о[к] : undefined);
+
+
+
+
+
+const записи = (мета) => { const з = мета && мета[МЕТА]; return объект(з) && Object.keys(з).length ? з : null; };
+const запись = (з, имя) => { const о = свой(з, ключ(имя)); return объект(о) && строка(о.стало) ? о : null; };
+const звалиТак = (о, к) => Array.isArray(о.звали) && о.звали.some(и => ключ(и) === к);
+const поНовому = (з, имя) => { const к = ключ(имя), все = Object.values(з).filter(объект); return все.find(о => ключ(о.стало) === к) || все.find(о => звалиТак(о, к)) || null; };
+
+const чей = (з, имя) => запись(з, имя) || (ключ(имя) ? поНовому(з, имя) : null);
+
+
+const чистоеИмя = (s) => String(s ?? '').replace(/[|<>{}"]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+const прежнееИмя = (имя, мета = метаЧата()) => { const з = записи(мета), о = з && поНовому(з, имя); return о && ключ(о.было) !== ключ(о.стало) ? строка(о.было) : ''; };
+
+
+
+
+
+function имяЗанято(имя, сейчас, чаты = [], мета = метаЧата()) {
+  const к = ключ(имя), з = записи(мета), есть = з && чей(з, сейчас), было = ключ(есть ? есть.было : сейчас);
+  if (!к || к === было || к === ключ(сейчас)) return false;
+  return !!(з && запись(з, имя)) || [...чаты].some(ч => ключ(ч) === к);
+}
+
+
+function записатьИмя(сейчас, стало, мета = метаЧата()) {
+  if (!мета) return null;
+  if (!объект(мета[МЕТА])) мета[МЕТА] = {};
+  const з = мета[МЕТА], есть = чей(з, сейчас), было = есть ? строка(есть.было) : строка(сейчас), новое = чистоеИмя(стало);
+  const вернуть = !новое || новое === было;
+
+  for (const о of Object.values(з)) if (объект(о) && о !== есть && звалиТак(о, ключ(новое))) о.звали = о.звали.filter(и => ключ(и) !== ключ(новое));
+  const звали = [...new Map([...(есть?.звали || []), есть ? строка(есть.стало) : ''].map(и => [ключ(и), строка(и)])).values()]
+    .filter(и => и && ключ(и) !== ключ(было) && ключ(и) !== ключ(новое));
+  if (вернуть && !звали.length) delete з[ключ(было)];
+  else з[ключ(было)] = { было, стало: вернуть ? было : новое, ...(звали.length ? { звали } : {}) };
+  if (!Object.keys(з).length) delete мета[МЕТА];
+  return вернуть ? было : новое;
+}
+
+
+const ктоЭто = (было, стало) => ((0,_names_js__WEBPACK_IMPORTED_MODULE_1__  .x2)(было) || (0,_names_js__WEBPACK_IMPORTED_MODULE_1__  .xu)(было, стало) ? '' : было);
+
+
+function своиКонтакты(контакты, мета = метаЧата()) {
+  const з = записи(мета);
+  if (!з || !Array.isArray(контакты) || !контакты.some(c => c && чей(з, c.name))) return контакты;
+  const out = [], место = new Map();
+  for (const c of контакты) {
+    const о = c && чей(з, c.name), было = о && строка(о.было), стало = о && строка(о.стало);
+
+    const кто = о && ключ(c.whoIs) === ключ(стало) ? '' : c && c.whoIs;
+
+    const н = !о ? c : { ...c, name: стало, вHUD: строка(c.name), ...(ключ(было) === ключ(стало) ? {} : { раньше: было }), whoIs: строка(кто) || (строка(c.realName) ? кто : ктоЭто(было, стало)) };
+    const к = н && ключ(н.name);
+
+    if (к && место.has(к)) { const п = out[место.get(к)]; out[место.get(к)] = { ...п, ...н, раньше: п.раньше || н.раньше, whoIs: строка(н.whoIs) || п.whoIs }; continue; }
+    if (к) место.set(к, out.length);
+    out.push(н);
+  }
+  return out;
+}
+
+function своиЧаты(чаты, слить, мета = метаЧата()) {
+  const з = записи(мета);
+  if (!з || !объект(чаты)) return чаты;
+  let out = чаты;
+  for (const имя of Object.keys(чаты)) {
+    const о = поНовому(з, имя);
+    if (!о || ключ(о.было) === ключ(имя)) continue;
+    const { [имя]: новый, ...прочие } = out;
+    const куда = Object.keys(прочие).find(к => ключ(к) === ключ(о.было)) || строка(о.было);
+    out = прочие[куда] ? слить(прочие, { [куда]: новый }) : { ...прочие, [куда]: новый };
+  }
+  return out;
+}
+
+
+function именаВСнимке(снимок, { основнойИгрока = false } = {}, мета = метаЧата()) {
+  const з = записи(мета);
+  if (!з || !объект(снимок)) return;
+  for (const [т, запасной] of [[снимок, основнойИгрока], [снимок.phx, !основнойИгрока], [снимок.phu, true]]) {
+    const тел = объект(т) && т.phn;
+    if (!объект(тел) || !Array.isArray(тел.ct)) continue;
+    const хозяин = строка(тел.ow) || (т === снимок ? '' : строка(т.ow));
+    if (!(хозяин ? (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_0__  .ey)(хозяин) : запасной)) continue;
+    const уже = new Set();
+    тел.ct = тел.ct.map(c => {
+      const о = объект(c) && чей(з, c.n ?? c.name);
+      if (!о) return c;
+
+      if (уже.has(о)) return null;
+      уже.add(о);
+      const к = 'n' in c || !('name' in c) ? 'n' : 'name';
+      const { wh, ...сам } = c, знает = ключ(wh) === ключ(о.стало) ? '' : строка(wh);
+      const кто = знает || (строка(c.rn) ? '' : ктоЭто(строка(о.было), строка(о.стало)));
+      return { ...сам, [к]: строка(о.стало), ...(кто ? { wh: кто } : {}) };
+    }).filter(c => c !== null);
+  }
+}
+
+
+
+
+  },
+
   "./contrast.js"
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -12289,6 +12872,10 @@ var relations_graph = __webpack_require__("./render/relations-graph.js");
 
 var phone = __webpack_require__("./render/phone.js");
 
+var phone_group = __webpack_require__("./phone-group.js");
+
+var phone_contacts = __webpack_require__("./phone-contacts.js");
+
 var utils = __webpack_require__("./utils.js");
 ;
 
@@ -13371,8 +13958,13 @@ var phone_st_link = __webpack_require__("./phone-st-link.js");
 
 var fx = __webpack_require__("./render/fx.js");
 
+var secret_jump = __webpack_require__("./secret-jump.js");
+
 var tavern_theme = __webpack_require__("./tavern-theme.js");
 ;
+
+
+
 
 
 
@@ -13842,7 +14434,11 @@ function initGlobalEvents(ctx) {
   document.addEventListener('click', async function(e) {
 
     if ((0,calendar ._x)(e)) return;
+    if ((0,phone_group .ju)(e)) return;
+    if ((0,phone_contacts .$)(e)) return;
     if ((0,phone_settings .OP)(e)) return;
+
+    if ((0,secret_jump .hI)(e, показатьЗапись)) return;
 
     (0,wallet_plan .Y4)(e);
     if ((0,bank .C2)(e)) return;
@@ -14643,6 +15239,8 @@ function initGlobalEvents(ctx) {
         return;
       }
 
+
+      if (e.target.closest('[data-edit-tree], .hud-fam-pick, .hud-fam-ask')) return;
       const zoomBtn = e.target.closest('.hud-fam-zoom-btn');
       if (zoomBtn) {
         e.preventDefault();
@@ -14663,7 +15261,9 @@ function initGlobalEvents(ctx) {
 
 
 
-      if (e.hudГрафСнял || e.target.closest('.hud-gr [data-gn], .hud-gr [data-ga], .hud-gr [data-gg], .hud-gr-more, .hud-gr summary, .hud-gr-pairs, .hud-gr-say, .hud-ft [data-fn], .hud-ft summary, .hud-ft button')) return;
+
+      const кронаМала = !relGraph.classList.contains('is-expanded') && e.target.closest('.hud-ft-crown');
+      if (!кронаМала && (e.hudГрафСнял || e.target.closest('.hud-gr [data-gn], .hud-gr [data-ga], .hud-gr [data-gg], .hud-gr-more, .hud-gr summary, .hud-gr-pairs, .hud-gr-say, .hud-ft [data-fn], .hud-ft summary, .hud-ft button'))) return;
       const clickedNode = e.target.closest('.hud-rel-node');
       const clickedEdge = e.target.closest('.hud-rel-edge, .hud-rel-edge-hit, .hud-rel-edge-badge');
       const clickedLabel = e.target.closest('.hud-rel-edge-label');
@@ -14672,6 +15272,7 @@ function initGlobalEvents(ctx) {
       if (closeBtn) {
         (0,relations_graph .qu)(relGraph, false);
         (0,relations_graph .SD)(relGraph, '', '', '');
+        семьяВКарточке(relGraph);
         return;
       }
 
@@ -14703,7 +15304,8 @@ function initGlobalEvents(ctx) {
       if (hasAnyFocus) return;
 
       const isExpanded = relGraph.classList.contains('is-expanded');
-      if (isExpanded) {
+
+      if (isExpanded || (кронаМала && e.defaultPrevented && relGraph.closest('.hud-edit-mode'))) {
         return;
       }
 
@@ -14713,6 +15315,8 @@ function initGlobalEvents(ctx) {
       relGraph.dataset.panY = '0';
       relGraph.style.setProperty('--hud-rel-pan-x', '0px');
       relGraph.style.setProperty('--hud-rel-pan-y', '0px');
+
+      if (кронаМала) e.hudКронаОткрыта = true;
 
       (0,relations_graph .qu)(relGraph, true);
 
@@ -14838,6 +15442,7 @@ function initGlobalEvents(ctx) {
         (0,relations_graph .qu)(graph, false);
         graph.classList.toggle('fx-active', false);
         (0,relations_graph .SD)(graph, '', '');
+        семьяВКарточке(graph);
       }
       return;
     }
@@ -15933,7 +16538,7 @@ function семьяЖесты(граф) {
   });
 }
 
-const ОЖИВАЮТ_ПО_КАСАНИЮ = ".hud-sgrid-raise, .hud-msg-shot, .hud-state-plaque.is-loss, .hud-dad, .hud-kick, .hud-knw, .hud-names, .hud-tempo,.hud-key-item, .hud-detail-pill, .hud-inventory-pill, .hud-conflict-pill, .hud-kink-pill, .hud-fetish-pill, .hud-nogo-pill, .hud-noturn-pill, .hud-nsfw-pill, .hud-schedule-event, .hud-exp-reality, .hud-phase-step, .hud-fear, .hud-ill, .hud-prg, .hud-zone, .hud-perc, .hud-scene-chip, .hud-prot, .hud-org, .hud-vit, .hud-sound, .hud-heat-row, .hud-mark, .hud-cycle-badge, .hud-eco-row, .hud-afisha-card, .hud-city-row, .hud-news-article, .hud-world-list li, .hud-comment, .hud-horo-card, .hud-timeline-content, .hud-mood-chip, .hud-gun, .hud-pet, .hud-line-quote, .hud-phone-contact, .hud-pc-row, .hud-phone-photo-card, .hud-phone-lock-notice, .hud-phone-note, .hud-phone-chat-row, .hud-phone-search-row, .hud-ps-row, .hud-phone-map-row, .hud-row, .hud-heat, .hud-cycle, .hud-secret-summary, .hud-fam-svg, .hud-phone-app, .hud-phone-lockscreen, .hud-mood-group, .hud-scene-strip-wrap, .hud-pet2, .hud-conseq, .hud-mis, .hud-rep-council, .hud-rep-greenhouse, .hud-tab, .hud-os-topbar, .hud-side-jump";
+const ОЖИВАЮТ_ПО_КАСАНИЮ = ".hud-pgi-hero, .hud-sgrid-raise, .hud-msg-shot, .hud-state-plaque.is-loss, .hud-dad, .hud-kick, .hud-knw, .hud-names, .hud-tempo,.hud-key-item, .hud-detail-pill, .hud-inventory-pill, .hud-conflict-pill, .hud-kink-pill, .hud-fetish-pill, .hud-nogo-pill, .hud-noturn-pill, .hud-nsfw-pill, .hud-schedule-event, .hud-exp-reality, .hud-phase-step, .hud-fear, .hud-ill, .hud-prg, .hud-zone, .hud-perc, .hud-scene-chip, .hud-prot, .hud-org, .hud-vit, .hud-sound, .hud-heat-row, .hud-mark, .hud-cycle-badge, .hud-eco-row, .hud-afisha-card, .hud-city-row, .hud-news-article, .hud-world-list li, .hud-comment, .hud-horo-card, .hud-timeline-content, .hud-mood-chip, .hud-gun, .hud-pet, .hud-line-quote, .hud-phone-contact, .hud-pc-row, .hud-phone-photo-card, .hud-phone-lock-notice, .hud-phone-note, .hud-phone-chat-row, .hud-phone-search-row, .hud-ps-row, .hud-phone-map-row, .hud-row, .hud-heat, .hud-cycle, .hud-secret-summary, .hud-fam-svg, .hud-phone-app, .hud-phone-lockscreen, .hud-mood-group, .hud-scene-strip-wrap, .hud-pet2, .hud-conseq, .hud-mis, .hud-rep-council, .hud-rep-greenhouse, .hud-tab, .hud-os-topbar, .hud-side-jump";
 const таймерыОживления = new WeakMap();
 
 
@@ -16058,8 +16663,25 @@ document.addEventListener('input', (e) => {
 
 
 
+function раскрытьРанние(короб) {
+  (0,long_list .NC)(короб).forEach(узел => { refreshReactions(узел); (0,fx .y7)(узел); });
+}
+document.addEventListener('scroll', (e) => {
+  const лента = e.target;
+  if (!лента || !лента.classList || !лента.classList.contains('hud-phone-chat-area') || лента.scrollTop > 40 || лента.__hudРанние) return;
+  const короб = лента.querySelector(':scope > .hud-feed-older');
+  if (!короб || !лента.clientHeight) return;
+
+  лента.__hudРанние = true;
+  requestAnimationFrame(() => { лента.__hudРанние = false; if (короб.isConnected && лента.scrollTop <= 40) раскрытьРанние(короб); });
+}, { capture: true, passive: true });
+
+
+
 document.addEventListener('click', (e) => {
-  const кнопка = e.target.closest('.hud-longlist > .hud-more-btn');
+  const ранние = e.target.closest('.hud-feed-older > .hud-feed-more');
+  if (ранние) { e.preventDefault(); e.stopPropagation(); раскрытьРанние(ранние.parentElement); return; }
+  const кнопка = e.target.closest('.hud-longlist > .hud-more-btn, .hud-longlist > .hud-more-li > .hud-more-btn');
   if (!кнопка) return;
   e.preventDefault(); e.stopPropagation();
 
@@ -16583,13 +17205,7 @@ function показатьБлокВопроса(блок, вкладка, цел
   return игрок.signal;
 }
 
-function кВопросу(вкладка, номер, корень) {
-  const цели = вопросыВкладки(вкладка);
-  if (!цели.length) return null;
-  const цель = цели[номер % цели.length];
-  if (!цель) return null;
-
-  const блок = цель.closest('.hud-zone, .hud-v-trust > .hud-v-card, .hud-tst-row, .hud-invite, .hud-vp-engr, .hud-vp-seal, .hud-vp-plane, .hud-note-card') || цель.closest('.hud-tst') || цель;
+function показатьЗапись(блок, вкладка, корень, цель = блок) {
 
   for (const а of корень.getAnimations?.() || []) if (а.transitionProperty) а.finish();
   развернутьДо(блок, вкладка, корень);
@@ -16608,6 +17224,16 @@ function кВопросу(вкладка, номер, корень) {
   блок.__hudFocusTimer = setTimeout(() => погаситьСвет(блок), 3850);
   const игрок = показатьБлокВопроса(блок, вкладка, цель);
   return { запись: блок, игрок };
+}
+
+function кВопросу(вкладка, номер, корень) {
+  const цели = вопросыВкладки(вкладка);
+  if (!цели.length) return null;
+  const цель = цели[номер % цели.length];
+  if (!цель) return null;
+
+  const блок = цель.closest('.hud-zone, .hud-v-trust > .hud-v-card, .hud-tst-row, .hud-invite, .hud-vp-engr, .hud-vp-seal, .hud-vp-plane, .hud-note-card') || цель.closest('.hud-tst') || цель;
+  return показатьЗапись(блок, вкладка, корень, цель);
 }
 
 
@@ -17200,9 +17826,22 @@ function фокусВидаГрафа(вид, ключ, строки) {
   }
   сводка.replaceChildren(...(выбранные.length ? [список] : []));
 }
+
+
+function семьяВКарточке(граф) {
+  if (граф.dataset.relMode === 'family') {
+    delete граф.dataset.famManual;
+    const своё = граф.querySelector('.hud-fam-own');
+    if (своё) { своё.style.removeProperty('--ft-zoom'); delete граф.dataset.famZoom; своё.scrollTop = 0; } else семьяМасштаб(граф, 'start');
+  } else if (граф.dataset.famManual) { delete граф.dataset.famManual; delete граф.dataset.famZoom; }
+  const крона = граф.querySelector('.hud-ft-crown');
+  if (!крона) return;
+  delete крона.dataset.gPin;
+  фокусВидаГрафа(крона, '', true);
+}
 document.addEventListener('click', (e) => {
   const вид = e.target.closest && e.target.closest('.hud-gr');
-  if (!вид) return;
+  if (!вид || e.hudКронаОткрыта || (вид.matches('.hud-ft-crown') && вид.closest('.hud-rel-graph:not(.is-expanded)'))) return;
   const ещё = e.target.closest('.hud-gr-more');
   if (ещё) { const все = вид.classList.toggle('is-all'); ещё.classList.toggle('is-open', все); ещё.setAttribute('aria-expanded', String(все)); const окно = вид.closest('.hud-rel-graph'); if (окно) (0,relations_graph .Jl)(окно); return; }
   if (e.target.closest('summary, a, button, .hud-gr-say')) return;
@@ -17689,6 +18328,79 @@ function карточкиГруппы(ctx, { всех = false } = {}) {
   const карточки = кого.map(у => `### ${у.имя}\n${целиком(у.описание)}${String(у.характер).trim() ? `\nPersonality: ${целиком(у.характер)}` : ''}`.trim()).join('\n\n');
   return `GROUP CHAT — CARDS OF ${всех ? 'THE GROUP MEMBERS' : 'THE OTHER GROUP MEMBERS'}. Their HUD entries — name, age, appearance, body, personality, relationships — stay true to these cards; never invent a different look or past for them.\n\n${карточки}`;
 }
+
+
+
+
+  },
+
+  "./group-look.js"
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+  __webpack_require__.d(__webpack_exports__, {
+    E0: () => (  первоеНазвание),
+    Jj: () => (  картинкаГруппы),
+    K7: () => (  названиеГруппы),
+    L7: () => (  записатьКартинкуГруппы),
+    TC: () => (  первоеИмя),
+    yb: () => (  запомнитьНазвание)
+  });
+  var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./utils.js");
+
+
+
+
+
+
+
+
+
+
+
+const ИМЕНА = 'hud_phone_group_names', КАРТИНКИ = 'hud_phone_group_pics';
+const СНИМОК = /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/;
+const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const метаЧата = () => { try { const c = globalThis.SillyTavern?.getContext?.(); return c?.chatMetadata ?? c?.chat_metadata ?? null; } catch (_) { return null; } };
+const строка = (v) => String(v ?? '').trim();
+const ключ = (имя) => (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .p7)(строка(имя).toLowerCase()).toString(36);
+const свой = (о, к) => (объект(о) && Object.prototype.hasOwnProperty.call(о, к) ? о[к] : undefined);
+
+
+const запись = (имя, мета) => { const з = свой(мета?.[ИМЕНА], ключ(имя)); return Array.isArray(з) && typeof з[0] === 'string' && typeof з[1] === 'string' ? з : null; };
+
+const первоеИмя = (имя, мета = метаЧата()) => запись(имя, мета)?.[0] ?? String(имя ?? '');
+
+const первоеНазвание = (имя, мета = метаЧата()) => запись(имя, мета)?.[1] ?? String(имя ?? '');
+
+
+function запомнитьНазвание(мета, было, стало) {
+  if (!мета || строка(было.ключ) === строка(стало)) return;
+  const первая = запись(было.ключ, мета) || [строка(было.ключ), строка(было.название) || строка(было.ключ)];
+  if (!объект(мета[ИМЕНА])) мета[ИМЕНА] = {};
+
+  if (первая[0] === строка(стало)) delete мета[ИМЕНА][ключ(стало)];
+  else мета[ИМЕНА][ключ(стало)] = первая;
+}
+
+
+function картинкаГруппы(имя, мета = метаЧата()) {
+  const img = свой(мета?.[КАРТИНКИ], ключ(первоеНазвание(имя, мета)));
+  return typeof img === 'string' && СНИМОК.test(img) ? img : '';
+}
+
+function записатьКартинкуГруппы(имя, img, мета = метаЧата()) {
+  if (!мета || (img && !СНИМОК.test(img))) return false;
+  if (!объект(мета[КАРТИНКИ])) мета[КАРТИНКИ] = {};
+  const к = ключ(первоеНазвание(имя, мета));
+  if (img) мета[КАРТИНКИ][к] = img; else delete мета[КАРТИНКИ][к];
+  return true;
+}
+
+
+
+
+
+const названиеГруппы = (s) => String(s ?? '').replace(/[|<>]+/g, ' ').replace(/\s*(?:→|->|←|↔︎?)\s*/g, ' – ').replace(/\s+[—-]\s+/g, ' – ').replace(/\s+/g, ' ').trim();
 
 
 
@@ -24692,26 +25404,28 @@ function разобратьHUDСырой(contentEncoded) {
   var _phone_owner_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./phone-owner.js");
   var _phone_st_link_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./phone-st-link.js");
   var _phone_foreign_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./phone-foreign.js");
-  var _i18n_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./i18n.js");
-  var _snapshot_edits_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./snapshot-edits.js");
-  var _utils_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("./utils.js");
-  var _codes_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("./codes.js");
-  var _hud_parser_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("./hud-parser.js");
-  var _hud_block_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("./hud-block.js");
-  var _offload_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("./offload.js");
-  var _names_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("./names.js");
-  var _deep_fields_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("./deep-fields.js");
-  var _custom_stats_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__("./custom-stats.js");
-  var _render_conception_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__("./render/conception.js");
-  var _turn_notes_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__("./turn-notes.js");
-  var _render_carryover_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__("./render/carryover.js");
-  var _render_trust_stages_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__("./render/trust-stages.js");
-  var _render_faction_locks_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__("./render/faction-locks.js");
-  var _faction_groups_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__("./faction-groups.js");
-  var _manual_gender_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__("./manual-gender.js");
-  var _cast_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__("./cast.js");
-  var _render_medieval_life_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__("./render/medieval-life.js");
-  var _body_cues_js__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__("./body-cues.js");
+  var _contact_names_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./contact-names.js");
+  var _i18n_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./i18n.js");
+  var _snapshot_edits_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("./snapshot-edits.js");
+  var _utils_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("./utils.js");
+  var _codes_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("./codes.js");
+  var _hud_parser_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("./hud-parser.js");
+  var _hud_block_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("./hud-block.js");
+  var _offload_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("./offload.js");
+  var _names_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("./names.js");
+  var _deep_fields_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__("./deep-fields.js");
+  var _custom_stats_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__("./custom-stats.js");
+  var _render_conception_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__("./render/conception.js");
+  var _turn_notes_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__("./turn-notes.js");
+  var _render_carryover_js__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__("./render/carryover.js");
+  var _render_trust_stages_js__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__("./render/trust-stages.js");
+  var _render_faction_locks_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__("./render/faction-locks.js");
+  var _faction_groups_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__("./faction-groups.js");
+  var _manual_gender_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__("./manual-gender.js");
+  var _cast_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__("./cast.js");
+  var _render_medieval_life_js__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__("./render/medieval-life.js");
+  var _body_cues_js__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__("./body-cues.js");
+
 
 
 
@@ -24772,7 +25486,7 @@ const NSFW_ИГРОКА = [...NSFW_ПЕРСОНАЖА.filter(к => к !== 'W'), 
 
 const ИДЁТ_СЦЕНА = ['SS', 'W', 'ND', 'AC', 'SxV', 'Pos', 'Org'];
 
-const вКоды = (коды) => Object.fromEntries(коды.map(к => [(0,_utils_js__WEBPACK_IMPORTED_MODULE_7__  .a0)(к).toLowerCase(), к]));
+const вКоды = (коды) => Object.fromEntries(коды.map(к => [(0,_utils_js__WEBPACK_IMPORTED_MODULE_8__  .a0)(к).toLowerCase(), к]));
 const КОДЫ_СЦЕНЫ = вКоды(ПОЛЯ_СЦЕНЫ);
 const КОДЫ_ПЕРСОНАЖА = вКоды(ПОЛЯ_ПЕРСОНАЖА);
 const КОДЫ_ИГРОКА = вКоды(ПОЛЯ_ИГРОКА);
@@ -24784,7 +25498,7 @@ const КОДЫ_МАЛЫША = вКоды([...ПОЛЯ_ПЕРСОНАЖА, 'sx', 
 function свернутьПоля(о, карта) {
   const out = {};
   for (const [k, v] of Object.entries(о)) {
-    const код = карта[(0,_utils_js__WEBPACK_IMPORTED_MODULE_7__  .a0)(k).toLowerCase()] || k;
+    const код = карта[(0,_utils_js__WEBPACK_IMPORTED_MODULE_8__  .a0)(k).toLowerCase()] || k;
     if (!(код in out) || k === код) out[код] = v;
   }
   return out;
@@ -24827,15 +25541,15 @@ const убрать = (о, ключи) => { if (объект(о)) ключи.forE
 
 function HUDвКодах(текстБлока, { сПоворотом = false } = {}) {
   let сырой;
-  try { сырой = (0,_hud_parser_js__WEBPACK_IMPORTED_MODULE_9__  .TM)(текстБлока); } catch (_) { return null; }
+  try { сырой = (0,_hud_parser_js__WEBPACK_IMPORTED_MODULE_10__  .TM)(текстБлока); } catch (_) { return null; }
   if (!объект(сырой)) return null;
-  const к = (0,_codes_js__WEBPACK_IMPORTED_MODULE_8__  .KU)(JSON.parse(JSON.stringify(сырой)));
+  const к = (0,_codes_js__WEBPACK_IMPORTED_MODULE_9__  .KU)(JSON.parse(JSON.stringify(сырой)));
 
 
 
   if (!объект(к.sc) && ('T' in к || 'Dt' in к)) {
     const сцена = {};
-    for (const k of Object.keys(к)) { const код = КОДЫ_СЦЕНЫ[(0,_utils_js__WEBPACK_IMPORTED_MODULE_7__  .a0)(k).toLowerCase()]; if (код) { сцена[код] = к[k]; delete к[k]; } }
+    for (const k of Object.keys(к)) { const код = КОДЫ_СЦЕНЫ[(0,_utils_js__WEBPACK_IMPORTED_MODULE_8__  .a0)(k).toLowerCase()]; if (код) { сцена[код] = к[k]; delete к[k]; } }
     к.sc = сцена;
   }
   if (объект(к.sc)) к.sc = свернутьПоля(к.sc, КОДЫ_СЦЕНЫ);
@@ -24854,7 +25568,7 @@ function HUDвКодах(текстБлока, { сПоворотом = false } 
   if (объект(второй)) {
     delete к.phone2;
     const чаты = второй.cm ?? второй.chatsMap, аппарат = второй.phn ?? второй.phone;
-    const в = (0,_codes_js__WEBPACK_IMPORTED_MODULE_8__  .KU)({ ...(объект(чаты) ? { cm: чаты } : {}), ...(объект(аппарат) ? { phn: аппарат } : {}) });
+    const в = (0,_codes_js__WEBPACK_IMPORTED_MODULE_9__  .KU)({ ...(объект(чаты) ? { cm: чаты } : {}), ...(объект(аппарат) ? { phn: аппарат } : {}) });
     const ow = второй.ow ?? второй.owner;
     к.phx = { ...(ow ? { ow } : {}), ...(объект(в.cm) ? { cm: в.cm } : {}), ...(объект(в.phn) ? { phn: в.phn } : {}) };
   }
@@ -24904,7 +25618,7 @@ const однаСцена = (а, б) => а.length > 0 && б.length > 0 && а.slic
 
 const вместеПоМесту = (а, б) => однаСцена(началоМеста(а), началоМеста(б));
 
-const безСлужебного = (т) => (0,_hud_block_js__WEBPACK_IMPORTED_MODULE_10__  .bV)(String(т || ''), ' ').replace(РАССУЖДЕНИЯ, ' ');
+const безСлужебного = (т) => (0,_hud_block_js__WEBPACK_IMPORTED_MODULE_11__  .bV)(String(т || ''), ' ').replace(РАССУЖДЕНИЯ, ' ');
 
 
 
@@ -24917,21 +25631,21 @@ function внеСцены(снимок, { тексты = [], главный = ''
   const cs = (Array.isArray(снимок.cs) ? снимок.cs : []).filter(c => объект(c) && c.N);
   if (cs.length < 2) return [];
   const текст = (Array.isArray(тексты) ? тексты : [тексты]).map(т => безСлужебного(т)).join('\n');
-  const имяГлавного = (0,_utils_js__WEBPACK_IMPORTED_MODULE_7__  .FQ)(String(главный || ''));
+  const имяГлавного = (0,_utils_js__WEBPACK_IMPORTED_MODULE_8__  .FQ)(String(главный || ''));
 
 
-  const имя = (c) => (0,_utils_js__WEBPACK_IMPORTED_MODULE_7__  .FQ)(String(c.N)) || String(c.N);
-  const этоГлавный = (c) => имяГлавного && ((0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .RF)(имяГлавного, имя(c)) || (0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .RF)(имя(c), имяГлавного));
+  const имя = (c) => (0,_utils_js__WEBPACK_IMPORTED_MODULE_8__  .FQ)(String(c.N)) || String(c.N);
+  const этоГлавный = (c) => имяГлавного && ((0,_names_js__WEBPACK_IMPORTED_MODULE_13__  .RF)(имяГлавного, имя(c)) || (0,_names_js__WEBPACK_IMPORTED_MODULE_13__  .RF)(имя(c), имяГлавного));
   const места = [началоМеста(объект(снимок.us) && снимок.us.L)];
   cs.filter(этоГлавный).forEach(c => места.push(началоМеста(c.L)));
   if (!места.some(м => м.length)) return [];
   return cs.filter(c => {
     if (этоГлавный(c)) return false;
-    if ((0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .RF)(текст, имя(c))) return false;
+    if ((0,_names_js__WEBPACK_IMPORTED_MODULE_13__  .RF)(текст, имя(c))) return false;
     const м = началоМеста(c.L);
     if (!м.length || места.some(о => однаСцена(о, м))) return false;
     if (ИДЁТ_СЦЕНА.some(k => поСути(c[k]))) return false;
-    if ((0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .A3)(текст, имя(c))) return false;
+    if ((0,_names_js__WEBPACK_IMPORTED_MODULE_13__  .A3)(текст, имя(c))) return false;
     return true;
   }).map(c => String(c.N));
 }
@@ -24955,7 +25669,7 @@ function снимокПоверхОбрывка(снимок, чат, текст
   for (let j = чат.length - 1; j >= 0; j--) {
     const m = чат[j];
     if (!m || m.is_user || m.is_system) continue;
-    const блок = (0,_hud_block_js__WEBPACK_IMPORTED_MODULE_10__  .kx)(текст(m));
+    const блок = (0,_hud_block_js__WEBPACK_IMPORTED_MODULE_11__  .kx)(текст(m));
     let полный = null;
     try { полный = блок ? собратьСнимок(блок) : null; } catch (_) { полный = null; }
     if (!полный || !Array.isArray(полный.cs)) continue;
@@ -24975,15 +25689,15 @@ function собратьСнимок(текстБлока) {
     к.phn = свой.phn || { ow: (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .Rj)() || '{{user}}' };
   } else if (к.phu && (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .ut)() === 'both') к.phx = к.phu;
   delete к.phu;
-  (0,_manual_gender_js__WEBPACK_IMPORTED_MODULE_21__  .EX)(к);
+  (0,_manual_gender_js__WEBPACK_IMPORTED_MODULE_22__  .EX)(к);
 
-  (0,_deep_fields_js__WEBPACK_IMPORTED_MODULE_13__  .Af)(к, (0,_deep_fields_js__WEBPACK_IMPORTED_MODULE_13__  .eI)(_settings_js__WEBPACK_IMPORTED_MODULE_1__  .W0));
+  (0,_deep_fields_js__WEBPACK_IMPORTED_MODULE_14__  .Af)(к, (0,_deep_fields_js__WEBPACK_IMPORTED_MODULE_14__  .eI)(_settings_js__WEBPACK_IMPORTED_MODULE_1__  .W0));
 
-  (0,_custom_stats_js__WEBPACK_IMPORTED_MODULE_14__  .X4)(к, _settings_js__WEBPACK_IMPORTED_MODULE_1__  .W0);
+  (0,_custom_stats_js__WEBPACK_IMPORTED_MODULE_15__  .X4)(к, _settings_js__WEBPACK_IMPORTED_MODULE_1__  .W0);
 
   if (объект(к.phx)) {
     const внутри = { ...(объект(к.phx.cm) ? { cm: к.phx.cm } : {}), ...(объект(к.phx.phn) ? { phn: к.phx.phn } : {}) };
-    (0,_deep_fields_js__WEBPACK_IMPORTED_MODULE_13__  .Af)(внутри, (0,_deep_fields_js__WEBPACK_IMPORTED_MODULE_13__  .eI)(_settings_js__WEBPACK_IMPORTED_MODULE_1__  .W0));
+    (0,_deep_fields_js__WEBPACK_IMPORTED_MODULE_14__  .Af)(внутри, (0,_deep_fields_js__WEBPACK_IMPORTED_MODULE_14__  .eI)(_settings_js__WEBPACK_IMPORTED_MODULE_1__  .W0));
     for (const код of ['cm', 'phn']) { if (объект(внутри[код])) к.phx[код] = внутри[код]; else delete к.phx[код]; }
   }
 
@@ -25048,7 +25762,7 @@ function собратьСнимок(текстБлока) {
   if (!_settings_js__WEBPACK_IMPORTED_MODULE_1__  .W0.enableUserBlock) delete к.us;
   if (выкл('enableCompanions')) delete к.pet;
 
-  (0,_render_medieval_life_js__WEBPACK_IMPORTED_MODULE_23__  ._G)(к);
+  (0,_render_medieval_life_js__WEBPACK_IMPORTED_MODULE_24__  ._G)(к);
   if (выкл('enableCombat')) delete к.cb;
   if (!_settings_js__WEBPACK_IMPORTED_MODULE_1__  .W0.enableWorld) delete к.wd;
   else {
@@ -25058,9 +25772,9 @@ function собратьСнимок(текстБлока) {
     if (выкл('enableCity')) убрать(к.wd, ['cty']);
     if (_settings_js__WEBPACK_IMPORTED_MODULE_1__  .W0.factions === 'off') убрать(к.wd, ['rep']);
 
-    if (к.wd && Array.isArray(к.wd.rep)) к.wd.rep = (0,_faction_groups_js__WEBPACK_IMPORTED_MODULE_20__  .n$)(к.wd.rep, (0,_faction_groups_js__WEBPACK_IMPORTED_MODULE_20__  .r$)([к], [(0,_utils_js__WEBPACK_IMPORTED_MODULE_7__  ._D)()]));
+    if (к.wd && Array.isArray(к.wd.rep)) к.wd.rep = (0,_faction_groups_js__WEBPACK_IMPORTED_MODULE_21__  .n$)(к.wd.rep, (0,_faction_groups_js__WEBPACK_IMPORTED_MODULE_21__  .r$)([к], [(0,_utils_js__WEBPACK_IMPORTED_MODULE_8__  ._D)()]));
 
-    (0,_render_faction_locks_js__WEBPACK_IMPORTED_MODULE_19__  .tY)(к);
+    (0,_render_faction_locks_js__WEBPACK_IMPORTED_MODULE_20__  .tY)(к);
     if (выкл('showComments')) убрать(к.wd, ['com']);
   }
   const поПерсонажам = (ключи) => { (Array.isArray(к.cs) ? к.cs : []).forEach(c => убрать(c, ключи)); убрать(к.us, ключи); };
@@ -25068,13 +25782,13 @@ function собратьСнимок(текстБлока) {
   if (выкл('enableIllness')) поПерсонажам(['Ill']);
   if (выкл('betsList')) поПерсонажам(['Bt']);
 
-  (Array.isArray(к.cs) ? к.cs : []).forEach(c => { if (объект(c) && c.Tr) c.Tr = (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_16__  .v8)(c.Tr); });
+  (Array.isArray(к.cs) ? к.cs : []).forEach(c => { if (объект(c) && c.Tr) c.Tr = (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_17__  .v8)(c.Tr); });
 
-  if (объект(к.us) && к.us.Tr) к.us.Tr = (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_16__  .v8)(к.us.Tr);
-  (0,_render_trust_stages_js__WEBPACK_IMPORTED_MODULE_18__  .td)(к, имяИгрокаСнимка());
+  if (объект(к.us) && к.us.Tr) к.us.Tr = (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_17__  .v8)(к.us.Tr);
+  (0,_render_trust_stages_js__WEBPACK_IMPORTED_MODULE_19__  .td)(к, имяИгрокаСнимка());
 
 
-  if (имяИгрокаСнимка()) (Array.isArray(к.cs) ? к.cs : []).forEach(c => { if (объект(c) && c.Tr) c.Tr = (0,_render_trust_stages_js__WEBPACK_IMPORTED_MODULE_18__  .r3)(c.Tr, имяИгрокаСнимка()); });
+  if (имяИгрокаСнимка()) (Array.isArray(к.cs) ? к.cs : []).forEach(c => { if (объект(c) && c.Tr) c.Tr = (0,_render_trust_stages_js__WEBPACK_IMPORTED_MODULE_19__  .r3)(c.Tr, имяИгрокаСнимка()); });
 
 
 
@@ -25088,31 +25802,31 @@ function собратьСнимок(текстБлока) {
 
         if (Array.isArray(чат)) for (let j = чат.length - 1; j >= 0 && j >= чат.length - 8; j--) {
           const м = чат[j];
-          if (м && !м.is_user && typeof м.mes === 'string' && (0,_hud_block_js__WEBPACK_IMPORTED_MODULE_10__  .kx)((0,_offload_js__WEBPACK_IMPORTED_MODULE_11__  .IP)(м.mes)) === текстБлока) { источник = j; break; }
+          if (м && !м.is_user && typeof м.mes === 'string' && (0,_hud_block_js__WEBPACK_IMPORTED_MODULE_11__  .kx)((0,_offload_js__WEBPACK_IMPORTED_MODULE_12__  .IP)(м.mes)) === текстБлока) { источник = j; break; }
         }
       }
       return источник;
     };
-    const прошлоеИсточника = (имя) => (найтиИсточник() < 0 ? [] : (0,_render_carryover_js__WEBPACK_IMPORTED_MODULE_17__  .eZ)(имя, источник, чат));
+    const прошлоеИсточника = (имя) => (найтиИсточник() < 0 ? [] : (0,_render_carryover_js__WEBPACK_IMPORTED_MODULE_18__  .eZ)(имя, источник, чат));
 
 
     const доСнимка = () => (найтиИсточник() < 0 ? Infinity : источник + 1);
     (Array.isArray(к.cs) ? к.cs : []).forEach(c => {
       if (!объект(c)) return;
-      if (!(0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_16__  .vo)()) { delete c.TrH; return; }
+      if (!(0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_17__  .vo)()) { delete c.TrH; return; }
       const имя = String(c.N || '');
-      const шрамы = (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_16__  .q2)(имя, c.Tr, доСнимка());
-      const записи = (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_16__  .WV)((0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_16__  ._K)(c.TrH, шрамы));
+      const шрамы = (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_17__  .q2)(имя, c.Tr, доСнимка());
+      const записи = (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_17__  .WV)((0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_17__  ._K)(c.TrH, шрамы));
 
-      const стёрто = (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_16__  .WV)(c.TrH, true).filter(е => е.пусто);
+      const стёрто = (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_17__  .WV)(c.TrH, true).filter(е => е.пусто);
 
-      const убрано = найтиИсточник() < 0 ? { все: false, кому: [] } : (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_16__  .Uo)(имя, источник, чат);
+      const убрано = найтиИсточник() < 0 ? { все: false, кому: [] } : (0,_turn_notes_js__WEBPACK_IMPORTED_MODULE_17__  .Uo)(имя, источник, чат);
       for (const кому of убрано.кому) стёрто.push({ кому, текст: '', пусто: true });
-      const без = шрамы.filter(ш => !записи.some(е => (0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .xu)(е.кому, ш.кому)) && !стёрто.some(е => (0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .xu)(е.кому, ш.кому)));
+      const без = шрамы.filter(ш => !записи.some(е => (0,_names_js__WEBPACK_IMPORTED_MODULE_13__  .xu)(е.кому, ш.кому)) && !стёрто.some(е => (0,_names_js__WEBPACK_IMPORTED_MODULE_13__  .xu)(е.кому, ш.кому)));
       if (без.length && !убрано.все) {
         const прошлые = прошлоеИсточника(имя);
         for (const ш of без) {
-          const е = прошлые.find(п => (0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .xu)(п.кому, ш.кому) && п.j >= (ш.с ?? 0));
+          const е = прошлые.find(п => (0,_names_js__WEBPACK_IMPORTED_MODULE_13__  .xu)(п.кому, ш.кому) && п.j >= (ш.с ?? 0));
           if (е && !е.пусто) записи.push({ кому: е.кому, текст: е.текст });
         }
       }
@@ -25121,11 +25835,11 @@ function собратьСнимок(текстБлока) {
   }
   if (выкл('enablePregnancy')) поПерсонажам(['Prg']);
 
-  const сценаМс = (0,_render_conception_js__WEBPACK_IMPORTED_MODULE_15__  .Yb)(объект(к.sc) ? к.sc.Dt : '');
+  const сценаМс = (0,_render_conception_js__WEBPACK_IMPORTED_MODULE_16__  .Yb)(объект(к.sc) ? к.sc.Dt : '');
   const безПотерянной = (о, кто) => {
     if (!объект(о) || !('Prg' in о)) return;
     const неделя = parseInt((String(о.Prg).match(/(?:^|;)\s*wk\s*:\s*(\d+)/i) || [])[1], 10);
-    if ((0,_render_conception_js__WEBPACK_IMPORTED_MODULE_15__  .Pe)(кто, сценаМс, Number.isFinite(неделя) ? неделя : null)) delete о.Prg;
+    if ((0,_render_conception_js__WEBPACK_IMPORTED_MODULE_16__  .Pe)(кто, сценаМс, Number.isFinite(неделя) ? неделя : null)) delete о.Prg;
   };
   (Array.isArray(к.cs) ? к.cs : []).forEach(c => безПотерянной(c, 'char:' + String((c && c.N) || '').trim()));
   безПотерянной(к.us, 'user');
@@ -25269,7 +25983,7 @@ const желаниеЧеловека = (c) => ПОЛЯ_ТЕЛА_СЕЙЧАС.som
   || ПОЛЯ_МЫСЛЕЙ.some(п => непусто(c[п]) && сильноеОСебе(строкаПоля(c[п])));
 
 
-const прелюдияЧеловека = (c) => ['B', 'Ph', 'Th', 'D'].some(п => непусто(c[п]) && (0,_body_cues_js__WEBPACK_IMPORTED_MODULE_24__  .mk)(строкаПоля(c[п])));
+const прелюдияЧеловека = (c) => ['B', 'Ph', 'Th', 'D'].some(п => непусто(c[п]) && (0,_body_cues_js__WEBPACK_IMPORTED_MODULE_25__  .mk)(строкаПоля(c[п])));
 
 
 
@@ -25277,7 +25991,7 @@ function близостьЧеловека(c, снимок = null) {
   if (!объект(c)) return false;
   if (идётПоФазе(c.SS) || ИДЁТ_СЦЕНА.some(k => k !== 'SS' && поСути(c[k])) || поСути(c.UW)) return true;
   const имя = String(c.N || '').trim();
-  if (имя && Array.isArray(снимок?.__желающие) && снимок.__желающие.some(и => (0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .xu)(и, имя))) return true;
+  if (имя && Array.isArray(снимок?.__желающие) && снимок.__желающие.some(и => (0,_names_js__WEBPACK_IMPORTED_MODULE_13__  .xu)(и, имя))) return true;
   return желаниеЧеловека(c) || прелюдияЧеловека(c);
 }
 
@@ -25339,7 +26053,7 @@ function безКомментариев(текст) {
   }
   return out;
 }
-const текстДляРешений = (тексты) => безКомментариев((0,_hud_block_js__WEBPACK_IMPORTED_MODULE_10__  .bV)((Array.isArray(тексты) ? тексты : [тексты]).filter(Boolean).join('\n'), ' ')).replace(РАССУЖДЕНИЯ, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/[\p{L}\d]+(?:_[\p{L}\d]+)+/gu, ' ');
+const текстДляРешений = (тексты) => безКомментариев((0,_hud_block_js__WEBPACK_IMPORTED_MODULE_11__  .bV)((Array.isArray(тексты) ? тексты : [тексты]).filter(Boolean).join('\n'), ' ')).replace(РАССУЖДЕНИЯ, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/[\p{L}\d]+(?:_[\p{L}\d]+)+/gu, ' ');
 
 function словаБлизости(тексты) {
   const текст = текстДляРешений(тексты);
@@ -25415,7 +26129,7 @@ function телефонЧараИзИстории(имяЧара, чат = null,
   if (!Array.isArray(чат)) { try { чат = window.SillyTavern?.getContext?.()?.chat; } catch (_) { чат = null; } }
   if (!Array.isArray(чат)) return null;
   const последний = чат[чат.length - 1];
-  const ключ = [имяЧара, чат.length, String((последний && последний.mes) || '').length, глубина, (0,_offload_js__WEBPACK_IMPORTED_MODULE_11__  .ek)()].join('|');
+  const ключ = [имяЧара, чат.length, String((последний && последний.mes) || '').length, глубина, (0,_offload_js__WEBPACK_IMPORTED_MODULE_12__  .ek)()].join('|');
   if (кэшТелефонаЧара.ключ === ключ && кэшТелефонаЧара.чат === чат) return кэшТелефонаЧара.итог && JSON.parse(JSON.stringify(кэшТелефонаЧара.итог));
   const итог = искатьТелефонЧара(имяЧара, чат, глубина);
   кэшТелефонаЧара = { ключ, чат, итог };
@@ -25426,7 +26140,7 @@ function искатьТелефонЧара(имяЧара, чат, глубин
     const m = чат[j];
     if (!m || m.is_user || m.is_system) continue;
     n++;
-    const блок = (0,_hud_block_js__WEBPACK_IMPORTED_MODULE_10__  .kx)((0,_offload_js__WEBPACK_IMPORTED_MODULE_11__  .IP)(String(m.mes || '')));
+    const блок = (0,_hud_block_js__WEBPACK_IMPORTED_MODULE_11__  .kx)((0,_offload_js__WEBPACK_IMPORTED_MODULE_12__  .IP)(String(m.mes || '')));
     if (!блок) continue;
     let с = null;
     try { с = собратьСнимок(блок); } catch (_) { с = null; }
@@ -25435,7 +26149,7 @@ function искатьТелефонЧара(имяЧара, чат, глубин
     for (const т of [с, объект(с.phx) ? с.phx : null]) {
       if (!т || (!объект(т.phn) && !объект(т.cm))) continue;
       const ow = владелецВСнимке(т);
-      if (ow && ((0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .xu)(ow, имяЧара) || ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .ey)(имяЧара) && (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .ey)(ow)))) return { ...(объект(т.cm) ? { cm: т.cm } : {}), ...(объект(т.phn) ? { phn: т.phn } : {}) };
+      if (ow && ((0,_names_js__WEBPACK_IMPORTED_MODULE_13__  .xu)(ow, имяЧара) || ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .ey)(имяЧара) && (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .ey)(ow)))) return { ...(объект(т.cm) ? { cm: т.cm } : {}), ...(объект(т.phn) ? { phn: т.phn } : {}) };
     }
   }
   return null;
@@ -25491,7 +26205,7 @@ function добавитьТелефонЧара(копия) {
   let чар = '';
   try { чар = String(window.SillyTavern?.getContext?.()?.name2 || '').trim(); } catch (_) { чар = ''; }
   const ow = владелецВСнимке(копия);
-  if (!чар || /^\{\{char\}\}$/i.test(чар) || !ow || (0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .xu)(ow, чар)) return;
+  if (!чар || /^\{\{char\}\}$/i.test(чар) || !ow || (0,_names_js__WEBPACK_IMPORTED_MODULE_13__  .xu)(ow, чар)) return;
   const тел = телефонЧараИзИстории(чар);
   if (тел && объект(тел.cm)) тел.cm = (0,_phone_foreign_js__WEBPACK_IMPORTED_MODULE_4__  .W)(тел.cm, чар, объект(тел.phn) ? тел.phn.ct : []);
   if (тел) копия.phc = тел;
@@ -25501,11 +26215,12 @@ function строкаСнимка(снимок, nsfw, сцена = null) {
   if (!объект(снимок)) return '';
   const копия = JSON.parse(JSON.stringify(снимок));
 
-  try { (0,_snapshot_edits_js__WEBPACK_IMPORTED_MODULE_6__  .Kz)(копия); } catch (_) {   }
+  try { (0,_snapshot_edits_js__WEBPACK_IMPORTED_MODULE_7__  .Kz)(копия); } catch (_) {   }
 
-  (0,_manual_gender_js__WEBPACK_IMPORTED_MODULE_21__  .EX)(копия);
-  try { (0,_cast_js__WEBPACK_IMPORTED_MODULE_22__  .pt)(копия); } catch (_) {   }
+  (0,_manual_gender_js__WEBPACK_IMPORTED_MODULE_22__  .EX)(копия);
+  try { (0,_cast_js__WEBPACK_IMPORTED_MODULE_23__  .pt)(копия); } catch (_) {   }
   try { телефоныПоВладельцу(копия); } catch (_) {   }
+  try { (0,_contact_names_js__WEBPACK_IMPORTED_MODULE_5__  .Ct)(копия, { основнойИгрока: (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .ut)() === 'user' }); } catch (_) {   }
   try { добавитьТелефонЧара(копия); } catch (_) {   }
 
 
@@ -25594,7 +26309,7 @@ function легендаСнимка(строка) {
   try { с = typeof строка === 'string' ? JSON.parse(строка) : строка; } catch (_) { return ''; }
   if (!объект(с)) return '';
 
-  const имяПоля = (код) => НАЗВАНИЯ_ПОЛЕЙ[код] || (0,_i18n_js__WEBPACK_IMPORTED_MODULE_5__  .ZR)(String((0,_utils_js__WEBPACK_IMPORTED_MODULE_7__  .a0)(код))).toLowerCase();
+  const имяПоля = (код) => НАЗВАНИЯ_ПОЛЕЙ[код] || (0,_i18n_js__WEBPACK_IMPORTED_MODULE_6__  .ZR)(String((0,_utils_js__WEBPACK_IMPORTED_MODULE_8__  .a0)(код))).toLowerCase();
   const уже = new Set();
   const поля = (объекты) => {
     const коды = [];
@@ -25604,24 +26319,24 @@ function легендаСнимка(строка) {
     const out = новые.map(k => `${k} ${имяПоля(k)}`).join(', ');
     return out || (коды.length ? 'same codes' : '');
   };
-  const подразделы = (о, словарь) => Object.keys(объект(о) ? о : {}).map(k => `${k} ${ПОЯСНЕНИЯ[k] || (словарь[k] ? (0,_i18n_js__WEBPACK_IMPORTED_MODULE_5__  .ZR)(словарь[k]) : k)}`).join(', ');
+  const подразделы = (о, словарь) => Object.keys(объект(о) ? о : {}).map(k => `${k} ${ПОЯСНЕНИЯ[k] || (словарь[k] ? (0,_i18n_js__WEBPACK_IMPORTED_MODULE_6__  .ZR)(словарь[k]) : k)}`).join(', ');
   const части = [];
   for (const [код, знач] of Object.entries(с)) {
     const раздел = (код === 'phx' && (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .X7)() ? "{{user}}'s own phone (same format as cm and phn; keep it every turn)"
-      : код === 'phn' && (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .ut)() === 'user' ? "{{user}}'s phone" : '') || НАЗВАНИЯ_РАЗДЕЛОВ[код] || (_codes_js__WEBPACK_IMPORTED_MODULE_8__  .qY.корень[код] ? (0,_i18n_js__WEBPACK_IMPORTED_MODULE_5__  .ZR)(_codes_js__WEBPACK_IMPORTED_MODULE_8__  .qY.корень[код]) : код);
+      : код === 'phn' && (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .ut)() === 'user' ? "{{user}}'s phone" : '') || НАЗВАНИЯ_РАЗДЕЛОВ[код] || (_codes_js__WEBPACK_IMPORTED_MODULE_9__  .qY.корень[код] ? (0,_i18n_js__WEBPACK_IMPORTED_MODULE_6__  .ZR)(_codes_js__WEBPACK_IMPORTED_MODULE_9__  .qY.корень[код]) : код);
     let внутри = '';
     if (код === 'sc' || код === 'us') внутри = поля([знач]);
     else if (код === 'cs') внутри = поля(Array.isArray(знач) ? знач : [знач]);
     else if (код === 'me' && объект(знач)) {
-      внутри = подразделы(знач, _codes_js__WEBPACK_IMPORTED_MODULE_8__  .qY.память);
+      внутри = подразделы(знач, _codes_js__WEBPACK_IMPORTED_MODULE_9__  .qY.память);
       const секреты = (Array.isArray(знач.sec) ? знач.sec : []).filter(объект);
       if (секреты.length) {
         const ключи = [...new Set(секреты.flatMap(x => Object.keys(x)))];
-        внутри += `; sec items: ${ключи.map(k => `${k} ${ПОЯСНЕНИЯ[k] || (_codes_js__WEBPACK_IMPORTED_MODULE_8__  .qY.секрет[k] ? (0,_i18n_js__WEBPACK_IMPORTED_MODULE_5__  .ZR)(_codes_js__WEBPACK_IMPORTED_MODULE_8__  .qY.секрет[k]) : k)}`).join(', ')}`;
+        внутри += `; sec items: ${ключи.map(k => `${k} ${ПОЯСНЕНИЯ[k] || (_codes_js__WEBPACK_IMPORTED_MODULE_9__  .qY.секрет[k] ? (0,_i18n_js__WEBPACK_IMPORTED_MODULE_6__  .ZR)(_codes_js__WEBPACK_IMPORTED_MODULE_9__  .qY.секрет[k]) : k)}`).join(', ')}`;
       }
       if ((Array.isArray(знач.mis) ? знач.mis : []).some(объект)) внутри += '; mis items: ev event, tr truth, v views (n name, b belief, ok right, fl feeling, why silent because), st stage, brg knows both sides, how how it cleared';
-    } else if (код === 'wd') внутри = подразделы(знач, _codes_js__WEBPACK_IMPORTED_MODULE_8__  .qY.мир);
-    else if (код === 'phn') внутри = подразделы(знач, _codes_js__WEBPACK_IMPORTED_MODULE_8__  .qY.телефон);
+    } else if (код === 'wd') внутри = подразделы(знач, _codes_js__WEBPACK_IMPORTED_MODULE_9__  .qY.мир);
+    else if (код === 'phn') внутри = подразделы(знач, _codes_js__WEBPACK_IMPORTED_MODULE_9__  .qY.телефон);
     части.push(внутри ? `${код} ${раздел} (${внутри})` : `${код} ${раздел}`);
   }
   const легенда = части.join(' · ');
@@ -25643,7 +26358,7 @@ function последниеТекстыЧата(чат, доИндекса = Inf
     if (!m || m.is_system || typeof m.mes !== 'string') continue;
 
     if (m.is_user && !игрок) { игрок = true; out.push(m.mes); }
-    else if (!m.is_user && !ответ) { ответ = true; out.push((0,_hud_block_js__WEBPACK_IMPORTED_MODULE_10__  .JU)(m.mes, ' ')); }
+    else if (!m.is_user && !ответ) { ответ = true; out.push((0,_hud_block_js__WEBPACK_IMPORTED_MODULE_11__  .JU)(m.mes, ' ')); }
   }
   return out;
 }
@@ -28055,6 +28770,7 @@ function заметкиМодели(пункты, цель, ответы = []) {
     ov: () => (  гдеУпомянут),
     td: () => (  запомнитьРазныхЛюдей),
     uN: () => (  алиасыИмени),
+    x2: () => (  ласковаяЗапись),
     xu: () => (  namesLikelySame),
     yM: () => (  чейСонПоТексту),
     yS: () => (  спавшиеВХоде),
@@ -29897,6 +30613,121 @@ function подключитьРазгрузку(с) {
 
   },
 
+  "./phone-contacts.js"
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+  __webpack_require__.d(__webpack_exports__, {
+    $: () => (  кликКонтакта),
+    W: () => (  подключитьКонтакты)
+  });
+  var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./utils.js");
+  var _contact_names_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./contact-names.js");
+  var _i18n_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./i18n.js");
+
+
+
+
+
+
+
+
+
+
+
+
+
+let основа = null;
+function подключитьКонтакты(связь) { основа = связь; }
+
+const норма = (s) => String(s ?? '').trim().toLowerCase().replace(/ё/g, 'е');
+const ЗНАК = {
+  да: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.3 4.3 8.7-9.3"/></svg>',
+  нет: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>',
+};
+
+function закрыть(ряд, фокус = true) {
+  ряд.querySelector(':scope > .hud-pc-form')?.remove();
+  ряд.classList.remove('is-naming');
+  if (фокус) ряд.querySelector('.hud-pc-pen')?.focus({ preventScroll: true });
+}
+function открыть(ряд) {
+  for (const р of ряд.closest('.hud-pc-list').querySelectorAll('.is-naming')) закрыть(р, false);
+  const имя = ряд.dataset.name, было = (0,_contact_names_js__WEBPACK_IMPORTED_MODULE_1__  .tL)(имя);
+  const ф = document.createElement('form');
+  ф.className = 'hud-pc-form';
+  ф.innerHTML = `<input type="text" autocomplete="off" enterkeyhint="done" aria-label="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_i18n_js__WEBPACK_IMPORTED_MODULE_2__  .hC)('Как записать контакт'))}" value="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(имя)}" placeholder="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(было || имя)}" data-i18n-skip>`
+    + `<button type="submit" class="is-ok" title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_i18n_js__WEBPACK_IMPORTED_MODULE_2__  .hC)('Сохранить имя'))}" aria-label="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_i18n_js__WEBPACK_IMPORTED_MODULE_2__  .hC)('Сохранить имя'))}">${ЗНАК.да}</button>`
+    + `<button type="button" data-pc="no" title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_i18n_js__WEBPACK_IMPORTED_MODULE_2__  .hC)('Отмена'))}" aria-label="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_i18n_js__WEBPACK_IMPORTED_MODULE_2__  .hC)('Отмена'))}">${ЗНАК.нет}</button>`
+    + (было ? `<button type="button" class="hud-pc-was" data-pc="was"><span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_i18n_js__WEBPACK_IMPORTED_MODULE_2__  .hC)('Вернуть'))}</span> <b data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(было)}</b></button>` : '');
+  ряд.classList.add('is-naming');
+  ряд.append(ф);
+  const поле = ф.querySelector('input');
+  поле.focus({ preventScroll: true }); поле.select();
+}
+function сохранить(ряд, стало) {
+  const имя = ряд.dataset.name, новое = (0,_contact_names_js__WEBPACK_IMPORTED_MODULE_1__  .$b)(стало);
+  if (новое === имя) return закрыть(ряд);
+
+  const другие = [...ряд.closest('.hud-pc-list').querySelectorAll('.hud-pc-row')].filter(р => р !== ряд);
+  const чаты = [...(ряд.closest('.hud-phone-emulator')?.querySelectorAll('[data-chat-key]') || [])].map(ч => ч.dataset.chatKey);
+  if (новое && (другие.some(р => норма(р.dataset.name) === норма(новое)) || (0,_contact_names_js__WEBPACK_IMPORTED_MODULE_1__  .dO)(новое, имя, чаты))) {
+    основа.showHudToast('warning', 'Такой контакт уже есть', 'Выберите другое имя, чтобы не перепутать людей.');
+    ряд.querySelector('.hud-pc-form input').focus();
+    return;
+  }
+  const итог = (0,_contact_names_js__WEBPACK_IMPORTED_MODULE_1__  .h3)(имя, новое);
+  if (итог === null) { основа.showHudToast('warning', 'Не переименовано', 'Откройте чат Таверны и попробуйте снова.'); return; }
+
+  ряд.dataset.name = итог;
+  const надпись = ряд.querySelector('.hud-pc-txt > b');
+  if (надпись) надпись.textContent = итог;
+  закрыть(ряд);
+  основа.сохранитьМету();
+  основа.перерисовать();
+}
+
+const рядУзла = (у) => у?.closest?.('.hud-pc-row[data-name]') || null;
+
+function кликКонтакта(e) {
+  const ряд = рядУзла(e.target);
+  if (!ряд) return false;
+  if (e.target.closest('.hud-pc-pen')) {
+    e.preventDefault();
+    if (ряд.closest('.hud-custom-preview-body')) основа?.showHudToast('info', 'Это пример', 'В просмотре менять нечего: откройте карточку в чате.');
+    else открыть(ряд);
+    return true;
+  }
+  const форма = e.target.closest('.hud-pc-form');
+  if (!форма) return false;
+  const что = e.target.closest('[data-pc]')?.dataset.pc;
+  if (что === 'no') закрыть(ряд);
+  else if (что === 'was') сохранить(ряд, '');
+  else if (e.target.closest('.is-ok')) сохранить(ряд, форма.querySelector('input').value);
+  else return true;
+  e.preventDefault();
+  return true;
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener?.('submit', (e) => {
+    const ф = e.target?.closest?.('.hud-pc-form');
+    if (!ф) return;
+    e.preventDefault(); e.stopPropagation();
+    сохранить(рядУзла(ф), ф.querySelector('input').value);
+  }, true);
+
+  document.addEventListener?.('keydown', (e) => {
+    const ф = e.target?.closest?.('.hud-pc-form');
+    if (!ф || e.isComposing) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); закрыть(рядУзла(ф)); }
+    else if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.stopPropagation(); сохранить(рядУзла(ф), e.target.value); }
+  }, true);
+}
+
+
+
+
+  },
+
   "./phone-draft-chat.js"
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -30107,6 +30938,258 @@ function телефоныБезЧужого(data) {
     if (чаты !== data.phone2.chatsMap) итог = { ...итог, phone2: { ...data.phone2, chatsMap: чаты } };
   }
   return итог;
+}
+
+
+
+
+  },
+
+  "./phone-group.js"
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+  __webpack_require__.d(__webpack_exports__, {
+    CP: () => (  видГруппы),
+    HJ: () => (  открытьГруппу),
+    RC: () => (  подключитьГруппу),
+    ju: () => (  кликГруппы)
+  });
+
+  var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./utils.js");
+  var _group_look_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./group-look.js");
+  var _avatars_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./avatars.js");
+  var _names_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./names.js");
+  var _i18n_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./i18n.js");
+  var _render_icons_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./render/icons.js");
+  var _render_phone_settings_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./render/phone-settings.js");
+  var _render_phone_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("./render/phone.js");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let основа = null;
+function подключитьГруппу(связь) { основа = связь; }
+
+const ШАПКА = '.hud-phone-subbody[data-group-win] > .hud-phone-header :is(.hud-phone-title-group, .hud-phone-head-ava)';
+const окно = (тело) => тело?.querySelector(':scope > .hud-pgi') || null;
+const телоУзла = (узел) => узел?.closest?.('.hud-phone-subbody[data-group-win]') || null;
+const название = (тело) => тело.dataset.groupWin;
+const пример = (тело) => {
+  if (!тело.closest('.hud-custom-preview-body')) return false;
+  основа?.showHudToast('info', 'Это пример', 'В просмотре менять нечего: откройте карточку в чате.');
+  return true;
+};
+
+
+const видГруппы = (тело) => {
+  const о = окно(тело);
+  if (!о) return null;
+  const форма = о.querySelector('.hud-pgi-form'), поле = форма.querySelector('input');
+  return { вкладка: о.dataset.tab, сверху: о.querySelector('.hud-pgi-scroll').scrollTop, название: форма.hidden || форма.classList.contains('is-busy') ? null : поле.value, вПоле: document.activeElement === поле };
+};
+
+function открытьГруппу(тело, { вкладка = 'men', сверху = 0, название: начатое = null, вПоле = false, фокус = true } = {}) {
+  const заготовка = тело?.querySelector(':scope > template.hud-pgi-t');
+  if (!заготовка) return false;
+  if (окно(тело)) return true;
+  тело.append(заготовка.content.cloneNode(true));
+  const о = окно(тело);
+  тело.querySelector(':scope > .hud-chatbg-sheet')?.remove();
+  связатьЛюдей(тело, о);
+  разложитьСнимки(тело, о);
+  показатьВкладку(о, вкладка);
+  показатьКартинку(тело);
+  тело.classList.add('is-group-open');
+
+  const лента = тело.querySelector(':scope > .hud-phone-chat-area');
+  if (лента) лента.inert = true;
+  if (начатое !== null) { правитьНазвание(тело, true, вПоле); о.querySelector('.hud-pgi-form input').value = начатое; }
+  if (сверху) о.querySelector('.hud-pgi-scroll').scrollTop = сверху;
+  if (фокус) { о.classList.add('is-in'); о.querySelector('.hud-phone-back').focus({ preventScroll: true }); }
+  return true;
+}
+
+function закрытьГруппу(тело, { фокус = true } = {}) {
+  const о = окно(тело);
+  if (!о) return false;
+  о.remove();
+  тело.classList.remove('is-group-open');
+  const лента = тело.querySelector(':scope > .hud-phone-chat-area');
+  if (лента) лента.inert = false;
+  if (фокус) тело.querySelector('.hud-phone-title-group')?.focus({ preventScroll: true });
+  return true;
+}
+
+
+function связатьЛюдей(тело, о) {
+  const вид = тело.closest('.hud-phone-app-view');
+  const личные = [...(вид?.querySelectorAll('.hud-phone-chat-row[data-chat-target]') || [])]
+    .filter(р => !вид.querySelector('#' + CSS.escape(р.dataset.chatTarget))?.hasAttribute('data-group-win'))
+    .map(р => ({ куда: р.dataset.chatTarget, имя: р.querySelector('[data-ava-name]')?.dataset.avaName || '' })).filter(р => р.имя);
+  for (const ряд of о.querySelectorAll('.hud-pgi-man:not(.is-owner)')) {
+    const имя = ряд.querySelector('[data-ava-name]')?.dataset.avaName || '';
+    const чат = личные.find(л => л.имя === имя) || личные.find(л => (0,_names_js__WEBPACK_IMPORTED_MODULE_3__  .GE)(л.имя, имя));
+    if (!чат) continue;
+    ряд.dataset.pgiChat = чат.куда;
+    ряд.setAttribute('role', 'button');
+    ряд.tabIndex = 0;
+    ряд.title = 'Открыть личный чат';
+    ряд.insertAdjacentHTML('beforeend', `<span class="hud-pgi-go" aria-hidden="true">${_render_icons_js__WEBPACK_IMPORTED_MODULE_5__  .p.chat}</span>`);
+  }
+}
+
+
+const снимки = new WeakMap();
+function разложитьСнимки(тело, о) {
+  const все = [...тело.querySelectorAll('.hud-phone-chat-area .hud-msg-media')].reverse();
+  о.querySelector('[data-pgi-tab="media"] i').textContent = все.length;
+  const место = о.querySelector('[data-pgi-pane="media"]');
+  if (!все.length) { место.innerHTML = `<div class="hud-pgi-none">${_render_icons_js__WEBPACK_IMPORTED_MODULE_5__  .p.image}<span>Фото и видео в этом чате пока нет</span></div>`; return; }
+  место.innerHTML = '<div class="hud-pgi-shots"></div>';
+  for (const узел of все) {
+    const видео = узел.dataset.media === 'video', картинка = узел.querySelector('.hud-msg-photo-img')?.getAttribute('src') || '', подпись = узел.dataset.mediaDesc || '';
+    const п = document.createElement('button');
+    п.type = 'button';
+    п.dataset.i18nSkip = '';
+    п.className = 'hud-pgi-shot' + (картинка ? ' has-img' : '');
+    п.style.setProperty('--shot', узел.style.getPropertyValue('--shot') || '#4a5570');
+    п.setAttribute('aria-label', (0,_i18n_js__WEBPACK_IMPORTED_MODULE_4__  .hC)(видео ? 'Видео' : 'Фото') + (подпись ? ': ' + подпись : ''));
+    п.title = подпись;
+    п.innerHTML = (картинка ? `<img src="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(картинка)}" alt="" loading="lazy" decoding="async">` : `<span class="hud-pgi-shot-ico">${видео ? _render_icons_js__WEBPACK_IMPORTED_MODULE_5__  .p.video : _render_icons_js__WEBPACK_IMPORTED_MODULE_5__  .p.image}</span><span class="hud-pgi-shot-cap">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(подпись)}</span>`)
+      + (видео && узел.dataset.mediaDur ? `<em>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(узел.dataset.mediaDur)}</em>` : '');
+    снимки.set(п, узел);
+    место.firstChild.append(п);
+  }
+}
+function показатьВкладку(о, вкладка) {
+  о.dataset.tab = вкладка;
+  for (const к of о.querySelectorAll('[data-pgi-tab]')) к.setAttribute('aria-selected', String(к.dataset.pgiTab === вкладка));
+  for (const п of о.querySelectorAll('[data-pgi-pane]')) п.hidden = п.dataset.pgiPane !== вкладка;
+}
+function показатьКартинку(тело) {
+  const есть = !!(0,_group_look_js__WEBPACK_IMPORTED_MODULE_1__  .Jj)(название(тело)), о = окно(тело);
+  if (!о) return;
+  о.classList.toggle('has-pic', есть);
+  о.querySelector('[data-pgi="unpic"]').hidden = !есть;
+}
+
+function сменитьКартинку(тело) {
+  if (пример(тело)) return;
+  const поле = document.createElement('input');
+  поле.type = 'file'; поле.accept = 'image/*';
+  const чат = основа.чат();
+  поле.onchange = async () => {
+    const файл = поле.files && поле.files[0];
+    if (!файл) return;
+    try {
+      const img = await (0,_render_phone_settings_js__WEBPACK_IMPORTED_MODULE_6__  .kQ)(файл, 360);
+
+      if (основа.чат() !== чат) return;
+      записать(тело, img);
+    } catch (err) { основа.showHudToast('error', 'Картинка не подошла', err.message); }
+  };
+  поле.click();
+}
+function записать(тело, img) {
+  if (!(0,_group_look_js__WEBPACK_IMPORTED_MODULE_1__  .L7)(название(тело), img)) { основа.showHudToast('warning', 'Картинка не сохранена', 'Откройте чат Таверны и попробуйте снова.'); return; }
+  основа.сохранитьМету();
+
+  for (const у of document.querySelectorAll('.hud-phone-subbody[data-group-win] [data-ava-name], .hud-phone-chat-row [data-ava-name]')) if (img && у.dataset.avaName === название(тело)) у.dataset.avaExact = '1';
+  (0,_avatars_js__WEBPACK_IMPORTED_MODULE_2__  .D7)();
+  показатьКартинку(тело);
+  основа.перерисовать();
+}
+
+
+function правитьНазвание(тело, вкл, фокус = true) {
+  const о = окно(тело), строка = о.querySelector('.hud-pgi-name'), форма = о.querySelector('.hud-pgi-form');
+  if (вкл && пример(тело)) return;
+  строка.hidden = вкл; форма.hidden = !вкл;
+  сказать(о, '');
+  const поле = форма.querySelector('input');
+  if (вкл) { поле.value = название(тело); if (фокус) { поле.focus({ preventScroll: true }); поле.select(); } } else строка.focus({ preventScroll: true });
+}
+const сказать = (о, текст) => { о.querySelector('.hud-pgi-note').textContent = (0,_i18n_js__WEBPACK_IMPORTED_MODULE_4__  .hC)(текст); };
+async function сохранитьНазвание(тело) {
+  const о = окно(тело), форма = о.querySelector('.hud-pgi-form');
+  if (форма.classList.contains('is-busy')) return;
+  const стало = (0,_group_look_js__WEBPACK_IMPORTED_MODULE_1__  .K7)(форма.querySelector('input').value);
+  if (стало === название(тело)) return правитьНазвание(тело, false);
+  if (!стало) return сказать(о, 'Название не может быть пустым.');
+
+  if ((0,_names_js__WEBPACK_IMPORTED_MODULE_3__  .xu)(стало, тело.dataset.readOwner)) return сказать(о, 'Так зовут владельца телефона. Выберите другое название.');
+  const занято = [...тело.parentElement.querySelectorAll(':scope > .hud-phone-subbody')].some(б => б !== тело && String(б.dataset.chatKey).trim().toLowerCase() === стало.toLowerCase());
+  if (занято) return сказать(о, 'Чат с таким названием уже есть.');
+  форма.classList.add('is-busy');
+  try {
+    await основа.переименовать(тело, стало);
+    основа.showHudToast('success', 'Переименовано', 'Модель в следующем ходу увидит новое название группы.');
+    if (окно(тело)) { о.querySelector('.hud-pgi-name > span').textContent = стало; правитьНазвание(тело, false); }
+  } catch (err) { if (окно(тело)) сказать(о, err.message); else основа.showHudToast('error', 'Не переименовано', err.message); } finally { форма.classList.remove('is-busy'); }
+}
+
+
+function кликГруппы(e) {
+  const цель = e.target;
+  if (!цель?.closest) return false;
+
+  const назад = цель.closest('.hud-phone-back');
+  if (назад && закрытьГруппу(телоУзла(назад))) { e.preventDefault(); return true; }
+  const шапка = цель.closest(ШАПКА);
+
+  if (шапка && !цель.closest('summary, details')) { e.preventDefault(); return открытьГруппу(телоУзла(шапка)); }
+  const о = цель.closest('.hud-pgi');
+  if (!о || цель.closest('input, summary, details')) return !!о;
+  const тело = телоУзла(о);
+  e.preventDefault();
+  const вкладка = цель.closest('[data-pgi-tab]');
+  if (вкладка) { показатьВкладку(о, вкладка.dataset.pgiTab); return true; }
+  const снимок = цель.closest('.hud-pgi-shot');
+  if (снимок) { (0,_render_phone_js__WEBPACK_IMPORTED_MODULE_7__  .n4)(снимки.get(снимок)); return true; }
+  const человек = цель.closest('[data-pgi-chat]');
+  if (человек) {
+    const ряд = тело.closest('.hud-phone-app-view').querySelector(`.hud-phone-chat-row[data-chat-target="${CSS.escape(человек.dataset.pgiChat)}"]`);
+    закрытьГруппу(тело, { фокус: false });
+    ряд?.click();
+    return true;
+  }
+  const что = цель.closest('[data-pgi]')?.dataset.pgi;
+  if (что === 'pic') сменитьКартинку(тело);
+  else if (что === 'unpic') { if (!пример(тело)) записать(тело, ''); }
+  else if (что === 'name') правитьНазвание(тело, true);
+  else if (что === 'name-no') правитьНазвание(тело, false);
+  else if (что === 'name-ok') void сохранитьНазвание(тело);
+  else if (что === 'wall') { закрытьГруппу(тело, { фокус: false }); тело.querySelector(':scope > .hud-phone-header .hud-phone-options')?.click(); }
+  return true;
+}
+
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function' && !globalThis.__hudPhoneGroup) {
+  globalThis.__hudPhoneGroup = true;
+
+  document.addEventListener('keydown', (e) => {
+    const о = e.target?.closest?.('.hud-pgi'), поле = о && e.target.matches('.hud-pgi-form input');
+    if (поле) e.stopPropagation();
+    if (e.isComposing) return;
+    if (о && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (поле) правитьНазвание(телоУзла(о), false); else закрытьГруппу(телоУзла(о)); return; }
+    if (поле) { if (e.key === 'Enter') { e.preventDefault(); void сохранитьНазвание(телоУзла(о)); } return; }
+    if ((e.key === 'Enter' || e.key === ' ') && (e.target?.matches?.('.hud-pgi [role="button"]') || e.target?.matches?.(ШАПКА))) { e.preventDefault(); e.target.click(); }
+  }, true);
+
+  document.addEventListener('hud-phone-chat-left', (e) => { закрытьГруппу(e.detail?.body, { фокус: false }); });
 }
 
 
@@ -35462,7 +36545,7 @@ function открытьСнимок(адрес, название = '', { неВ�
 const открытые = [];
 let место = null;
 
-const уАссистента = (узел) => !!узел?.closest?.('.hud-as-win, .hud-as-view');
+const уАссистента = (узел) => !!узел?.closest?.('.hud-as-win, .hud-as-view, .hud-as-full');
 const ЖИВЫЕ = 'button, input, select, textarea, summary, a[href]';
 const видно = (у) => !у.disabled && (у.checkVisibility ? у.checkVisibility() : у.getClientRects().length > 0);
 
@@ -37209,8 +38292,10 @@ function buildBabiesHTML(babies, uid, active, сцена = {}) {
   });
 
   var _carryover_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./render/carryover.js");
-  var _names_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./names.js");
-  var _wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./render/wallet-plan-logic.js");
+  var _phone_depth_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./render/phone-depth.js");
+  var _names_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./names.js");
+  var _wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./render/wallet-plan-logic.js");
+
 
 
 
@@ -37236,7 +38321,7 @@ const строка = (v) => (v == null ? '' : String(v));
 function кодыКошелька(w) {
   if (!w || typeof w !== 'object') return {};
   const wl = { bl: строка(w.balance), cu: строка(w.currency), lv: строка(w.level),
-    trx: список(w.transactions).map(т => ({ ti: строка(т.title), am: строка(т.amount), tm: строка(т.time), nte: строка(т.note), ...(т.__phoneST || Number.isInteger(т.__ход) ? { phst: true } : {}) })) };
+    trx: список(w.transactions).map(т => ({ ti: строка(т.title), am: строка(т.amount), tm: строка(т.time), nte: строка(т.note), ...(т.__изПереписки ? { см: т.__изПереписки } : {}), ...(т.__доставка ? { зак: true } : {}), ...(т.__phoneST || Number.isInteger(т.__ход) ? { phst: true } : {}) })) };
   const inc = список(w.income).map(п => ({ ti: строка(п.title), am: строка(п.amount), dd: строка(п.days) }));
   const bil = список(w.bills).map(п => ({ ti: строка(п.title), am: строка(п.amount), dd: строка(п.days), kd: строка(п.kind), ...(п.since ? { sn: строка(п.since) } : {}) }));
   if (inc.length || Array.isArray(w.income)) wl.inc = inc;
@@ -37249,7 +38334,7 @@ function кодыКошелька(w) {
 function кошелёкХода(d, владелец) {
   const телефоны = [d && d.phone, d && d.phone2 && d.phone2.phone].filter(т => т && typeof т === 'object');
   const имя = String(владелец || '').trim();
-  const свой = имя && телефоны.find(т => String(т.owner || '').trim() && (0,_names_js__WEBPACK_IMPORTED_MODULE_1__  .xu)(String(т.owner).trim(), имя));
+  const свой = имя && телефоны.find(т => String(т.owner || '').trim() && (0,_names_js__WEBPACK_IMPORTED_MODULE_2__  .xu)(String(т.owner).trim(), имя));
   const т = свой || (телефоны[0] && !String(телефоны[0].owner || '').trim() ? телефоны[0] : null);
   return т && т.wallet && typeof т.wallet === 'object' ? т.wallet : null;
 }
@@ -37264,12 +38349,13 @@ function ходыКошелька(mesId, владелец, кошелёк, да�
     try { чат = Number.isInteger(mesId) ? (globalThis.SillyTavern?.getContext?.()?.chat || []) : []; } catch (_) { чат = []; }
   }
   if (!Number.isInteger(mesId)) чат = [];
-  for (let j = Math.min(mesId, чат.length) - 1, n = 0; j >= 0 && n < ГЛУБИНА; j--) {
+  const глубина = (0,_phone_depth_js__WEBPACK_IMPORTED_MODULE_1__  .Oy)(ГЛУБИНА);
+  for (let j = Math.min(mesId, чат.length) - 1, n = 0; j >= 0 && n < глубина; j--) {
     const m = чат[j];
     if (!m || m.is_user) continue;
     n++;
     let d = null;
-    try { d = (0,_carryover_js__WEBPACK_IMPORTED_MODULE_0__  .w7)(m); } catch (_) { d = null; }
+    try { d = (0,_carryover_js__WEBPACK_IMPORTED_MODULE_0__  .G_)(m); } catch (_) { d = null; }
     const w = d && кошелёкХода(d, владелец);
     const дата = d && d.scene && d.scene['Дата'];
     if (!w || !дата) continue;
@@ -37293,7 +38379,7 @@ function ходыКошелька(mesId, владелец, кошелёк, да�
         const m = чат[k];
         if (!m || m.is_user) continue;
         let d = null;
-        try { d = (0,_carryover_js__WEBPACK_IMPORTED_MODULE_0__  .w7)(m); } catch (_) { d = null; }
+        try { d = (0,_carryover_js__WEBPACK_IMPORTED_MODULE_0__  .G_)(m); } catch (_) { d = null; }
         const дата = d && d.scene && d.scene['Дата'];
         if (дата) return строка(дата);
       }
@@ -37310,7 +38396,7 @@ function ходыКошелька(mesId, владелец, кошелёк, да�
 
 
   let итог = поХоду.size ? { ...кошелёк, transactions: свои } : кошелёк;
-  const t = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_2__  .XU)(датаСцены);
+  const t = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_3__  .XU)(датаСцены);
   if (Number.isFinite(t) && список(итог && итог.bills).some(п => п.__phoneST)) {
     const д = new Date(t), начало = `01.${String(д.getUTCMonth() + 1).padStart(2, '0')}.${д.getUTCFullYear()}`;
     итог = { ...итог, bills: итог.bills.map(п => (п.__phoneST ? { ...п, since: начало } : п)) };
@@ -37333,7 +38419,7 @@ function напоминанияКошельков(чат, цель) {
     if (!m || m.is_user) continue;
     n++;
     let d = null;
-    try { d = (0,_carryover_js__WEBPACK_IMPORTED_MODULE_0__  .w7)(m); } catch (_) { d = null; }
+    try { d = (0,_carryover_js__WEBPACK_IMPORTED_MODULE_0__  .G_)(m); } catch (_) { d = null; }
     if (!d) continue;
     const дата = d.scene && d.scene['Дата'];
     const итог = [];
@@ -37341,7 +38427,7 @@ function напоминанияКошельков(чат, цель) {
       if (!т || typeof т !== 'object' || !т.wallet || typeof т.wallet !== 'object') continue;
       const владелец = String(т.owner || '').trim();
       const ходы = ходыКошелька(j, владелец, т.wallet, дата, чат);
-      for (const строка of (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_2__  .Kv)((0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_2__  .h0)(ходы, ходы.length - 1))) итог.push(`${владелец ? владелец + "'s wallet" : 'Wallet'}: ${строка}`);
+      for (const строка of (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_3__  .Kv)((0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_3__  .h0)(ходы, ходы.length - 1))) итог.push(`${владелец ? владелец + "'s wallet" : 'Wallet'}: ${строка}`);
     }
     return итог;
   }
@@ -37418,9 +38504,13 @@ const ико = (имя, класс = 'hud-bank-i') => `<svg class="${класс}
   var _wallet_plan_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./render/wallet-plan.js");
   var _bank_icons_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./render/bank-icons.js");
   var _utils_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./utils.js");
-  var _avatars_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./avatars.js");
-  var _edit_mark_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./edit-mark.js");
-  var _phone_settings_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./render/phone-settings.js");
+  var _long_list_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./render/long-list.js");
+  var _phone_depth_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./render/phone-depth.js");
+  var _avatars_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./avatars.js");
+  var _edit_mark_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("./edit-mark.js");
+  var _phone_settings_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("./render/phone-settings.js");
+
+
 
 
 
@@ -37561,7 +38651,11 @@ const плитка = (к, имя) => `<span class="hud-bank-tileico is-${к}" ar
 function строкаОперации(о, план, баланс) {
   const вес = о.n < 0 ? (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_0__  .AH)(о.n, план, баланс) : '';
   const доля = /состояни/.test(вес);
-  return `<li class="hud-bank-op"${о.phst ? ' data-edit-no="phonest"' : (0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_5__  .g0)('phn/wl/trx', [о.ti, о.am, о.nte].filter(Boolean).join('|'), о.ход)}>
+
+  const правка = о.phst ? ' data-edit-no="phonest"' : о.зак ? ' data-edit-no="order"'
+    : о.см ? (0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_7__  .mD)('cm', о.см.чат, 'ms') + ` data-edit-find="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(о.см.сообщение)}"`
+      : (0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_7__  .g0)('phn/wl/trx', [о.ti, о.am, о.nte].filter(Boolean).join('|'), о.ход);
+  return `<li class="hud-bank-op"${правка}>
     ${плитка(о.кат.к, о.кат.к === 'in' ? (ПАССИВНЫЙ.test(о.ti) ? 'coin' : 'in') : о.кат.к)}
     <span class="hud-bank-op-what"><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(о.ti)}</b><small>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(о.кат.имя)}${о.nte ? ' · ' + (0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(о.nte) : ''}</small>${вес ? `<span class="hud-bank-weight">${(0,_bank_icons_js__WEBPACK_IMPORTED_MODULE_2__  .Z)(доля ? 'pie' : 'clock')}${(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(вес)}</span>` : ''}</span>
     <span class="hud-bank-op-sum ${о.n > 0 ? 'is-in' : ''}">${о.n > 0 ? '+' : ''}${(0,_wallet_plan_js__WEBPACK_IMPORTED_MODULE_1__  ._U)(о.n)}</span>
@@ -37569,17 +38663,20 @@ function строкаОперации(о, план, баланс) {
 }
 function историяПоДням(история, сейчас, план, баланс, предел = 8) {
   const дни = new Map();
-  for (const о of история.slice(0, предел)) {
+  const своим = (0,_phone_depth_js__WEBPACK_IMPORTED_MODULE_5__  .hk)();
+  for (const о of история.slice(0, своим ? Infinity : предел)) {
     const к = Number.isFinite(о.t) ? о.t : -1;
     if (!дни.has(к)) дни.set(к, []);
     дни.get(к).push(о);
   }
-  return [...дни.entries()].map(([t, ops]) => {
+  const блоки = [...дни.entries()].map(([t, ops]) => {
     const подпись = t === сейчас ? 'Сегодня' : t === сейчас - ДЕНЬ ? 'Вчера' : Number.isFinite(t) ? дата(t, сейчас) : 'Раньше';
     const итог = ops.reduce((s, о) => s + о.n, 0);
     return `<section class="hud-bank-day"><p class="hud-bank-day-cap"><span>${подпись}</span><span class="${итог > 0 ? 'is-in' : ''}">${итог > 0 ? '+' : ''}${(0,_wallet_plan_js__WEBPACK_IMPORTED_MODULE_1__  ._U)(итог)}</span></p>
       <ul class="hud-bank-ops">${ops.map(о => строкаОперации(о, план, баланс)).join('')}</ul></section>`;
-  }).join('');
+  });
+  const п = (0,_long_list_js__WEBPACK_IMPORTED_MODULE_4__  .jo)(блоки);
+  return п.класс ? `<div class="hud-bank-all${п.класс}">${п.тело}</div>` : п.тело;
 }
 
 
@@ -37639,7 +38736,7 @@ function экранТрат(история, сейчас, план, валюта
 
   if (!Number.isFinite(сейчас)) return '<p class="hud-bank-empty">Без даты сцены траты по месяцам не посчитать</p>';
   const текущий = ключМесяца(сейчас);
-  const ключи = [...new Set(история.filter(о => Number.isFinite(о.t)).map(о => ключМесяца(о.t)).concat(текущий))].filter(к => к <= текущий).sort((a, b) => a - b).slice(-12);
+  const ключи = [...new Set(история.filter(о => Number.isFinite(о.t)).map(о => ключМесяца(о.t)).concat(текущий))].filter(к => к <= текущий).sort((a, b) => a - b).slice((0,_phone_depth_js__WEBPACK_IMPORTED_MODULE_5__  .hk)() ? 0 : -12);
   const панели = ключи.map((к, i) => панельМесяца(к, история, план, валюта, i ? { ...(0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_0__  .xj)(история, началоМесяца(ключи[i - 1])), к: ключи[i - 1] } : null, к === текущий)).join('');
   const i = ключи.indexOf(текущий);
   return `<div class="hud-bank-months" data-i="${i}">
@@ -37728,7 +38825,7 @@ function листок(п, св, валюта) {
   const нет = св.выплаты.find(в => в.пункт === п && в.статус === 'late');
   const пассив = ПАССИВНЫЙ.test(п.ti);
   const штрих = Array.from({ length: 28 }, (_, i) => (хеш(п.ti + i) % 3) + 1).map(w => `<i style="--w:${w}px"></i>`).join('');
-  return `<article class="hud-bank-slip${нет ? ' is-late' : ''}"${(0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_5__  .g0)('phn/wl/inc', п.ti)}>
+  return `<article class="hud-bank-slip${нет ? ' is-late' : ''}"${(0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_7__  .g0)('phn/wl/inc', п.ti)}>
     <p class="hud-bank-slip-head"><span>${пассив ? 'Поступление' : 'Расчётный листок'}</span><span class="hud-bank-slip-coin" aria-hidden="true">${(0,_bank_icons_js__WEBPACK_IMPORTED_MODULE_2__  .Z)('coin')}</span></p>
     <p class="hud-bank-slip-title">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(п.ti)}</p>
     <p class="hud-bank-slip-sum">+${(0,_wallet_plan_js__WEBPACK_IMPORTED_MODULE_1__  ._U)(п.сумма, валюта)}</p>
@@ -37760,8 +38857,8 @@ function приложениеБанка(ходы, индекс, владелец
   const мат = _wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_0__  .o[lv].мат;
 
 
-  const всяИстория = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_0__  .eC)(ходы, индекс, 2000).map(о => ({ ...о, ход: ходы[о.j] && ходы[о.j].j }));
-  const история = всяИстория.slice(0, 60);
+  const всяИстория = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_0__  .eC)(ходы, индекс, (0,_phone_depth_js__WEBPACK_IMPORTED_MODULE_5__  .hk)() ? Infinity : 2000).map(о => ({ ...о, ход: ходы[о.j] && ходы[о.j].j }));
+  const история = (0,_phone_depth_js__WEBPACK_IMPORTED_MODULE_5__  .hk)() ? всяИстория : всяИстория.slice(0, 60);
   const увед = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_0__  .RN)(св, валюта);
   const след = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_0__  .nl)(св);
   const месяц = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_0__  .xj)(всяИстория, св.сейчас);
@@ -37779,7 +38876,7 @@ function приложениеБанка(ходы, индекс, владелец
 
   const скоро = св.выплаты.filter(в => в.статус !== 'ok').slice(0, 3).map(в => {
     const п = в.пункт, дд = new Date(в.t);
-    return `<li class="hud-bank-soon is-${п.вид} is-${в.статус}"${(0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_5__  .g0)(п.вид === 'inc' ? 'phn/wl/inc' : 'phn/wl/bil', п.ti)}><span class="hud-bank-soon-top">${МЕС_К[дд.getUTCMonth()]}</span><b>${дд.getUTCDate()}</b><span class="hud-bank-soon-ti">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(п.ti)}</span><em>${п.вид === 'inc' ? '+' : '−'}${(0,_wallet_plan_js__WEBPACK_IMPORTED_MODULE_1__  ._U)(п.сумма)}</em></li>`;
+    return `<li class="hud-bank-soon is-${п.вид} is-${в.статус}"${(0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_7__  .g0)(п.вид === 'inc' ? 'phn/wl/inc' : 'phn/wl/bil', п.ti)}><span class="hud-bank-soon-top">${МЕС_К[дд.getUTCMonth()]}</span><b>${дд.getUTCDate()}</b><span class="hud-bank-soon-ti">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(п.ti)}</span><em>${п.вид === 'inc' ? '+' : '−'}${(0,_wallet_plan_js__WEBPACK_IMPORTED_MODULE_1__  ._U)(п.сумма)}</em></li>`;
   }).join('');
 
   const главная = `<section class="hud-bank-screen is-home" data-screen="home">
@@ -37827,7 +38924,7 @@ function приложениеБанка(ходы, индекс, владелец
 
   return `<div class="hud-bank is-${мат}" data-tab="${вкладка}" data-owner="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(владелец)}">
     <header class="hud-bank-head">
-      ${(0,_avatars_js__WEBPACK_IMPORTED_MODULE_4__  .IP)('span', 'hud-bank-ava', владелец, инициалы(владелец))}
+      ${(0,_avatars_js__WEBPACK_IMPORTED_MODULE_6__  .IP)('span', 'hud-bank-ava', владелец, инициалы(владелец))}
       <span class="hud-bank-hi"><small>Таверна Банк · ${(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_0__  .VF[lv])}</small><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_3__  .ZD)(владелец)}</b></span>
       <button type="button" class="hud-bank-bell ${увед.length ? 'has-news' : ''}" aria-expanded="false" aria-label="Уведомления${увед.length ? ': ' + увед.length : ''}"><span class="hud-bank-bell-i">${(0,_bank_icons_js__WEBPACK_IMPORTED_MODULE_2__  .Z)('bell')}</span>${увед.length ? `<i>${увед.length}</i>` : ''}</button>
     </header>
@@ -37897,8 +38994,8 @@ function нажатиеВДизайне(e, банк) {
   if (!действие) return false;
   const ключ = ключКорпуса(банк);
   if (!ключ) return true;
-  if (действие.dataset.cardArt === 'reset') { if ((0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_6__  .XM)(ключ, null)) показатьДизайн(ключ, false); return true; }
-  (0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_6__  .jZ)(ключ, (есть) => { if (есть) показатьДизайн(ключ, true, карта); });
+  if (действие.dataset.cardArt === 'reset') { if ((0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_8__  .XM)(ключ, null)) показатьДизайн(ключ, false); return true; }
+  (0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_8__  .jZ)(ключ, (есть) => { if (есть) показатьДизайн(ключ, true, карта); });
   return true;
 }
 
@@ -37911,7 +39008,7 @@ function вводВБанке(e) {
   const банк = поле.closest('.hud-bank'), карта = банк.querySelector('.hud-bank-card');
   if (e.type === 'input') { if (карта) карта.style.setProperty('--art-d', String(ч / 100)); return true; }
   const ключ = ключКорпуса(банк);
-  if (ключ && (0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_6__  .XM)(ключ, { d: ч }) && карта) карта.style.removeProperty('--art-d');
+  if (ключ && (0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_8__  .XM)(ключ, { d: ч }) && карта) карта.style.removeProperty('--art-d');
   return true;
 }
 
@@ -37943,7 +39040,7 @@ function тянутьКадр(e) {
   кадр = null;
   if (к.x === null) return;
   const ключ = ключКорпуса(к.карта);
-  if (ключ && (0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_6__  .XM)(ключ, { x: к.x, y: к.y })) { к.карта.style.removeProperty('--art-x'); к.карта.style.removeProperty('--art-y'); }
+  if (ключ && (0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_8__  .XM)(ключ, { x: к.x, y: к.y })) { к.карта.style.removeProperty('--art-x'); к.карта.style.removeProperty('--art-y'); }
 }
 
 function указательВБанке(e) {
@@ -39512,13 +40609,16 @@ __webpack_require__.d(__webpack_exports__, {
   wd: () => (  ключБлокаСводки),
   oi: () => (  новыеСверху),
   oo: () => (  отпечаток),
+  dW: () => (  переводыКХоду),
   g_: () => (  последнийХодПары),
   PN: () => (  последнийХодСтупеней),
   l1: () => (  прогретьИсторию),
+  Y2: () => (  прогретьТелефон),
   w7: () => (  разобратьХод),
   Gu: () => (  разобратьСводкиВПотоке),
   oW: () => (  разобратьХод),
   bI: () => (  сдвигиДоверия),
+  G_: () => (  ходТелефона),
   AH: () => (  чертыИзПрошлого)
 });
 
@@ -39546,6 +40646,8 @@ var names = __webpack_require__("./names.js");
 var phone_extra = __webpack_require__("./render/phone-extra.js");
 
 var store = __webpack_require__("./store.js");
+
+var phone_depth = __webpack_require__("./render/phone-depth.js");
 
 var turn_notes = __webpack_require__("./turn-notes.js");
 
@@ -39642,6 +40744,8 @@ var phone_owner = __webpack_require__("./phone-owner.js");
 
 var phone_st_link = __webpack_require__("./phone-st-link.js");
 
+var contact_names = __webpack_require__("./contact-names.js");
+
 var phone_foreign = __webpack_require__("./phone-foreign.js");
 
 var deep_fields = __webpack_require__("./deep-fields.js");
@@ -39709,11 +40813,24 @@ var player_edits = __webpack_require__("./player-edits.js");
 
 
 
+
+
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 
 
 const плоско = (v) => текст(v && typeof v === 'object' ? (0,utils .MF)(v) : v);
-const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
+
+
+const сПамятью = (ф, предел) => {
+  const память = new Map();
+  return (v) => {
+    if (typeof v !== 'string') return ф(v);
+    let о = память.get(v);
+    if (о === undefined) { о = ф(v); if (память.size >= предел) память.clear(); память.set(v, о); }
+    return о;
+  };
+};
+const ключ = сПамятью((v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' '), 40000);
 
 
 
@@ -39863,6 +40980,103 @@ function разобратьХод(mes) {
 
 
 
+const выжимки = new Map();
+const мини = (о) => (о && typeof о === 'object' ? { 'Имя': о['Имя'], 'Место': о['Место'], 'Состояние тела': о['Состояние тела'], 'Жизненные показатели': о['Жизненные показатели'] } : о);
+function выжатьТелефон(d) {
+  if (!d || typeof d !== 'object') return null;
+  const сц = d.scene || {}, второй = (т) => (т && typeof т === 'object' ? { chatsMap: т.chatsMap, phone: т.phone } : undefined);
+  return {
+    scene: { 'Дата': сц['Дата'], Dt: сц.Dt, 'Время': сц['Время'], T: сц.T, 'Погода': сц['Погода'] },
+    user: мини(d.user), characters: Array.isArray(d.characters) ? d.characters.map(мини) : undefined,
+    chatsMap: d.chatsMap, phone: d.phone, phone2: второй(d.phone2), playerPhone: второй(d.playerPhone),
+    world: d.world ? { rumors: d.world.rumors, comments: d.world.comments } : undefined,
+    letters: d.letters, satchel: d.satchel,
+  };
+}
+function запомнитьВыжимку(k, в) {
+  выжимки.delete(k);
+  выжимки.set(k, в);
+  const предел = Math.max(1500, (0,phone_depth .ul)() * 2);
+  while (выжимки.size > предел) выжимки.delete(выжимки.keys().next().value);
+}
+
+function телефонХода(mes, { сразу = false } = {}) {
+  const raw = (0,offload .IP)(текст(mes && mes.mes));
+
+  if (!raw || !/hud/i.test(raw)) return null;
+  const k = ключСообщения(mes, raw), было = выжимки.get(k);
+  if (было !== undefined) return было;
+  const целиком = кэш.взять(k);
+  if (целиком === undefined && !сразу) return undefined;
+  const в = выжатьТелефон(целиком !== undefined ? целиком : разобратьХод(mes));
+  запомнитьВыжимку(k, в);
+  return в;
+}
+
+const ходТелефона = (mes) => {
+  const было = телефонХода(mes);
+  return было !== undefined ? было : телефонХода(mes, { сразу: true });
+};
+
+const РАЗОБРАТЬ_СРАЗУ = 12;
+let прогревТелефона = null, ещёРаз = false;
+
+
+
+
+
+function прогретьТелефон(chat) {
+  if (прогревТелефона) { ещёРаз = true; return прогревТелефона; }
+  прогревТелефона = (async () => {
+    let всего = 0;
+    do { ещёРаз = false; всего += await греть(chat); chat = чатТаверны() || chat; } while (ещёРаз);
+    return всего;
+  })().catch((e) => { console.debug('[TavernOS HUD] прогрев телефона:', e); return 0; }).finally(() => { прогревТелефона = null; });
+  return прогревТелефона;
+}
+const чатТаверны = () => { try { const ч = window.SillyTavern?.getContext?.()?.chat; return Array.isArray(ч) ? ч : null; } catch (_) { return null; } };
+async function греть(chat) {
+  const глубина = (0,phone_depth .ul)();
+  if (!Array.isArray(chat) || глубина <= (0,phone_depth .XY)()) return 0;
+  const нужно = new Map();
+
+  for (const mes of chat.slice(-(глубина + 40)).reverse()) {
+    if (телефонХода(mes) !== undefined) continue;
+    const raw = (0,offload .IP)(текст(mes && mes.mes));
+    нужно.set(ключСообщения(mes, raw), raw);
+  }
+  if (!нужно.size) return 0;
+  const всего = нужно.size;
+  const готово = await (0,store .$2)([...нужно.keys()].map(k => 'т:' + k));
+  готово.forEach((с, к) => { const k = к.slice(2); try { запомнитьВыжимку(k, JSON.parse(с)); нужно.delete(k); } catch (_) {   } });
+  const остались = [...нужно];
+  for (let i = 0; i < остались.length; i += ПАЧКА_ПОТОКА) {
+    const пачка = остались.slice(i, i + ПАЧКА_ПОТОКА).filter(([k]) => !выжимки.has(k));
+    if (!пачка.length) continue;
+    const ответ = await разобратьВПотоке(пачка);
+    let пары = ответ && !ответ.ошибка && Array.isArray(ответ.ответ) ? ответ.ответ : null;
+    if (!пары) {
+
+      пары = [];
+      for (const [k, raw] of пачка) {
+        let d = null;
+        try { const блок = (0,hud_block .kx)(raw); d = блок ? (0,schema .Kb)((0,hud_parser .Pw)(блок)) : null; } catch (_) { d = null; }
+        пары.push([k, d]);
+        await new Promise(r => setTimeout(r, 0));
+      }
+    }
+    const наЗапись = [];
+    for (const [k, d] of пары) { const в = выжатьТелефон(d); запомнитьВыжимку(k, в); наЗапись.push(['т:' + k, JSON.stringify(в)]); }
+    void (0,store .qO)(наЗапись);
+  }
+  try { document.dispatchEvent(new CustomEvent('hud:phone-warm', { detail: { добавлено: всего } })); } catch (_) {   }
+  return всего;
+}
+
+
+
+
+
 
 
 
@@ -39940,6 +41154,7 @@ let очередьПрогрева = Promise.resolve();
 
 function прогретьИсторию(chat) {
   очередьПрогрева = очередьПрогрева.then(() => прогреть(chat)).catch((e) => { console.debug('[TavernOS HUD] прогрев истории:', e); return 0; });
+  void очередьПрогрева.then(() => прогретьТелефон(chat));
   return очередьПрогрева;
 }
 
@@ -40007,21 +41222,40 @@ const значимые = (s) => new Set(ключ(s).replace(/[^\p{L}\p{N} ]/gu, 
 const ДОЛЯ_ТОЙ_ЖЕ_МИНУТЫ = .4;
 const минуты = (метка) => { const m = String(метка || '').match(/(\d{1,2}):(\d{2})$/); return m ? +m[1] * 60 + +m[2] : null; };
 const СЛУХОВ_В_ТЕЛЕФОНЕ = 10;
+const ЗДОРОВЬЯ = 150;
+
+const пределыТелефона = (предел, пределСообщений) => ((0,phone_depth .hk)()
+  ? { записей: Infinity, сообщений: Infinity, слухов: Infinity, здоровья: Infinity }
+  : { записей: предел, сообщений: пределСообщений, слухов: СЛУХОВ_В_ТЕЛЕФОНЕ, здоровья: ЗДОРОВЬЯ });
+
+
+
+const давноПрочитано = (msgs) => (Array.isArray(msgs) ? msgs.map(m => {
+  const ч = String(m ?? '').split('|');
+  if (ч.length < 2 || !/unread|не\s*прочитан/i.test(m)) return m;
+  return [ч[0], ...ч.slice(1).map(x => (/^\s*(?:unread|не\s*прочитан\p{L}*)\s*$/iu.test(x) ? ' Read' : x))].join('|');
+}) : msgs);
 
 const склеенные = new WeakSet();
+
+
+
+const безПовторов = new WeakSet();
 
 
 
 
 
 function склеитьСтроки(старое, новое, предел, { поВремени = false, игрок = null, сцена = null, прошлый = null } = {}) {
-  const out = [];
   const изСтарого = (старое || []).length, сырые = [...(старое || []), ...(новое || [])];
   const все = (поВремени ? [...(старое || []), ...(сцена ? (0,day_order .UV)(новое || [], сцена) : новое || [])] : сырые).map((v, n) => {
     const s = текст(v);
     if (!s) return null;
     return поВремени ? разобратьПометку(s, n >= изСтарого ? текст(сырые[n]) : null) : { s, k: ключ(s), полная: ключ(s), день: '', час: '', числом: false, суть: ключ(s) };
   });
+  const проверено = !поВремени && !!старое && безПовторов.has(старое);
+  const out = проверено ? все.slice(0, изСтарого) : [];
+  let чисто = true;
   const найти = (н) => out.findIndex(o => {
     if (прошлый && н.сегодня && (0,day_order .Kl)(o.день, н.день) === false && !прошлый.has(н.k) && o.суть === н.суть) return false;
     if (o.k === н.k || o.полная === н.полная) return true;
@@ -40051,7 +41285,7 @@ function склеитьСтроки(старое, новое, предел, { п
     return out.length;
   };
   for (const [n, н] of все.entries()) {
-    if (!н) continue;
+    if (!н || (проверено && n < изСтарого)) continue;
     const своё = !!игрок && n >= изСтарого && игрок.has(н.k);
     const i = найти(н);
     if (i === -1) { out.splice(n >= изСтарого && н.час ? место(n, н) : out.length, 0, н); continue; }
@@ -40061,6 +41295,7 @@ function склеитьСтроки(старое, новое, предел, { п
 
     const деньНовой = н.числом || !o.день || (н.день && !(0,day_order .zA)(н.s) && !!(0,day_order .zA)(o.s));
     const s = новая ? (деньНовой ? н.s : (0,day_order .yv)(o.s, н.s)) : (деньНовой && н.день ? (0,day_order .yv)(н.s, o.s) : o.s);
+    if (новая && (н.k !== o.k || н.суть !== o.суть)) чисто = false;
     if (новая || s !== o.s) out[i] = поВремени ? { ...разобратьПометку(s), k: новая ? н.k : o.k } : н;
   }
 
@@ -40075,7 +41310,7 @@ function склеитьСтроки(старое, новое, предел, { п
   }
 
   const строки = out.map(o => o.s);
-  if (!поВремени) return строки.slice(-предел);
+  if (!поВремени) { const итог = строки.slice(-предел); if (чисто) безПовторов.add(итог); return итог; }
   const итог = (0,day_order .UQ)(строки, false).slice(-предел);
   склеенные.add(итог);
   return итог;
@@ -40085,7 +41320,7 @@ function склеитьСтроки(старое, новое, предел, { п
 
 
 const ДЛИННОЕ = 40;
-function разобратьСообщение(строка) {
+const разобратьСообщение = сПамятью((строка) => {
   const части = String(строка).split('|');
   let главная = части[0].replace(/^(?:M|Msg|Сообщение|Chat|Чат):\s*/i, '').trim();
 
@@ -40096,7 +41331,7 @@ function разобратьСообщение(строка) {
   if (вКонце) { главная = главная.slice(0, вКонце.index); if (!время) время = вКонце[1]; }
   const m = главная.match(/^([^:]+?)(?:\s*(?:->|→)\s*([^:]+))?:\s*([\s\S]*)$/);
   return { тело: ключ(m ? (m[3] || '') : главная), время };
-}
+}, 20000);
 
 
 
@@ -40113,14 +41348,23 @@ function свежийСтатус(старая, новая) {
 
 
 
+const разобранныеПереписки = new WeakMap();
+const готовая = (список) => { const р = разобранныеПереписки.get(список); return р && р.length === список.length && р.every((п, i) => п.строка === список[i]) ? р : null; };
+
+
+
 function склеитьСообщения(старое, новое, предел, игрок = null) {
-  const принятые = [];
+
+  if (!(старое && старое.length) && !игрок && новое && новое.length <= предел && готовая(новое)) return новое;
   const изСтарого = (старое || []).length;
-  for (const [n, v] of [...(старое || []), ...(новое || [])].entries()) {
+  const было = изСтарого ? готовая(старое) : null;
+  const принятые = было ? было.slice() : [];
+  let чисто = true;
+  for (const [n, v] of (было ? новое || [] : [...(старое || []), ...(новое || [])]).entries()) {
     const s = текст(v);
     if (!s) continue;
     const { тело, время } = разобратьСообщение(s);
-    const своё = !!игрок && n >= изСтарого && игрок.has(тело + '|' + время);
+    const своё = !!игрок && (было || n >= изСтарого) && игрок.has(тело + '|' + время);
 
     if (!тело) {
       if (!принятые.some(p => p.полная === ключ(s))) принятые.push({ строка: s, тело: '', время: '', полная: ключ(s) });
@@ -40132,18 +41376,20 @@ function склеитьСообщения(старое, новое, предел
       if (!п.тело) continue;
       const тоЖеВремя = п.время === время;
       if (п.тело === тело && (тоЖеВремя || тело.length >= ДЛИННОЕ)) {
-        if (своё) принятые[i] = { строка: s, тело, время, полная: ключ(s) }; else п.строка = свежийСтатус(п.строка, s);
+        if (своё) { принятые[i] = { строка: s, тело, время, полная: ключ(s) }; чисто = false; } else принятые[i] = { ...п, строка: свежийСтатус(п.строка, s) };
         решено = true; break;
       }
       if (!тоЖеВремя) continue;
 
 
-      if (тело.startsWith(п.тело) || своё && п.тело.startsWith(тело)) { принятые[i] = { строка: s, тело, время, полная: ключ(s) }; решено = true; break; }
-      if (п.тело.startsWith(тело)) { п.строка = свежийСтатус(п.строка, s); решено = true; break; }
+      if (тело.startsWith(п.тело) || своё && п.тело.startsWith(тело)) { принятые[i] = { строка: s, тело, время, полная: ключ(s) }; чисто = false; решено = true; break; }
+      if (п.тело.startsWith(тело)) { принятые[i] = { ...п, строка: свежийСтатус(п.строка, s) }; решено = true; break; }
     }
     if (!решено) принятые.push({ строка: s, тело, время, полная: ключ(s) });
   }
-  return принятые.slice(-предел).map(п => п.строка);
+  const остались = принятые.slice(-предел), итог = остались.map(п => п.строка);
+  if (чисто) разобранныеПереписки.set(итог, остались);
+  return итог;
 }
 
 
@@ -40406,18 +41652,24 @@ function очищенноеВЧатах(правки) {
 
 
 
-function наложить(накоплено, ход, предел, пределСообщений, { безТелефона = false, правки = null, контакты = null } = {}) {
+
+
+function наложить(накоплено, ход, предел, пределСообщений, { безТелефона = false, правки = null, контакты = null, части = '', тп = null } = {}) {
   const out = накоплено;
+  const п = тп || { записей: предел, сообщений: пределСообщений, слухов: СЛУХОВ_В_ТЕЛЕФОНЕ, здоровья: ЗДОРОВЬЯ };
+  const сТелефоном = части !== 'память', сПамятью_ = части !== 'телефон';
+  if (!сТелефоном) безТелефона = true;
 
 
 
   const дата = (ход.scene && (ход.scene['Дата'] || ход.scene.Dt)) || '';
   const сДатой = (msgs) => Array.isArray(msgs) ? msgs.map(m => (0,msg_feed .bs)(m, дата)) : msgs;
   const чаты = {};
-  if (!безТелефона) for (const [имя, чат] of Object.entries(ход.chatsMap || {})) чаты[имя] = { ...чат, messages: сДатой(чат && чат.messages) };
+  if (!безТелефона) for (const [имя, чат] of Object.entries(ход.chatsMap || {})) чаты[имя] = { ...чат, messages: сДатой(части === 'телефон' ? давноПрочитано(чат && чат.messages) : чат && чат.messages) };
   const перехваты = (ход.intercepts || []).map(п => ({ ...п, messages: сДатой(п && п.messages) }));
   const чатыИгрока = правки ? { сообщения: сообщенияПравок(правки, 'cm'), ...(очищенноеВЧатах(правки) || {}) } : null;
-  out.chatsMap = склеитьЧаты(out.chatsMap, чаты, предел, пределСообщений, чатыИгрока);
+  out.chatsMap = склеитьЧаты(out.chatsMap, чаты, п.записей, п.сообщений, чатыИгрока);
+  if (сПамятью_) {
   out.intercepts = склеитьПерехваты(out.intercepts, перехваты, предел, пределСообщений, правки ? сообщенияПравок(правки, 'tp') : null);
 
   const пам = ход.memory || {};
@@ -40426,37 +41678,40 @@ function наложить(накоплено, ход, предел, предел
   out.memory.important = склеитьСтроки(out.memory.important, пам.important, предел, { игрок: строкиПравок(правки, 'me.fct') });
   out.memory.secrets = склеитьОбъекты(out.memory.secrets, пам.secrets, s => s.fact, предел);
   out.memory.guns = склеитьРужья(out.memory.guns, пам.guns, предел);
+  }
 
   const тел = безТелефона ? {} : ход.phone || {};
   const телИгрока = правки && !безТелефона ? правки : null;
 
 
   const пк = контакты && !безТелефона ? контакты : { правки: телИгрока, префикс: 'phn' };
-  out.phone.contacts = склеитьОбъекты(out.phone.contacts, тел.contacts, c => c.name || c['Имя'], предел, ['realName', 'whoIs'],
+  out.phone.contacts = склеитьОбъекты(out.phone.contacts, тел.contacts, c => c.name || c['Имя'], п.записей, ['realName', 'whoIs'],
     очищенноеИгроком(пк.правки, пк.префикс + '.ct', { realName: 'rn', whoIs: 'wh' }, x => x.n || x.name, x => x.name || x['Имя']));
-  out.phone.notes = склеитьОбъекты(out.phone.notes, тел.notes, x => x.title || x.text, предел);
-  out.phone.gallery = склеитьОбъекты(out.phone.gallery, тел.gallery, x => x.title || x.desc, предел);
-  out.phone.maps = склеитьОбъекты(out.phone.maps, тел.maps, x => x.place || x.title, предел);
-  out.phone.calendar = склеитьКалендарь(out.phone.calendar, тел.calendar, предел,
+  out.phone.notes = склеитьОбъекты(out.phone.notes, тел.notes, x => x.title || x.text, п.записей);
+  out.phone.gallery = склеитьОбъекты(out.phone.gallery, тел.gallery, x => x.title || x.desc, п.записей);
+  out.phone.maps = склеитьОбъекты(out.phone.maps, тел.maps, x => x.place || x.title, п.записей);
+  out.phone.calendar = склеитьКалендарь(out.phone.calendar, тел.calendar, п.записей,
     очищенноеИгроком(телИгрока, 'phn.cl', { status: 'st', movedFrom: 'wa' }, x => `${текст(x.dt)}|${текст(x.ti)}`, x => `${текст(x.date)}|${текст(x.title)}`));
-  out.phone.search = склеитьСтроки(out.phone.search, тел.search, предел, { игрок: телИгрока && строкиПравок(телИгрока, 'phn.sq') });
+  out.phone.search = склеитьСтроки(out.phone.search, тел.search, п.записей, { игрок: телИгрока && строкиПравок(телИгрока, 'phn.sq') });
+  if (сТелефоном) {
 
-  out.phone.rumors = склеитьСтроки(out.phone.rumors, ход.world && ход.world.rumors, СЛУХОВ_В_ТЕЛЕФОНЕ, { игрок: строкиПравок(правки, 'wd.rm') });
-  out.phone.cityTalk = склеитьСтроки(out.phone.cityTalk, ход.world && ход.world.comments, СЛУХОВ_В_ТЕЛЕФОНЕ, { игрок: строкиПравок(правки, 'wd.com') });
-
-
-
-  out.phone.callLog = склеитьЗвонки(out.phone.callLog, (0,phone_extra .Lj)(чаты), Math.max(предел, 100));
-
-  if (!безТелефона) out.phone.healthLog = (0,phone_extra .UQ)(out.phone.healthLog, (0,phone_extra .wR)(ход));
+  out.phone.rumors = склеитьСтроки(out.phone.rumors, ход.world && ход.world.rumors, п.слухов, { игрок: строкиПравок(правки, 'wd.rm') });
+  out.phone.cityTalk = склеитьСтроки(out.phone.cityTalk, ход.world && ход.world.comments, п.слухов, { игрок: строкиПравок(правки, 'wd.com') });
+  }
 
 
 
-  out.letters = склеитьОбъекты(out.letters, ход.letters, x => текст(x.from) + '|' + текст(x.to) + '|' + текст(x.text).slice(0, 40), предел);
-  out.overheard = склеитьОбъекты(out.overheard, ход.overheard, x => текст(x.where) + '|' + текст((x.lines || [])[0]).slice(0, 40), предел);
+  out.phone.callLog = склеитьЗвонки(out.phone.callLog, (0,phone_extra .Lj)(чаты), Math.max(п.записей, 100));
+
+  if (!безТелефона) out.phone.healthLog = (0,phone_extra .UQ)(out.phone.healthLog, (0,phone_extra .wR)(ход), п.здоровья);
+
+
+
+  if (сТелефоном) out.letters = склеитьОбъекты(out.letters, ход.letters, x => текст(x.from) + '|' + текст(x.to) + '|' + текст(x.text).slice(0, 40), п.записей);
+  if (сПамятью_) out.overheard = склеитьОбъекты(out.overheard, ход.overheard, x => текст(x.where) + '|' + текст((x.lines || [])[0]).slice(0, 40), предел);
   const шк = ход.satchel || {};
-  for (const [поле, кл] of [['notes', x => x.title || x.text], ['maps', x => x.place], ['calendar', x => текст(x.date) + '|' + текст(x.title)], ['documents', x => x.title || x.text], ['keepsakes', x => x.title]]) {
-    out.satchel[поле] = поле === 'calendar' ? склеитьКалендарь(out.satchel[поле], шк[поле], предел) : склеитьОбъекты(out.satchel[поле], шк[поле], кл, предел);
+  if (сТелефоном) for (const [поле, кл] of [['notes', x => x.title || x.text], ['maps', x => x.place], ['calendar', x => текст(x.date) + '|' + текст(x.title)], ['documents', x => x.title || x.text], ['keepsakes', x => x.title]]) {
+    out.satchel[поле] = поле === 'calendar' ? склеитьКалендарь(out.satchel[поле], шк[поле], п.записей) : склеитьОбъекты(out.satchel[поле], шк[поле], кл, п.записей);
   }
 
 
@@ -40472,13 +41727,26 @@ function наложить(накоплено, ход, предел, предел
 
 
 
-function mergeCarryOver(data, messageElement) {
+
+function mergeCarryOver(data, messageElement, опции = {}) {
 
 
 
 
   const номер = Number(messageElement && messageElement.getAttribute && messageElement.getAttribute('mesid'));
-  return новыеСверху(сДоставкой(сПереводами(сЗеркалом((0,phone_st_link .Vn)((0,phone_foreign .U)(переносХодов((0,phone_owner .Mu)(data), messageElement)), Number.isInteger(номер) ? номер : Infinity)), Number.isInteger(номер) ? номер : Infinity), номер));
+  return сИменами(новыеСверху(сДоставкой(сПереводами(сЗеркалом((0,phone_st_link .Vn)((0,phone_foreign .U)(переносХодов((0,phone_owner .Mu)(data), messageElement, опции)), Number.isInteger(номер) ? номер : Infinity)), Number.isInteger(номер) ? номер : Infinity), номер)));
+}
+
+function сИменами(data) {
+  if (!data || typeof data !== 'object') return data;
+  const слить = (старое, новое) => склеитьЧаты(старое, новое, Infinity, Infinity);
+  const свой = (д, где) => {
+    if (!д || typeof д !== 'object' || !((0,phone_owner .b0)(где) || (0,phone_owner .ey)(владелецТелефонаХода(д)))) return д;
+    const contacts = (0,contact_names .Cz)(д.phone && д.phone.contacts), chatsMap = (0,contact_names .Oq)(д.chatsMap, слить);
+    return contacts === (д.phone && д.phone.contacts) && chatsMap === д.chatsMap ? д : { ...д, chatsMap, phone: { ...д.phone, contacts } };
+  };
+  const итог = свой(data, 'cm'), второй = свой(data.phone2, 'phx');
+  return второй === data.phone2 ? итог : { ...итог, phone2: второй };
 }
 
 
@@ -40499,7 +41767,7 @@ function сДоставкой(data, номер) {
 
   const знак = (n) => (n < 0 ? '-' : '+') + String(Math.abs(Math.round(n * 100) / 100));
   const время = (t) => { const м = ((t % 1440) + 1440) % 1440; return String(Math.floor(м / 60)).padStart(2, '0') + ':' + String(м % 60).padStart(2, '0'); };
-  const операции = платежи.map(з => ({ title: з.title, amount: знак(з.amt), time: время(з.t), note: '' })).reverse();
+  const операции = платежи.map(з => ({ title: з.title, amount: знак(з.amt), time: время(з.t), note: '', __доставка: true })).reverse();
   const новый = { ...кош, transactions: [...операции, ...(Array.isArray(кош.transactions) ? кош.transactions : [])], __доставкой: всего };
   if (было !== null) новый.balance = String(Math.round((было + всего) * 100) / 100) + (String(кош.balance).match(/[^\d\s.,+−–-]+\s*$/) || [''])[0].replace(/^(\S)/, ' $1');
   return где === 'phone' ? { ...data, phone: { ...тел, wallet: новый } } : { ...data, phone2: { ...data.phone2, phone: { ...тел, wallet: новый } } };
@@ -40555,6 +41823,39 @@ function новыеСверху(data) {
 
 
 const ГЛУБИНА_ПЕРЕВОДОВ = 40;
+
+
+const переводыХода = new WeakMap();
+function ключиПереводов(ход) {
+  if (!ход) return [];
+  let к = переводыХода.get(ход);
+  if (!к) {
+    к = [];
+    for (const чаты of [ход.chatsMap, ход.phone2 && ход.phone2.chatsMap, ход.playerPhone && ход.playerPhone.chatsMap]) for (const ч of Object.values(чаты || {}))
+      for (const с of Array.isArray(ч && ч.messages) ? ч.messages : []) { const п = (0,msg_parts .ti)(с, { сВременем: true }); if (п) к.push(п); }
+    переводыХода.set(ход, к);
+  }
+  return к;
+}
+
+function переводыКХоду(chat, номер, сумма) {
+  const s = Math.abs((0,wallet_transfers .zs)(сумма) ?? NaN), итог = new Set();
+  if (!Array.isArray(chat) || !Number.isFinite(s)) return [];
+  for (let i = Math.max(0, номер - Math.max((0,phone_depth .ul)(), (0,phone_depth .XY)())); i <= номер && i < chat.length; i++) {
+
+    if (!/TRANSFER/i.test(String(chat[i]?.mes || '') + JSON.stringify(chat[i]?.extra?.hud_user_chat ?? ''))) continue;
+    for (const к of ключиПереводов(разобратьХод(chat[i]))) if (Math.abs(Number(к.split('|')[1]) - s) < 0.005) итог.add(к);
+  }
+  return [...итог];
+}
+function давниеПереводы(chat, номер) {
+  const от = (0,phone_depth .ul)(), до = (0,phone_depth .XY)(), итог = new Set();
+  if (от <= до || !Array.isArray(chat) || !Number.isFinite(номер)) return итог;
+  const край = Math.max(0, номер - до);
+  for (let i = Math.max(0, номер - от); i < край; i++) for (const к of ключиПереводов(телефонХода(chat[i]))) итог.add(к);
+  if (итог.size) for (let i = край; i <= номер && i < chat.length; i++) for (const к of ключиПереводов(разобратьХод(chat[i]))) итог.delete(к);
+  return итог;
+}
 function сПереводами(data, номер) {
   if (!data || settings .W0.walletTransfers === false || !(0,deep_fields .V_)(settings .W0, 'ui.xfer.wallet')) return data;
   let chat = null;
@@ -40571,31 +41872,44 @@ function сПереводами(data, номер) {
     if (!/\.wl$/.test(з.код)) return false;
     try { const до = JSON.parse(з.было), после = JSON.parse(з.стало); return текст(до && до.bl) !== текст(после && после.bl); } catch (_) { return false; }
   });
+
+
+  const убрана = (j, п) => ['', 'phx.', 'phu.'].some(где => (0,player_edits .JZ)(j, '', где + 'phn.wl.trx', chat).some(з => {
+    if (!/(?:^|\.)trx\.убрано /.test(з.код)) return false;
+
+    if (Array.isArray(з.переводы) && !з.переводы.includes(п.ключ)) return false;
+    try { return (0,wallet_transfers .Wg)({ transactions: [{ amount: JSON.parse(з.было).am }] }, п); } catch (_) { return false; }
+  }));
   const подтверждено = (сторона, сейчас) => (п) => {
     if (!Array.isArray(chat) || !Number.isFinite(номер)) return false;
+    if (номер < chat.length && убрана(номер, п)) return true;
     if (номер < chat.length && правленБаланс(номер, сторона)) return true;
     let новее = (0,wallet_transfers .zs)(сейчас && сейчас.balance);
-    for (let j = Math.min(номер, chat.length) - 1, n = 0; j >= 0 && n < ГЛУБИНА_ПЕРЕВОДОВ; j--) {
+
+    let встречался = ключиХода(chat.length > номер ? разобратьХод(chat[номер]) : null).has(п.ключ);
+    for (let j = Math.min(номер, chat.length) - 1, n = 0; j >= 0 && n < Math.max(ГЛУБИНА_ПЕРЕВОДОВ, (0,phone_depth .XY)()); j--) {
       const ход = разобратьХод(chat[j]);
       if (!ход) continue;
       n++;
       const кош = кошелёкХода(ход, сторона);
       const старее = (0,wallet_transfers .zs)(кош && кош.balance);
       if (новее !== null && старее !== null && Math.abs((новее - старее) - п.знак * п.сумма) < 0.005) return true;
-      if (!ключиХода(ход).has(п.ключ)) break;
-      if ((0,wallet_transfers .Wg)(кош, п) || правленБаланс(j, сторона)) return true;
+      if (ключиХода(ход).has(п.ключ)) встречался = true;
+      else if (встречался) break;
+      if ((0,wallet_transfers .Wg)(кош, п) || правленБаланс(j, сторона) || убрана(j, п)) return true;
       новее = старее;
     }
     return false;
   };
+  const давние = давниеПереводы(chat, номер), свежие = (п) => !давние.has(п.ключ);
   let итог = data;
   if (data.phone && typeof data.phone === 'object') {
-    const п = (0,wallet_transfers .lq)(data.chatsMap, data.phone.owner);
+    const п = (0,wallet_transfers .lq)(data.chatsMap, data.phone.owner).filter(свежие);
     if (п.length) { const к = (0,wallet_transfers .Ge)(data.phone.wallet, п, подтверждено('phone', data.phone.wallet)); if (к !== data.phone.wallet) итог = { ...итог, phone: { ...data.phone, wallet: к } }; }
   }
   const т2 = data.phone2 && data.phone2.phone;
   if (т2 && typeof т2 === 'object') {
-    const п = (0,wallet_transfers .lq)(data.phone2.chatsMap, т2.owner);
+    const п = (0,wallet_transfers .lq)(data.phone2.chatsMap, т2.owner).filter(свежие);
     if (п.length) { const к = (0,wallet_transfers .Ge)(т2.wallet, п, подтверждено('phone2', т2.wallet)); if (к !== т2.wallet) итог = { ...итог, phone2: { ...data.phone2, phone: { ...т2, wallet: к } } }; }
   }
   return итог;
@@ -40609,8 +41923,9 @@ function сЗеркалом(data) {
 
   return (0,user_chat .kx)(data, { игрок: (0,phone_owner .Rj)(), персонаж: (0,utils .FQ)(персонаж) });
 }
-function переносХодов(data, messageElement) {
-  if (!data || settings .W0.carryOver === false) return data;
+function переносХодов(data, messageElement, { мелко = false } = {}) {
+  const ходов = (0,phone_depth .XY)(), ходовТелефона = мелко ? ходов : (0,phone_depth .ul)();
+  if (!data || !(ходов || ходовТелефона)) return data;
 
   const индекс = Number(messageElement && messageElement.getAttribute('mesid'));
   if (!Number.isInteger(индекс) || индекс <= 0) return data;
@@ -40622,10 +41937,9 @@ function переносХодов(data, messageElement) {
   } catch (_) { chat = Array.isArray(window.chat) ? window.chat : null; }
   if (!chat || !chat.length) return data;
 
-  const ходов = Math.max(0, Math.min(200, Number(settings .W0.carryTurns ?? 20)));
-  if (!ходов) return data;
   const предел = Math.max(1, Math.min(200, Number(settings .W0.carryMaxItems ?? 30)));
   const пределСообщений = Math.max(1, Math.min(500, Number(settings .W0.carryMaxMessages ?? 60)));
+  const тп = мелко ? null : пределыТелефона(предел, пределСообщений);
 
 
   const накоплено = {
@@ -40642,14 +41956,24 @@ function переносХодов(data, messageElement) {
 
 
   const прошлые = [];
-  for (let i = начало; i < индекс && i < chat.length; i++) прошлые.push([i, разобратьХод(chat[i])]);
+
+
+  const началоТелефона = Math.max(0, индекс - ходовТелефона);
+  let неГотово = 0;
+  for (let i = началоТелефона; i < начало && i < chat.length; i++) if (телефонХода(chat[i]) === undefined) неГотово++;
+  for (let i = Math.min(начало, началоТелефона); i < индекс && i < chat.length; i++) {
+    const ход = i >= начало ? разобратьХод(chat[i]) : телефонХода(chat[i], { сразу: неГотово <= РАЗОБРАТЬ_СРАЗУ });
+    if (ход !== undefined) прошлые.push([i, ход]);
+  }
+  if (неГотово > РАЗОБРАТЬ_СРАЗУ) void прогретьТелефон(chat);
+  const телефонные = прошлые.filter(([i]) => i >= началоТелефона);
 
 
   const своиТелефоны = (0,phone_owner .bO)() !== 'char' || (0,phone_owner .ut)() !== 'char';
   let владелецСейчас = своиТелефоны ? владелецТелефонаХода(data) : '';
   if (своиТелефоны && !владелецСейчас) {
 
-    for (let j = прошлые.length - 1; j >= 0 && !владелецСейчас; j--) { const в = прошлые[j][1] ? владелецТелефонаХода(прошлые[j][1]) : ''; владелецСейчас = (0,phone_owner .Mo)(в) ? '' : в; }
+    for (let j = телефонные.length - 1; j >= 0 && !владелецСейчас; j--) { const в = телефонные[j][1] ? владелецТелефонаХода(телефонные[j][1]) : ''; владелецСейчас = (0,phone_owner .Mo)(в) ? '' : в; }
   }
   const чужойТелефон = (ход) => {
 
@@ -40698,29 +42022,32 @@ function переносХодов(data, messageElement) {
   for (const [i, прошлый] of прошлые) {
     if (!прошлый) continue;
     былиПрошлые = true;
+    const части = i < начало ? 'телефон' : i < началоТелефона ? 'память' : '';
 
 
 
     if (!(0,story_time .hq)(индекс, i, chat)) {
+      if (части === 'телефон') continue;
       const пам = прошлый.memory || {};
-      наложить(накоплено, { memory: { important: пам.important, secrets: пам.secrets } }, предел, пределСообщений, { безТелефона: true });
+      наложить(накоплено, { memory: { important: пам.important, secrets: пам.secrets } }, предел, пределСообщений, { безТелефона: true, части: 'память' });
       continue;
     }
-    отметитьСлухи(прошлый, i);
+    if (части !== 'память') отметитьСлухи(прошлый, i);
     const чужой = чужойТелефон(прошлый);
     const свойОсновной = (0,phone_owner .ut)() === 'user';
     const ход = свойОсновной && !чужой ? { ...прошлый, phone: { ...прошлый.phone, owner: владелецСейчас } } : прошлый;
-    наложить(накоплено, ход, предел, пределСообщений, { безТелефона: чужой, правки: правкиХода(i) });
-    if (свойОсновной && чужой) {
+    наложить(накоплено, ход, предел, пределСообщений, { безТелефона: чужой, правки: правкиХода(i), части, тп });
+    if (части !== 'память' && свойОсновной && чужой) {
       const часы = прошлый.phone2 && (0,phone_owner .ey)(владелецТелефонаХода(прошлый.phone2)) ? прошлый.phone2.phone : {};
       накоплено.phone.healthLog = (0,phone_extra .UQ)(накоплено.phone.healthLog,
-        (0,phone_extra .wR)({ user: прошлый.user, scene: прошлый.scene, phone: { ...часы, owner: владелецСейчас } }));
+        (0,phone_extra .wR)({ user: прошлый.user, scene: прошлый.scene, phone: { ...часы, owner: владелецСейчас } }), (тп || { здоровья: ЗДОРОВЬЯ }).здоровья);
     }
 
     const второй = свойОсновной && прошлый.playerPhone ? прошлый.playerPhone : прошлый.phone2;
-    if (владелецСейчас && второй && (0,names .xu)(владелецТелефонаХода(второй), владелецСейчас) && чужой)
+    if (части !== 'память' && владелецСейчас && второй && (0,names .xu)(владелецТелефонаХода(второй), владелецСейчас) && чужой)
       наложить(накоплено, { scene: прошлый.scene, user: прошлый.user, characters: прошлый.characters, chatsMap: второй.chatsMap || {}, phone: второй.phone || {} }, предел, пределСообщений,
-        { контакты: { правки: правкиХода(i), префикс: второй === прошлый.playerPhone ? 'phu.phn' : 'phx.phn' } });
+        { контакты: { правки: правкиХода(i), префикс: второй === прошлый.playerPhone ? 'phu.phn' : 'phx.phn' }, части, тп });
+    if (части === 'телефон') continue;
     копитьВоспоминания(воспоминания, прошлый);
     копитьДень(прошлый, i);
   }
@@ -40730,7 +42057,7 @@ function переносХодов(data, messageElement) {
 
 
   отметитьСлухи(data, индекс);
-  наложить(накоплено, data, предел, пределСообщений, { правки: правкиХода(индекс) });
+  наложить(накоплено, data, предел, пределСообщений, { правки: правкиХода(индекс), тп });
 
   const итог = { ...data };
 
@@ -40784,8 +42111,8 @@ function переносХодов(data, messageElement) {
 
     const игрок = (0,phone_owner .Rj)() || '{{user}}';
     const свой = data.phone2 && typeof data.phone2 === 'object' ? data.phone2 : { chatsMap: {}, phone: { owner: игрок } };
-    итог.phone2 = второйТелефонСПрошлым({ ...data, phone2: свой }, прошлые, предел, пределСообщений, итог.phone, игрок, правкиХода, индекс);
-  } else if (data.phone2 && typeof data.phone2 === 'object') итог.phone2 = второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, итог.phone, '', правкиХода, индекс);
+    итог.phone2 = второйТелефонСПрошлым({ ...data, phone2: свой }, телефонные, предел, пределСообщений, итог.phone, игрок, правкиХода, индекс, тп, начало);
+  } else if (data.phone2 && typeof data.phone2 === 'object') итог.phone2 = второйТелефонСПрошлым(data, телефонные, предел, пределСообщений, итог.phone, '', правкиХода, индекс, тп, начало);
 
   return итог;
 }
@@ -40793,7 +42120,7 @@ function переносХодов(data, messageElement) {
 
 
 
-function второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, основной, владелец = '', правкиХода = null, индекс = null) {
+function второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, основной, владелец = '', правкиХода = null, индекс = null, тп = null, начало = 0) {
 
   const контактыХода = (i, префикс) => (правкиХода && Number.isInteger(i) ? { правки: правкиХода(i), префикс } : null);
   const кто = владелецТелефонаХода(data.phone2) || владелец;
@@ -40813,10 +42140,10 @@ function второйТелефонСПрошлым(data, прошлые, пре
     if (тел || (0,phone_owner .ey)(кто)) наложить(накоплено, {
       scene: ход.scene, user: ход.user, characters: ход.characters,
       chatsMap: тел?.chatsMap || {}, phone: { ...тел?.phone, owner: кто },
-    }, предел, пределСообщений, { контакты: префикс ? контактыХода(i, префикс) : null });
+    }, предел, пределСообщений, { контакты: префикс ? контактыХода(i, префикс) : null, части: i < начало ? 'телефон' : '', тп });
   }
   наложить(накоплено, { scene: data.scene, characters: data.characters, user: data.user, chatsMap: data.phone2.chatsMap || {}, phone: { ...data.phone2.phone, owner: кто } }, предел, пределСообщений,
-    { контакты: контактыХода(индекс, 'phx.phn') });
+    { контакты: контактыХода(индекс, 'phx.phn'), тп });
   const phone = { ...(data.phone2.phone || {}) };
   for (const поле of ['contacts', 'notes', 'gallery', 'maps', 'calendar', 'search', 'callLog', 'healthLog']) {
     if (накоплено.phone[поле].length) phone[поле] = накоплено.phone[поле];
@@ -40842,7 +42169,7 @@ const ВОСПОМИНАНИЙ = 8;
 
 const ВОСПОМИНАНИЙ_МОДЕЛИ = 3;
 const ГЛУБИНА_ВОСПОМИНАНИЙ = 60;
-const кориВоспоминания = (s) => new Set(ключ(s).replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(w => w.length > 3).map(w => w.slice(0, 5)));
+const кориВоспоминания = сПамятью((s) => new Set(ключ(s).replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(w => w.length > 3).map(w => w.slice(0, 5))), 5000);
 function тоЖеВоспоминание(а, б) {
   const А = кориВоспоминания(а), Б = кориВоспоминания(б);
   if (!А.size || !Б.size) return ключ(а) === ключ(б);
@@ -56491,6 +57818,7 @@ const НАБРОСКИ = {
   'Приглашаем': 'M18 24c-7 0-11-6-11-11S11 4 18 4s11 4 11 9-4 11-11 11Z M36 28c-7 0-10-5-10-10 1-4 4-8 10-8s11 4 11 9-4 9-11 9Z M18 24c0 6 4 10 8 17 M36 28c-2 6-8 8-10 13 M12 10c1-2 3-3 5-3',
   'Услуги': 'M10 38 30 18 M8 34l4 6 M30 18c-3-7 3-14 10-12l-5 6 5 5 6-5c2 7-5 13-12 10 M40 38 18 14 M10 6l10 4 2 6-6-2Z M34 32l10 10',
   phone: 'M19 4h18c2 0 3 1 3 3v30c0 2-1 3-3 3H19c-2 0-3-1-3-3V7c0-2 1-3 3-3Z M16 10h24 M16 33h24 M27 36.500h2 M25 7h6 M21 16h9 M21 21h14',
+  tablet: 'M14 3h26c2 0 3 1 3 3v34c0 2-1 3-3 3H14c-2 0-3-1-3-3V6c0-2 1-3 3-3Z M15 8h24v28H15Z M25.5 39.5h3 M19 13h9 M19 17h6 M19 24h5v5h-5Z M29.500 24h5v5h-5Z M48 9v25l-1.500 5-1.500-5V9Z',
   laptop: 'M12 6h32v23H12Z M16 10h24v15H16Z M6 36l6-7h32l6 7c0 2-1 3-3 3H9c-2 0-3-1-3-3Z M24 35h8',
   car: 'M11 31H5v-8l7-3 6-9h19l7 9 7 3v8h-4 M37 31H21 M16 26a5 5 0 1 0 .1 0Z M42 26a5 5 0 1 0 .1 0Z M17 20h26 M28 11v9',
   clothes: 'M20 5c2 5 14 5 16 0l4 3-3 9 8 22H11l8-22-3-9Z M19 17.500h18 M23 24l-4 14 M33 24l4 14 M28 23v16',
@@ -56516,7 +57844,7 @@ const НАБРОСКИ = {
 Object.assign(НАБРОСКИ, { 'Уроки': НАБРОСКИ.cap, 'Работа': НАБРОСКИ.bag, 'Попутчики': НАБРОСКИ.car, 'Знакомства': НАБРОСКИ.cups, 'Доставка': НАБРОСКИ.box });
 const ПО_СЛОВУ = [['кот кош* котят* котен* cat kitten', 'cat'], ['щен* собак* пес =псу =пса =псом dog pupp*', 'dog'], ['книг книж* учебник* book textbook', 'book'], ['гитар* пианино скрипк* музык* guitar piano violin music', 'music'], ['велосипед* самокат* bike bicycle', 'bike'], ['диван* кресл* шкаф* мебел* sofa couch furniture', 'sofa'],
   ['попуга* канарейк* птиц птич* parrot bird canary', 'bird'], ['лошад* =конь =коня =коней =кони подков* телег* седл* horse cart saddle', 'horse'], ['коляск* игрушк* кроватк* пеленк* stroller toy crib', 'pram'],
-  ['телефон смартфон* айфон* phone smartphone iphone', 'phone'], ['ноутбук* компьютер* планшет* принтер* laptop computer tablet printer', 'laptop'], ['фотограф* фотосесс* фотоаппарат* съемк* photograph* photoshoot camera', 'camera'],
+  ['телефон смартфон* айфон* phone smartphone iphone', 'phone'], ['планшет* айпад* ipad tablet', 'tablet'], ['ноутбук* ноут макбук* компьютер* монитор* принтер* laptop macbook computer monitor printer', 'laptop'], ['фотограф* фотосесс* фотоаппарат* съемк* photograph* photoshoot camera', 'camera'],
   ['стиральн* стиралк* посудомо* сушильн* швейн* холодильник* микроволновк* пылесос* washing_machine dishwasher dryer fridge refrigerator microwave vacuum', 'washer'],
   ['машин автомобил* =авто мотоцикл* гараж* car motorcycle garage', 'car'], ['плать* куртк* =пальто одежд* костюм* шуб* обув* сапог* dress coat clothes jacket suit boots', 'clothes'], ['кольц* =колец серьг* сережк* украшен* браслет* ring jewelry jewellery earring* bracelet', 'ring'],
   ['=цветы =цветов =цветок букет* растени* рассад* саженц* =семена flower bouquet plant seedling* seeds', 'plant'], ['торт тортик* пирог* пирож* выпечк* булочк* =хлеб =хлеба cake pie bakery bread pastry', 'cake'], ['травы трав зель* настойк* снадоб* отвар* варень* =мед =меда herb potion jam honey remedy', 'jar'],
@@ -56579,8 +57907,10 @@ const знакРанга = (n) => рисунок('dw-rank', '32 36', `<path clas
   var _history_maps_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("./history-maps.js");
   var _chat_shift_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("./chat-shift.js");
   var _carryover_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("./render/carryover.js");
-  var _offload_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("./offload.js");
-  var _phone_owner_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__("./phone-owner.js");
+  var _phone_depth_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("./render/phone-depth.js");
+  var _offload_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__("./offload.js");
+  var _phone_owner_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__("./phone-owner.js");
+
 
 
 
@@ -58504,7 +59834,7 @@ function делитьМесто(s) {
 
 
 function следЧата(чат, от, до, ещё) {
-  const след = [от, до, (0,_offload_js__WEBPACK_IMPORTED_MODULE_13__  .ek)(), ...ещё];
+  const след = [от, до, (0,_offload_js__WEBPACK_IMPORTED_MODULE_14__  .ek)(), ...ещё];
   for (let i = от; i <= до; i++) { const m = чат[i]; след.push(m ? m.mes : null, !!(m && (m.is_user || m.is_system))); }
   return след;
 }
@@ -58512,11 +59842,12 @@ const тотЖеСлед = (а, б) => а.length === б.length && а.every((x, i
 let кэшАрхива = { след: [], места: [] };
 function архивМест(игрок) {
   const ctx = контекстST(), чат = ctx && Array.isArray(ctx.chat) ? ctx.chat : [];
-  const след = следЧата(чат, Math.max(0, чат.length - 170), чат.length - 1, [игрок]);
+  const глубина = (0,_phone_depth_js__WEBPACK_IMPORTED_MODULE_13__  .Oy)(80);
+  const след = следЧата(чат, Math.max(0, чат.length - глубина * 2 - 10), чат.length - 1, [игрок, глубина]);
   if (тотЖеСлед(кэшАрхива.след, след)) { кэшАрхива.след = след; return кэшАрхива.места; }
   const счёт = new Map();
   let ходов = 0;
-  for (let i = чат.length - 1; i >= 0 && ходов < 80; i--) {
+  for (let i = чат.length - 1; i >= 0 && ходов < глубина; i--) {
     const m = чат[i];
     if (!m || m.is_user || m.is_system) continue;
     let ход = null;
@@ -58680,10 +60011,10 @@ function записиМодели(доМес) {
     for (const [тел, где] of телефоны) {
       if (!тел || !Array.isArray(тел.orders) || !тел.orders.length) continue;
       const имя = String(тел.owner || '').trim();
-      const игрок = где === 'phu' || (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_14__  .b0)(где) || (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_14__  .ey)(имя);
+      const игрок = где === 'phu' || (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_15__  .b0)(где) || (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_15__  .ey)(имя);
       const владелец = игрок ? 'me' : (имя || (где === 'cm' ? String(ctx && ctx.name2 || '') : ''));
       if (!владелец) continue;
-      записи.push({ mes: i, owner: владелец, имя: игрок ? ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_14__  .Rj)() || имя) : владелец, дата: сцена['Дата'], время: сцена['Время'], погода: сцена['Погода'], текст: m.mes, где, list: тел.orders });
+      записи.push({ mes: i, owner: владелец, имя: игрок ? ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_15__  .Rj)() || имя) : владелец, дата: сцена['Дата'], время: сцена['Время'], погода: сцена['Погода'], текст: m.mes, где, list: тел.orders });
     }
   }
   кэшЗаписей = { след, записи };
@@ -58691,7 +60022,7 @@ function записиМодели(доМес) {
 }
 
 function ключМодели(имя) {
-  if (имя === 'me' || (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_14__  .ey)(имя)) return 'me';
+  if (имя === 'me' || (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_15__  .ey)(имя)) return 'me';
   if (W.ownerName && (0,_names_js__WEBPACK_IMPORTED_MODULE_8__  .xu)(имя, W.ownerName)) return W.me;
   const ч = (W.people || []).find(p => (0,_names_js__WEBPACK_IMPORTED_MODULE_8__  .xu)(p.n, имя));
   return ч ? ч.k : ключЧеловека(имя);
@@ -58810,7 +60141,7 @@ function заказыМодели() {
         const кому = строка(r.forWhom);
         if (кому && !(0,_names_js__WEBPACK_IMPORTED_MODULE_8__  .xu)(кому, з.имя)) {
           const к = ключМодели(кому);
-          if (к !== владелец) Object.assign(o, { for: к, forName: к === 'me' ? ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_14__  .Rj)() || кому) : кому, surprise: /^(?:1|yes|y|true|да)$/i.test(String(r.surprise || '').trim()) });
+          if (к !== владелец) Object.assign(o, { for: к, forName: к === 'me' ? ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_15__  .Rj)() || кому) : кому, surprise: /^(?:1|yes|y|true|да)$/i.test(String(r.surprise || '').trim()) });
         }
         if (kind === 'taxi') { o.tariff = TARIFFS[0].id; o.who = водитель(o.tariff); }
         else if (kind === 'food') o.who = курьер(svc ? 'bike' : 'foot');
@@ -58880,7 +60211,7 @@ function исправитьЗаказ(id, поля = {}) {
   if (!что.length) return false;
   const ctx = контекстST(), чат = ctx && Array.isArray(ctx.chat) ? ctx.chat : [];
   const ход = чат.findLastIndex(m => m && !m.is_user && !m.is_system), вид = KINDS[o.kind].svc ? o.kind + ' call' : o.kind + ' order';
-  х.notes.push({ mes: ход >= 0 ? ход : o.mes, t: o.placed, text: `${(0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_14__  .Rj)() || 'The player'} corrected their ${вид} — ${что.join('; ')}. Use the corrected version.` });
+  х.notes.push({ mes: ход >= 0 ? ход : o.mes, t: o.placed, text: `${(0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_15__  .Rj)() || 'The player'} corrected their ${вид} — ${что.join('; ')}. Use the corrected version.` });
   сохранить();
   return true;
 }
@@ -59065,7 +60396,7 @@ function идущиеЗаказы(чат, mes) {
   if (!ход) return [];
   const сц = ход.scene || {}, старый = W;
   try {
-    собратьМир({ mesId: mes, live: false, own: false, ownerName: '', userName: (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_14__  .Rj)() || 'Player', sceneDate: сц['Дата'], sceneTime: сц['Время'], weather: сц['Погода'], currency: валютаКошелька(ход.phone && ход.phone.wallet), people: [] }, {});
+    собратьМир({ mesId: mes, live: false, own: false, ownerName: '', userName: (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_15__  .Rj)() || 'Player', sceneDate: сц['Дата'], sceneTime: сц['Время'], weather: сц['Погода'], currency: валютаКошелька(ход.phone && ход.phone.wallet), people: [] }, {});
     const кто = o => (o.owner === 'me' ? W.user : o.ownerName || '');
     const кому = o => (o.forName ? (o.surprise ? ` as a secret surprise for ${o.forName} (they only see "a courier is on the way")` : ` for ${o.forName}`) : '');
     const приписка = o => (заметкиЗаказа(o).length ? `; the note left with it: "${заметкиЗаказа(o).join('; ')}"` : '');
@@ -63172,6 +64503,7 @@ function записьДерева() {
   __webpack_require__.d(__webpack_exports__, {
     DU: () => (  родствоИз),
     Ni: () => (  родствоСвязи),
+    OQ: () => (  рольСИменем),
     Xf: () => (  ложныеБлизнецы),
     b6: () => (  buildFamilyTree),
     zf: () => (  статусБрака)
@@ -63450,6 +64782,12 @@ function помаркаЗаконности(статус, x, y) {
   const тон = /бастард|незакон|внебрач|bastard|illegit/.test(s) ? (/призна|acknowl/.test(s) ? 'is-mid' : 'is-bad') : /призна|acknowl/.test(s) ? 'is-mid' : 'is-good';
   const текст = статус.length > 26 ? статус.slice(0, 25) + '…' : статус;
   return `<text class="hud-fam-legit ${тон}" x="${x.toFixed(1)}" y="${y.toFixed(1)}"><title>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(статус)}</title>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(текст)}</text>`;
+}
+
+
+function рольСИменем(роль, тег = 'span') {
+  const р = String(роль), где = р.lastIndexOf(' · ');
+  return где < 0 ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(р) : `${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(р.slice(0, где))}<${тег} data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(р.slice(где))}</${тег}>`;
 }
 
 function buildFamilyTree(nodes, edges, idBase, опции = {}) {
@@ -64137,11 +65475,11 @@ function buildFamilyTree(nodes, edges, idBase, опции = {}) {
       + `<title>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(ч.virtual ? 'Звено родства не названо' : ч.name)}</title>`
       + `<rect class="hud-fam-card" x="${f(p.x)}" y="${f(p.y)}" width="${W_УЗЛА}" height="${H_УЗЛА}" rx="14"/>`
       + `<circle class="hud-fam-ava-bg" cx="${f(ax)}" cy="${f(ay)}" r="${r}" style="fill:${цвет}"/>`
-      + `<text class="hud-fam-initials" x="${f(ax)}" y="${f(ay)}" text-anchor="middle" dominant-baseline="central">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(ч.virtual ? '?' : (0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .Vd)(ч.name))}</text>`
+      + `<text class="hud-fam-initials" data-i18n-skip x="${f(ax)}" y="${f(ay)}" text-anchor="middle" dominant-baseline="central">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(ч.virtual ? '?' : (0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .Vd)(ч.name))}</text>`
       + (адрес ? `<clipPath id="${клип}"><circle cx="${f(ax)}" cy="${f(ay)}" r="${r - 1}"/></clipPath>`
         + `<image href="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(адрес).replace(/"/g, '&quot;')}" x="${f(ax - r + 1)}" y="${f(ay - r + 1)}" width="${(r - 1) * 2}" height="${(r - 1) * 2}" clip-path="url(#${клип})" preserveAspectRatio="xMidYMid slice"/>` : '')
-      + `<text class="hud-fam-name" x="${f(tx)}" y="${f(p.y + (подпись ? 25 : 33))}">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(имя)}</text>`
-      + (подпись ? `<text class="hud-fam-role" x="${f(tx)}" y="${f(p.y + 41)}">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(подпись)}</text>` : '')
+      + `<text class="hud-fam-name"${ч.virtual ? '' : ' data-i18n-skip'} x="${f(tx)}" y="${f(p.y + (подпись ? 25 : 33))}">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_1__  .ZD)(имя)}</text>`
+      + (подпись ? `<text class="hud-fam-role" x="${f(tx)}" y="${f(p.y + 41)}">${рольСИменем(подпись, 'tspan')}</text>` : '')
       + (помарки.has(id) ? помаркаЗаконности(помарки.get(id), p.x + 12, p.y + H_УЗЛА + 11) : '')
       + `</g>`;
   });
@@ -64150,7 +65488,7 @@ function buildFamilyTree(nodes, edges, idBase, опции = {}) {
 
 
   const видна = (id) => позиция.has(id) && !люди.get(id).hidden;
-  данные.ветки = ветки.map(в => ({ подпись: в.подпись || '', люди: в.все.filter(видна) }));
+  данные.ветки = ветки.map((в, i) => ({ подпись: в.подпись || '', цвет: i % ЦВЕТОВ_СЕМЕЙ, люди: в.все.filter(видна) }));
   const вДанные = (б) => ({ члены: б.члены.filter(видна), сватья: б.сватья ? б.сватья.члены.filter(видна) : [], дети: б.дети.map(вДанные) });
   данные.корни = корни.map(вДанные);
   const positions = {};
@@ -66709,21 +68047,23 @@ function судьбаУслуги(услуга, счета, сейчас, тем
 
   var _chat_save_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./chat-save.js");
   var _carryover_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./render/carryover.js");
-  var _names_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./names.js");
-  var _offload_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./offload.js");
-  var _phone_st_link_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./phone-st-link.js");
-  var _phone_owner_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./phone-owner.js");
-  var _settings_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./settings.js");
-  var _life_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("./render/life.js");
-  var _bank_feed_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("./render/bank-feed.js");
-  var _wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("./render/wallet-plan-logic.js");
-  var _home_logic_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("./render/home-logic.js");
-  var _home_debt_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("./render/home-debt.js");
-  var _delivery_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("./render/delivery.js");
-  var _home_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("./render/home.js");
-  var _home_panel_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__("./render/home-panel.js");
-  var _holiday_lore_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__("./render/holiday-lore.js");
-  var _story_time_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__("./story-time.js");
+  var _phone_depth_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./render/phone-depth.js");
+  var _names_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./names.js");
+  var _offload_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./offload.js");
+  var _phone_st_link_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./phone-st-link.js");
+  var _phone_owner_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./phone-owner.js");
+  var _settings_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("./settings.js");
+  var _life_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("./render/life.js");
+  var _bank_feed_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("./render/bank-feed.js");
+  var _wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("./render/wallet-plan-logic.js");
+  var _home_logic_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("./render/home-logic.js");
+  var _home_debt_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("./render/home-debt.js");
+  var _delivery_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("./render/delivery.js");
+  var _home_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__("./render/home.js");
+  var _home_panel_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__("./render/home-panel.js");
+  var _holiday_lore_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__("./render/holiday-lore.js");
+  var _story_time_js__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__("./story-time.js");
+
 
 
 
@@ -66772,7 +68112,7 @@ const тотВладелец = (т, владелец) => {
   const а = текст(т && т.owner), б = текст(владелец);
   if (!а && !б) return true;
   if (!а || !б) return false;
-  return (0,_names_js__WEBPACK_IMPORTED_MODULE_2__  .xu)(а, б) || ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_5__  .ey)(а) && (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_5__  .ey)(б));
+  return (0,_names_js__WEBPACK_IMPORTED_MODULE_3__  .xu)(а, б) || ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_6__  .ey)(а) && (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_6__  .ey)(б));
 };
 
 
@@ -66786,13 +68126,13 @@ const КЛЮЧ_ЖИЛЬЯ = /(?:^|[^\p{L}\p{N}_])(?:hm|home)["']?\s*[:=]/iu;
 function телефоныСЖильём(m) {
   const з = жильёХода.get(m);
 
-  if (з && з.mes === m.mes && з.блоков === (0,_offload_js__WEBPACK_IMPORTED_MODULE_3__  .ek)()) return з.тел;
+  if (з && з.mes === m.mes && з.блоков === (0,_offload_js__WEBPACK_IMPORTED_MODULE_4__  .ek)()) return з.тел;
   let d = null;
   let сКлючом = true;
-  try { сКлючом = КЛЮЧ_ЖИЛЬЯ.test((0,_offload_js__WEBPACK_IMPORTED_MODULE_3__  .IP)(текст(m.mes))); } catch (_) { сКлючом = true; }
+  try { сКлючом = КЛЮЧ_ЖИЛЬЯ.test((0,_offload_js__WEBPACK_IMPORTED_MODULE_4__  .IP)(текст(m.mes))); } catch (_) { сКлючом = true; }
   if (сКлючом) { try { d = (0,_carryover_js__WEBPACK_IMPORTED_MODULE_1__  .w7)(m); } catch (_) { d = null; } }
   const тел = d ? телефоныХода(d).filter(x => x.home) : [];
-  жильёХода.set(m, { mes: m.mes, блоков: (0,_offload_js__WEBPACK_IMPORTED_MODULE_3__  .ek)(), тел });
+  жильёХода.set(m, { mes: m.mes, блоков: (0,_offload_js__WEBPACK_IMPORTED_MODULE_4__  .ek)(), тел });
   return тел;
 }
 
@@ -66840,19 +68180,19 @@ function домаЛи(место, слова) {
 function градусыСцены(сцена) {
   const погода = текст(сцена && сцена['Погода']);
   if (!погода) return null;
-  const t = (0,_life_js__WEBPACK_IMPORTED_MODULE_7__  .Qk)(погода);
+  const t = (0,_life_js__WEBPACK_IMPORTED_MODULE_8__  .Qk)(погода);
   if (t !== null) return t;
-  const в = (0,_life_js__WEBPACK_IMPORTED_MODULE_7__  .Nj)(погода);
+  const в = (0,_life_js__WEBPACK_IMPORTED_MODULE_8__  .Nj)(погода);
   return в.includes('мороз') ? -8 : в.includes('жара') ? 30 : в.includes('холод') ? 4 : null;
 }
 
 function местоВладельца(d, владелец) {
-  if ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_5__  .ey)(владелец) || !текст(владелец)) return текст(d.user && d.user['Место']);
-  const к = (Array.isArray(d.characters) ? d.characters : []).find(c => c && c['Имя'] && (0,_names_js__WEBPACK_IMPORTED_MODULE_2__  .xu)(c['Имя'], владелец));
+  if ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_6__  .ey)(владелец) || !текст(владелец)) return текст(d.user && d.user['Место']);
+  const к = (Array.isArray(d.characters) ? d.characters : []).find(c => c && c['Имя'] && (0,_names_js__WEBPACK_IMPORTED_MODULE_3__  .xu)(c['Имя'], владелец));
   return к ? текст(к['Место']) : '';
 }
 
-const вПрошлом = (j, чат) => { try { return (0,_story_time_js__WEBPACK_IMPORTED_MODULE_16__  .x9)(j, чат); } catch (_) { return false; } };
+const вПрошлом = (j, чат) => { try { return (0,_story_time_js__WEBPACK_IMPORTED_MODULE_17__  .x9)(j, чат); } catch (_) { return false; } };
 
 
 
@@ -66860,7 +68200,7 @@ let событияХода = null;
 function событияБыта(чат, конец) {
   const следы = следыЧата(чат, конец - 1);
   if (событияХода && событияХода.чат === чат && теЖеСледы(событияХода.следы, следы)) return событияХода.события;
-  const ж = (0,_life_js__WEBPACK_IMPORTED_MODULE_7__  .cO)(чат, конец, null, { безОдежды: true });
+  const ж = (0,_life_js__WEBPACK_IMPORTED_MODULE_8__  .cO)(чат, конец, null, { безОдежды: true });
   событияХода = { чат, следы, события: (ж && ж.события) || [] };
   return событияХода.события;
 }
@@ -66880,16 +68220,17 @@ function дниДома(чат, конец, дом, владелец, ad = '') {
   const самый = Math.min(конец, чат.length) - 1;
   let прошлый = null;
   const день = (t) => { if (!поДням.has(t)) поДням.set(t, { градусы: [], ночь: null, днём: null }); return поДням.get(t); };
-  for (let j = Math.min(конец, чат.length) - 1, n = 0; j >= 0 && n < ГЛУБИНА; j--) {
+  const глубина = (0,_phone_depth_js__WEBPACK_IMPORTED_MODULE_2__  .Oy)(ГЛУБИНА);
+  for (let j = Math.min(конец, чат.length) - 1, n = 0; j >= 0 && n < глубина; j--) {
     const m = чат[j];
     if (!m || m.is_user) continue;
     n++;
 
     if (вПрошлом(j, чат)) continue;
     let d = null;
-    try { d = (0,_carryover_js__WEBPACK_IMPORTED_MODULE_1__  .w7)(m); } catch (_) { d = null; }
+    try { d = (0,_carryover_js__WEBPACK_IMPORTED_MODULE_1__  .G_)(m); } catch (_) { d = null; }
     const сцена = d && d.scene;
-    const t0 = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_9__  .XU)(сцена && сцена['Дата']);
+    const t0 = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_10__  .XU)(сцена && сцена['Дата']);
     if (!Number.isFinite(t0)) continue;
     const ч = текст(сцена['Время']).match(/(\d{1,2})[:.](\d{2})/);
     const час = ч ? +ч[1] : 12;
@@ -66953,7 +68294,7 @@ const валютаКошелька = (w) => текст(w && w.currency);
 
 const кэш = new Map();
 const следыЧата = (чат, mesId) => {
-  const с = [(0,_offload_js__WEBPACK_IMPORTED_MODULE_3__  .ek)()];
+  const с = [(0,_offload_js__WEBPACK_IMPORTED_MODULE_4__  .ek)()];
   for (let j = 0; j <= mesId && j < чат.length; j++) {
     const m = чат[j];
     с.push(m && typeof m === 'object' ? m.mes : m);
@@ -66975,8 +68316,8 @@ function книгаВладельца(владелец, создать = false) 
   if (!мета) return null;
   let все = мета[КЛЮЧ_КНИГИ];
   if (!объект(все)) { if (!создать) return null; все = мета[КЛЮЧ_КНИГИ] = {}; }
-  const кто = текст(владелец), к = кто && (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_5__  .ey)(кто) ? '{{user}}' : кто.toLowerCase() || '{{char}}';
-  const есть = объект(все[к]) ? к : к === '{{user}}' ? undefined : Object.keys(все).find(x => x !== '{{user}}' && объект(все[x]) && (0,_names_js__WEBPACK_IMPORTED_MODULE_2__  .xu)(x, к));
+  const кто = текст(владелец), к = кто && (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_6__  .ey)(кто) ? '{{user}}' : кто.toLowerCase() || '{{char}}';
+  const есть = объект(все[к]) ? к : к === '{{user}}' ? undefined : Object.keys(все).find(x => x !== '{{user}}' && объект(все[x]) && (0,_names_js__WEBPACK_IMPORTED_MODULE_3__  .xu)(x, к));
   if (есть !== undefined) return все[есть];
   return создать ? (все[к] = { кто: к === '{{user}}' ? к : кто, счета: {}, оп: [], р: 0 }) : null;
 }
@@ -66997,7 +68338,7 @@ function деньЗаписи(чат, j0, владелец, ad) {
     if (!тотЖеАдрес(т.home.ad, ad)) break;
     первый = j;
   }
-  try { const d = чат[первый] && (0,_carryover_js__WEBPACK_IMPORTED_MODULE_1__  .w7)(чат[первый]); const t = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_9__  .XU)(d && d.scene && d.scene['Дата']); return Number.isFinite(t) ? t : null; } catch (_) { return null; }
+  try { const d = чат[первый] && (0,_carryover_js__WEBPACK_IMPORTED_MODULE_1__  .w7)(чат[первый]); const t = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_10__  .XU)(d && d.scene && d.scene['Дата']); return Number.isFinite(t) ? t : null; } catch (_) { return null; }
 }
 
 
@@ -67007,14 +68348,14 @@ function деньЗаписи(чат, j0, владелец, ad) {
 const безМесяца = (ti) => текст(ti).replace(/\s*·\s*\d{2}\.\d{4}\s*$/, '');
 function сОплатамиДома(trx, mesId, сейчас, дом) {
   const фирмы = new Map();
-  for (const у of дом.услуги) { const к = (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .go)(у); if (!фирмы.has(к)) фирмы.set(к, { ti: у.ti || _home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .cy[у.вид].имя, услуги: [] }); фирмы.get(к).услуги.push(у); }
+  for (const у of дом.услуги) { const к = (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .go)(у); if (!фирмы.has(к)) фирмы.set(к, { ti: у.ti || _home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .cy[у.вид].имя, услуги: [] }); фирмы.get(к).услуги.push(у); }
   const тойЖе = (ti, чья) => {
     const своя = [...фирмы.values()].find(ф => ф.ti.trim() === чья || ф.ti.slice(0, 30).trim() === чья) || { ti: чья, услуги: [] };
-    const б = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .Jn)({ ti }, своя);
-    return б > 0 && ![...фирмы.values()].some(ф => ф !== своя && (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .Jn)({ ti }, ф) > б);
+    const б = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .Jn)({ ti }, своя);
+    return б > 0 && ![...фирмы.values()].some(ф => ф !== своя && (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .Jn)({ ti }, ф) > б);
   };
   let свои = [];
-  try { свои = (0,_delivery_js__WEBPACK_IMPORTED_MODULE_12__  .Ww)(mesId); } catch (_) { свои = []; }
+  try { свои = (0,_delivery_js__WEBPACK_IMPORTED_MODULE_13__  .Ww)(mesId); } catch (_) { свои = []; }
   let итог = trx;
   for (const о of свои) {
     const t = Math.min(Math.floor(о.t / ДЕНЬ) * ДЕНЬ, сейчас);
@@ -67036,7 +68377,7 @@ function прошлаяДата(чат, mesId) {
     let d = null;
     try { d = (0,_carryover_js__WEBPACK_IMPORTED_MODULE_1__  .w7)(m); } catch (_) { d = null; }
     const дата = d && d.scene && d.scene['Дата'];
-    if (Number.isFinite((0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_9__  .XU)(дата))) return дата;
+    if (Number.isFinite((0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_10__  .XU)(дата))) return дата;
   }
   return null;
 }
@@ -67046,16 +68387,16 @@ function основаДома(чат, mesId, телефон, владелец, �
   if (!Array.isArray(чат) || !Number.isInteger(mesId)) return null;
   const жильё = последнееЖильё(чат, mesId, владелец, телефон);
   if (!жильё) return null;
-  const дом = (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .R0)(жильё.hm);
+  const дом = (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .R0)(жильё.hm);
   if (!дом) return null;
-  if (!Number.isFinite((0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_9__  .XU)(датаСценыСтрокой))) датаСценыСтрокой = прошлаяДата(чат, mesId);
-  const сейчас = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_9__  .XU)(датаСценыСтрокой);
+  if (!Number.isFinite((0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_10__  .XU)(датаСценыСтрокой))) датаСценыСтрокой = прошлаяДата(чат, mesId);
+  const сейчас = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_10__  .XU)(датаСценыСтрокой);
   if (!Number.isFinite(сейчас)) return null;
   const м = чат[mesId];
 
 
   let кошелёкКлюч = '';
-  try { кошелёкКлюч = JSON.stringify([телефон && телефон.wallet || null, (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_5__  .ey)(текст(владелец) || '{{user}}') ? (0,_delivery_js__WEBPACK_IMPORTED_MODULE_12__  .Ww)(mesId) : 0]); } catch (_) { кошелёкКлюч = String(Math.random()); }
+  try { кошелёкКлюч = JSON.stringify([телефон && телефон.wallet || null, (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_6__  .ey)(текст(владелец) || '{{user}}') ? (0,_delivery_js__WEBPACK_IMPORTED_MODULE_13__  .Ww)(mesId) : 0]); } catch (_) { кошелёкКлюч = String(Math.random()); }
   const ключ = [mesId, чат.length, м && м.swipe_id, текст(м && м.mes).length, владелец, датаСценыСтрокой, кошелёкКлюч].join('|');
   const следы = следыЧата(чат, mesId);
   const было = кэш.get(ключ);
@@ -67065,14 +68406,15 @@ function основаДома(чат, mesId, телефон, владелец, �
   const кошелёк = телефон && телефон.wallet;
   let trx = [], начало = null;
   try {
-    const ходы = (0,_bank_feed_js__WEBPACK_IMPORTED_MODULE_8__  .dQ)(mesId, владелец, кошелёк || {}, датаСценыСтрокой, чат);
-    trx = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_9__  .eC)(ходы, ходы.length - 1, 1200).map(о => ({ ti: о.ti, am: String(о.n), t: о.t, mes: ходы[о.j] && Number.isInteger(ходы[о.j].j) ? ходы[о.j].j : mesId }));
+    const ходы = (0,_bank_feed_js__WEBPACK_IMPORTED_MODULE_9__  .dQ)(mesId, владелец, кошелёк || {}, датаСценыСтрокой, чат);
+    trx = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_10__  .eC)(ходы, ходы.length - 1, 1200).map(о => ({ ti: о.ti, am: String(о.n), t: о.t, mes: ходы[о.j] && Number.isInteger(ходы[о.j].j) ? ходы[о.j].j : mesId }));
     let ответов = 0;
-    for (let j = 0; j < mesId && ответов <= ГЛУБИНА; j++) if (чат[j] && !чат[j].is_user) ответов++;
+    const глубина = (0,_phone_depth_js__WEBPACK_IMPORTED_MODULE_2__  .Oy)(ГЛУБИНА);
+    for (let j = 0; j < mesId && ответов <= глубина; j++) if (чат[j] && !чат[j].is_user) ответов++;
 
-    if (ответов > ГЛУБИНА) начало = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_9__  .XU)(ходы[0] && ходы[0].dt);
+    if (ответов > глубина) начало = (0,_wallet_plan_logic_js__WEBPACK_IMPORTED_MODULE_10__  .XU)(ходы[0] && ходы[0].dt);
   } catch (_) { trx = []; }
-  if ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_5__  .ey)(текст(владелец) || '{{user}}')) trx = сОплатамиДома(trx, mesId, сейчас, дом);
+  if ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_6__  .ey)(текст(владелец) || '{{user}}')) trx = сОплатамиДома(trx, mesId, сейчас, дом);
 
 
 
@@ -67098,23 +68440,23 @@ function основаДома(чат, mesId, телефон, владелец, �
 function сПрежнимиКлючами(о, книга) {
   if (!книга) return о.дом;
   const группы = new Map();
-  for (const у of о.дом.услуги) { if (у.кто.род === 'rent') continue; const к = (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .go)(у); if (!группы.has(к)) группы.set(к, []); группы.get(к).push(у); }
+  for (const у of о.дом.услуги) { if (у.кто.род === 'rent') continue; const к = (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .go)(у); if (!группы.has(к)) группы.set(к, []); группы.get(к).push(у); }
   const заняты = new Set(группы.keys()), имена = new Map();
   for (const [к, свои] of группы) {
-    const был = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .Zf)(книга, к, свои[0].ti, свои.map(у => у.вид), заняты, (з) => тотЖеАдрес(з.ad, о.ad));
+    const был = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .Zf)(книга, к, свои[0].ti, свои.map(у => у.вид), заняты, (з) => тотЖеАдрес(з.ad, о.ad));
     if (был) { имена.set(к, был); заняты.add(был); }
   }
-  return имена.size ? { ...о.дом, услуги: о.дом.услуги.map(у => { const был = у.кто.род !== 'rent' && имена.get((0,_home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .go)(у)); return был ? { ...у, ключ: был } : у; }) } : о.дом;
+  return имена.size ? { ...о.дом, услуги: о.дом.услуги.map(у => { const был = у.кто.род !== 'rent' && имена.get((0,_home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .go)(у)); return был ? { ...у, ключ: был } : у; }) } : о.дом;
 }
 
 
 function сводкаПоКниге(о, книга, живой, сейчас = о.сейчас) {
   const дом = сПрежнимиКлючами(о, книга);
-  const ключи = new Set(дом.услуги.map(у => (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .go)(у)));
+  const ключи = new Set(дом.услуги.map(у => (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .go)(у)));
   const разрыв = книга && книга.разрыв <= сейчас ? книга.разрыв : null;
-  const операции = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .nM)(о.trx.map(x => ({ ti: x.ti, n: Number(x.am), t: x.t })), книга, о.начало).map(x => ({ ti: x.ti, am: String(x.n), t: x.t }));
-  return (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .cP)(дом, о.дни, сейчас, операции, {
-    книга, живой, темп: (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .Y5)(_settings_js__WEBPACK_IMPORTED_MODULE_6__  .W0), после: разрыв,
+  const операции = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .nM)(о.trx.map(x => ({ ti: x.ti, n: Number(x.am), t: x.t })), книга, о.начало).map(x => ({ ti: x.ti, am: String(x.n), t: x.t }));
+  return (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .cP)(дом, о.дни, сейчас, операции, {
+    книга, живой, темп: (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .Y5)(_settings_js__WEBPACK_IMPORTED_MODULE_7__  .W0), после: разрыв,
     записан: разрыв !== null && !(о.записан > разрыв) ? разрыв : о.записан,
     тотАдрес: (з, ключ) => ключи.has(ключ) || тотЖеАдрес(з.ad, о.ad),
   });
@@ -67129,7 +68471,7 @@ function домТелефона(чат, mesId, телефон, владелец,
   if (!о) return null;
   const книга = книгаВладельца(владелец), живой = последнийЛи(чат, mesId);
 
-  const ключ = [книга ? книга.р || 0 : '-', (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .Y5)(_settings_js__WEBPACK_IMPORTED_MODULE_6__  .W0), живой].join('|');
+  const ключ = [книга ? книга.р || 0 : '-', (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .Y5)(_settings_js__WEBPACK_IMPORTED_MODULE_7__  .W0), живой].join('|');
   if (о.готово && о.готово.ключ === ключ && о.готово.книга === книга) return о.готово.итог;
   const св = сводкаПоКниге(о, книга, живой);
   const итог = св ? { св, валюта: о.валюта, место: о.место } : null;
@@ -67149,14 +68491,14 @@ function оплатаДома(чат, mesId, д, { время = '', баланс
   return { mes: mesId, t: д.св.сейчас + (ч ? (+ч[1] * 60 + +ч[2]) * 60000 : 12 * 36e5), баланс };
 }
 
-(0,_home_js__WEBPACK_IMPORTED_MODULE_13__  .DJ)(({ mes, t, счета }) => {
+(0,_home_js__WEBPACK_IMPORTED_MODULE_14__  .DJ)(({ mes, t, счета }) => {
   const чат = globalThis.SillyTavern?.getContext?.()?.chat;
   const ответ = Array.isArray(чат) && Number.isInteger(mes) ? чат[mes] : null;
   if (!ответ || ответ.is_user || ответ.is_system || !Number.isFinite(t) || !последнийЛи(чат, mes) || !Array.isArray(счета)) return false;
 
 
   const д = домИгрокаСейчас(чат);
-  const должны = new Map(д ? [...д.св.долги, ...д.св.конверты].filter(к => к.кто.род !== 'other' && к.статус !== 'ok').map(_home_panel_js__WEBPACK_IMPORTED_MODULE_14__  .of).map(о => [о.title, о.sum]) : []);
+  const должны = new Map(д ? [...д.св.долги, ...д.св.конверты].filter(к => к.кто.род !== 'other' && к.статус !== 'ok').map(_home_panel_js__WEBPACK_IMPORTED_MODULE_15__  .of).map(о => [о.title, о.sum]) : []);
   const можно = [];
   for (const с of счета) {
     const надо = с && с.sum > 0 ? должны.get(String(с.title)) : 0;
@@ -67164,10 +68506,10 @@ function оплатаДома(чат, mesId, д, { время = '', баланс
     должны.delete(String(с.title));
     можно.push({ title: String(с.title), sum: Math.min(+с.sum, надо) });
   }
-  const пере = (0,_holiday_lore_js__WEBPACK_IMPORTED_MODULE_15__  .TA)().перерисовать;
+  const пере = (0,_holiday_lore_js__WEBPACK_IMPORTED_MODULE_16__  .TA)().перерисовать;
 
   if (!можно.length) { if (пере) setTimeout(пере, 0); return false; }
-  for (const с of можно) (0,_delivery_js__WEBPACK_IMPORTED_MODULE_12__  .nY)({ mes, t, title: с.title, sum: с.sum, text: `Paid the bill "${с.title}" (${с.sum}) from the phone` });
+  for (const с of можно) (0,_delivery_js__WEBPACK_IMPORTED_MODULE_13__  .nY)({ mes, t, title: с.title, sum: с.sum, text: `Paid the bill "${с.title}" (${с.sum}) from the phone` });
   вестиКниги(чат);
   if (пере) setTimeout(пере, 0);
   return true;
@@ -67190,11 +68532,11 @@ function записатьДом(чат, mesId, телефон, владелец,
 
   const дниЧата = о.дни.ходы || new Set([сейчас]), край = Number.isFinite(о.дни.край) ? о.дни.край : сейчас;
   const прошлый = Number.isFinite(о.дни.прошлый) ? о.дни.прошлый : null;
-  let менял = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .Ct)(книга, сейчас);
+  let менял = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .Ct)(книга, сейчас);
 
   const н = Math.min(сейчас, ...[книга.н, книга.д].filter(Number.isFinite).slice(0, 1));
   if (книга.н !== н) { книга.н = н; менял = true; }
-  менял = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .gy)(книга, дниЧата, прошлый === null ? -Infinity : прошлый, н) || менял;
+  менял = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .gy)(книга, дниЧата, прошлый === null ? -Infinity : прошлый, н) || менял;
 
 
   const разрыв = Number.isFinite(о.дни.после) ? о.дни.после : о.начало !== null && книга.разрыв < край ? книга.разрыв : undefined;
@@ -67205,9 +68547,9 @@ function записатьДом(чат, mesId, телефон, владелец,
   if (шагнули !== null) {
     for (let n = 1; n <= 2; n++) {
       const с = new Date(шагнули), кон = Date.UTC(с.getUTCFullYear(), с.getUTCMonth() + n + 1, 0);
-      if (!((0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .KP)(кон) < (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .KP)(сейчас))) break;
+      if (!((0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .KP)(кон) < (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .KP)(сейчас))) break;
       const св = сводкаПоКниге(о, книга, false, кон);
-      for (const к of (св && св.конверты) || []) if (к.кто.род !== 'other' && !к.доЗаписи) менял = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .wI)(книга, к.код, { ...записьКонверта(к, о.ad, к.начало) }) || менял;
+      for (const к of (св && св.конверты) || []) if (к.кто.род !== 'other' && !к.доЗаписи) менял = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .wI)(книга, к.код, { ...записьКонверта(к, о.ad, к.начало) }) || менял;
     }
   }
   const св = сводкаПоКниге(о, книга, true);
@@ -67216,12 +68558,12 @@ function записатьДом(чат, mesId, телефон, владелец,
   for (const к of св.конверты) {
     if (к.кто.род === 'other' || к.доЗаписи) continue;
     нужные.add(к.код);
-    менял = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .wI)(книга, к.код, записьКонверта(к, о.ad, сейчас)) || менял;
+    менял = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .wI)(книга, к.код, записьКонверта(к, о.ad, сейчас)) || менял;
   }
 
-  const счета = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .YJ)(книга);
-  for (const код of Object.keys(счета)) if (код.slice(-7) === (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .KP)(сейчас) && !нужные.has(код)) { delete счета[код]; менял = true; }
-  if ((0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .Y5)(_settings_js__WEBPACK_IMPORTED_MODULE_6__  .W0)) {
+  const счета = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .YJ)(книга);
+  for (const код of Object.keys(счета)) if (код.slice(-7) === (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .KP)(сейчас) && !нужные.has(код)) { delete счета[код]; менял = true; }
+  if ((0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .Y5)(_settings_js__WEBPACK_IMPORTED_MODULE_7__  .W0)) {
     for (const от of св.отключения) for (const м of от.метки) {
       const з = счета[м.код], было = з && з.а && з.а[от.вид];
       if (!з || (было && было.п === м.п && было.а === м.а && было.о === м.о)) continue;
@@ -67231,9 +68573,9 @@ function записатьДом(чат, mesId, телефон, владелец,
   }
 
   const все = [...св.долги, ...св.конверты];
-  const комм = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .nM)(о.trx.filter(x => !x.свой).map(x => ({ ti: x.ti, n: Number(x.am), t: x.t })), книга, о.начало)
-    .filter(x => x.n < 0 && все.some(к => (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .Jn)({ ti: безМесяца(x.ti) }, к) > 0));
-  менял = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .RQ)(книга, комм) || менял;
+  const комм = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .nM)(о.trx.filter(x => !x.свой).map(x => ({ ti: x.ti, n: Number(x.am), t: x.t })), книга, о.начало)
+    .filter(x => x.n < 0 && все.some(к => (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .Jn)({ ti: безМесяца(x.ti) }, к) > 0));
+  менял = (0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .RQ)(книга, комм) || менял;
   if (менял) { книга.р = (книга.р || 0) + 1; сохранитьМету(); }
   return менял;
 }
@@ -67241,8 +68583,8 @@ function записатьДом(чат, mesId, телефон, владелец,
 
 
 function телефонКакНаЭкране(т, mesId) {
-  if (!(0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_5__  .ey)(текст(т.owner) || '{{user}}')) return т;
-  try { const кош = (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_4__  .En)() ? (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_4__  .pv)() : null; if (кош) return { ...т, wallet: кош }; } catch (_) {   }
+  if (!(0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_6__  .ey)(текст(т.owner) || '{{user}}')) return т;
+  try { const кош = (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_5__  .En)() ? (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_5__  .pv)() : null; if (кош) return { ...т, wallet: кош }; } catch (_) {   }
   return т;
 }
 
@@ -67273,7 +68615,7 @@ function телефоныИДома(d) {
 
 
 function вестиКниги(чат) {
-  if (!Array.isArray(чат) || _settings_js__WEBPACK_IMPORTED_MODULE_6__  .W0.enablePhone === false || _settings_js__WEBPACK_IMPORTED_MODULE_6__  .W0.phoneAppHome === false) return false;
+  if (!Array.isArray(чат) || _settings_js__WEBPACK_IMPORTED_MODULE_7__  .W0.enablePhone === false || _settings_js__WEBPACK_IMPORTED_MODULE_7__  .W0.phoneAppHome === false) return false;
   const х = последнийХод(чат, чат.length);
   if (!х) return false;
   let менял = false;
@@ -67289,7 +68631,7 @@ function вестиКниги(чат) {
 
 
 function отключенияДомов(чат, цель) {
-  if (!Array.isArray(чат) || _settings_js__WEBPACK_IMPORTED_MODULE_6__  .W0.enablePhone === false || _settings_js__WEBPACK_IMPORTED_MODULE_6__  .W0.phoneAppHome === false || !(0,_home_debt_js__WEBPACK_IMPORTED_MODULE_11__  .Y5)(_settings_js__WEBPACK_IMPORTED_MODULE_6__  .W0)) return [];
+  if (!Array.isArray(чат) || _settings_js__WEBPACK_IMPORTED_MODULE_7__  .W0.enablePhone === false || _settings_js__WEBPACK_IMPORTED_MODULE_7__  .W0.phoneAppHome === false || !(0,_home_debt_js__WEBPACK_IMPORTED_MODULE_12__  .Y5)(_settings_js__WEBPACK_IMPORTED_MODULE_7__  .W0)) return [];
   const х = последнийХод(чат, цель);
   if (!х || вПрошлом(х.j, чат)) return [];
   const итог = [];
@@ -67297,7 +68639,7 @@ function отключенияДомов(чат, цель) {
     const владелец = текст(т.owner);
     const д = домТелефона(чат, х.j, телефонКакНаЭкране(т, х.j), владелец, х.d.scene && х.d.scene['Дата']);
     const список = ((д && д.св.отключения) || []).filter(о => о.с !== null).map(о => ({ вид: о.вид, с: о.с, ti: о.ti }));
-    const строки = д ? (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .B7)(д.св, (x) => деньгиМодели(x, д.валюта)) : [];
+    const строки = д ? (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .B7)(д.св, (x) => деньгиМодели(x, д.валюта)) : [];
     if (!список.length && !строки.length) continue;
     const ad = д.место.ad, слова = СЛОВА_АДРЕСА(ad);
 
@@ -67329,7 +68671,7 @@ function спроситьЖильё(владелец, цель) {
   if (!мета) return true;
   const к = текст(владелец).toLowerCase() || '{{char}}';
   const все = мета[КЛЮЧ_СПРОСИЛИ] && typeof мета[КЛЮЧ_СПРОСИЛИ] === 'object' && !Array.isArray(мета[КЛЮЧ_СПРОСИЛИ]) ? мета[КЛЮЧ_СПРОСИЛИ] : {};
-  const был = Object.keys(все).find(x => x === к || (0,_names_js__WEBPACK_IMPORTED_MODULE_2__  .xu)(x, к));
+  const был = Object.keys(все).find(x => x === к || (0,_names_js__WEBPACK_IMPORTED_MODULE_3__  .xu)(x, к));
   if (был !== undefined && Number.isInteger(все[был]) && все[был] < цель) return false;
   if (был !== undefined && был !== к) delete все[был];
   все[к] = цель;
@@ -67354,7 +68696,7 @@ function напоминанияДомов(чат, цель) {
   for (const { т, без } of телефоныИДома(d)) {
     const владелец = текст(т.owner);
     const жильё = последнееЖильё(чат, j, владелец, т);
-    const дом = жильё && (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .R0)(жильё.hm);
+    const дом = жильё && (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .R0)(жильё.hm);
     if (без && !дом) continue;
     const кто = владелец ? `${владелец}'s home` : 'Home';
     if (!дом) {
@@ -67371,10 +68713,10 @@ function напоминанияДомов(чат, цель) {
     const валюта = д ? д.валюта : '';
 
     let банкСам = false;
-    try { банкСам = (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_5__  .ey)(владелец || '{{user}}') && (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_4__  .En)() && !!(0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_4__  .pv)(); } catch (_) { банкСам = false; }
+    try { банкСам = (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_6__  .ey)(владелец || '{{user}}') && (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_5__  .En)() && !!(0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_5__  .pv)(); } catch (_) { банкСам = false; }
     const деньги = (x) => деньгиМодели(x, валюта);
 
-    for (const с of без ? (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .B7)(д && д.св, деньги) : (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_10__  .U1)(д && д.св, деньги, { банкСам })) итог.push(`${кто}: ${с}`);
+    for (const с of без ? (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .B7)(д && д.св, деньги) : (0,_home_logic_js__WEBPACK_IMPORTED_MODULE_11__  .U1)(д && д.св, деньги, { банкСам })) итог.push(`${кто}: ${с}`);
   }
   return итог;
 }
@@ -67404,7 +68746,7 @@ const банкPhoneST = () => {
 function связьБанка(д) {
   if (!д || !д.св) return null;
   let кош = null;
-  try { кош = (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_4__  .En)() ? (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_4__  .pv)() : null; } catch (_) { кош = null; }
+  try { кош = (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_5__  .En)() ? (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_5__  .pv)() : null; } catch (_) { кош = null; }
   const б = кош && банкPhoneST();
   return б ? { б, банк: текст(кош.currency), совпала: !!д.валюта && кодВалюты(д.валюта) === кодВалюты(кош.currency) } : null;
 }
@@ -67513,11 +68855,11 @@ function домИгрокаСейчас(чат) {
     if (!d) continue;
 
 
-    const т = телефоныХода(d).find(x => (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_5__  .ey)(текст(x.owner) || '{{user}}')) || { owner: '{{user}}' };
+    const т = телефоныХода(d).find(x => (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_6__  .ey)(текст(x.owner) || '{{user}}')) || { owner: '{{user}}' };
 
 
     let кош = null;
-    try { кош = (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_4__  .pv)(); } catch (_) { кош = null; }
+    try { кош = (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_5__  .pv)(); } catch (_) { кош = null; }
     return домТелефона(чат, j, кош ? { ...т, wallet: кош } : т, текст(т.owner) || '{{user}}', d.scene && d.scene['Дата']);
   }
   return null;
@@ -67537,12 +68879,12 @@ function отпечатокДомов(чат) {
 }
 function синхронизироватьСчетаPhoneST() {
   try {
-    if (_settings_js__WEBPACK_IMPORTED_MODULE_6__  .W0.enablePhone === false || _settings_js__WEBPACK_IMPORTED_MODULE_6__  .W0.phoneAppHome === false) return null;
+    if (_settings_js__WEBPACK_IMPORTED_MODULE_7__  .W0.enablePhone === false || _settings_js__WEBPACK_IMPORTED_MODULE_7__  .W0.phoneAppHome === false) return null;
     const чат = globalThis.SillyTavern?.getContext?.()?.chat;
 
 
     const было = отпечатокДомов(чат);
-    if (вестиКниги(чат) && отпечатокДомов(чат) !== было) { const пере = (0,_holiday_lore_js__WEBPACK_IMPORTED_MODULE_15__  .TA)().перерисовать; if (пере) setTimeout(пере, 0); }
+    if (вестиКниги(чат) && отпечатокДомов(чат) !== было) { const пере = (0,_holiday_lore_js__WEBPACK_IMPORTED_MODULE_16__  .TA)().перерисовать; if (пере) setTimeout(пере, 0); }
     return счетаДомаВPhoneST(домИгрокаСейчас(globalThis.SillyTavern?.getContext?.()?.chat));
   } catch (e) { console.warn('[TavernOS HUD] счета «Дома» в Phone-ST:', e); return null; }
 }
@@ -70122,6 +71464,10 @@ function блокТемпаСцены(c, игрок = false) {
   const презерватив = защитаИз(защита || [свой, чужой, поза].filter(x => /презерватив|кондом|condom/i.test(x)).join('; '))?.имя === 'презерватив';
   let семя = (0,scene_body .ts)(свой, чужой, поза, оргазм);
   if (!семя && финал && (презерватив || !(0,scene_body .P9)(поза, свой, чужой, оргазм, защита))) семя = { внутрь: true, куда: проникн.find(п => п.чем === 'penis').куда };
+
+
+  const членСнаружи = проникн.filter(п => п.чем === 'penis');
+  if (!семя && финал && !презерватив && членСнаружи.length && членСнаружи.every(п => п.куда === 'hand' || п.лижет)) семя = { внутрь: true, куда: членСнаружи[0].куда };
 
 
   const ритм = (0,scene_body .PF)(оргазм);
@@ -73144,10 +74490,12 @@ const БЫТ_EN = {
   wear: 'changed (?:into|clothes)|put on|took off|got dressed|dressed in',
 };
 for (const [к, rx] of Object.entries(БЫТ_EN)) ВИДЫ_БЫТА[к].rx = new RegExp(ВИДЫ_БЫТА[к].rx.source + '|(?<![\\p{L}])(?:' + rx + ')(?![\\p{L}])', 'iu');
+const СУШАТ = life_('сушильн\\p{L}*|(?:на|для) сушк\\p{L}*|развеси\\p{L}*|dryer|hung (?:up )?(?:the |her |his )?(?:clothes|laundry)');
 
 function видHk(код, что) {
   const к = код.toLowerCase();
-  if (к === 'wash') return ВИДЫ_БЫТА.laundry.rx.test(что) ? 'laundry' : ВИДЫ_БЫТА.clean.rx.test(что) ? 'clean' : 'wash';
+
+  if (к === 'wash') return ВИДЫ_БЫТА.laundry.rx.test(что) || (СУШАТ.test(что) && !мытьёВСтроке(что)) ? 'laundry' : ВИДЫ_БЫТА.clean.rx.test(что) ? 'clean' : 'wash';
   return ВИДЫ_БЫТА[к] ? к : null;
 }
 
@@ -73195,7 +74543,7 @@ const ПОРВАНО = /(?<![\p{L}])(?:порва|разорва|разрез|и
 
 const ЛЕЧЕНИЕ = /(?<![\p{L}])(?:перевяз|бинт|забинт|пантенол|антисепти|хлоргексидин|компресс(?!ор)|пластыр|вправи|ран(?:а|ы|у|е|ой)(?![\p{L}])|ушиб|кос(?:а|у|ы|ичк\p{L}*)(?![\p{L}])|причёск|причес|макияж|волос|bandag|antiseptic|wound|stitched up (?:his|her|the) (?:cut|wound)|braid|hairdo|make-?up)\p{L}*/iu;
 
-const НЕ_ЕЛИ = /(?<![\p{L}])(?:бойкот\p{L}*|(?:ate|eats?|(?:съ|по)?ел[аи]?)\s+(?:ничего(?!\s+(?:особ|нов|интерес)\p{L}*)|nothing(?!\s+(?:special|fancy|much)))|ничего\s+(?:\p{L}+\s+){0,2}не\s+(?:съ|по)?ел[аи]?|не\s+(?:по)?ел[аи]?|отказ(?:а|ыва)\p{L}*\s+(?:от\s+)?(?:\p{L}+\s+)?(?:ед[ыау]|завтрак\p{L}*|обед\p{L}*|ужин\p{L}*|есть|поесть)|пропусти\p{L}*\s+(?:\p{L}+\s+)?(?:завтрак|обед|ужин)|(?:завтрак|обед|ужин)\s+(?:\p{L}+\s+)?(?:пропусти|пропущен|отмени|отмен[её]н)\p{L}*|без\s+(?:завтрака|обеда|ужина)|ни\s+крошки|не\s+(?:притрон|прикосн)\p{L}*|refus\p{L}*\s+(?:to eat|food|breakfast|lunch|dinner)|skipp\p{L}*\s+(?:\p{L}+\s+)?(?:breakfast|lunch|dinner|a meal)|boycott\p{L}*|without\s+(?:breakfast|lunch|dinner))(?![\p{L}])/iu;
+const НЕ_ЕЛИ = /(?<![\p{L}])(?:бойкот\p{L}*|(?:ate|eats?|(?:съ|по)?ел[аи]?)\s+(?:ничего(?!\s+(?:особ|нов|интерес)\p{L}*)|nothing(?!\s+(?:special|fancy|much)))|ничего\s+(?:\p{L}+\s+){0,2}не\s+(?:съ|по)?ел[аи]?|не\s+(?:по)?ел[аи]?|отказ(?:а|ыва)\p{L}*\s+(?:от\s+)?(?:\p{L}+\s+)?(?:ед[ыау]|завтрак\p{L}*|обед\p{L}*|ужин\p{L}*|есть|поесть)|пропусти\p{L}*\s+(?:\p{L}+\s+)?(?:завтрак|обед|ужин)а?|(?:завтрак|обед|ужин)\s+(?:\p{L}+\s+)?(?:пропусти|пропущен|отмени|отмен[её]н)\p{L}*|без\s+(?:завтрака|обеда|ужина)|ни\s+крошки|не\s+(?:притрон|прикосн)\p{L}*|refus\p{L}*\s+(?:to eat|food|breakfast|lunch|dinner)|skipp\p{L}*\s+(?:\p{L}+\s+)?(?:breakfast|lunch|dinner|a meal)|boycott\p{L}*|without\s+(?:breakfast|lunch|dinner))(?![\p{L}])/iu;
 const НЕ_ЕЛИ_ВСЕ = new RegExp(НЕ_ЕЛИ.source, 'giu');
 const ЕЛ_САМ = /(?<![\p{L}])(?<!не\s)(?:съе|пое|дое|вы|до)?(?:ел|ела|ели|л|ла|ли|пил|пила|пили|ест|едят|пьёт|пьет|пьют)(?![\p{L}])|(?<![\p{L}])(?<!не\s)(?:позавтрака|пообеда|поужина|перекуси)\p{L}*|(?<![\p{L}])(?:ate|eats|drank)(?![\p{L}])/iu;
 
@@ -73266,6 +74614,8 @@ const событияСтрокиHk = помнимСтроки((s) => s.split(/;/
     if (!вид) return null;
     const что = вид === 'eat' ? безПустойЕды(м[2].trim()) : м[2].trim();
     if (вид === 'eat' && неЕли(что)) return null;
+
+    if (вид === 'eat' && /(?<![\p{L}])(?:сперм|эякулят|semen|cum(?![\p{L}]))/iu.test(что) && !БЛЮДО.test(что)) return null;
     if (вид === 'wash' && /(?<![\p{L}])слиз/iu.test(что)) return null;
     if (вид === 'fix' && ЛЕЧЕНИЕ.test(что)) return null;
     if (вид === 'break' && ИСПАЧКАНО.test(что) && !РАЗБИТО.test(что) && !ПОРВАНО.test(что)) return null;
@@ -73297,6 +74647,13 @@ const ВЕЩЬ_ДОМА = life_('кран|замок|замк|двер|окн|м
 
 const КОМНАТА_ВАННАЯ = /^ванн(?:ая|ой|ую|ых|ые|ыми|ым)$/iu;
 const ПРОСЬБА = /(?<![\p{L}])(?:поручил|попросил|велел|ув[её]л|пов[её]л|отв[её]л|приказал|потребовал|уговорил|предложил|разрешил|отправил|заставил|хотел|собирал|пора|надо|нужно|должн|asked|told|ordered|wants?|wanted|needs? to|has to|have to)\p{L}*(?:\s+[\p{L}«»"'’-]+){0,3}\s*$/iu;
+const ПОЛОТЕНЦЕ_В_РУКАХ = /(?<![\p{L}])(?:остав|прин[её]с|принес|подал|протян|полож|вручи|переда|захвати|купи)\p{L}*\s+(?:(?!(?:заверн|обмот|вытер|обтер|укут|закут|промок)\p{L}*|\p{L}+(?:л|ла|ли|лся|лась|лись)\s)[\p{L}-]+\s+){0,7}$/iu;
+
+const ПОВЕДАЛ = '(?<![\\p{L}])(?:объясни|рассказа|сказа|сообщи|призна|узна|вспомни|напомни|упомяну|намекну|explain|told|said|admitt|recall|remember)\\p{L}*(?:\\s+[\\p{L}-]+){0,3}\\s*,?\\s+(?:что|как|that|how)\\s+';
+const ТА_ЖЕ_ФРАЗА = '(?:(?!,\\s+(?:и|а|но|затем|потом|and|then)\\s|(?<![\\p{L}])(?:затем|потом|после чего|then)(?![\\p{L}]))[^.;!?])*';
+const РАССКАЗ = new RegExp(ПОВЕДАЛ + ТА_ЖЕ_ФРАЗА + '$', 'iu');
+const РАССКАЗ_ОЧЕВИДЦА = new RegExp(ПОВЕДАЛ + ТА_ЖЕ_ФРАЗА + '(?<![\\p{L}])(?:вид[ея]|увид|замет|застал|наш[её]л|нашла|слыш|услыш|saw|seen|found|caught|heard)' + ТА_ЖЕ_ФРАЗА + '$', 'iu');
+const МОЕТСЯ_САМ = /(?<![\p{L}])(?:прин[яи]\p{L}*|вста\p{L}*|залез\p{L}*|вылез\p{L}*|выш\p{L}*|ушл\p{L}*|уш[её]л|пош\p{L}*|леж\p{L}*|сходил\p{L}*|took|takes|taking|had)\s+(?:(?:в|из|под|a|the)\s+)?(?:\p{L}+\s+){0,2}$/iu;
 function мытьёВСтроке(что) {
   const rx = new RegExp(ВИДЫ_БЫТА.wash.rx.source, 'giu');
   for (const м of String(что || '').matchAll(rx)) {
@@ -73317,6 +74674,10 @@ function мытьёВСтроке(что) {
     if (/^душ/iu.test(слово) && /(?<![\p{L}])(?:отступи|попяти|ретирова)\p{L}*\s+(?:\p{L}+\s+)?из\s+(?:\p{L}+\s+)?$/iu.test(до)) continue;
 
     if (/^полотенц/iu.test(слово) && /(?<![\p{L}])(?:сорва|сдёрн|сдерн|сброс|отшвыр|отброс|брос|швыр|накры|постел|подал|протян|прин[её]с|урон|постав|полож|дал|вручи|переда)\p{L}*\s+(?:\p{L}+\s+){0,2}$/iu.test(до)) continue;
+
+    if (/^полотенц/iu.test(слово) && !/^полотенцем/iu.test(что.slice(м.index)) && ПОЛОТЕНЦЕ_В_РУКАХ.test(до)) continue;
+
+    if (/^(?:душ|ванн|бан|саун|полотенц|джакузи|shower|bath|jacuzzi|sauna)/iu.test(слово) && (РАССКАЗ_ОЧЕВИДЦА.test(до) || (РАССКАЗ.test(до) && !МОЕТСЯ_САМ.test(до)))) continue;
 
     if (/^душев/iu.test(слово) && /^[\p{L}]+\s+(?:кабин|комнат|зон)/iu.test(что.slice(м.index))) continue;
     if (/^бан/iu.test(слово) && !/(?<![\p{L}])(?:в|во|из|после|с|со|до|сходил\p{L}*|пош[её]л\p{L}*|пошли|топил\p{L}*|натопил\p{L}*|затопил\p{L}*|растопил\p{L}*|попарил\p{L}*)\s+(?:\p{L}+\s+)?$/iu.test(до)) continue;
@@ -73383,6 +74744,19 @@ const ЕДА_СУЩЕСТВИТЕЛЬНОЕ = /^(?:завтрак|обед|уж�
 
 const ХОТЯТ_ЕСТЬ = /(?<![\p{L}])(?:не\s+(?:успе|смог|удал)|соглас|предл|приглас|хоч|хот[еи]|собир|собрал|планир|договор|мечта|зва[лт]|позва|прос|попрос|вел[еи]|забы|надо(?![\p{L}])|нужно|пора(?![\p{L}])|должн|обещ|намер|надея)\p{L}*\s+(?:[\p{L}-]+\s+){0,3}$/iu;
 const НЕСЁТ = /(?<![\p{L}])(?:стакан|стаканчик|чашк|чашеч|кружк|поднос|термос|прин[её]с|прив[её]з|н[её]с|протян|держ|купи)\p{L}*[\s:,—-]+(?:\p{L}+\s+)?$/iu;
+
+
+const ЕДА_В_ПАДЕЖЕ = /^(?:завтрак|обед|ужин|перекус|ланч)(?:у|е|ам|ах)(?![\p{L}])/iu;
+
+const ЧЕГО_ЕДА = /^(?:завтрак|обед|ужин|перекус|ланч)(?:а|ов)(?![\p{L}])/iu;
+const ДО_ЧЕГО = /(?<![\p{L}])(?:нет|не\s+(?:было|будет)|(?<!(?:по|из-за)\s)(?:отсутстви|дедлайн|срок|поиск|требовани|просьб|запах|аромат|приготовлени|сервировк|остатк|поднос|порци|меню|приглашени|отмен|аудит|доставк)\p{L}*|(?:сбеж|убеж|уклон|увильн)\p{L}*\s+от)\s+(?:(?!(?:начал|конец|конц|середин|окончани)\p{L}*\s)[\p{L}-]+\s+){0,2}$/iu;
+
+const РАЗГОВОР_О = /(?<![\p{L}])(?:про|насч[её]т|по\s+поводу|about)\s+(?:(?!(?:и|а|но|and|but)\s)[\p{L}«»"'’-]+\s+){1,5}(?:и|или|and|or)\s+(?:(?:the|a|his|her|their|my|our)\s+)?$/iu;
+
+
+const ПРОСЯТ_ЕДУ = /(?<!(?<![\p{L}])(?:по|из-за)\s)(?<![\p{L}])(?:потребова|требу|требовани|просьб|попроси|проси(?:л|т)|предлож|предлага|приглас|приглаша|планиру|планирова|обсужда|обсуди|отмени|проспа|demand(?:ed|s|ing)|request(?:ed|s|ing)|suggest(?:ed|s|ing)|plann|discuss(?:ed|es|ing)|cancel(?:l?ed|s|l?ing)|miss(?:ed|ing))\p{L}*\s+(?:(?!(?:и|а|но|за|во|после|ради|and|but|over|during|after)\s)[\p{L}«»"'’-]+\s+){0,3}$|(?<![\p{L}])no\s+$/iu;
+
+const ПЕРЕГРЫЗ = /(?<![\p{L}])перекуси(?:л[аи]?|вши|в|ть|т)\s*(?:зубами|клыками|плоскогубцами|кусачками|щипцами)?\s+(?:(?!\p{L}+(?:ом|ем|ами|ями|ью)\s)(?!(?:у|в|на|во|возле|около|под|над|с|со|за|и|а|из|без|перед|вместе)\s)[\p{L}-]+\s+){0,2}(?!\p{L}*(?:ом|ем|ой|ей|ами|ями|ью)(?![\p{L}]))(?:телефон|смартфон|планшет|наушник|зарядк|провод|кабел|шнур|вер[её]вк|канат|трос|цеп|звен|проволок|нит[ькио]|леск|зам(?:ок|к)|дужк|реш[её]тк|прут|поводо?к|ошейник|ремен|ремеш|карандаш|сигар|зубочистк|стеб|горло|ше[юя]|глотк|хреб|артери|запясть|пал(?:ец|ьц)|кост[ьи])\p{L}*/giu;
 function неЕдаАСлово(что, найдено, минуты) {
   const до = что.slice(0, найдено.index), от = что.slice(найдено.index);
 
@@ -73392,12 +74766,15 @@ function неЕдаАСлово(что, найдено, минуты) {
   if (/^кофе с /iu.test(от) && !/^.{7}\p{Lu}/u.test(от) && НЕСЁТ.test(до) && !ЕЛ_САМ.test(что)) return true;
   if (!ЕДА_СУЩЕСТВИТЕЛЬНОЕ.test(от)) return false;
 
+  if ((ЕДА_В_ПАДЕЖЕ.test(от) && !/(?<![\p{L}])на\s+(?:\p{L}+[оеё]м\s+){1,3}$/iu.test(до)) || (ЧЕГО_ЕДА.test(от) && ДО_ЧЕГО.test(до)) || РАЗГОВОР_О.test(до) || ПРОСЯТ_ЕДУ.test(до)) return true;
+
   const в = от.match(/^(?:(?!\s(?:и|а|and)\s)[^.,;]){0,60}?\s(?:в|на|к|at|by)\s+(\d{1,2}):(\d{2})(?!\d)/iu);
   return !!в && +в[1] * 60 + +в[2] > минуты + 15;
 }
 
 const ЕДА_ВСЕ = new RegExp(ВИДЫ_БЫТА.eat.rx.source, 'giu');
-function едаВСтроке(что, минуты) {
+function едаВСтроке(строка, минуты) {
+  const что = строка.replace(ПЕРЕГРЫЗ, м => ' '.repeat(м.length));
   const есть = ГЛАГОЛ_ЕДЫ.test(что), s = что.replace(НЕ_ЕЛИ_ВСЕ, м => ' '.repeat(м.length));
   for (const м of s.matchAll(ЕДА_ВСЕ)) if (!обещаноНеСделано(s, м.index) && (есть || !неЕдаАСлово(что, м, минуты))) return м;
   return null;
@@ -75324,7 +76701,10 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
 
   __webpack_require__.d(__webpack_exports__, {
     FQ: () => (  длинныйСписок),
-    Gg: () => (  раскрытьПорцию)
+    Gg: () => (  раскрытьПорцию),
+    NC: () => (  раннееВЛенте),
+    jo: () => (  порциями),
+    y0: () => (  длиннаяЛента)
   });
 
 
@@ -75355,6 +76735,19 @@ function длинныйСписок(пункты, классСписка, под
 
 
 
+
+
+function порциями(пункты, тег = 'div') {
+  const все = (Array.isArray(пункты) ? пункты : []).filter(Boolean);
+  if (все.length <= ВИДНО_СРАЗУ + 15) return { класс: '', тело: все.join('') };
+  const порции = [];
+  for (let i = ВИДНО_СРАЗУ; i < все.length; i += ПОРЦИЯ) порции.push(`<template class="hud-more-tpl">${все.slice(i, i + ПОРЦИЯ).join('')}</template>`);
+  return { класс: ' hud-longlist', тело: все.slice(0, ВИДНО_СРАЗУ).join('') + порции.join('')
+    + `<${тег} class="hud-more-li"><button type="button" class="hud-more-btn" data-more-left="${все.length - ВИДНО_СРАЗУ}">Показать ранние <b>${все.length - ВИДНО_СРАЗУ}</b></button></${тег}>` };
+}
+
+
+
 function раскрытьПорцию(кнопка) {
   const список = кнопка && кнопка.closest('.hud-longlist');
   if (!список) return [];
@@ -75363,13 +76756,45 @@ function раскрытьПорцию(кнопка) {
   const узлы = [...шаблон.content.childNodes];
   шаблон.replaceWith(шаблон.content);
   const осталось = [...список.querySelectorAll('template.hud-more-tpl')].reduce((n, т) => n + т.content.children.length, 0);
-  if (!осталось) кнопка.remove();
+  if (!осталось) (кнопка.closest('.hud-more-li') || кнопка).remove();
   else {
     кнопка.dataset.moreLeft = String(осталось);
     const число = кнопка.querySelector('b');
     if (число) число.textContent = String(осталось);
   }
   return узлы.filter(у => у.nodeType === 1);
+}
+
+
+
+
+
+const ЛЕНТЫ_СРАЗУ = 60;
+
+function длиннаяЛента(html, границы) {
+  const n = Array.isArray(границы) ? границы.length : 0;
+  if (n <= ЛЕНТЫ_СРАЗУ + 20) return html;
+  const резы = [];
+  for (let i = n - ЛЕНТЫ_СРАЗУ; i > 0; i -= ЛЕНТЫ_СРАЗУ) резы.unshift(i);
+  const порции = резы.map((i, k) => { const от = k ? резы[k - 1] : 0; return `<template class="hud-feed-tpl" data-n="${i - от}">${html.slice(границы[от], границы[i])}</template>`; });
+  const скрыто = n - ЛЕНТЫ_СРАЗУ;
+  return `<div class="hud-feed-older"><button type="button" class="hud-more-btn hud-feed-more">Показать ранние <b>${скрыто}</b></button>${порции.join('')}</div>` + html.slice(0, границы[0]) + html.slice(границы[n - ЛЕНТЫ_СРАЗУ]);
+}
+
+function раннееВЛенте(короб) {
+  const порция = короб && [...короб.querySelectorAll(':scope > template.hud-feed-tpl')].pop();
+  if (!порция) { короб?.remove(); return []; }
+  const лента = короб.parentElement, снизу = лента.scrollHeight - лента.scrollTop;
+  const узлы = [...порция.content.children], n = Number(порция.dataset.n) || узлы.length;
+
+  const вФокусе = короб.contains(document.activeElement);
+  короб.after(порция.content);
+  порция.remove();
+  const число = короб.querySelector('b'), осталось = (Number(число?.textContent) || 0) - n;
+  if (!короб.querySelector('template.hud-feed-tpl')) { короб.remove(); if (вФокусе && узлы[0]) { узлы[0].tabIndex = -1; узлы[0].focus({ preventScroll: true }); } }
+  else if (число) число.textContent = String(осталось);
+  лента.scrollTop = лента.scrollHeight - снизу;
+  return узлы;
 }
 
 
@@ -77313,16 +78738,20 @@ function телоЧар(блок, список) {
   var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./utils.js");
   var _avatars_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./avatars.js");
   var _icons_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./render/icons.js");
-  var _msg_feed_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./render/msg-feed.js");
-  var _phone_common_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./render/phone-common.js");
-  var _msg_parts_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./render/msg-parts.js");
-  var _phone_settings_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./render/phone-settings.js");
-  var _names_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("./names.js");
-  var _settings_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("./settings.js");
-  var _user_chat_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("./user-chat.js");
-  var _phone_owner_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("./phone-owner.js");
-  var _phone_hand_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("./phone-hand.js");
-  var _phone_st_link_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("./phone-st-link.js");
+  var _long_list_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./render/long-list.js");
+  var _msg_feed_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./render/msg-feed.js");
+  var _phone_common_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./render/phone-common.js");
+  var _msg_parts_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./render/msg-parts.js");
+  var _phone_settings_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("./render/phone-settings.js");
+  var _names_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("./names.js");
+  var _settings_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("./settings.js");
+  var _user_chat_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("./user-chat.js");
+  var _phone_owner_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("./phone-owner.js");
+  var _phone_hand_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("./phone-hand.js");
+  var _phone_st_link_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("./phone-st-link.js");
+  var _group_look_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__("./group-look.js");
+
+
 
 
 
@@ -77357,18 +78786,18 @@ function строкаВводаИгрока({ где, чат, черновикВ
   const игрок = рука || (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  ._D)();
   const фото = (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .C4)((0,_avatars_js__WEBPACK_IMPORTED_MODULE_1__  .An)(игрок));
   const лицо = фото ? `<i class="hud-uc-me has-img" style="background-image:url('${фото}')"></i>` : '<i class="hud-uc-me">' + (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .QF)(игрок, 1)) + '</i>';
-  const черн = (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .XN)((0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .Cg)(где, чат));
+  const черн = (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .XN)((0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .Cg)(где, чат));
   const кто = (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .FQ)(игрок));
 
 
-  const потом = !phoneST && (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .PL)(номер, где, чат);
-  const раньше = !phoneST && !рука && (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .X_)(номер, где, чат, строки, имена || [игрок]);
+  const потом = !phoneST && (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .PL)(номер, где, чат);
+  const раньше = !phoneST && !рука && (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .X_)(номер, где, чат, строки, имена || [игрок]);
 
 
 
   const статус = phoneST && печатает !== null
     ? '<div class="hud-uc-status"><span class="hud-ask-typing"><i></i><i></i><i></i></span><span class="hud-uc-status-text">' + (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(печатает ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .FQ)(печатает) + ' печатает…' : 'Печатают…') + '</span></div>'
-    : '<div class="hud-uc-status' + (потом || раньше ? ' is-later' : '') + '"' + (раньше ? ' data-uc-unread="1"' : '') + (потом || раньше ? '>' + (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .r$)(!потом) : ' hidden>') + '</div>';
+    : '<div class="hud-uc-status' + (потом || раньше ? ' is-later' : '') + '"' + (раньше ? ' data-uc-unread="1"' : '') + (потом || раньше ? '>' + (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .r$)(!потом) : ' hidden>') + '</div>';
   return статус
     + (рука ? '<div class="hud-uc-hand-note">✋ Пишете с телефона ' + кто + ' — от имени владельца</div>' : '')
     + (черновикВладельца ? '<div class="hud-uc-owner-draft">✎ ' + (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .FQ)(владелец)) + ' · не отправлено: «' + (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(черновикВладельца)) + '»</div>' : '')
@@ -77385,12 +78814,12 @@ function строкаВводаИгрока({ где, чат, черновикВ
 
 
 function плашкаРуки(владелец, рука, uid = '') {
-  if (!(0,_phone_hand_js__WEBPACK_IMPORTED_MODULE_11__  .DY)()) return '';
-  if ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_10__  .b0)(String(uid).startsWith('phone2-') ? 'phx' : 'cm')) return '';
+  if (!(0,_phone_hand_js__WEBPACK_IMPORTED_MODULE_12__  .DY)()) return '';
+  if ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_11__  .b0)(String(uid).startsWith('phone2-') ? 'phx' : 'cm')) return '';
   const игрок = (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  ._D)();
-  if ((0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .ZJ)(владелец, (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .aq)(игрок))) return '';
+  if ((0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .ZJ)(владелец, (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .aq)(игрок))) return '';
   const кто = (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .FQ)(владелец || ''));
-  if (рука && (0,_phone_hand_js__WEBPACK_IMPORTED_MODULE_11__  .Tc)(рука, игрок)) {
+  if (рука && (0,_phone_hand_js__WEBPACK_IMPORTED_MODULE_12__  .Tc)(рука, игрок)) {
     const открыт = рука.открыт === true;
     return '<div class="hud-hand-bar is-mine ' + (открыт ? 'is-open' : 'is-locked') + '" data-edit="phn/hd">'
       + '<span class="hud-hand-state">✋ <b>Телефон ' + кто + ' у вас</b><small>' + (открыт ? 'открыт — можно писать контактам от имени владельца' : 'заблокирован — читать можно, писать нельзя') + '</small></span>'
@@ -77416,15 +78845,15 @@ function кнопкиПузыря(пузырь) {
   if (!пузырь || !пузырь.closest) return '';
   const телоЧата = пузырь.closest('.hud-phone-subbody[data-user-chat]');
 
-  if (!телоЧата || (_settings_js__WEBPACK_IMPORTED_MODULE_8__  .W0.userChat === false && !телоЧата.hasAttribute('data-uc-own'))) return '';
+  if (!телоЧата || (_settings_js__WEBPACK_IMPORTED_MODULE_9__  .W0.userChat === false && !телоЧата.hasAttribute('data-uc-own'))) return '';
 
-  if (телоЧата.hasAttribute('data-gp-key') && (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_12__  .am)()) return '';
+  if (телоЧата.hasAttribute('data-gp-key') && (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_13__  .am)()) return '';
   const кто = (пузырь.closest('.hud-msg-content')?.querySelector('.hud-msg-sender')?.textContent || '').trim();
   let имена = [(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  ._D)()];
   try { const из = JSON.parse(пузырь.closest('.hud-phone-subbody[data-user-chat]').dataset.ucNames || '[]'); if (Array.isArray(из) && из.length) имена = из; } catch (_) {   }
 
   const рукой = !!пузырь.closest('.hud-phone-subbody[data-uc-hand]');
-  const свой = (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .ZJ)(кто, имена) && (!рукой || !!пузырь.querySelector('.hud-msg-by'));
+  const свой = (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .ZJ)(кто, имена) && (!рукой || !!пузырь.querySelector('.hud-msg-by'));
 
   const прочитан = /^(?:read|прочитан\S*)$/.test(String(пузырь.dataset.st || ''));
   return '<div class="hud-uc-actions">'
@@ -77435,13 +78864,74 @@ function кнопкиПузыря(пузырь) {
 }
 
 
+const прич = (n, один, два, пять) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? один : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? два : пять);
+const числоУчастников = (n) => прич(n, 'участник', 'участника', 'участников');
+const фонБуквы = (имя) => `linear-gradient(150deg, ${_avatars_js__WEBPACK_IMPORTED_MODULE_1__  .ll[(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .p7)(имя) % _avatars_js__WEBPACK_IMPORTED_MODULE_1__  .ll.length]}, rgba(0,0,0,.55))`;
 
-function участникиHTML(pp, контакты) {
-  return String(pp).split(/[;,]/).map(s => s.trim()).filter(Boolean).map(имя => {
-    const л = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .I9)(контакты, имя);
-    if (!л) return (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(имя));
-    return л.ярлык ? (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .KY)(л.сохранён, л, { пузырь: false }) : (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(л.сохранён));
-  }).join(', ');
+
+function людиГруппы(чат, владелец, собеседники) {
+  const состав = [...new Set(String(чат.participants || '').split(/[;,]/).map(s => s.trim()).filter(Boolean))];
+
+
+  const сам = найтиИмя(состав.map(и => [и]), владелец);
+  const люди = [владелец, ...состав.filter((_, i) => i !== сам)].filter(Boolean);
+  for (const имя of собеседники) if (найтиИмя(люди.map(л => [л]), имя) < 0) люди.push(имя);
+  return люди;
+}
+
+function найтиИмя(записи, имя) {
+  const точно = записи.findIndex(з => з.some(н => н && н.toLowerCase() === String(имя).toLowerCase()));
+  return точно >= 0 ? точно : записи.findIndex(з => з.some(н => н && (0,_names_js__WEBPACK_IMPORTED_MODULE_8__  .GE)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .FQ)(н), (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .FQ)(имя))));
+}
+
+
+const УЗОР = [['M-7-5h14v9H1l-4 4V4h-4z', 'b'], ['M0-6l1.8 4.2L6 0 1.8 1.8 0 6l-1.8-4.2L-6 0l4.2-1.8z', 's'], ['M0 5C-8 0-6-6-2.6-5.4-1-5 0-3.4 0-3.4S1-5 2.6-5.4C6-6 8 0 0 5z', 'h']];
+const дуга = (r, n, от, до) => Array.from({ length: n }, (_, i) => {
+  const a = (от + (до - от) * i / (n - 1)) * Math.PI / 180, [d, вид] = УЗОР[(i + (r > 80 ? 1 : 0)) % УЗОР.length];
+  return `<g transform="translate(${(160 + r * 1.18 * Math.cos(a)).toFixed(1)} ${(58 + r * .8 * Math.sin(a)).toFixed(1)}) rotate(${(i * 37) % 44 - 22}) scale(${r > 80 ? .8 : 1})"><path class="${вид}" d="${d}"/></g>`;
+}).join('');
+const УЗОР_ГРУППЫ = `<svg class="hud-pgi-art" viewBox="0 0 320 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="r1">${дуга(60, 5, 150, 262)}${дуга(60, 5, 278, 390)}</g><g class="r2">${дуга(92, 4, 158, 222)}${дуга(92, 4, 318, 382)}${дуга(122, 3, 170, 202)}${дуга(122, 3, 338, 370)}</g></svg>`;
+const КАМЕРА = '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3.4l1.5-2.6h6.2l1.5 2.6H20a1.6 1.6 0 0 1 1.6 1.6v7.6A1.6 1.6 0 0 1 20 19.3H4a1.6 1.6 0 0 1-1.6-1.6v-7.6A1.6 1.6 0 0 1 4 8.5z"/><circle cx="12" cy="13.6" r="3.3"/></svg>';
+const КИСТЬ = '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.6h16v12.8H4z"/><path d="m4 15 4.4-4 3.6 3.2 3-2.6 5 4.2"/><path d="M15.5 9.2h.01"/></svg>';
+const ГАЛОЧКА = '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.6 4.6L19 7.4"/></svg>';
+const КРЕСТИК = '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+
+
+
+
+
+
+function окноГруппыHTML({ название, люди, владелец, сообщения, контакты, дата, общий, имена, переименовать }) {
+
+  const пишут = new Map();
+  сообщения.forEach((s, i) => { const р = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_4__  .z0)(s); if (!р.черновик) пишут.set(р.кто, [...(пишут.get(р.кто) || []), i]); });
+  const всего = [...пишут.values()].reduce((n, и) => n + и.length, 0);
+  const записи = люди.map(имя => { const л = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .I9)(контакты, имя); return [имя, л?.настоящее, л?.сохранён]; });
+  const чьи = люди.map(() => []);
+  for (const [кто, номера] of пишут) чьи[(0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_4__  .tb)(кто, владелец) ? 0 : найтиИмя(записи, кто)]?.push(...номера);
+  const ряды = люди.map((имя, i) => {
+    const л = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .I9)(контакты, имя), владеет = i === 0, вид = л ? л.сохранён : (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .FQ)(имя);
+    const его = чьи[i];
+    const когда = его.length ? (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_4__  .Hl)(сообщения, Math.max(...его), дата) : '';
+    const метка = (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .ZJ)(имя, имена) ? 'вы' : владеет ? 'владелец' : '';
+    return `<div class="hud-pgi-man${владеет ? ' is-owner' : ''}">${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .WA)((0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .GP)(вид, л), 'hud-pgi-face', фонБуквы(вид), '', вид)}<span class="hud-pgi-who"><span class="hud-pgi-nm"><b data-i18n-skip>${л && л.ярлык ? (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .KY)(л.сохранён, л, { пузырь: false }) : (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(вид))}</b>${метка ? `<em>${метка}</em>` : ''}</span>
+      <small>${его.length ? `<span>${прич(его.length, 'сообщение', 'сообщения', 'сообщений')}</span>${когда ? `<span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(когда)}</span>` : ''}` : '<span>пока молчит</span>'}</small></span></div>`;
+  }).join('');
+  return `<template class="hud-pgi-t"><div class="hud-pgi" role="dialog" aria-label="Сведения о группе">
+    <div class="hud-pgi-bar"><span class="hud-phone-back" role="button" tabindex="0" aria-label="Назад в чат" title="Назад в чат">⟨</span><b>Группа</b></div>
+    <div class="hud-pgi-scroll">
+      <div class="hud-pgi-hero">${УЗОР_ГРУППЫ}
+        <button type="button" class="hud-pgi-pic" data-pgi="pic" aria-label="Сменить картинку группы" title="Сменить картинку группы">${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .WA)(название, 'hud-pgi-ava', фонБуквы(название), '', название, общий)}<span class="hud-pgi-cam">${КАМЕРА}</span></button>
+        ${переименовать ? `<button type="button" class="hud-pgi-name" data-pgi="name" title="Изменить название"><span data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(название))}</span>${_icons_js__WEBPACK_IMPORTED_MODULE_2__  .p.pen}</button>` : `<div class="hud-pgi-name"><span data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(название))}</span></div>`}
+        <div class="hud-pgi-form" hidden><input type="text" autocomplete="off" enterkeyhint="done" aria-label="Название группы"><button type="button" class="is-ok" data-pgi="name-ok" aria-label="Сохранить" title="Сохранить">${ГАЛОЧКА}</button><button type="button" data-pgi="name-no" aria-label="Отмена" title="Отмена">${КРЕСТИК}</button></div>
+        <div class="hud-pgi-note" role="status"></div>
+        <div class="hud-pgi-sum"><span>${числоУчастников(люди.length)}</span><span>${прич(всего, 'сообщение', 'сообщения', 'сообщений')}</span></div>
+      </div>
+      <div class="hud-pgi-acts"><button type="button" data-pgi="pic">${КАМЕРА}<span>Фото</span></button><button type="button" data-pgi="wall" title="Фон этого чата">${КИСТЬ}<span>Фон</span></button><button type="button" data-pgi="unpic" title="Убрать картинку группы" hidden>${КРЕСТИК}<span>Убрать</span></button></div>
+      <div class="hud-pgi-tabs" role="tablist"><button type="button" role="tab" data-pgi-tab="men"><span>Участники</span> <i>${люди.length}</i></button><button type="button" role="tab" data-pgi-tab="media"><span>Медиа</span> <i>0</i></button></div>
+      <div class="hud-pgi-men" data-pgi-pane="men" role="tabpanel">${ряды}</div>
+      <div data-pgi-pane="media" role="tabpanel" hidden></div>
+    </div></div></template>`;
 }
 
 
@@ -77450,14 +78940,14 @@ const ЗНАЧОК_ЗАНОВО = '<svg class="hud-uc-regen-ico" viewBox="0 0 24
 const сутьСтроки = (s) => { const t = String(s || ''); const i = t.indexOf(':'); return (i >= 0 ? t.slice(i + 1) : t).split('|')[0].replace(/\s+/g, ' ').trim(); };
 
 function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, контакты = null, рука = null, { перегенерация = {}, номер = null } = {}) {
-  (0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_6__  .GY)();
+  (0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_7__  .GY)();
   const chatKeys = Object.keys(chatsMap || {});
   if (chatKeys.length === 0) return '';
 
 
   let chatList = `<div class="hud-phone-chat-list">` + плашкаРуки(mainCharName, рука, uid);
 
-  const рукойИгрока = !!рука && рука.открыт === true && (0,_phone_hand_js__WEBPACK_IMPORTED_MODULE_11__  .Tc)(рука, (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  ._D)());
+  const рукойИгрока = !!рука && рука.открыт === true && (0,_phone_hand_js__WEBPACK_IMPORTED_MODULE_12__  .Tc)(рука, (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  ._D)());
   let chatBodies = ``;
 
   chatKeys.forEach((rawChatName, idx) => {
@@ -77500,16 +78990,16 @@ function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, контак
 
 
 
-    const именаИгрокаЗдесь = (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .aq)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  ._D)(), контакты);
+    const именаИгрокаЗдесь = (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .aq)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  ._D)(), контакты);
 
     const телефонЧата = String(uid).startsWith('phone2-') ? 'phx' : 'cm';
-    const свойТелефон = (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_10__  .b0)(телефонЧата) || (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .ZJ)(activeOwner, именаИгрокаЗдесь);
+    const свойТелефон = (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_11__  .b0)(телефонЧата) || (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .ZJ)(activeOwner, именаИгрокаЗдесь);
 
 
 
-    const пишетСам = (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_10__  .b0)(телефонЧата);
-    const участникИгрок = (свойТелефон || (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .KA)(rawChatName, { pp: chatObj.participants, ms: chatObj.messages }, именаИгрокаЗдесь));
-    const сИгроком = пишетСам || (_settings_js__WEBPACK_IMPORTED_MODULE_8__  .W0.userChat !== false && участникИгрок);
+    const пишетСам = (0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_11__  .b0)(телефонЧата);
+    const участникИгрок = (свойТелефон || (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .KA)(rawChatName, { pp: chatObj.participants, ms: chatObj.messages }, именаИгрокаЗдесь));
+    const сИгроком = пишетСам || (_settings_js__WEBPACK_IMPORTED_MODULE_9__  .W0.userChat !== false && участникИгрок);
 
     const рукой = рукойИгрока && !сИгроком && !свойТелефон;
 
@@ -77517,14 +79007,14 @@ function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, контак
 
 
     const counterparts = (() => {
-      const все = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .Nl)(chatObj.messages, activeOwner);
-      const игрок = все.filter(c => (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .ZJ)(c, именаИгрокаЗдесь));
+      const все = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .Nl)(chatObj.messages, activeOwner);
+      const игрок = все.filter(c => (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .ZJ)(c, именаИгрокаЗдесь));
       if (игрок.length < 2) return все;
-      const сохранён = игрок.find(c => именаИгрокаЗдесь.slice(1).some(з => (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .ZJ)(c, з))) || игрок[0];
+      const сохранён = игрок.find(c => именаИгрокаЗдесь.slice(1).some(з => (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .ZJ)(c, з))) || игрок[0];
       return все.filter(c => !игрок.includes(c) || c === сохранён);
     })();
-    const isGroupChat = свойТелефон ? (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .cL)(rawChatName, chatObj, именаИгрокаЗдесь, имя => (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .I9)(контакты, имя)?.настоящее || имя).length > 1 : Boolean(chatObj.participants) || counterparts.length > 1;
-    const keyIsOwner = !displayChatName || (0,_names_js__WEBPACK_IMPORTED_MODULE_7__  .xu)(displayChatName, activeOwner);
+    const isGroupChat = свойТелефон ? (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .cL)(rawChatName, chatObj, именаИгрокаЗдесь, имя => (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .I9)(контакты, имя)?.настоящее || имя).length > 1 : Boolean(chatObj.participants) || counterparts.length > 1;
+    const keyIsOwner = !displayChatName || (0,_names_js__WEBPACK_IMPORTED_MODULE_8__  .xu)(displayChatName, activeOwner);
 
     if (keyIsOwner) {
       if (!isGroupChat && counterparts.length === 1) {
@@ -77532,7 +79022,7 @@ function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, контак
       } else if (chatObj.participants) {
 
         const others = String(chatObj.participants).split(/[;,]/).map(s => s.trim())
-          .filter(Boolean).filter(n => !(0,_names_js__WEBPACK_IMPORTED_MODULE_7__  .xu)(n, activeOwner));
+          .filter(Boolean).filter(n => !(0,_names_js__WEBPACK_IMPORTED_MODULE_8__  .xu)(n, activeOwner));
         if (others.length) displayChatName = others.slice(0, 3).join(', ') + (others.length > 3 ? '…' : '');
       } else if (counterparts.length > 1) {
         displayChatName = counterparts.slice(0, 3).join(', ') + (counterparts.length > 3 ? '…' : '');
@@ -77541,7 +79031,7 @@ function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, контак
     if (!displayChatName) displayChatName = 'Без названия';
 
 
-    const личность = isGroupChat ? null : (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .I9)(контакты, displayChatName);
+    const личность = isGroupChat ? null : (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .I9)(контакты, displayChatName);
     if (личность) displayChatName = личность.сохранён;
 
 
@@ -77549,37 +79039,43 @@ function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, контак
 
     const сообщения = Array.isArray(chatObj.messages) ? chatObj.messages : [];
     let последнееСВременем = -1;
-    сообщения.forEach((m, i) => { if ((0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .I)(m)) последнееСВременем = i; });
-    const latestTime = последнееСВременем >= 0 ? (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_3__  .Hl)(сообщения, последнееСВременем, sceneDate) : '';
-    const unreadCount = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_3__  .Db)(сообщения, activeOwner).length;
+    сообщения.forEach((m, i) => { if ((0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .I)(m)) последнееСВременем = i; });
+    const latestTime = последнееСВременем >= 0 ? (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_4__  .Hl)(сообщения, последнееСВременем, sceneDate) : '';
+    const unreadCount = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_4__  .Db)(сообщения, activeOwner).length;
 
 
 
     let preview = '';
     if (Array.isArray(chatObj.messages) && chatObj.messages.length) {
       const lastRaw = String(chatObj.messages[chatObj.messages.length - 1] || '');
-      const послед = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_3__  .z0)(lastRaw);
+      const послед = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_4__  .z0)(lastRaw);
       let p = послед.текст;
-      p = (0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_5__  .j3)(p).replace(/\[(?:VOICE|ГОЛОС)_?\d{0,2}:?\d{0,2}\]/gi, '🎤 Голосовое сообщение')
+      p = (0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_6__  .j3)(p).replace(/\[(?:VOICE|ГОЛОС)_?\d{0,2}:?\d{0,2}\]/gi, '🎤 Голосовое сообщение')
            .replace(/\[(?:VIDEO|ВИДЕО|VID|РОЛИК)[ _]?\d{0,2}:?\d{0,2}\s*:?\s*([^\]]*)\]/gi, (mm, d) => '🎬 Видео' + (d.trim() ? ': ' + d.trim() : ''))
-           .replace(/\[(?:PHOTO|ФОТО|IMG|СНИМОК)\s*:?\s*([^\]]*)\]/gi, (mm, d) => { const о = (0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_5__  .hY)(d).описание; return '📷 Фото' + (о ? ': ' + о : ''); })
+           .replace(/\[(?:PHOTO|ФОТО|IMG|СНИМОК)\s*:?\s*([^\]]*)\]/gi, (mm, d) => { const о = (0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_6__  .hY)(d).описание; return '📷 Фото' + (о ? ': ' + о : ''); })
            .replace(/\[(?:CALL|ЗВОНОК)\s*:?\s*([^\]]*)\]/gi, (mm, b) => /пропущ|missed/i.test(b) ? '📞 Пропущенный звонок' : '📞 Звонок')
            .replace(/\[\s*(?:удалено|deleted?|черновик|draft)\s*\]|✓+/gi, '').trim();
 
 
       if (послед.удалено) p = '🚫 Сообщение удалено';
-      else if (послед.черновик && (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_3__  .tb)(послед.кто, activeOwner) && p) p = 'Черновик: ' + p;
+      else if (послед.черновик && (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_4__  .tb)(послед.кто, activeOwner) && p) p = 'Черновик: ' + p;
 
       preview = p.length > 46 ? p.slice(0, 45).replace(/[\uD800-\uDBFF]$/, '') + '…' : p;
     }
     const avaColor = _avatars_js__WEBPACK_IMPORTED_MODULE_1__  .ll[(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .p7)(displayChatName) % _avatars_js__WEBPACK_IMPORTED_MODULE_1__  .ll.length];
     const isGroup = свойТелефон ? isGroupChat : Boolean(chatObj.participants);
-    const общий = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .Dw)(chatObj, displayChatName, activeOwner);
+    const группа = isGroup || isGroupChat;
+    const общий = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .Dw)(chatObj, displayChatName, activeOwner) || (группа && !!(0,_group_look_js__WEBPACK_IMPORTED_MODULE_14__  .Jj)(displayChatName));
+
+
+    const этоЧат = (и) => String(и || '').trim().toLowerCase() === displayChatName.toLowerCase();
+    const самПишет = группа && сообщения.some(s => { const { от, кому } = (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .Ku)(s); return этоЧат(от) && кому && !этоЧат(кому); });
+    const люди = группа ? людиГруппы(chatObj, activeOwner, [...counterparts.filter(и => и !== displayChatName && (0,_group_look_js__WEBPACK_IMPORTED_MODULE_14__  .TC)(и) !== (0,_group_look_js__WEBPACK_IMPORTED_MODULE_14__  .TC)(rawChatName)), ...(самПишет ? [displayChatName] : [])]) : [];
 
     chatList += `<button class="hud-phone-chat-row${unreadCount > 0 ? ' is-unread' : ''}" data-chat-target="subchat-${uid}-${idx}">
-      ${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .WA)((0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .GP)(displayChatName, личность), 'hud-phone-chat-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, isGroup ? '<i class="hud-phone-chat-group">👥</i>' : '', displayChatName, общий)}
+      ${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .WA)((0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .GP)(displayChatName, личность), 'hud-phone-chat-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, isGroup ? '<i class="hud-phone-chat-group">👥</i>' : '', displayChatName, общий)}
       <span class="hud-phone-chat-meta">
-        <b>${личность && личность.ложное ? (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .F0)() : ''}${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .KY)(displayChatName, личность, { пузырь: false })}</b>
+        <b${группа ? ' data-i18n-skip' : ''}>${личность && личность.ложное ? (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .F0)() : ''}${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .KY)(displayChatName, личность, { пузырь: false })}</b>
         <small>${preview ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(preview) : 'Нет сообщений'}</small>
       </span>
       <span class="hud-phone-chat-side">
@@ -77589,29 +79085,32 @@ function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, контак
     </button>`;
 
 
-    const лента = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_3__  .Xf)(chatObj.messages, { переписка: [activeOwner, rawChatName],
-      зеркало: (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_9__  .ao)(chatObj.messages), owner: activeOwner, сцена: sceneDate, черновикВПоле: true, блокВПоле: true, цветаИмён: isGroupChat, имяНаЭкране: (кто) => ((0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .I9)(контакты, кто) || { сохранён: кто }).сохранён, личность: (кто) => (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .I9)(контакты, кто) });
+
+    const хозяин = (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .FQ)(activeOwner || '').trim().toLowerCase();
+    const ктоПишет = (кто) => (хозяин && (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .FQ)(кто || '').trim().toLowerCase() === хозяин ? null : (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .I9)(контакты, кто));
+    const лента = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_4__  .Xf)(chatObj.messages, { переписка: [activeOwner, группа ? (0,_group_look_js__WEBPACK_IMPORTED_MODULE_14__  .TC)(rawChatName) : rawChatName],
+      зеркало: (0,_user_chat_js__WEBPACK_IMPORTED_MODULE_10__  .ao)(chatObj.messages), owner: activeOwner, сцена: sceneDate, черновикВПоле: true, блокВПоле: true, цветаИмён: isGroupChat, имяНаЭкране: (кто) => (ктоПишет(кто) || { сохранён: кто }).сохранён, личность: ктоПишет });
     const строкаВСети = !isGroupChat && лента.вСети && !лента.блокировка ? `<span class="hud-phone-online">в сети: ${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(лента.вСети)}</span>` : '';
-    const ключФона = (0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_6__  .ln)(displayChatName);
+    const ключФона = (0,_phone_settings_js__WEBPACK_IMPORTED_MODULE_7__  .ln)(группа ? (0,_group_look_js__WEBPACK_IMPORTED_MODULE_14__  .E0)(displayChatName) : displayChatName);
 
 
     const диалогИгрока = !isGroupChat && участникИгрок;
-    chatBodies += `<div class="hud-phone-subbody"${диалогИгрока ? ' data-shot-player-chat="1"' : ''} id="subchat-${uid}-${idx}" data-chat-key="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(rawChatName)}"${chatObj.gpKey ? ` data-gp-key="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(chatObj.gpKey)}"` : ''} data-read-owner="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(activeOwner)}"${isGroup ? ' data-chat-group="1"' : ''}${сИгроком ? ` data-user-chat="1"${пишетСам ? ' data-uc-own="1"' : ''} data-uc-names="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(JSON.stringify(именаИгрокаЗдесь))}"` : рукой ? ` data-user-chat="1" data-uc-hand="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(activeOwner)}" data-uc-names="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(JSON.stringify([activeOwner]))}"` : ''}>
-      <div class="hud-phone-header"><span class="hud-phone-back">⟨</span>${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .WA)((0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .GP)(displayChatName, личность), 'hud-phone-head-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, '', displayChatName, общий)}<div class="hud-phone-title-group" ${chatObj.participants ? 'style="cursor:pointer;" title="Нажми, чтобы увидеть участников"' : ''}><span class="hud-phone-name">${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .KY)(displayChatName, личность)}${chatObj.participants ? ' <span style="font-size:0.8em; color: color-mix(in srgb, currentColor 70%, #8a8690);">▾</span>' : ''}</span>${строкаВСети}${личность && личность.ложное ? (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_4__  .ct)(личность) : ''}${chatObj.participants ? `<div class="hud-phone-participants-list">${_icons_js__WEBPACK_IMPORTED_MODULE_2__  .p.people} Участники: ${участникиHTML(chatObj.participants, контакты)}</div>` : ''}</div><span class="hud-phone-options" data-chat-bg="${ключФона}" role="button" tabindex="0" aria-label="Фон этого чата" title="Фон этого чата">⋮</span></div>
+    chatBodies += `<div class="hud-phone-subbody"${диалогИгрока ? ' data-shot-player-chat="1"' : ''} id="subchat-${uid}-${idx}" data-chat-key="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(rawChatName)}"${chatObj.gpKey ? ` data-gp-key="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(chatObj.gpKey)}"` : ''} data-read-owner="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(activeOwner)}"${isGroup ? ' data-chat-group="1"' : ''}${группа ? ` data-group-win="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(displayChatName)}"` : ''}${сИгроком ? ` data-user-chat="1"${пишетСам ? ' data-uc-own="1"' : ''} data-uc-names="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(JSON.stringify(именаИгрокаЗдесь))}"` : рукой ? ` data-user-chat="1" data-uc-hand="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(activeOwner)}" data-uc-names="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(JSON.stringify([activeOwner]))}"` : ''}>
+      <div class="hud-phone-header"><span class="hud-phone-back">⟨</span>${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .WA)((0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .GP)(displayChatName, личность), 'hud-phone-head-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, '', displayChatName, общий)}<div class="hud-phone-title-group"${группа ? ' role="button" tabindex="0" title="Открыть сведения о группе"' : ''}><span class="hud-phone-name"${группа ? ' data-i18n-skip' : ''}>${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .KY)(displayChatName, личность)}</span>${группа ? `<span class="hud-phone-online">${числоУчастников(люди.length)}</span>` : строкаВСети}${личность && личность.ложное ? (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_5__  .ct)(личность) : ''}</div><span class="hud-phone-options" data-chat-bg="${ключФона}" role="button" tabindex="0" aria-label="Фон этого чата" title="Фон этого чата">⋮</span></div>${группа ? окноГруппыHTML({ название: displayChatName, люди, владелец: activeOwner, сообщения, контакты, дата: sceneDate, общий, имена: именаИгрокаЗдесь, переименовать: !chatObj.gpKey }) : ''}
       <div class="hud-phone-chat-area${isGroupChat ? ' is-group' : ''}" data-bgk="${ключФона}">`;
 
 
 
     const activeDraft = лента.draft;
-    chatBodies += лента.html;
+    chatBodies += (0,_long_list_js__WEBPACK_IMPORTED_MODULE_3__  .y0)(лента.html, лента.границы);
 
     const ответ = сИгроком && перегенерация ? перегенерация[rawChatName] : null;
     const ms = Array.isArray(chatObj.messages) ? chatObj.messages : [];
     if (Array.isArray(ответ) && ответ.length && ms.length >= ответ.length && ms.slice(-ответ.length).every((s, i) => сутьСтроки(s) === сутьСтроки(ответ[i]))) {
       chatBodies += `<div class="hud-uc-regen-row"><button type="button" class="hud-uc-regen" data-uc="regen" title="Попросить другой ответ. Пока он печатается, его можно отменить — вернётся прежний">${ЗНАЧОК_ЗАНОВО}<span>Другой ответ</span></button></div>`;
     }
-    if (лента.блокировка) chatBodies += `</div><div class="hud-phone-input-bar is-blocked">${(0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_5__  .Bf)(лента.блокировка, лента.блокировка.время)}</div></div>`;
-    else if (сИгроком) chatBodies += `</div>${строкаВводаИгрока({ где: телефонЧата, чат: rawChatName, черновикВладельца: activeDraft, владелец: activeOwner, номер, строки: ms, имена: именаИгрокаЗдесь, phoneST: !!chatObj.gpKey && (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_12__  .am)(), печатает: chatObj.gpKey && (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_12__  .UM)() === chatObj.gpKey ? (isGroup ? '' : rawChatName) : null })}</div>`;
+    if (лента.блокировка) chatBodies += `</div><div class="hud-phone-input-bar is-blocked">${(0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_6__  .Bf)(лента.блокировка, лента.блокировка.время)}</div></div>`;
+    else if (сИгроком) chatBodies += `</div>${строкаВводаИгрока({ где: телефонЧата, чат: rawChatName, черновикВладельца: activeDraft, владелец: activeOwner, номер, строки: ms, имена: именаИгрокаЗдесь, phoneST: !!chatObj.gpKey && (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_13__  .am)(), печатает: chatObj.gpKey && (0,_phone_st_link_js__WEBPACK_IMPORTED_MODULE_13__  .UM)() === chatObj.gpKey ? (isGroup ? '' : rawChatName) : null })}</div>`;
     else if (рукой) chatBodies += `</div>${строкаВводаИгрока({ где: телефонЧата, чат: rawChatName, черновикВладельца: activeDraft, владелец: activeOwner, рука: activeOwner, номер })}</div>`;
     else chatBodies += `</div><div class="hud-phone-input-bar"><span class="hud-phone-attach">+</span><div class="hud-phone-inputfield ${activeDraft ? 'draft-active' : 'placeholder'}">${activeDraft ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(activeDraft) : 'Сообщение...'}</div><span class="hud-phone-send disabled">↑</span></div></div>`;
   });
@@ -78404,6 +79903,7 @@ function собратьЛенту(messages, { переписка = null, зер�
   const кружок = (подпись, кто) => { const л = ярлык(кто); return л && !лицо ? кружокПоИмени(подпись, л.настоящее) : кружокПоИмени(подпись); };
   const имяОтправителя = (подпись, кто) => { const л = ярлык(кто); return л ? `<span class="hud-nick-name" title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(л.настоящее)}">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(подпись)}</span>` : (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(подпись); };
   const снимки = переписка == null ? null : снимкиЛенты({ переписка, зеркало, сцена });
+  const границы = [];
   let html = '', draft = '', прошлыйДень = '', блокировка = null, вСети = '';
 
   let последняяНастоящая = -1;
@@ -78434,6 +79934,7 @@ function собратьЛенту(messages, { переписка = null, зер�
 
 
     const день = дни[i] || { ключ: '', подпись: '' };
+    границы.push(html.length);
     if (день.подпись && день.ключ !== прошлыйДень) {
       прошлыйДень = день.ключ;
       html += разделитель(день.подпись);
@@ -78482,7 +79983,7 @@ function собратьЛенту(messages, { переписка = null, зер�
       </div>
     </div>`;
   });
-  return { html, draft, блокировка, вСети };
+  return { html, границы, draft, блокировка, вСети };
 }
 
 
@@ -79957,11 +81458,12 @@ function блокКонтекста(контекст) {
 
 
 
-function промптМузыки({ сцена, проза = '', прежние = [], сколько = 8, средневековье = settings .W0.musicMedieval, телефон = null, части = ['soundtrack', 'scene'], контекст = null, правила = null, пожелание = settings .W0.musicWish, вкус = [], языкПесни = '', мемы = false, радио = false }) {
+
+function промптМузыки({ сцена, проза = '', прежние = [], сколько = 8, средневековье = settings .W0.musicMedieval, телефон = null, части = ['soundtrack', 'scene'], контекст = null, правила = null, пожелание = settings .W0.musicWish, вкус = [], языкПесни = '', мемы = false, радио = false, сценаНужна = false }) {
   const просьба = (0,char_limit .Yh)(плоско(пожелание || ''), 'musicWishChars');
   const нужно = new Set(части);
   if (!телефон) нужно.delete('phone');
-  const толькоСцена = нужно.has('scene') && !нужно.has('soundtrack');
+  const сценуПросили = нужно.has('scene') && (сценаНужна || !нужно.has('soundtrack'));
 
   const язык = (0,i18n .Rn)() ? 'English' : 'Russian';
   const эпоха = сцена.эра === 'medieval'
@@ -79983,7 +81485,7 @@ function промптМузыки({ сцена, проза = '', прежние 
     'Rules:',
     String(правила ?? settings .W0.musicPrompt ?? '').trim() || ПРАВИЛА_МУЗЫКИ,
     нужно.has('soundtrack') && (мемы ? (0,music_lib .MM)(сколько + 3) : `- soundtrack: ${сколько + 3} tracks for the listener, like the soundtrack of a film or series at this exact moment, best match first.`),
-    нужно.has('scene') && (толькоСцена
+    нужно.has('scene') && (сценуПросили
       ? '- scene: music the characters themselves can hear right now. The player asked for it, so always return 1-3 tracks: what plays or could plausibly play in that place (radio, venue, a speaker, a street musician, a bard). "source" — where it plays, 2-5 words in ' + язык + '.'
       : '- scene: music the characters themselves can hear right now (car radio, club, bar pianist, street musician, tavern bard, a phone speaker). Only when the snapshot or the text implies music is playing or plausible in that place; otherwise "scene": null. 1-3 tracks. "source" — where it plays, 2-5 words in ' + язык + '.'),
     нужно.has('scene') && радио && '- radio: when the scene music comes from a radio, a venue\'s speakers or a stream, 1-3 English style tags of such a station for an internet radio directory (e.g. "russian pop", "80s", "lo-fi", "jazz", "rock", "chanson", "slow romantic"); otherwise null. country: ISO 3166 two-letter code of the country the scene is in.',
@@ -80090,7 +81592,8 @@ const тегиРадио = (v) => (typeof v === 'string' && !/^(null|none|нет
 const странаРадио = (v) => (typeof v === 'string' && /^[a-z]{2}$/i.test(v.trim()) ? v.trim().toUpperCase() : '');
 
 function разобратьОтвет(raw) {
-  const j = jsonОтвета(raw, спастиОборванный);
+  let спасали = false;
+  const j = jsonОтвета(raw, (кусок) => { спасали = true; return спастиОборванный(кусок); });
   const саундтрек = безПовторов((Array.isArray(j.soundtrack) ? j.soundtrack : []).map(трекИз).filter(Boolean)).slice(0, 16);
   const сц = j.scene && typeof j.scene === 'object' ? j.scene : null;
   const вСцене = сц ? безПовторов((Array.isArray(сц.tracks) ? сц.tracks : []).map(трекИз).filter(Boolean)).slice(0, 4) : [];
@@ -80103,6 +81606,8 @@ function разобратьОтвет(raw) {
     soundtrack: саундтрек,
     scene: вСцене.length || радио ? { src: плоско(сц.source || сц.src || ''), tracks: вСцене, ...(радио ? { radio: радио } : {}), ...(странаРадио(сц.country) ? { country: странаРадио(сц.country) } : {}) } : null,
     phone: вТелефоне.length ? { tracks: вТелефоне } : null,
+
+    ...(спасали && !вСцене.length && !радио ? { cut: true } : {}),
   };
 }
 
@@ -80522,7 +82027,7 @@ async function подобратьМузыку(индекс, { вручную = f
   if (!вручную && прежняя && !причина) {
 
 
-    (0,music_data .sc)(message, { ...прежняя.м, swipe: (0,music_data ._C)(message), from: прежняя.м.from ?? прежняя.i, at: Date.now() });
+    (0,music_data .sc)(message, { ...прежняя.м, kept: undefined, swipe: (0,music_data ._C)(message), from: прежняя.м.from ?? прежняя.i, at: Date.now() });
     сохранитьЧат(ctx);
     вЛетопись(message, индекс);
     обновитьПолосу(индекс); обновитьСтрокуСцены();
@@ -80553,7 +82058,7 @@ async function подобратьМузыку(индекс, { вручную = f
     const мемы = нужно.includes('soundtrack') && (мемыКнопкой ?? (0,music_lib .M3)(settings .W0.musicMeme, сцена));
     const радио = нужно.includes('scene') && сцена.эра === 'modern' && settings .W0.musicRadio !== false;
     const { system, user } = промптМузыки({ сцена, проза: проза(message), прежние: вручную || причина ? прежние : [], сколько, телефон, части: нужно, контекст: справка,
-      вкус: (0,music_lib .ke)({ лайки: лайкиИгрока(), запреты: запретыИгрока() }), языкПесни: (0,music_lib .NV)(settings .W0), мемы, радио });
+      вкус: (0,music_lib .ke)({ лайки: лайкиИгрока(), запреты: запретыИгрока() }), языкПесни: (0,music_lib .NV)(settings .W0), мемы, радио, сценаНужна: вручную });
     const raw = await спросить(ctx, system, user, отмена);
     const ответ = разобратьОтвет(raw);
 
@@ -80598,6 +82103,11 @@ async function подобратьМузыку(индекс, { вручную = f
     } else if (!Array.isArray(новая.soundtrack)) новая.soundtrack = [];
     if (нужно.includes('scene')) {
       новая.scene = вСцене.length || радиоТеги ? { src: ответ.scene.src, tracks: вСцене, ...(радиоТеги ? { radio: радиоТеги } : {}), ...(ответ.scene.country ? { country: ответ.scene.country } : {}) } : null;
+
+
+      const осталась = !новая.scene && вручную && былоУХода && былоУХода.scene;
+      if (осталась) { новая.scene = осталась; новая.kept = ответ.cut ? 'cut' : 'none'; } else delete новая.kept;
+      if (новая.scene) delete новая.quiet; else новая.quiet = ответ.cut ? 'cut' : ответ.scene ? 'ban' : 'quiet';
       радиоХода.delete(Number(индекс));
       if (!нужно.includes('soundtrack') && вСцене.length) новая.now = ['c', 0];
     } else if (новая.scene === undefined) новая.scene = null;
@@ -80766,6 +82276,13 @@ function сменитьЧислоТреков(шаг) {
   });
   if (основа && typeof основа.saveSettings === 'function') основа.saveSettings();
 }
+
+
+const ПУСТАЯ_СЦЕНА = {
+  quiet: 'модель решила, что здесь сейчас тихо',
+  ban: 'модель прислала только то, что вы просили не предлагать',
+  cut: 'ответ модели оборвался раньше — увеличьте «Токенов на ответ для музыки» в настройках',
+};
 
 
 
@@ -80951,6 +82468,7 @@ function полосаМузыки(индекс, { chat = null, открыта = 
     ненайдено ? 'не найдено: ' + ненайдено : '',
     м.dropped ? 'отброшено ненайденных: ' + м.dropped : '',
     м.meme ? 'мемный саундтрек' : '',
+    м.kept === 'cut' ? 'в сцене — прежняя: ответ оборвался, увеличьте «Токенов на ответ для музыки» в настройках' : м.kept ? 'в сцене — прежняя: новой модель не прислала' : '',
   ].filter(Boolean).join(' · ');
   const состояние = (занято ? ' is-busy' : '') + (!все.length && !занято ? ' is-empty' : '') + (ошибка ? ' is-error' : '') + (открыта ? ' is-open' : '') + классИгры(i);
   const группаТекущего = радио ? 'r' : фон ? 'f' : вСцене.includes(текущий) ? 'c' : 's';
@@ -80970,7 +82488,7 @@ function полосаМузыки(индекс, { chat = null, открыта = 
     + `<span class="hud-music-chev" aria-hidden="true">${ико('chev')}</span><i class="hud-music-prog" role="slider" tabindex="0" aria-label="Перемотка" title="Перемотать" data-mu="seek"><b></b></i></div>`
     + `<div class="hud-music-list">`
     + частьПлейлиста({ часть: 'soundtrack', заголовок: 'Саундтрек', пояснение: 'для вас, как в кино' + (саундтрек.length ? ' · ' + сЧислом(саундтрек.length, ['трек', 'трека', 'треков']) : ''), треки: саундтрек, группа: 's', текущий, занята: занятыЧасти.includes('soundtrack'), доп: фонСтрока(i) })
-    + частьПлейлиста({ часть: 'scene', заголовок: 'В сцене', пояснение: (0,utils .ZD)((м && м.scene && м.scene.src) || 'то, что слышат герои') + (settings .W0.musicSceneLine && вСцене.length ? ' · модель знает' : ''), треки: вСцене, группа: 'c', текущий, занята: занятыЧасти.includes('scene'), класс: ' is-scene', доп: радиоСтрока(i, м) })
+    + частьПлейлиста({ часть: 'scene', заголовок: 'В сцене', пояснение: (0,utils .ZD)((м && м.scene && м.scene.src) || (м && !вСцене.length && ПУСТАЯ_СЦЕНА[м.quiet]) || 'то, что слышат герои') + (settings .W0.musicSceneLine && вСцене.length ? ' · модель знает' : ''), треки: вСцене, группа: 'c', текущий, занята: занятыЧасти.includes('scene'), класс: ' is-scene', доп: радиоСтрока(i, м) })
     + строкаНастроек()
     + `<div class="hud-music-foot">`
     + (саундтрек.length ? `<button type="button" class="hud-music-btn hud-music-mt" data-mu="queue-all">${ико('queue')}Всё в очередь MoodTube</button>` : '')
@@ -82982,12 +84500,20 @@ const этоОнПоИмени = (настоящее, имя) => {
   if (!н.length || !и.length) return false;
   return н.join(' ') === и.join(' ') || (и.length === 1 && н.includes(и[0])) || (н.length === 1 && и.includes(н[0]));
 };
+function переименованный(запись) {
+  const сохранён = String(запись.name).trim(), кто = (0,_names_js__WEBPACK_IMPORTED_MODULE_3__  .VD)(запись), прежнее = String(запись.раньше).trim();
+  const настоящее = (кто && кто.имя) || ((0,_names_js__WEBPACK_IMPORTED_MODULE_3__  .x2)(прежнее) ? '' : прежнее) || сохранён;
+  const самЖе = настоящее.toLowerCase() === сохранён.toLowerCase(), ложное = !самЖе && !!(кто && кто.ложное) && !(0,_names_js__WEBPACK_IMPORTED_MODULE_3__  .xu)(настоящее, сохранён);
+  return { сохранён, настоящее, ложное, ярлык: !самЖе && !ложное };
+}
 function контактСНастоящимИменем(контакты, имя) {
   const список = (Array.isArray(контакты) ? контакты : []).filter(c => c && c.name);
   const ищем = String(имя || '').trim().toLowerCase();
   if (!ищем) return null;
   const точно = список.find(c => String(c.name).trim().toLowerCase() === ищем);
-  const запись = точно || список.find(c => этоОнПоИмени(настоящееИмяЗаписи(c), имя));
+
+  const запись = точно || список.find(c => c.раньше && String(c.раньше).trim().toLowerCase() === ищем) || список.find(c => этоОнПоИмени(настоящееИмяЗаписи(c), имя));
+  if (запись && запись.раньше) return переименованный(запись);
   const настоящее = настоящееИмяЗаписи(запись);
   if (!настоящее || (0,_names_js__WEBPACK_IMPORTED_MODULE_3__  .xu)(настоящее, запись.name)) return null;
 
@@ -83066,6 +84592,57 @@ function parseMsgParties(msgStr) {
 
   },
 
+  "./render/phone-depth.js"
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+  __webpack_require__.d(__webpack_exports__, {
+    Oy: () => (  неМеньшеТелефона),
+    XY: () => (  глубинаСписков),
+    hk: () => (  телефонСвоимЧислом),
+    rh: () => (  цельТелефона),
+    ul: () => (  глубинаТелефона)
+  });
+  var _settings_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./settings.js");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const целое = (v) => Math.max(0, Math.floor(Number(v)) || 0);
+
+
+const телефонСвоимЧислом = () => _settings_js__WEBPACK_IMPORTED_MODULE_0__  .W0.phoneTurns !== null && _settings_js__WEBPACK_IMPORTED_MODULE_0__  .W0.phoneTurns !== undefined && _settings_js__WEBPACK_IMPORTED_MODULE_0__  .W0.phoneTurns !== '' && Number.isFinite(Number(_settings_js__WEBPACK_IMPORTED_MODULE_0__  .W0.phoneTurns));
+
+
+const глубинаСписков = () => (_settings_js__WEBPACK_IMPORTED_MODULE_0__  .W0.carryOver === false ? 0 : Math.min(200, целое(_settings_js__WEBPACK_IMPORTED_MODULE_0__  .W0.carryTurns ?? 20)));
+
+
+const глубинаТелефона = () => (телефонСвоимЧислом() ? целое(_settings_js__WEBPACK_IMPORTED_MODULE_0__  .W0.phoneTurns) : глубинаСписков());
+
+
+const неМеньшеТелефона = (обычно) => Math.max(обычно, телефонСвоимЧислом() ? глубинаТелефона() : 0);
+
+
+const цельТелефона = (ц) => {
+  if (!ц) return false;
+  if (ц.переписки) return ц.переписки[0] !== 'tp';
+  return Array.isArray(ц.список) && (['phn', 'phx', 'phu', 'lt', 'sm'].includes(ц.список[0]) || (ц.список[0] === 'wd' && ['rm', 'com'].includes(ц.список[1])));
+};
+
+
+
+
+  },
+
   "./render/phone-extra.js"
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -83085,21 +84662,25 @@ function parseMsgParties(msgStr) {
     sx: () => (  небо),
     wR: () => (  записьЗдоровья)
   });
-  var _utils_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./utils.js");
-  var _edit_mark_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./edit-mark.js");
-  var _phone_owner_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./phone-owner.js");
-  var _i18n_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./i18n.js");
-  var _units_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./units.js");
-  var _avatars_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./avatars.js");
-  var _icons_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./render/icons.js");
-  var _msg_parts_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("./render/msg-parts.js");
-  var _phone_common_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("./render/phone-common.js");
-  var _msg_feed_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("./render/msg-feed.js");
-  var _photo_album_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("./photo-album.js");
-  var _world_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("./render/world.js");
-  var _names_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("./names.js");
-  var _intimacy_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("./render/intimacy.js");
-  var _character_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__("./render/character.js");
+  var _long_list_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./render/long-list.js");
+  var _phone_depth_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./render/phone-depth.js");
+  var _utils_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./utils.js");
+  var _edit_mark_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./edit-mark.js");
+  var _phone_owner_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./phone-owner.js");
+  var _i18n_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("./i18n.js");
+  var _units_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("./units.js");
+  var _avatars_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("./avatars.js");
+  var _icons_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("./render/icons.js");
+  var _msg_parts_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("./render/msg-parts.js");
+  var _phone_common_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("./render/phone-common.js");
+  var _msg_feed_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("./render/msg-feed.js");
+  var _photo_album_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("./photo-album.js");
+  var _world_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("./render/world.js");
+  var _names_js__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__("./names.js");
+  var _intimacy_js__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__("./render/intimacy.js");
+  var _character_js__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__("./render/character.js");
+
+
 
 
 
@@ -83129,18 +84710,18 @@ function parseMsgParties(msgStr) {
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
-const пустойЭкран = (icon, text) => `<div class="hud-phone-empty-app"><div class="hud-phone-empty-icon">${icon}</div><div class="hud-phone-empty-line">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(text)}</div></div>`;
+const пустойЭкран = (icon, text) => `<div class="hud-phone-empty-app"><div class="hud-phone-empty-icon">${icon}</div><div class="hud-phone-empty-line">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(text)}</div></div>`;
 
 
 
 
 
 function лицо(имя, класс, подпись = '') {
-  const url = (0,_avatars_js__WEBPACK_IMPORTED_MODULE_5__  .An)(имя);
+  const url = (0,_avatars_js__WEBPACK_IMPORTED_MODULE_7__  .An)(имя);
   const наЭкране = текст(подпись) || текст(имя);
-  const буква = наЭкране ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .QF)(наЭкране, 1) : '?';
-  const фон = `linear-gradient(150deg, ${_avatars_js__WEBPACK_IMPORTED_MODULE_5__  .ll[(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .p7)(наЭкране) % _avatars_js__WEBPACK_IMPORTED_MODULE_5__  .ll.length]}, rgba(0,0,0,.5))`;
-  return `<span class="${класс}${url ? ' has-img' : ''}" data-ava-name="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(имя)}" data-ava-auto="1" data-ava-bg="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(фон)}" style="background-image:${url && (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .C4)(url) ? `url('${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .C4)(url)}')` : фон}">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(буква)}</span>`;
+  const буква = наЭкране ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .QF)(наЭкране, 1) : '?';
+  const фон = `linear-gradient(150deg, ${_avatars_js__WEBPACK_IMPORTED_MODULE_7__  .ll[(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .p7)(наЭкране) % _avatars_js__WEBPACK_IMPORTED_MODULE_7__  .ll.length]}, rgba(0,0,0,.5))`;
+  return `<span class="${класс}${url ? ' has-img' : ''}" data-ava-name="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(имя)}" data-ava-auto="1" data-ava-bg="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(фон)}" style="background-image:${url && (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .C4)(url) ? `url('${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .C4)(url)}')` : фон}">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(буква)}</span>`;
 }
 
 
@@ -83151,14 +84732,14 @@ const ЛУНА = '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-mo
 function разобратьПогоду(строка) {
   const s = текст(строка);
   const t = s.match(/[+\-−]?\s?\d+(?:[.,]\d+)?\s*°\s*[CСF]?/i);
-  const градусы = t ? (0,_world_js__WEBPACK_IMPORTED_MODULE_11__  .ZD)(t[0].replace('−', '-').replace(/\s/g, '')) : null;
+  const градусы = t ? (0,_world_js__WEBPACK_IMPORTED_MODULE_13__  .ZD)(t[0].replace('−', '-').replace(/\s/g, '')) : null;
   const части = s.replace(t ? t[0] : '', '').split(/[,;]/).map(x => x.trim()).filter(Boolean);
   return { градусы, главное: части[0] || '', подробности: части.slice(1) };
 }
 
 const часСцены = (время) => { const m = текст(время).match(/\b(\d{1,2}):\d{2}\b/); return m ? +m[1] : null; };
 const ночь = (час) => час !== null && (час >= 21 || час < 6);
-const знак = (t) => (0,_units_js__WEBPACK_IMPORTED_MODULE_4__  .lF)(t);
+const знак = (t) => (0,_units_js__WEBPACK_IMPORTED_MODULE_6__  .lF)(t);
 
 
 const ико = (тело, класс = '') => `<svg class="hud-pa-ico${класс ? ' ' + класс : ''}" viewBox="0 0 24 24" aria-hidden="true">${тело}</svg>`;
@@ -83271,33 +84852,33 @@ function buildWeatherApp(scene, world, место) {
   const sc = scene && typeof scene === 'object' ? scene : {};
   const строка = пусто(sc['Погода']) ? '' : текст(sc['Погода']);
   const прогноз = (world && Array.isArray(world.forecast) ? world.forecast : []).filter(r => !пусто(r));
-  if (!строка && !прогноз.length) return пустойЭкран(_world_js__WEBPACK_IMPORTED_MODULE_11__  .zC.cloudy, 'Погоды пока нет — она появится с плашкой сцены');
+  if (!строка && !прогноз.length) return пустойЭкран(_world_js__WEBPACK_IMPORTED_MODULE_13__  .zC.cloudy, 'Погоды пока нет — она появится с плашкой сцены');
 
   const п = разобратьПогоду(строка);
-  const вид = (0,_world_js__WEBPACK_IMPORTED_MODULE_11__  .nc)(строка);
+  const вид = (0,_world_js__WEBPACK_IMPORTED_MODULE_13__  .nc)(строка);
   const час = часСцены(sc['Время']);
   const ночью = ночь(час);
-  const значок = вид.icon === 'clear' && ночью && !вид.явление ? ЛУНА : _world_js__WEBPACK_IMPORTED_MODULE_11__  .zC[вид.явление] || _world_js__WEBPACK_IMPORTED_MODULE_11__  .zC[вид.icon];
+  const значок = вид.icon === 'clear' && ночью && !вид.явление ? ЛУНА : _world_js__WEBPACK_IMPORTED_MODULE_13__  .zC[вид.явление] || _world_js__WEBPACK_IMPORTED_MODULE_13__  .zC[вид.icon];
   const где = пусто(место) ? '' : текст(место).split(',')[0];
   const время = (текст(sc['Время']).match(/\b\d{1,2}:\d{2}\b/) || [''])[0];
   const дата = пусто(sc['Дата']) ? '' : текст(sc['Дата']);
 
   const строкиПрогноза = прогноз.map((r, место) => {
-    const f = (0,_world_js__WEBPACK_IMPORTED_MODULE_11__  .V1)(r);
-    const look = (0,_world_js__WEBPACK_IMPORTED_MODULE_11__  .nc)(f.weather + ' ' + f.note);
-    return { f, look, место, t: (0,_world_js__WEBPACK_IMPORTED_MODULE_11__  .ZD)(f.temp) };
+    const f = (0,_world_js__WEBPACK_IMPORTED_MODULE_13__  .V1)(r);
+    const look = (0,_world_js__WEBPACK_IMPORTED_MODULE_13__  .nc)(f.weather + ' ' + f.note);
+    return { f, look, место, t: (0,_world_js__WEBPACK_IMPORTED_MODULE_13__  .ZD)(f.temp) };
   });
 
   const все = [п.градусы, ...строкиПрогноза.map(r => r.t)].filter(t => t !== null && Number.isFinite(t));
   const lo = все.length ? Math.min(...все) : null, hi = все.length ? Math.max(...все) : null;
 
   const сейчас = строка ? `<div class="hud-pwx-hero sky-${вид.icon}${ночью ? ' is-night' : ''}" data-edit="sc/Wt">
-      ${небо(вид.icon, ночью, (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .p7)(где + строка))}
-      <div class="hud-pwx-place" data-edit="sc/Wt" data-edit-also="cs|us|sc">${где ? `${И.pin}<span data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(где))}</span>` : '<span>Сейчас</span>'}</div>
-      <div class="hud-pwx-temp">${п.градусы === null ? '—' : (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(знак(п.градусы))}</div>
-      <div class="hud-pwx-cond"><span class="hud-pwx-ci w-${ночью && вид.icon === 'clear' ? 'moon' : вид.icon}">${значок}</span><span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(п.главное || вид.label || строка)}</span></div>
-      ${lo !== null && hi !== lo ? `<div class="hud-pwx-hl"><span>Макс.: ${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(знак(hi))}</span><span>Мин.: ${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(знак(lo))}</span></div>` : ''}
-      ${время || дата ? `<div class="hud-pwx-when">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)([дата, время].filter(Boolean).join(' · '))}</div>` : ''}
+      ${небо(вид.icon, ночью, (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .p7)(где + строка))}
+      <div class="hud-pwx-place" data-edit="sc/Wt" data-edit-also="cs|us|sc">${где ? `${И.pin}<span data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(где))}</span>` : '<span>Сейчас</span>'}</div>
+      <div class="hud-pwx-temp">${п.градусы === null ? '—' : (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(знак(п.градусы))}</div>
+      <div class="hud-pwx-cond"><span class="hud-pwx-ci w-${ночью && вид.icon === 'clear' ? 'moon' : вид.icon}">${значок}</span><span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(п.главное || вид.label || строка)}</span></div>
+      ${lo !== null && hi !== lo ? `<div class="hud-pwx-hl"><span>Макс.: ${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(знак(hi))}</span><span>Мин.: ${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(знак(lo))}</span></div>` : ''}
+      ${время || дата ? `<div class="hud-pwx-when">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)([дата, время].filter(Boolean).join(' · '))}</div>` : ''}
     </div>` : '';
 
 
@@ -83309,11 +84890,11 @@ function buildWeatherApp(scene, world, место) {
       : `<span class="hud-pwx-bar" style="--c1:${цветТепла(lo)};--c2:${цветТепла(hi)};--x:${доля === null ? '.5' : доля.toFixed(3)}"><i></i></span>`;
 
     const описание = [f.weather || look.label, f.note].filter((x, i, все) => x && все.findIndex(y => текст(y).toLowerCase() === текст(x).toLowerCase()) === i);
-    return `<div class="hud-pwx-row"${(0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_1__  .mD)('wd', 'fc', место)}>
-      <span class="hud-pwx-p"><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(f.period || '—')}</b>${описание.length ? `<small>${описание.map(_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD).join(' · ')}</small>` : ''}</span>
-      <span class="hud-pwx-ri w-${ночьРяда ? 'moon' : look.icon}">${ночьРяда && !look.явление ? ЛУНА : _world_js__WEBPACK_IMPORTED_MODULE_11__  .zC[look.явление] || _world_js__WEBPACK_IMPORTED_MODULE_11__  .zC[look.icon]}</span>
+    return `<div class="hud-pwx-row"${(0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_3__  .mD)('wd', 'fc', место)}>
+      <span class="hud-pwx-p"><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(f.period || '—')}</b>${описание.length ? `<small>${описание.map(_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD).join(' · ')}</small>` : ''}</span>
+      <span class="hud-pwx-ri w-${ночьРяда ? 'moon' : look.icon}">${ночьРяда && !look.явление ? ЛУНА : _world_js__WEBPACK_IMPORTED_MODULE_13__  .zC[look.явление] || _world_js__WEBPACK_IMPORTED_MODULE_13__  .zC[look.icon]}</span>
       ${полоска}
-      <span class="hud-pwx-t">${t === null ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(f.temp || '—') : (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(знак(t))}</span>
+      <span class="hud-pwx-t">${t === null ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(f.temp || '—') : (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(знак(t))}</span>
     </div>`;
   }).join('');
   const карточкаПрогноза = строки ? `<div class="hud-pwx-card"><div class="hud-pwx-h">${И.cal}<span>Прогноз на сегодня</span></div>${строки}</div>` : '';
@@ -83321,7 +84902,7 @@ function buildWeatherApp(scene, world, место) {
 
   const плитки = п.подробности.map(x => {
     const тип = ПЛИТКИ_ПОГОДЫ.find(([rx]) => rx.test(x));
-    return `<div class="hud-pwx-tile" data-edit="sc/Wt">${тип ? `<div class="hud-pwx-h">${тип[2]}<span>${тип[1]}</span></div>` : `<div class="hud-pwx-h">${И.info}<span>Подробности</span></div>`}<b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(x)}</b></div>`;
+    return `<div class="hud-pwx-tile" data-edit="sc/Wt">${тип ? `<div class="hud-pwx-h">${тип[2]}<span>${тип[1]}</span></div>` : `<div class="hud-pwx-h">${И.info}<span>Подробности</span></div>`}<b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(x)}</b></div>`;
   }).join('');
 
   return `<div class="hud-pwx">${сейчас}${карточкаПрогноза}${плитки ? `<div class="hud-pwx-tiles">${плитки}</div>` : ''}</div>`;
@@ -83346,24 +84927,24 @@ function звонкиИзЧатов(chatsMap) {
 
 
 function разобратьЗвонок(запись, владелец, сцена) {
-  const call = (0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_7__  .Mf)(запись.строка);
+  const call = (0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_9__  .Mf)(запись.строка);
   if (!call) return null;
-  const { sender, recipient } = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_8__  .Fv)(запись.строка);
-  const отВладельца = sender && владелец && (0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .xu)(sender, владелец);
+  const { sender, recipient } = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_10__  .Fv)(запись.строка);
+  const отВладельца = sender && владелец && (0,_names_js__WEBPACK_IMPORTED_MODULE_14__  .xu)(sender, владелец);
   const dir = call.dir || (отВладельца ? 'out' : 'in');
   let кто = отВладельца ? recipient : sender;
 
-  if (кто && владелец && (0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .xu)(кто, владелец)) кто = отВладельца ? sender : recipient;
-  if (запись.группа || !кто || ОБЩИЙ_АДРЕСАТ.test(кто) || (владелец && (0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .xu)(кто, владелец))) кто = запись.чат;
-  const день = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_9__  .kC)([запись.строка], сцена)[0] || {};
-  const часы = ((0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_9__  .Lk)(запись.строка).match(/\d{1,2}:\d{2}/) || [''])[0];
-  const заметка = (0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_7__  .j3)(String(запись.строка.split('|')[0]).replace(/^[^:]*:\s*/, '').replace(call.tag, '').trim());
+  if (кто && владелец && (0,_names_js__WEBPACK_IMPORTED_MODULE_14__  .xu)(кто, владелец)) кто = отВладельца ? sender : recipient;
+  if (запись.группа || !кто || ОБЩИЙ_АДРЕСАТ.test(кто) || (владелец && (0,_names_js__WEBPACK_IMPORTED_MODULE_14__  .xu)(кто, владелец))) кто = запись.чат;
+  const день = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_11__  .kC)([запись.строка], сцена)[0] || {};
+  const часы = ((0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_11__  .Lk)(запись.строка).match(/\d{1,2}:\d{2}/) || [''])[0];
+  const заметка = (0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_9__  .j3)(String(запись.строка.split('|')[0]).replace(/^[^:]*:\s*/, '').replace(call.tag, '').trim());
   return {
     кто: текст(кто) || 'Неизвестный', dir, outcome: call.outcome, dur: call.dur, заметка, часы,
     деньКлюч: день.ключ || '', деньПодпись: день.подпись || '',
-    момент: (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_9__  .Gs)([запись.строка], сцена),
+    момент: (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_11__  .Gs)([запись.строка], сцена),
 
-    правка: (0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_1__  .mD)('cm', запись.чат, 'ms') + ` data-edit-find="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)([call.tag, часы, заметка].filter(Boolean).join('|'))}"`,
+    правка: (0,_edit_mark_js__WEBPACK_IMPORTED_MODULE_3__  .mD)('cm', запись.чат, 'ms') + ` data-edit-find="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)([call.tag, часы, заметка].filter(Boolean).join('|'))}"`,
   };
 }
 
@@ -83384,7 +84965,7 @@ function buildCallsApp(chatsMap, журнал, владелец, сцена, uid
     виден.add(k);
     звонки.push(з);
   }
-  if (!звонки.length) return пустойЭкран(_icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.callIn, 'Журнал звонков пуст');
+  if (!звонки.length) return пустойЭкран(_icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.callIn, 'Журнал звонков пуст');
   звонки.sort((a, b) => b.момент - a.момент);
 
 
@@ -83412,30 +84993,30 @@ function buildCallsApp(chatsMap, журнал, владелец, сцена, uid
 
 
 
-  const тело = дни.map(д => {
+  const тело = (0,_long_list_js__WEBPACK_IMPORTED_MODULE_0__  .jo)(дни.map(д => {
     const виды = new Set(д.строки.map(видЗвонка));
-    return `<section class="hud-pcl-day${[...виды].map(в => ' has-' + в).join('')}"><h5 class="hud-pcl-dh">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(д.подпись)}</h5><div class="hud-pcl-group">` + д.строки.map(з => {
-      const значок = з.outcome === 'missed' ? _icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.callMiss : з.dir === 'out' ? _icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.callOut : _icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.callIn;
+    return `<section class="hud-pcl-day${[...виды].map(в => ' has-' + в).join('')}"><h5 class="hud-pcl-dh">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(д.подпись)}</h5><div class="hud-pcl-group">` + д.строки.map(з => {
+      const значок = з.outcome === 'missed' ? _icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.callMiss : з.dir === 'out' ? _icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.callOut : _icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.callIn;
       const вид = з.dir === 'out' ? 'Исходящий' : 'Входящий';
       const исход = ИСХОД[з.outcome];
-      const подпись = [исход ? `${вид}, ${исход}` : вид, з.outcome === 'answered' && з.dur ? _units_js__WEBPACK_IMPORTED_MODULE_4__  .gs + з.dur : ''].filter(Boolean).join(' · ');
-      const личность = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_8__  .I9)(контакты, з.кто);
+      const подпись = [исход ? `${вид}, ${исход}` : вид, з.outcome === 'answered' && з.dur ? _units_js__WEBPACK_IMPORTED_MODULE_6__  .gs + з.dur : ''].filter(Boolean).join(' · ');
+      const личность = (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_10__  .I9)(контакты, з.кто);
       return `<div class="hud-pcl-call is-${з.outcome} dir-${з.dir} kind-${видЗвонка(з)}"${з.правка}>
-      ${лицо((0,_phone_common_js__WEBPACK_IMPORTED_MODULE_8__  .GP)(личность ? личность.сохранён : з.кто, личность), 'hud-pcl-ava', личность ? личность.сохранён : з.кто)}
+      ${лицо((0,_phone_common_js__WEBPACK_IMPORTED_MODULE_10__  .GP)(личность ? личность.сохранён : з.кто, личность), 'hud-pcl-ava', личность ? личность.сохранён : з.кто)}
       <span class="hud-pcl-txt">
-        <b>${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_8__  .KY)(личность ? личность.сохранён : з.кто, личность)}${з.раз > 1 ? ` <em>(${з.раз})</em>` : ''}</b>${личность && личность.ложное ? (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_8__  .ct)(личность) : ''}
-        <small><i class="hud-pcl-dir">${значок}</i><span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(подпись)}</span></small>
-        ${з.заметка ? `<span class="hud-pcl-note">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(з.заметка))}</span>` : ''}
+        <b>${(0,_phone_common_js__WEBPACK_IMPORTED_MODULE_10__  .KY)(личность ? личность.сохранён : з.кто, личность)}${з.раз > 1 ? ` <em>(${з.раз})</em>` : ''}</b>${личность && личность.ложное ? (0,_phone_common_js__WEBPACK_IMPORTED_MODULE_10__  .ct)(личность) : ''}
+        <small><i class="hud-pcl-dir">${значок}</i><span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(подпись)}</span></small>
+        ${з.заметка ? `<span class="hud-pcl-note">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(з.заметка))}</span>` : ''}
       </span>
-      <span class="hud-pcl-side"><time>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(з.часы)}</time><span class="hud-pcl-i">${И.info}</span></span>
+      <span class="hud-pcl-side"><time>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(з.часы)}</time><span class="hud-pcl-i">${И.info}</span></span>
     </div>`;
     }).join('') + '</div></section>';
-  }).join('');
+  }));
 
 
 
-  const id = 'hud-calls-' + (uid || (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .p7)(тело).toString(36));
-  const вкладки = [['all', 'Все', 'Все звонки', ''], ['miss', 'Пропущ.', 'Пропущенные', _icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.callMiss], ['out', 'Исходящ.', 'Исходящие', _icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.callOut], ['in', 'Входящ.', 'Входящие', _icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.callIn]];
+  const id = 'hud-calls-' + (uid || (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .p7)(тело.тело).toString(36));
+  const вкладки = [['all', 'Все', 'Все звонки', ''], ['miss', 'Пропущ.', 'Пропущенные', _icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.callMiss], ['out', 'Исходящ.', 'Исходящие', _icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.callOut], ['in', 'Входящ.', 'Входящие', _icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.callIn]];
   const есть = new Set(звонки.map(видЗвонка));
   const пустые = ['miss', 'out', 'in'].filter(в => !есть.has(в)).map(в => ' none-' + в).join('');
   return `<div class="hud-pcl${пустые}">
@@ -83443,7 +85024,7 @@ function buildCallsApp(chatsMap, журнал, владелец, сцена, uid
     <div class="hud-pcl-seg">
       ${вкладки.map(([к, коротко, полно, знак]) => `<label for="${id}-${к}" class="t-${к}" title="${полно}">${знак ? `<span class="hud-pcl-sg-i">${знак}</span>` : ''}<span class="hud-pcl-sg-t">${коротко}</span>${к === 'miss' && пропущено ? `<i>${пропущено}</i>` : ''}</label>`).join('')}
     </div>
-    <div class="hud-pcl-list">${тело}<div class="hud-pcl-none">Таких звонков нет</div></div>
+    <div class="hud-pcl-list${тело.класс}">${тело.тело}<div class="hud-pcl-none">Таких звонков нет</div></div>
   </div>`;
 }
 
@@ -83464,7 +85045,7 @@ const годныйПульс = (n) => (n !== null && n >= 25 && n <= 260 ? n : n
 const СОН_БЕЗ_ДАННЫХ = /нет данных|нет синхрон|не синхрон|не записан|no data|not synced|not recorded/iu;
 const годныйСон = (s) => (s && !СОН_БЕЗ_ДАННЫХ.test(s) ? s : '');
 const безСкобок = (s) => String(s || '').replace(/^\(([^()]*)\)$/, '$1').trim();
-const тысячи = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, (0,_i18n_js__WEBPACK_IMPORTED_MODULE_3__  .Rn)() ? ',' : ' ');
+const тысячи = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, (0,_i18n_js__WEBPACK_IMPORTED_MODULE_5__  .Rn)() ? ',' : ' ');
 
 
 function деньИз(дата) {
@@ -83475,14 +85056,14 @@ function деньИз(дата) {
 
 
 function телоХозяина(characters, владелец, user) {
-  if ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_2__  .ey)(владелец)) return user || null;
+  if ((0,_phone_owner_js__WEBPACK_IMPORTED_MODULE_4__  .ey)(владелец)) return user || null;
   if (!владелец) return Array.isArray(characters) ? characters[0] || null : null;
   return карточкаВладельца(characters, владелец);
 }
 
 function карточкаВладельца(characters, владелец) {
   const все = (Array.isArray(characters) ? characters : []).filter(c => c && typeof c === 'object');
-  return все.find(c => владелец && c['Имя'] && (0,_names_js__WEBPACK_IMPORTED_MODULE_12__  .xu)(c['Имя'], владелец)) || null;
+  return все.find(c => владелец && c['Имя'] && (0,_names_js__WEBPACK_IMPORTED_MODULE_14__  .xu)(c['Имя'], владелец)) || null;
 }
 
 const поле = (о, ключ) => (о && !пусто(о[ключ]) ? текст(Array.isArray(о[ключ]) ? о[ключ].join('; ') : о[ключ]) : '');
@@ -83609,9 +85190,9 @@ function buildHealthApp(phone, scene, characters, владелец, user = null)
 
   const в = витал(о);
   let болезни = [], зоны = [];
-  try { болезни = о ? (0,_character_js__WEBPACK_IMPORTED_MODULE_14__  .xn)(о) : []; } catch (_) { болезни = []; }
-  try { зоны = о ? (0,_intimacy_js__WEBPACK_IMPORTED_MODULE_13__  .l0)(поле(о, 'Карта тела')).зоны.filter(з => з.v !== null && Number.isFinite(з.v)).sort((a, b) => b.v - a.v).slice(0, 5) : []; } catch (_) { зоны = []; }
-  if (!журнал.length && !болезни.length && !зоны.length && в.пульс === null) return пустойЭкран(_icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.health, 'Часы пока ничего не записали');
+  try { болезни = о ? (0,_character_js__WEBPACK_IMPORTED_MODULE_16__  .xn)(о) : []; } catch (_) { болезни = []; }
+  try { зоны = о ? (0,_intimacy_js__WEBPACK_IMPORTED_MODULE_15__  .l0)(поле(о, 'Карта тела')).зоны.filter(з => з.v !== null && Number.isFinite(з.v)).sort((a, b) => b.v - a.v).slice(0, 5) : []; } catch (_) { зоны = []; }
+  if (!журнал.length && !болезни.length && !зоны.length && в.пульс === null) return пустойЭкран(_icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.health, 'Часы пока ничего не записали');
 
   const день = сейчас ? сейчас.день : (журнал[журнал.length - 1] || {}).день;
   const сегодня = журнал.filter(з => з.день === день);
@@ -83629,7 +85210,7 @@ function buildHealthApp(phone, scene, characters, владелец, user = null)
   if (шаги !== null || (с && с.мин)) {
     const строки = [
       шаги !== null ? `<div class="hud-phl-lg is-steps" title="Цель — ${тысячи(ЦЕЛЬ_ШАГОВ)} шагов"><small>Шаги</small><b>${тысячи(шаги)}<i>/${тысячи(ЦЕЛЬ_ШАГОВ)}</i></b></div>` : '',
-      с && с.мин ? `<div class="hud-phl-lg is-sleep"><small>Сон</small><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(длительность(с.мин))}</b></div>` : '',
+      с && с.мин ? `<div class="hud-phl-lg is-sleep"><small>Сон</small><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(длительность(с.мин))}</b></div>` : '',
       пульсСейчас !== null ? `<div class="hud-phl-lg is-pulse"><small>Пульс</small><b>${Math.round(пульсСейчас)}<i>уд/мин</i></b></div>` : '',
     ].join('');
     карточки.push(`<div class="hud-phl-card hud-phl-sum">${кольца(шаги, с && с.мин, пульсСейчас)}<div class="hud-phl-legend">${строки}</div></div>`);
@@ -83639,14 +85220,14 @@ function buildHealthApp(phone, scene, characters, владелец, user = null)
   const плитки = [];
   if (с) {
     плитки.push(`<div class="hud-phl-card hud-phl-tile is-sleep${с.мин || с.ярлык ? '' : ' is-words'}">${шапка('sleep', И.moon, 'Сон')}
-      <div class="hud-phl-big"><b>${с.мин ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(длительность(с.мин)) : (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(с.ярлык || сонТекст)}</b>${с.с ? `<small>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(с.с)} – ${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(с.до)}</small>` : ''}</div>
+      <div class="hud-phl-big"><b>${с.мин ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(длительность(с.мин)) : (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(с.ярлык || сонТекст)}</b>${с.с ? `<small>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(с.с)} – ${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(с.до)}</small>` : ''}</div>
       ${шкалаСна(с)}
-      ${с.заметка ? `<small class="hud-phl-note">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(с.заметка)}</small>` : ''}</div>`);
+      ${с.заметка ? `<small class="hud-phl-note">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(с.заметка)}</small>` : ''}</div>`);
   }
   if (пульсСейчас !== null) {
     const все = пульсы.map(з => з.пульс);
     const мин = все.length ? Math.min(...все) : пульсСейчас, макс = все.length ? Math.max(...все) : пульсСейчас;
-    плитки.push(`<div class="hud-phl-card hud-phl-tile is-pulse${пульсСейчас > 100 ? ' is-high' : ''}">${шапка('pulse', И.heart, 'Пульс', день ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(день) : '')}
+    плитки.push(`<div class="hud-phl-card hud-phl-tile is-pulse${пульсСейчас > 100 ? ' is-high' : ''}">${шапка('pulse', И.heart, 'Пульс', день ? (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(день) : '')}
       <div class="hud-phl-big"><b>${Math.round(пульсСейчас)}<i>уд/мин</i></b>${все.length > 1 && Math.round(мин) !== Math.round(макс) ? `<small>за день ${Math.round(мин)}–${Math.round(макс)}</small>` : ''}</div>
       ${пульсы.length ? графикПульса(пульсы) : ''}
       ${пульсы.length && пульсы.length < 2 ? '<small class="hud-phl-note">Точки прибавятся с ходами — часы меряют пульс каждый раз, когда о нём пишут.</small>' : ''}
@@ -83665,10 +85246,15 @@ function buildHealthApp(phone, scene, characters, владелец, user = null)
   }
   const неделя = дни.slice(-7);
   const максШаги = Math.max(ЦЕЛЬ_ШАГОВ, ...неделя.map(д => д.шаги || 0));
+  const столбики = (неделя, максШаги) => `<div class="hud-phl-week" style="--goal:${(ЦЕЛЬ_ШАГОВ / максШаги).toFixed(3)}">${неделя.map(д => `<span class="hud-phl-day${д.день === день ? ' is-today' : ''}${д.шаги !== null && д.шаги >= ЦЕЛЬ_ШАГОВ ? ' is-goal' : ''}" title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(д.день)}: ${д.шаги === null ? 'нет данных' : тысячи(д.шаги) + ' шагов'}${д.сон ? ' · сон ' + длительность(д.сон) : ''}"><span class="b"><i style="height:${д.шаги === null ? 0 : Math.max(4, д.шаги / максШаги * 100).toFixed(0)}%"></i></span><small>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(д.день.slice(0, 5))}</small></span>`).join('')}</div>`;
   if (неделя.length > 1 && неделя.some(д => д.шаги !== null)) {
     const среднее = (() => { const ш = неделя.map(д => д.шаги).filter(v => v !== null); return ш.length ? ш.reduce((a, b) => a + b, 0) / ш.length : null; })();
+
+    const раньше = (0,_phone_depth_js__WEBPACK_IMPORTED_MODULE_1__  .hk)() ? дни.slice(0, -7) : [], ряды = [];
+    for (let к = раньше.length; к > 0; к -= 7) ряды.push(раньше.slice(Math.max(0, к - 7), к));
+    const максРаньше = Math.max(ЦЕЛЬ_ШАГОВ, ...раньше.map(д => д.шаги || 0));
     карточки.push(`<div class="hud-phl-card is-week">${шапка('steps', И.steps, 'Шаги по дням', среднее !== null ? 'в среднем ' + тысячи(среднее) : '')}
-      <div class="hud-phl-week" style="--goal:${(ЦЕЛЬ_ШАГОВ / максШаги).toFixed(3)}">${неделя.map(д => `<span class="hud-phl-day${д.день === день ? ' is-today' : ''}${д.шаги !== null && д.шаги >= ЦЕЛЬ_ШАГОВ ? ' is-goal' : ''}" title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(д.день)}: ${д.шаги === null ? 'нет данных' : тысячи(д.шаги) + ' шагов'}${д.сон ? ' · сон ' + длительность(д.сон) : ''}"><span class="b"><i style="height:${д.шаги === null ? 0 : Math.max(4, д.шаги / максШаги * 100).toFixed(0)}%"></i></span><small>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(д.день.slice(0, 5))}</small></span>`).join('')}</div></div>`);
+      ${столбики(неделя, максШаги)}${ряды.length ? `<details class="hud-phl-older"><summary><span>Раньше</span> <b>${раньше.length}</b></summary>${ряды.map(р => столбики(р, максРаньше)).join('')}</details>` : ''}</div>`);
   }
 
 
@@ -83676,14 +85262,14 @@ function buildHealthApp(phone, scene, characters, владелец, user = null)
   const тело = [];
   if (в.пульс !== null || в.дыхание || в.t !== null) {
     тело.push(`<div class="hud-phl-vitals">${[в.пульс !== null ? `<span class="is-pulse"><small>пульс</small><b>${Math.round(в.пульс)}</b></span>` : '',
-      в.дыхание ? `<span class="is-breath"><small>дыхание</small><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((в.дыхание.match(/\d+/) || [в.дыхание])[0])}</b></span>` : '',
-      в.t !== null ? `<span class="is-temp"><small>t°</small><b>${(0,_units_js__WEBPACK_IMPORTED_MODULE_4__  .lF)(в.t, { дробь: true }).replace('°', '')}</b></span>` : ''].join('')}</div>`);
+      в.дыхание ? `<span class="is-breath"><small>дыхание</small><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)((в.дыхание.match(/\d+/) || [в.дыхание])[0])}</b></span>` : '',
+      в.t !== null ? `<span class="is-temp"><small>t°</small><b>${(0,_units_js__WEBPACK_IMPORTED_MODULE_6__  .lF)(в.t, { дробь: true }).replace('°', '')}</b></span>` : ''].join('')}</div>`);
   }
   if (зоны.length) {
-    тело.push(`<div class="hud-phl-zones">${зоны.map(з => `<span class="hud-phl-zone" title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(з.имя)}: ${з.v} из 10"><em>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(з.имя)}</em><i><b style="width:${Math.max(0, Math.min(10, з.v)) * 10}%"></b></i><small>${з.v}</small></span>`).join('')}</div>`);
+    тело.push(`<div class="hud-phl-zones">${зоны.map(з => `<span class="hud-phl-zone" title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(з.имя)}: ${з.v} из 10"><em>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(з.имя)}</em><i><b style="width:${Math.max(0, Math.min(10, з.v)) * 10}%"></b></i><small>${з.v}</small></span>`).join('')}</div>`);
   }
   if (болезни.length) {
-    тело.push(`<div class="hud-phl-ills">${болезни.map(б => `<span class="hud-phl-ill"><i aria-hidden="true">${б.значок}</i><span><em>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(б.что)}</em>${б.стадия ? `<small>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(б.стадия)}</small>` : ''}</span>${б.выздоровление !== null ? `<b>${Math.round(б.выздоровление)}%</b>` : ''}</span>`).join('')}</div>`);
+    тело.push(`<div class="hud-phl-ills">${болезни.map(б => `<span class="hud-phl-ill"><i aria-hidden="true">${б.значок}</i><span><em>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(б.что)}</em>${б.стадия ? `<small>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(б.стадия)}</small>` : ''}</span>${б.выздоровление !== null ? `<b>${Math.round(б.выздоровление)}%</b>` : ''}</span>`).join('')}</div>`);
   }
 
   if (о) карточки.push(`<div class="hud-phl-card is-body">${шапка('body', И.body, 'Тело сейчас')}${тело.length ? тело.join('') : '<small class="hud-phl-note is-ok">Жалоб нет</small>'}</div>`);
@@ -83708,11 +85294,11 @@ function снимок(p, класс) {
 
 
 
-const ключСнимка = (p) => (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .p7)(String(текст(p && p.title) || текст(p && p.desc) || ('t:' + текст(p && p.time))).trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 120)).toString(36);
+const ключСнимка = (p) => (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .p7)(String(текст(p && p.title) || текст(p && p.desc) || ('t:' + текст(p && p.time))).trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 120)).toString(36);
 
-const сколькоФото = (n) => ((0,_i18n_js__WEBPACK_IMPORTED_MODULE_3__  .Rn)() ? `${n} ${n === 1 ? 'photo' : 'photos'}` : `${n} фото`);
-const ПУСТАЯ_ГАЛЕРЕЯ = () => пустойЭкран(_icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.image, 'В галерее пока пусто');
-const оболочкаГалереи = (плитки, n, сцена) => `<div class="hud-pgl" data-pgl-scene="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(текст(сцена))}">
+const сколькоФото = (n) => ((0,_i18n_js__WEBPACK_IMPORTED_MODULE_5__  .Rn)() ? `${n} ${n === 1 ? 'photo' : 'photos'}` : `${n} фото`);
+const ПУСТАЯ_ГАЛЕРЕЯ = () => пустойЭкран(_icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.image, 'В галерее пока пусто');
+const оболочкаГалереи = (плитки, n, сцена) => `<div class="hud-pgl" data-pgl-scene="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(текст(сцена))}">
     <div class="hud-pgl-top"><b>Недавние</b><span data-i18n-skip>${сколькоФото(n)}</span></div>
     <div class="hud-pgl-grid">${плитки}</div>
   </div>`;
@@ -83721,16 +85307,16 @@ const оболочкаГалереи = (плитки, n, сцена) => `<div cl
 
 
 function плиткаАльбома(с) {
-  const путь = (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_7__  .bx)(с.файл));
-  const текст = с.описание || с.подпись, имя = текст || (0,_i18n_js__WEBPACK_IMPORTED_MODULE_3__  .hC)('Фото');
-  const есть = (v) => (0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(v));
-  return `<details class="hud-pgl-item is-saved" data-edit-no="album" data-pgl-id="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(с.id)}" data-pgl-file="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(с.файл)}" data-pgl-time="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(с.время)}">
-      <summary title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(имя)}" aria-label="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(имя)}" data-i18n-skip><span class="hud-pgl-ph hud-pgl-art has-img">${КАРТИНКА_СНИМКА}<img class="hud-pgl-img" src="${путь}" alt="" loading="lazy" decoding="async"></span>${СВЕРНУТЬ}</summary>
+  const путь = (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)((0,_msg_parts_js__WEBPACK_IMPORTED_MODULE_9__  .bx)(с.файл));
+  const текст = с.описание || с.подпись, имя = текст || (0,_i18n_js__WEBPACK_IMPORTED_MODULE_5__  .hC)('Фото');
+  const есть = (v) => (0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(v));
+  return `<details class="hud-pgl-item is-saved" data-edit-no="album" data-pgl-id="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(с.id)}" data-pgl-file="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(с.файл)}" data-pgl-time="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(с.время)}">
+      <summary title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(имя)}" aria-label="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(имя)}" data-i18n-skip><span class="hud-pgl-ph hud-pgl-art has-img">${КАРТИНКА_СНИМКА}<img class="hud-pgl-img" src="${путь}" alt="" loading="lazy" decoding="async"></span>${СВЕРНУТЬ}</summary>
       <div class="hud-pgl-info">
-        ${с.время ? `<time>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(с.время)}</time>` : ''}
+        ${с.время ? `<time>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(с.время)}</time>` : ''}
         ${текст ? `<p data-i18n-skip>${есть(текст)}</p>` : ''}
-        ${с.от ? `<div class="hud-pgl-from">${_icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.person}<span>От</span><b data-i18n-skip>${есть(с.от)}</b></div>` : ''}
-        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn hud-msg-media" data-media="photo" data-media-src="${путь}" data-media-desc="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(текст)}" data-media-from="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(с.от)}" data-media-time="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(с.время)}">Открыть целиком</button><button type="button" class="hud-pgl-btn" data-pgl-save>Скачать</button><button type="button" class="hud-pgl-btn is-del" data-pgl-del>Убрать из галереи</button></div>
+        ${с.от ? `<div class="hud-pgl-from">${_icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.person}<span>От</span><b data-i18n-skip>${есть(с.от)}</b></div>` : ''}
+        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn hud-msg-media" data-media="photo" data-media-src="${путь}" data-media-desc="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(текст)}" data-media-from="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(с.от)}" data-media-time="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(с.время)}">Открыть целиком</button><button type="button" class="hud-pgl-btn" data-pgl-save>Скачать</button><button type="button" class="hud-pgl-btn is-del" data-pgl-del>Убрать из галереи</button></div>
       </div>
     </details>`;
 }
@@ -83743,7 +85329,7 @@ function обновитьГалереи(корень = document) {
     if (!экран) continue;
     const модели = [...экран.querySelectorAll('.hud-pgl-item:not(.is-saved)')], прежние = [...экран.querySelectorAll('.hud-pgl-item.is-saved')];
     const занятые = new Set(модели.map(п => 'g-' + п.dataset.pglK));
-    const снимки = (0,_photo_album_js__WEBPACK_IMPORTED_MODULE_10__  .vc)(телефон.dataset.phoneOwner).filter(с => !занятые.has(с.id));
+    const снимки = (0,_photo_album_js__WEBPACK_IMPORTED_MODULE_12__  .vc)(телефон.dataset.phoneOwner).filter(с => !занятые.has(с.id));
     const след = (список) => список.map(x => JSON.stringify(x)).sort().join();
     if (след(снимки.map(с => [с.id, с.файл])) === след(прежние.map(п => [п.dataset.pglId, п.dataset.pglFile]))) continue;
     const открыты = new Set(прежние.filter(п => п.open).map(п => п.dataset.pglId));
@@ -83755,7 +85341,7 @@ function обновитьГалереи(корень = document) {
     const сцена = экран.querySelector('.hud-pgl')?.dataset.pglScene || '';
     const новая = document.createElement('template');
     новая.innerHTML = плитки.length ? оболочкаГалереи('', плитки.length, сцена) : ПУСТАЯ_ГАЛЕРЕЯ();
-    новая.content.querySelector('.hud-pgl-grid')?.append(...(0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_9__  .le)(плитки, п => п.dataset.pglTime || '', сцена));
+    новая.content.querySelector('.hud-pgl-grid')?.append(...(0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_11__  .le)(плитки, п => п.dataset.pglTime || '', сцена));
     if (была) была.replaceWith(новая.content); else экран.append(новая.content);
   }
 }
@@ -83781,11 +85367,11 @@ function buildGalleryApp(gallery, сцена = '', владелец = null) {
   const все = (Array.isArray(gallery) ? gallery : []).filter(p => p && typeof p === 'object');
 
 
-  const первый = new Map(все.map(p => [p, (0,_photo_album_js__WEBPACK_IMPORTED_MODULE_10__  ._M)(ключСнимка(p))]));
+  const первый = new Map(все.map(p => [p, (0,_photo_album_js__WEBPACK_IMPORTED_MODULE_12__  ._M)(ключСнимка(p))]));
   const правлен = (p) => первый.get(p) !== ключСнимка(p);
   const прежний = (p) => !правлен(p) && все.some(н => правлен(н) && первый.get(н) === первый.get(p)
     && ((!!текст(н.time) && текст(н.time) === текст(p.time)) || (!!текст(н.desc) && текст(н.desc) === текст(p.desc))));
-  const снимки = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_9__  .le)(все.filter(p => !прежний(p)), p => текст(p.time), сцена);
+  const снимки = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_11__  .le)(все.filter(p => !прежний(p)), p => текст(p.time), сцена);
 
 
   const занятые = new Map();
@@ -83799,21 +85385,21 @@ function buildGalleryApp(gallery, сцена = '', владелец = null) {
   }
 
   const свои = new Set([...ключи.values()].map(к => 'g-' + к));
-  const альбом = (владелец === null ? [] : (0,_photo_album_js__WEBPACK_IMPORTED_MODULE_10__  .vc)(владелец)).filter(с => !свои.has(с.id));
+  const альбом = (владелец === null ? [] : (0,_photo_album_js__WEBPACK_IMPORTED_MODULE_12__  .vc)(владелец)).filter(с => !свои.has(с.id));
   const n = снимки.length + альбом.length;
   if (!n) return ПУСТАЯ_ГАЛЕРЕЯ();
-  const плитки = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_9__  .le)([...альбом.map(с => ({ с, time: с.время })), ...снимки], p => текст(p.time), сцена).map(p => {
+  const плитки = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_11__  .le)([...альбом.map(с => ({ с, time: с.время })), ...снимки], p => текст(p.time), сцена).map(p => {
     if (p.с) return плиткаАльбома(p.с);
     const название = текст(p.title) || 'Без названия';
     const к = ключи.get(p);
-    return `<details class="hud-pgl-item" data-pgl-k="${к}" data-pgl-time="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_9__  .bs)('|' + текст(p.time), сцена).slice(1))}">
-      <summary title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(название)}">${снимок(p, 'hud-pgl-ph')}${СВЕРНУТЬ}</summary>
+    return `<details class="hud-pgl-item" data-pgl-k="${к}" data-pgl-time="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)((0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_11__  .bs)('|' + текст(p.time), сцена).slice(1))}">
+      <summary title="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(название)}">${снимок(p, 'hud-pgl-ph')}${СВЕРНУТЬ}</summary>
       <div class="hud-pgl-info">
-        ${текст(p.time) ? `<time>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(текст(p.time))}</time>` : ''}
-        <b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(название))}</b>
-        ${текст(p.desc) ? `<p>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(текст(p.desc)))}</p>` : ''}
-        ${текст(p.meta) ? `<em>${И.info}<span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(текст(p.meta)))}</span></em>` : ''}
-        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn" data-pgl-photo>${_icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.image}<span>Своё фото</span></button><button type="button" class="hud-pgl-btn" data-phone-generate="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)([текст(p.title), текст(p.desc)].filter(Boolean).join('. '))}">Сгенерировать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-again title="Перерисовать только картинку: промпт останется прежним">Только картинка</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-prev title="Поставить прежнюю картинку. Нынешняя не пропадёт: нажмите ещё раз — и она вернётся">Вернуть прежнюю</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-save>Скачать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-clear>Убрать фото</button></div>
+        ${текст(p.time) ? `<time>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(текст(p.time))}</time>` : ''}
+        <b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(название))}</b>
+        ${текст(p.desc) ? `<p>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(текст(p.desc)))}</p>` : ''}
+        ${текст(p.meta) ? `<em>${И.info}<span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(текст(p.meta)))}</span></em>` : ''}
+        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn" data-pgl-photo>${_icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.image}<span>Своё фото</span></button><button type="button" class="hud-pgl-btn" data-phone-generate="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)([текст(p.title), текст(p.desc)].filter(Boolean).join('. '))}">Сгенерировать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-again title="Перерисовать только картинку: промпт останется прежним">Только картинка</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-prev title="Поставить прежнюю картинку. Нынешняя не пропадёт: нажмите ещё раз — и она вернётся">Вернуть прежнюю</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-save>Скачать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-clear>Убрать фото</button></div>
         <button type="button" data-uc="shot-options" aria-haspopup="dialog">Детали кадра</button><small role="status" data-phone-gen-status></small>
       </div>
     </details>`;
@@ -83846,31 +85432,31 @@ function пункты(t) {
 
 function buildNotesApp(notes, сцена = '') {
 
-  const список = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_9__  .le)((Array.isArray(notes) ? notes : []).filter(n => n && typeof n === 'object'), z => текст(z.time), сцена);
-  if (!список.length) return пустойЭкран(_icons_js__WEBPACK_IMPORTED_MODULE_6__  .p.note, 'Заметок нет');
+  const список = (0,_msg_feed_js__WEBPACK_IMPORTED_MODULE_11__  .le)((Array.isArray(notes) ? notes : []).filter(n => n && typeof n === 'object'), z => текст(z.time), сцена);
+  if (!список.length) return пустойЭкран(_icons_js__WEBPACK_IMPORTED_MODULE_8__  .p.note, 'Заметок нет');
   const n = список.length;
   const склон = (k) => { const к = k % 100, е = к % 10; return к > 10 && к < 20 ? 'заметок' : е === 1 ? 'заметка' : е >= 2 && е <= 4 ? 'заметки' : 'заметок'; };
-  const итог = (0,_i18n_js__WEBPACK_IMPORTED_MODULE_3__  .Rn)() ? `${n} ${n === 1 ? 'note' : 'notes'}` : `${n} ${склон(n)}`;
-  const строки = список.map(z => {
+  const итог = (0,_i18n_js__WEBPACK_IMPORTED_MODULE_5__  .Rn)() ? `${n} ${n === 1 ? 'note' : 'notes'}` : `${n} ${склон(n)}`;
+  const строки = (0,_long_list_js__WEBPACK_IMPORTED_MODULE_0__  .jo)(список.map(z => {
     const заголовок = текст(z.title) || 'Без названия';
     const тело = текст(z.text), время = текст(z.time), подпись = текст(z.footer);
     const чек = пункты(тело);
     const лист = чек
-      ? `<ul class="hud-pnt-check">${чек.map(п => `<li${п.готово ? ' class="is-done"' : ''}><i>${п.готово ? И.check : ''}</i><span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(п.что))}</span></li>`).join('')}</ul>`
-      : (тело ? `<p class="hud-pnt-text">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(тело))}</p>` : '');
+      ? `<ul class="hud-pnt-check">${чек.map(п => `<li${п.готово ? ' class="is-done"' : ''}><i>${п.готово ? И.check : ''}</i><span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(п.что))}</span></li>`).join('')}</ul>`
+      : (тело ? `<p class="hud-pnt-text">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(тело))}</p>` : '');
     return `<details class="hud-pnt-item">
-      <summary class="hud-pnt-row"><span class="hud-pnt-txt"><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(заголовок))}</b><small>${время ? `<time>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(время)}</time>` : ''}<span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(тело || подпись || 'Нет текста'))}</span></small></span>${И.chev}</summary>
+      <summary class="hud-pnt-row"><span class="hud-pnt-txt"><b>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(заголовок))}</b><small>${время ? `<time>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(время)}</time>` : ''}<span>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(тело || подпись || 'Нет текста'))}</span></small></span>${И.chev}</summary>
       <div class="hud-pnt-sheet">
-        ${время ? `<div class="hud-pnt-date">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(время)}</div>` : ''}
+        ${время ? `<div class="hud-pnt-date">${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(время)}</div>` : ''}
         ${лист || '<p class="hud-pnt-text is-empty">Нет текста</p>'}
-        ${подпись ? `<footer>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(подпись))}</footer>` : ''}
+        ${подпись ? `<footer>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .iN)((0,_utils_js__WEBPACK_IMPORTED_MODULE_2__  .ZD)(подпись))}</footer>` : ''}
         <div class="hud-pnt-tools" aria-hidden="true">${И.list}${И.camera}${И.pen}${И.compose}</div>
       </div>
     </details>`;
-  }).join('');
+  }));
   return `<div class="hud-pnt">
     <div class="hud-pa-find" aria-hidden="true">${И.glass}<span>Поиск</span>${И.mic}</div>
-    <div class="hud-pnt-list">${строки}</div>
+    <div class="hud-pnt-list${строки.класс}">${строки.тело}</div>
     <div class="hud-pnt-total" data-i18n-skip>${итог}</div>
   </div>`;
 }
@@ -84753,6 +86339,7 @@ function обновитьЗначки() {
     f2: () => (  применитьВысотуТелефона),
     fd: () => (  доляРазмера),
     jZ: () => (  картинкаКарты),
+    kQ: () => (  сжатьСнимок),
     ln: () => (  ключФонаЧата),
     m8: () => (  изменениеНастроек),
     nX: () => (  записатьРаскладку),
@@ -86765,6 +88352,8 @@ var settings = __webpack_require__("./settings.js");
 
 var avatars = __webpack_require__("./avatars.js");
 
+var group_look = __webpack_require__("./group-look.js");
+
 var icons = __webpack_require__("./render/icons.js");
 
 var phone_icons = __webpack_require__("./render/phone-icons.js");
@@ -87151,8 +88740,14 @@ var phone_shade = __webpack_require__("./render/phone-shade.js");
 
 var era = __webpack_require__("./era.js");
 
+var long_list = __webpack_require__("./render/long-list.js");
+
+var phone_depth = __webpack_require__("./render/phone-depth.js");
+
 var edit_mark = __webpack_require__("./edit-mark.js");
 ;
+
+
 
 
 
@@ -87218,19 +88813,19 @@ const буква = (имя) => {
 
 
 
-function buildContactsApp(contacts, { владелец = '', чаты = [], написать = false } = {}) {
+function buildContactsApp(contacts, { владелец = '', чаты = [], написать = false, свой = false } = {}) {
   const список = (Array.isArray(contacts) ? contacts : []).filter(c => c && !render_phone_apps_(c.name));
   if (!список.length) return пустойЭкран(icons .p.person, 'Список контактов пуст');
 
 
   const чатС = (c) => {
-    const имена = [c.name, (0,names .ZE)(c)].map(phone_apps_).filter(Boolean);
+    const имена = [c.name, c.раньше, (0,names .ZE)(c)].map(phone_apps_).filter(Boolean);
     return (чаты.find(ч => имена.some(и => (0,names .xu)(и, ч.имя))) || {}).цель || '';
   };
   const люди = список.map(c => {
     const имя = phone_apps_(c.name);
     const личность = (0,phone_common .I9)(список, имя);
-    return { имя, заметка: render_phone_apps_(c.note) ? '' : phone_apps_(c.note), личность, чат: чатС(c) };
+    return { имя, вHUD: phone_apps_(c.вHUD) || phone_apps_(c.раньше) || имя, ключ: phone_apps_(c.раньше) || имя, заметка: render_phone_apps_(c.note) ? '' : phone_apps_(c.note), личность, чат: чатС(c) };
   });
 
   const своя = phone_apps_(владелец) ? `<div class="hud-pc-me">${(0,phone_extra .oy)(phone_apps_(владелец), 'hud-pc-me-ava')}<span class="hud-pc-me-txt"><b data-i18n-skip>${(0,utils .iN)((0,utils .ZD)(phone_apps_(владелец)))}</b><span>Моя карточка</span></span></div>` : '';
@@ -87254,11 +88849,13 @@ function buildContactsApp(contacts, { владелец = '', чаты = [], на
     const ложное = л.личность && л.личность.ложное;
 
 
-    const полное = л.личность && !ложное && !л.личность.ярлык ? `<span class="hud-pc-sub hud-contact-full" data-i18n-skip>${(0,utils .iN)((0,utils .ZD)(л.личность.настоящее))}</span>` : '';
+    const полное = л.личность && !ложное && !л.личность.ярлык && л.личность.настоящее !== л.имя ? `<span class="hud-pc-sub hud-contact-full" data-i18n-skip>${(0,utils .iN)((0,utils .ZD)(л.личность.настоящее))}</span>` : '';
     const заметка = л.заметка ? `<span class="hud-pc-sub hud-pc-note">${(0,utils .ZD)(л.заметка)}</span>` : '';
     const чат = л.чат ? `<button type="button" class="hud-pc-go hud-pc-msg" data-chat-target="${(0,utils .ZD)(л.чат)}" title="Написать">${И.chat}</button>`
-      : написать ? `<button type="button" class="hud-pc-go" data-uc="contact-new" data-name="${(0,utils .ZD)(л.имя)}" title="Написать" aria-label="Написать">${И.chat}</button>` : '';
-    return `<div class="hud-pc-row${б ? ' is-first' : ''}"${(0,edit_mark .g0)('phn/ct', л.имя)}><span class="hud-pc-l" data-i18n-skip>${(0,utils .ZD)(б)}</span>${(0,phone_extra .oy)((0,phone_common .GP)(л.имя, л.личность), 'hud-pc-ava', л.имя)}<span class="hud-pc-txt"><b data-i18n-skip>${ложное ? (0,phone_common .F0)() : ''}${(0,phone_common .KY)(л.имя, л.личность)}</b>${полное}${заметка}${ложное ? (0,phone_common .ct)(л.личность) : ''}</span>${чат}</div>`;
+      : написать ? `<button type="button" class="hud-pc-go" data-uc="contact-new" data-name="${(0,utils .ZD)(л.ключ)}" title="Написать" aria-label="Написать">${И.chat}</button>` : '';
+
+    const ручка = свой ? `<button type="button" class="hud-pc-pen" title="Переименовать" aria-label="Переименовать">${icons .p.pen}</button>` : '';
+    return `<div class="hud-pc-row${б ? ' is-first' : ''}"${свой ? ` data-name="${(0,utils .ZD)(л.имя)}"` : ''}${(0,edit_mark .g0)('phn/ct', л.вHUD)}><span class="hud-pc-l" data-i18n-skip>${(0,utils .ZD)(б)}</span>${(0,phone_extra .oy)((0,phone_common .GP)(л.имя, л.личность), 'hud-pc-ava', л.имя)}<span class="hud-pc-txt"><b data-i18n-skip>${ложное ? (0,phone_common .F0)() : ''}${(0,phone_common .KY)(л.имя, л.личность)}</b>${полное}${заметка}${ложное ? (0,phone_common .ct)(л.личность) : ''}</span>${ручка}${чат}</div>`;
   };
 
 
@@ -87293,9 +88890,10 @@ function buildSearchApp(search) {
   const ярлык = (ико, подпись, тон) => `<span class="hud-ps-tile" style="--t:${тон}"><span class="hud-ps-tile-i">${ико}</span><span class="hud-ps-tile-l">${подпись}</span></span>`;
   const ярлыки = `<div class="hud-ps-tiles" aria-hidden="true">${ярлык(И.image, 'Картинки', '#5b9cf5')}${ярлык(И.translate, 'Перевод', '#4fc28a')}${ярлык(И.music, 'Музыка', '#e46aa8')}${ярлык(И.pin, 'Места', '#f0a03c')}</div>`;
   if (!запросы.length) return `<div class="hud-ps">${строка}${ярлыки}</div>` + пустойЭкран(icons .p.clock, 'История поиска пуста');
+  const недавние = (0,long_list .jo)(запросы.map((q, i) => `<div class="hud-ps-row${i ? '' : ' is-last'}"><span class="hud-ps-clock">${И.clock}</span><span class="hud-ps-q" data-i18n-skip>${(0,utils .ZD)(q)}</span><span class="hud-ps-fill">${И.fill}</span></div>`));
   return `<div class="hud-ps">${строка}${ярлыки}
     <div class="hud-ps-head"><span>Недавние</span><span>${запросы.length}</span></div>
-    <div class="hud-ps-list">${запросы.map((q, i) => `<div class="hud-ps-row${i ? '' : ' is-last'}"><span class="hud-ps-clock">${И.clock}</span><span class="hud-ps-q" data-i18n-skip>${(0,utils .ZD)(q)}</span><span class="hud-ps-fill">${И.fill}</span></div>`).join('')}</div>
+    <div class="hud-ps-list${недавние.класс}">${недавние.тело}</div>
   </div>`;
 }
 
@@ -87379,11 +88977,13 @@ function buildMapsApp(maps, место, uid = '') {
   };
   const совпадает = (m) => здесь && ((0,names .xu)(m.place || m.title, здесь) || здесь.toLowerCase().includes(phone_apps_(m.place || m.title).toLowerCase().split(/[«»",]/).filter(Boolean)[0] || '\u0000'));
   let тутУже = false;
-  const места = точки.slice(0, 12).map((m, i) => {
+
+
+  const места = точки.slice(0, (0,phone_depth .hk)() ? Infinity : 12).map((m, i) => {
     const имя = phone_apps_(m.place || m.title), заметка = render_phone_apps_(m.note) ? '' : phone_apps_(m.note);
     const тут = !тутУже && совпадает(m);
     if (тут) тутУже = true;
-    return { n: i + 1, имя, заметка, тут, тип: типМеста(имя, заметка), xy: поставить(имя) };
+    return { n: i + 1, имя, заметка, тут, тип: типМеста(имя, заметка), xy: i < 12 || тут ? поставить(имя) : null };
   });
   const я = здесь ? (места.find(м => м.тут) || { xy: поставить('здесь:' + здесь) }).xy : null;
 
@@ -87396,7 +88996,7 @@ function buildMapsApp(maps, место, uid = '') {
     const ул1 = ближайшая(ys, y1), ул2 = ближайшая(xs, x2);
     return `M${ф(x1)} ${ф(y1)} V${ф(ул1)} H${ф(ул2)} V${ф(y2)} H${ф(x2)}`;
   };
-  const пути = я ? места.filter(м => !м.тут).map(м => `<path class="hud-pm-route" data-pin="${м.n}" pathLength="1" d="${путь(я, м.xy)}"/>`).join('') : '';
+  const пути = я ? места.filter(м => !м.тут && м.xy).map(м => `<path class="hud-pm-route" data-pin="${м.n}" pathLength="1" d="${путь(я, м.xy)}"/>`).join('') : '';
 
   const булавка = (м) => `<g class="hud-pm-pin${м.тут ? ' is-here' : ''}" data-pin="${м.n}" data-t="${м.тип.id}" transform="translate(${ф(м.xy[0])} ${ф(м.xy[1])})"${м.тип.цвет ? ` style="--pc:${м.тип.цвет}"` : ''}>
       <ellipse class="hud-pm-shadow" rx="5" ry="1.8"/><g class="hud-pm-drop"><path d="M0 0 C-2 -5 -9 -9 -9 -16.5 A9 9 0 0 1 9 -16.5 C9 -9 2 -5 0 0 Z"/><text y="-16.2">${м.n}</text></g></g>`;
@@ -87409,12 +89009,12 @@ function buildMapsApp(maps, место, uid = '') {
       <g class="hud-pm-traffic"><path class="g" d="${проспекты}"/><path class="o" d="${проспекты}"/><path class="r" d="${проспекты}"/></g>
       ${пути}
     </g>
-    ${места.map(булавка).join('')}
+    ${места.filter(м => м.xy).map(булавка).join('')}
     ${я ? `<g class="hud-pm-me" transform="translate(${ф(я[0])} ${ф(я[1])})"><path class="hud-pm-beam" d="M0 0 L-9 -20 A22 22 0 0 1 9 -20 Z"/><circle class="hud-pm-pulse" r="12"/><circle class="hud-pm-dot" r="5"/></g>` : ''}
   </svg>`;
 
   const значок = (м) => `<span class="hud-pm-badge"${м.тип.цвет ? ` style="--pc:${м.тип.цвет}"` : ''}><svg class="hud-pa-ico" viewBox="0 0 24 24" aria-hidden="true">${м.тип.путь}</svg><span>${м.n}</span></span>`;
-  const список = места.map(м => `<div class="hud-pm-row${м.тут ? ' is-here' : ''}" data-pin="${м.n}" data-t="${м.тип.id}" tabindex="0">${значок(м)}<span class="hud-pm-txt"><b data-i18n-skip>${(0,utils .iN)((0,utils .ZD)(м.имя))}</b>${м.тут ? '<span class="hud-pm-tag">Вы здесь</span>' : ''}${м.заметка ? `<span>${(0,utils .iN)((0,utils .ZD)(м.заметка))}</span>` : ''}</span>${м.тут ? '' : `<button type="button" class="hud-pm-go" title="Маршрут">${И.route}</button>`}</div>`).join('');
+  const список = (0,long_list .jo)(места.map(м => `<div class="hud-pm-row${м.тут ? ' is-here' : ''}" data-pin="${м.n}" data-t="${м.тип.id}" tabindex="0">${значок(м)}<span class="hud-pm-txt"><b data-i18n-skip>${(0,utils .iN)((0,utils .ZD)(м.имя))}</b>${м.тут ? '<span class="hud-pm-tag">Вы здесь</span>' : ''}${м.заметка ? `<span>${(0,utils .iN)((0,utils .ZD)(м.заметка))}</span>` : ''}</span>${м.тут ? '' : `<button type="button" class="hud-pm-go" title="Маршрут">${И.route}</button>`}</div>`));
 
 
   const г = 'hud-pm-' + (uid || (0,utils .p7)(места.map(м => м.имя).join('|')).toString(36));
@@ -87429,7 +89029,7 @@ function buildMapsApp(maps, место, uid = '') {
     </div>
     <div class="hud-pm-sheet"><span class="hud-pm-grip"></span>
       ${здесь ? `<div class="hud-pm-here"><span class="hud-pm-here-ico">${И.locate}</span><span class="hud-pm-txt"><span>Вы здесь</span><b data-i18n-skip>${(0,utils .iN)((0,utils .ZD)(здесь))}</b></span></div>` : ''}
-      ${места.length ? `<div class="hud-pm-head"><span>Сохранённые</span><span>${места.length}</span></div><div class="hud-pm-list">${список}</div>` : ''}
+      ${места.length ? `<div class="hud-pm-head"><span>Сохранённые</span><span>${места.length}</span></div><div class="hud-pm-list${список.класс}">${список.тело}</div>` : ''}
     </div>
   </div>`;
 }
@@ -87447,6 +89047,7 @@ var photo_view = __webpack_require__("./photo-view.js");
 ;
   var hudHashSeed;
   var английский;
+
 
 
 
@@ -87605,6 +89206,8 @@ function buildWalletApp(wallet, owner, sceneDate = '', mesId = null, ключ = 
 
 
 
+
+
 const ШЁПОТ = '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2c0-3.5 3.3-6.2 7.6-6.2s7.6 2.7 7.6 6.2-3.3 6.2-7.6 6.2c-.9 0-1.8-.1-2.6-.4L5 19l1.1-3.3A5.8 5.8 0 0 1 4 11.2Z"/><path d="M8.6 11.3h.01M11.6 11.3h.01M14.6 11.3h.01" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
 
@@ -87631,8 +89234,10 @@ const счёт = (n, ...ещё) => [n, ...ещё].map((v, i) => `<b class="s${i}
 
 function buildRumorsApp(rumors, talk, uid = '', { впервые = null, сцена = null, запомнить = true, место = '' } = {}) {
 
-  const сырыеСлухи = (Array.isArray(rumors) ? rumors : []).filter(Boolean).slice(0, 10);
-  const сырыеРечи = (Array.isArray(talk) ? talk : []).filter(Boolean).slice(0, 10);
+
+  const сколько = (0,phone_depth .hk)() ? Infinity : 10;
+  const сырыеСлухи = (Array.isArray(rumors) ? rumors : []).filter(Boolean).slice(0, сколько);
+  const сырыеРечи = (Array.isArray(talk) ? talk : []).filter(Boolean).slice(0, сколько);
   if (!сырыеСлухи.length && !сырыеРечи.length) return emptyApp(icons .p.chat, 'Город пока молчит');
 
   const времена = new Map([...(0,rumor_times .uQ)([...сырыеСлухи].reverse().map(String), впервые, сцена, { запомнить }), ...(0,rumor_times .uQ)([...сырыеРечи].reverse().map(String), впервые, сцена, { запомнить })]);
@@ -87643,7 +89248,7 @@ function buildRumorsApp(rumors, talk, uid = '', { впервые = null, сце�
 
   const метка = (в) => { if (!в) return ''; const полное = [в.дата, в.время].filter(Boolean).join(' · '); return `<time class="hud-rf-time" title="${(0,utils .ZD)(полное)}">${(0,utils .ZD)(полное.replace(/(\d{1,2}:\d{2}):\d{2}$/, '$1'))}</time>`; };
 
-  const карточкиСлухов = слухи.map(({ с, в }, i) => {
+  const карточкиСлухов = (0,long_list .jo)(слухи.map(({ с, в }, i) => {
     const т = String(с), з = (0,utils .p7)(т);
     const [c1, c2] = ЦВЕТА_СЛУХОВ[з % ЦВЕТА_СЛУХОВ.length];
     const голоса = 3 + (з >> 4) % 140, ответы = (з >> 9) % 31;
@@ -87657,9 +89262,9 @@ function buildRumorsApp(rumors, talk, uid = '', { впервые = null, сце�
       <div class="hud-rf-vote"><input type="radio" class="hud-rf-in u" name="${к}" id="${к}u"><input type="radio" class="hud-rf-in d" name="${к}" id="${к}d">
         <label for="${к}u" title="Верю">${РФ_И.up}</label><span class="hud-rf-score">${счёт(голоса, голоса + 1, голоса - 1)}</span><label for="${к}d" title="Не верю">${РФ_И.down}</label></div>
     </li>`;
-  }).join('');
+  }), 'li');
 
-  const карточкиРечей = речи.map(({ с, в }, i) => {
+  const карточкиРечей = (0,long_list .jo)(речи.map(({ с, в }, i) => {
     const м = String(с).match(/^([^:\n]{1,40}):\s*([\s\S]+)$/);
     const текст = м ? м[2].trim() : String(с);
     const зерно = (0,utils .p7)(текст);
@@ -87677,7 +89282,7 @@ function buildRumorsApp(rumors, talk, uid = '', { впервые = null, сце�
         <div class="hud-rf-acts"><span>${РФ_И.reply}${ответы}</span><label class="hud-rf-rp" title="Репост"><input type="checkbox" class="hud-rf-in">${РФ_И.repost}<span class="hud-rf-score">${счёт(репосты, репосты + 1)}</span></label><input type="checkbox" class="hud-rf-in" id="${к}"><label for="${к}" class="hud-rf-like" title="Нравится">${РФ_И.heart}<span class="hud-rf-score">${счёт(сердца, сердца + 1)}</span></label></div>
       </div>
     </li>`;
-  }).join('');
+  }), 'li');
 
   const раздел = (к, иконка, заголовок, коротко, n) => `<label for="${id}-${к}" class="t-${к}" title="${заголовок}">${иконка}<span class="hud-rumors-l">${заголовок}</span><span class="hud-rumors-s">${коротко}</span><span class="hud-rumors-n">${n}</span></label>`;
   const оба = слухи.length && речи.length;
@@ -87690,7 +89295,7 @@ function buildRumorsApp(rumors, talk, uid = '', { впервые = null, сце�
   const шапка = `<div class="hud-rf-top"><span class="hud-rf-logo" aria-hidden="true">${ШЁПОТ}</span><span class="hud-rf-place">${РФ_И.pin}<span>${где ? `<span>Рядом</span> · <b data-i18n-skip>${(0,utils .iN)((0,utils .ZD)(где))}</b>` : 'Рядом с вами'}</span></span><span class="hud-rf-live" aria-hidden="true"><span></span>онлайн</span></div>`;
 
   const сорт = слухи.length > 1 || речи.length > 1 ? `<div class="hud-rf-sort"><label><input type="radio" class="hud-pa-in hud-rf-new-in" name="${id}-s" checked>${РФ_И.bolt}<span>Новое</span></label><label><input type="radio" class="hud-pa-in hud-rf-hot" name="${id}-s">${РФ_И.fire}<span>Горячее</span></label></div>` : '';
-  return `<div class="hud-rumors hud-rf${оба ? ' has-tabs' : ''}">${шапка}${вкладки}${сорт}${слухи.length ? `<ol class="hud-rumors-say">${карточкиСлухов}</ol>` : ''}${речи.length ? `<ol class="hud-rumors-net">${карточкиРечей}</ol>` : ''}</div>`;
+  return `<div class="hud-rumors hud-rf${оба ? ' has-tabs' : ''}">${шапка}${вкладки}${сорт}${слухи.length ? `<ol class="hud-rumors-say${карточкиСлухов.класс}">${карточкиСлухов.тело}</ol>` : ''}${речи.length ? `<ol class="hud-rumors-net${карточкиРечей.класс}">${карточкиРечей.тело}</ol>` : ''}</div>`;
 }
 
 
@@ -87836,7 +89441,7 @@ function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phoneData, s
     on('phoneAppHealth') && { id: 'health', icon: icons .p.health, label: 'Здоровье', body: (0,phone_extra .W_)(phone, доп.scene, characters, phoneOwner, доп.user) },
     on('phoneAppMessages') && { id: 'messages', icon: icons .p.chat, label: 'Сообщения', badge: unread,
       body: messenger || (emptyApp(icons .p.chat, 'В текущем повествовании нет переписок') + (пишет ? `<button type="button" class="hud-uc-start" data-uc="new">${icons .p.pen}<span>${(0,phone_owner .ey)(phoneOwner) ? 'Новое сообщение' : 'Написать · ' + (0,utils .ZD)((0,utils .FQ)(phoneOwner))}</span></button>` : '')) },
-    on('phoneAppContacts') && { id: 'contacts', icon: icons .p.person, label: 'Контакты',  body: buildContactsApp(phone.contacts, { владелец: (0,utils .FQ)(phoneOwner), чаты: чатыКонтактов, написать: свойТелефон && on('phoneAppMessages') }) },
+    on('phoneAppContacts') && { id: 'contacts', icon: icons .p.person, label: 'Контакты',  body: buildContactsApp(phone.contacts, { владелец: (0,utils .FQ)(phoneOwner), чаты: чатыКонтактов, написать: свойТелефон && on('phoneAppMessages'), свой: свойТелефон }) },
     on('phoneAppWallet') && { id: 'wallet',   icon: icons .p.card, label: 'Кошелёк',   body: buildWalletApp(phone.wallet, phoneOwner, sceneDate, доп.mesId, ключОбоев(phoneOwner)) },
 
 
@@ -87982,7 +89587,7 @@ function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phoneData, s
     if (title && !c.participants) title = какВТелефоне(title);
     const who = c.participants && lastSender ? какВТелефоне(lastSender) : '';
 
-    const общий = (0,phone_common .Dw)(c, title, owner);
+    const общий = (0,phone_common .Dw)(c, title, owner) || (!!c.participants && !!(0,group_look .Jj)(title));
     const фото = c.participants ? title : (0,phone_common .GP)(title, (0,phone_common .I9)(phone.contacts, title));
 
 
@@ -90017,11 +91622,12 @@ function списокСемьи(данные, класс = '') {
   const ветки = (данные && данные.ветки || []).map(в => {
     const люди = в.люди.map(id => поИд.get(id)).filter(Boolean).sort((a, b) => a.y - b.y || a.x - b.x);
     if (!люди.length) return '';
-    return (в.подпись ? `<b class="fam" data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(в.подпись)}</b>` : '')
+
+    return `<section data-fb="${Number(в.цвет) || 0}">` + (в.подпись ? `<b class="fam" data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(в.подпись)}</b>` : '')
       + `<ul>${люди.map(ч => `<li class="${ч.вы ? 'is-user' : ч.герой ? 'is-primary' : ч.неизвестно ? 'is-unknown' : ''}" data-gn="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(ч.id).replace(/"/g, '&quot;')}">`
         + `<span class="ava" style="--pc:${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(ч.цвет || '#6b5a8a')}" aria-hidden="true">${ч.адрес ? `<img src="${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(ч.адрес).replace(/"/g, '&quot;')}" alt="" loading="lazy" decoding="async">` : `<i data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(ч.инициалы || '?')}</i>`}</span>`
         + `<span class="who">${ч.неизвестно ? '<b>неизвестно</b>' : `<b data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)((0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .FQ)(ч.имя))}</b>`}`
-        + `${ч.роль ? `<small data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(ч.роль)}</small>` : ''}</span>${ч.законность ? `<small class="legit" data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(ч.законность)}</small>` : ''}</li>`).join('')}</ul>`;
+        + `${ч.роль ? `<small>${(0,_family_tree_js__WEBPACK_IMPORTED_MODULE_3__  .OQ)(ч.роль)}</small>` : ''}</span>${ч.законность ? `<small class="legit" data-i18n-skip>${(0,_utils_js__WEBPACK_IMPORTED_MODULE_0__  .ZD)(ч.законность)}</small>` : ''}</li>`).join('')}</ul></section>`;
   }).join('');
   return ветки ? `<div class="hud-fam-list${класс}">${ветки}</div>` : '';
 }
@@ -91124,17 +92730,27 @@ function членСЛобком(L, r, защита) {
   <path class="xr-shaft" d="${ствол}"/>
   <path class="xr-shaft-shade" d="${d`M${-L - 20} ${r * .9} Q${-L - 4} ${r * .42} ${-L * .8} ${r * .44} C${-L * .6} ${r * .5} ${-г - 10} ${r * .45} ${-г} ${r * .4} L${-г} ${r - .4} C${-г - 10} ${r} ${-L * .6} ${r + 1.6} ${-L} ${r + 1} Q${-L - 10} ${r + 1.4} ${-L - 20} ${r * .9} Z`}"/>
   <path class="xr-shaft-edge" d="${d`M${-L + 2} ${-r - 1.3} C${-L * .6} ${-r - 1.6} ${-г - 10} ${-r} ${-г} ${-r + .4} M${-L + 2} ${r + 1.1} C${-L * .6} ${r + 1.6} ${-г - 10} ${r} ${-г} ${r - .4}`}"/>
-  <path class="xr-vein" d="${d`M${-L + 6} ${-r + 4} C${-L * .72} ${-r + 2} ${-L * .58} ${-r + 6.4} ${-L * .44} ${-r + 3.6} C${-L * .32} ${-r + 1.6} ${-г - 18} ${-r + 4.4} ${-г - 6} ${-r + 3} M${-L * .64} ${-r + 4.8} C${-L * .58} ${-r * .3} ${-L * .48} ${r * .05} ${-L * .4} ${-r * .15}`}"/>
+  <linearGradient id="__ID__-sv" gradientUnits="userSpaceOnUse" x1="0" y1="${ф(-r - 1.6)}" x2="0" y2="${ф(r + 1.6)}"><stop offset="0" stop-color="#7a3a2a" stop-opacity=".16"/><stop offset=".14" stop-color="#fff4ea" stop-opacity="0"/><stop offset=".3" stop-color="#fff4ea" stop-opacity=".2"/><stop offset=".48" stop-color="#fff4ea" stop-opacity="0"/><stop offset=".78" stop-color="#7a3a2a" stop-opacity=".12"/><stop offset=".94" stop-color="#6a2e22" stop-opacity=".26"/><stop offset="1" stop-color="#6a2e22" stop-opacity=".1"/></linearGradient>
+  <path class="xr-shaft-vol" fill="url(#__ID__-sv)" d="${ствол}"/>
+  <path class="xr-shaft-rim" d="${d`M${-L + 6} ${r - 1.4} C${-L * .6} ${r - .6} ${-г - 12} ${r - 1.2} ${-г - 3} ${r - 1.6}`}"/>
+  <path class="xr-shaft-top" d="${d`M${-L + 4} ${-r + 1.2} C${-L * .6} ${-r + 1.6} ${-г - 12} ${-r + 1.6} ${-г - 3} ${-r + 1.8}`}"/>
+  <path class="xr-vein-br" d="${d`M${-L * .6} ${-r * .5} C${-L * .56} ${-r * .3} ${-L * .52} ${-r * .16} ${-L * .45} ${-r * .06}`}"/>
+  <path class="xr-vein" d="${d`M${-L + 14} ${-r * .3} C${-L * .8} ${-r * .46} ${-L * .7} ${-r * .6} ${-L * .58} ${-r * .54} C${-L * .46} ${-r * .48} ${-L * .4} ${-r * .6} ${-L * .3} ${-r * .58}`}"/>
+  <path class="xr-vein-hi" d="${d`M${-L + 16} ${-r * .3 - 1.1} C${-L * .8} ${-r * .46 - 1.1} ${-L * .7} ${-r * .6 - 1.1} ${-L * .58} ${-r * .54 - 1.1} C${-L * .46} ${-r * .48 - 1.1} ${-L * .4} ${-r * .6 - 1.1} ${-L * .32} ${-r * .58 - 1.1}`}"/>
   <path class="xr-ridge-u" d="${d`M${-L + 4} ${r - 3.4} L${-г - 4} ${r - 3.6}`}"/>
   <path class="xr-root-crease" d="${d`M${-L + 2} ${r + .6} Q${-L + 13} ${r + 2.2} ${-L + 26} ${r + 1}`}"/>
   <path class="xr-shaft-hi" d="${d`M${-L + 6} ${-r * .55} C${-L * .6} ${-r * .62} ${-г - 10} ${-r * .58} ${-г - 2} ${-r * .5}`}"/>
   </g>
-  <path class="xr-fold" d="${d`M${-г - 9} ${-r + .4} Q${-г - 6} 0 ${-г - 9} ${r - .4}`}"/>
+  <path class="xr-collar" d="${d`M${-г - 13} ${-r - .4} Q${-г - 9} 0 ${-г - 13} ${r + .4} L${-г - 2} ${r} Q${-г + 1} 0 ${-г - 2} ${-r} Z`}"/>
+  <radialGradient id="__ID__-gv" cx=".42" cy=".3" r=".78"><stop offset="0" stop-color="#fff2f0" stop-opacity=".34"/><stop offset=".45" stop-color="#fff2f0" stop-opacity="0"/><stop offset=".78" stop-color="#7a2838" stop-opacity=".06"/><stop offset="1" stop-color="#6a1e30" stop-opacity=".3"/></radialGradient>
   <path class="xr-glans" d="${головка}"/>
+  <path class="xr-glans-vol" fill="url(#__ID__-gv)" d="${головка}"/>
   <ellipse class="xr-glans-hi" cx="${ф(-г * .45)}" cy="${ф(-r * .42)}" rx="${ф(г * .28)}" ry="${ф(r * .22)}"/>
   <path class="xr-corona" d="${d`M${-г - 2.6} ${-r - 1.2} Q${-г + 1.6} 0 ${-г - 2.6} ${r + 1.2}`}"/>
+  <path class="xr-corona-hi" d="${d`M${-г - .6} ${-r - .4} Q${-г + 3.4} ${-r * .4} ${-г + 3} 0 M${-г + 2.6} ${r * .5} Q${-г + 2} ${r * .8} ${-г - .8} ${r + .4}`}"/>
   <path class="xr-frenulum" d="${d`M${-г + 1} ${r} Q${-г * .5} ${r * .92} -7 ${r * .5}`}"/>
   <path class="xr-meatus" d="M-1.4 -2.6 Q-3.6 0 -1.4 2.6"/>
+  <path class="xr-meatus-hi" d="M-3 -3.4 Q-5 0 -3 3.4"/>
   <path class="xr-gloss" d="${d`M${-L + 8} ${-r + 3} L${-г - 7} ${-r + 2.6} M${-г + 4} ${-r + 3.4} Q${-г * .4} ${-r * .62} -6 ${-r * .36}`}"/>
   <path class="xr-sheen-run" pathLength="100" d="${d`M${-L + 8} ${-r + 3.2} L${-г - 4} ${-r + 2.8}`}"/>${оболочка}`;
 }
@@ -91691,7 +93307,7 @@ function сзади(U, мужчина, кровь = '') {
     длина: 15, край: 150, право: 198, метка: [124, -30, 'кишка'], простата: мужчина ? пр + 12 : 0, обхват: 146, хвост: 30,
     потёк: [d`M-1.4 ${U + .6} C-4 ${U + 3} -5.6 ${U + 8} -7.6 ${U + 14}`, -8.2, U + 17.6],
     контур,
-    внутри: позвонки
+    внутри: ''
       + (мужчина
         ? `<g class="xr-prostate" transform="translate(0 -6)"><ellipse class="xr-prostate-glow" cx="${пр}" cy="${ф(-U - 12)}" rx="18" ry="13"/>`
           + `<path class="xr-prostate-body" d="${d`M${пр - 12} ${-U - 10} C${пр - 13} ${-U - 22} ${пр + 12} ${-U - 24} ${пр + 12} ${-U - 11} C${пр + 8} ${-U - 5} ${пр} ${-U - 6} ${пр} ${-U - 6} C${пр - 4} ${-U - 5} ${пр - 10} ${-U - 5} ${пр - 12} ${-U - 10} Z`}"/></g>`
@@ -91823,12 +93439,16 @@ function линейка(длина, кончик, глубинаСм, U, пра�
 
 
 
-function обхват(id, р, x1, хвост, щельДо = x1, узко = 0, туго = 0) {
+function обхват(id, р, x1, хвост, щельДо = x1, узко = 0, туго = 0, складки = '', стенка = '') {
   const H = р + 12, хв = хвост || H;
+
+
+
+  const вид = (стенка && стенка.вид) || складки, кишка = вид === 'a', мод = кишка ? ' is-a' : '';
   const o = (y) => ((y + H) / (2 * H)).toFixed(4);
   const defs = `<linearGradient id="${id}-w" gradientUnits="userSpaceOnUse" x1="0" y1="${ф(-H)}" x2="0" y2="${ф(H)}">
-      <stop offset="0" class="xr-w0"/><stop offset="${o(-р - 8.4)}" class="xr-w1"/><stop offset="${o(-р - 5)}" class="xr-w2"/><stop offset="${o(-р - 1)}" class="xr-w3"/>
-      <stop offset="${o(р + 1)}" class="xr-w3"/><stop offset="${o(р + 5)}" class="xr-w2"/><stop offset="${o(р + 8.4)}" class="xr-w1"/><stop offset="1" class="xr-w0"/></linearGradient>
+      <stop offset="0" class="xr-w0${мод}"/><stop offset="${o(-р - 8.4)}" class="xr-w1${мод}"/><stop offset="${o(-р - 5)}" class="xr-w2${мод}"/><stop offset="${o(-р - 1)}" class="xr-w3${мод}"/>
+      <stop offset="${o(р + 1)}" class="xr-w3${мод}"/><stop offset="${o(р + 5)}" class="xr-w2${мод}"/><stop offset="${o(р + 8.4)}" class="xr-w1${мод}"/><stop offset="1" class="xr-w0${мод}"/></linearGradient>
     <linearGradient id="${id}-e" gradientUnits="userSpaceOnUse" x1="${ф(x1 + хв * .15)}" y1="0" x2="${ф(x1 + хв)}" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <linearGradient id="${id}-zf" gradientUnits="userSpaceOnUse" x1="${ф(-.8 * р - 16)}" y1="0" x2="${ф(-.8 * р)}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
     <mask id="${id}-zm" maskUnits="userSpaceOnUse" x="${ф(-.8 * р - 20)}" y="${ф(-H - 4)}" width="560" height="${ф(2 * H + 8)}"><rect x="${ф(-.8 * р - 20)}" y="${ф(-H - 4)}" width="560" height="${ф(2 * H + 8)}" fill="url(#${id}-zf)"/></mask>
@@ -91849,9 +93469,13 @@ function обхват(id, р, x1, хвост, щельДо = x1, узко = 0, �
   const рукав = d`M-8 ${-H} L${x1} ${-H} C${x1 + H * .7} ${-H} ${x1 + H} ${-H * .45} ${x1 + H} 0 C${x1 + H} ${H * .45} ${x1 + H * .7} ${H} ${x1} ${H} L-8 ${H} Z`;
 
   const раскрыто = `<path fill="url(#${id}-w)" d="${рукав}"/>
-    <g mask="url(#${id}-in)"><g class="xr-squeeze">
-    <path class="xr-fold-deep" d="${ряд(-р - 2.4, -1, 6, 11, 1.6, 3.4, -6, x1)} ${ряд(р + 2.4, 1, 6, 11, 1.6, 3.4, -6, x1, 2)}"/>
-    <path class="xr-ruffle" d="${ряд(-р - .2, -1, 3.2, 5.6, .7, 1.5, -6, x1)} ${ряд(р + .2, 1, 3.2, 5.6, .7, 1.5, -6, x1, 4)}"/>
+    <g mask="url(#${id}-in)"><g class="xr-squeeze">${стенка ? стенка.стоит : ''}
+    ${кишка
+    ? `<path class="xr-fold-deep is-a" d="${ряд(-р - 2.4, -1, 15, 24, 1.4, 2.6, -6, x1)} ${ряд(р + 2.4, 1, 15, 24, 1.4, 2.6, -6, x1, 2)}"/>
+    <path class="xr-ruffle is-a" d="${ряд(-р - .2, -1, 8, 13, .3, .6, -6, x1)} ${ряд(р + .2, 1, 8, 13, .3, .6, -6, x1, 4)}"/>
+    <path class="xr-sheen" d="${d`M30 ${-р - 3.4} H${x1 - 8} M36 ${-р - 5.4} H${x1 - 20} M30 ${р + 3.4} H${x1 - 8} M42 ${р + 5.4} H${x1 - 16}`}"/>`
+    : `<path class="xr-fold-deep" d="${ряд(-р - 2.4, -1, 6, 11, 1.6, 3.4, -6, x1)} ${ряд(р + 2.4, 1, 6, 11, 1.6, 3.4, -6, x1, 2)}"/>
+    <path class="xr-ruffle" d="${ряд(-р - .2, -1, 2.2, 3.4, 1, 2, -6, x1)} ${ряд(р + .2, 1, 2.2, 3.4, 1, 2, -6, x1, 4)}"/>`}
     <path class="xr-contact" d="${d`M-8 ${-р - .2} H${x1} M-8 ${р + .2} H${x1}`}"/>
     <path class="xr-gleam" d="${d`M-6 ${-р - 2} H${x1 - 6} M-6 ${р + 2.4} H${x1 - 6}`}"/></g></g>`;
 
@@ -91865,7 +93489,8 @@ function обхват(id, р, x1, хвост, щельДо = x1, узко = 0, �
     щ += d` Q${x + ш / 2} ${(i % 2 ? 1 : -1) * .9} ${Math.min(x + ш, щельДо)} 0`;
     x += ш;
   }
-  const сомкнуто = `<path class="xr-fold-deep is-shut" d="${ряд(-1.6, -1, 5, 9, 1.2, 2.6, 0, щельДо)} ${ряд(1.6, 1, 5, 9, 1.2, 2.6, 0, щельДо, 3)}"/>
+  const клапаны = складки === 'a' ? [[.42, 1], [.63, -1], [.83, 1]].map(([t, з_]) => { const x = щельДо * t; return `<path class="xr-valve-sh" d="${d`M${x - 9} ${з_ * 10} Q${x + 1} ${з_ * .6} ${x + 9} ${з_ * 10} Z`}"/><path class="xr-valve" d="${d`M${x - 8} ${з_ * 9.4} Q${x} ${з_ * 1.6} ${x + 8} ${з_ * 9.4} Z`}"/>`; }).join('') : '';
+  const сомкнуто = `<g class="xr-crowd">${складки === 'v' ? гребни(0, 2, щельДо, () => 1.6, () => 7.6, 3.6) : клапаны}</g><path class="xr-fold-deep is-shut" d="${ряд(-1.6, -1, 5, 9, 1.2, 2.6, 0, щельДо)} ${ряд(1.6, 1, 5, 9, 1.2, 2.6, 0, щельДо, 3)}"/>
     <path class="xr-ruffle" d="${ряд(-.5, -1, 2.6, 4.4, .5, 1.1, 0, щельДо, 1)} ${ряд(.5, 1, 2.6, 4.4, .5, 1.1, 0, щельДо, 5)}"/>
     <path class="xr-shut" d="${щ}"/>`;
 
@@ -91884,7 +93509,8 @@ function обхват(id, р, x1, хвост, щельДо = x1, узко = 0, �
   const бугры = (знак) => {
     let путь = d`M-4 ${знак * нар} L-4 ${знак * кр}`;
     for (let x = -4, i = 0; x < щельДо; i++) {
-      const ш = з(i + (знак > 0 ? 3 : 0), 4.5, 9.5) / (1 + узко * .2), г = Math.min(з(i + 4 + (знак > 0 ? 1 : 0), 1.4, 3.6) * (1 + узко * .4), р * (.3 + узко * .06));
+
+      const ш = з(i + (знак > 0 ? 3 : 0), 4.5, 9.5) / (1 + узко * .2) * (кишка ? 2 : 1), г = Math.min(з(i + 4 + (знак > 0 ? 1 : 0), 1.4, 3.6) * (1 + узко * .4), р * (.3 + узко * .06)) * (кишка ? .35 : 1);
       путь += d` Q${x + ш / 2} ${знак * (кр - г)} ${Math.min(x + ш, щельДо)} ${знак * кр}`;
       x += ш;
     }
@@ -91955,8 +93581,168 @@ function влагаКартинка(р, U, уровень, кончик, вхо�
 
 
 const прожилки = (точки, ид) => `<g clip-path="url(#${ид})">${точки.map(([x, y, rx, ry, o]) => `<ellipse class="xr-cum-blood" cx="${ф(x)}" cy="${ф(y)}" rx="${ф(rx)}" ry="${ф(ry)}" opacity="${ф(o)}"/>`).join('')}</g>`;
+
+
+
+
+
+const ТОЛЧКИ = [[0, 1], [.62, .88], [1.34, .7], [2.16, .5], [3.1, .32]];
+
+
+
+const ТОЛЧКИ_РТА = [[0, .5, 'roll'], [.42, 1], [1.15, .78], [1.95, .52], [2.85, .32]];
+const полётТолчка = (f) => .4 + (1 - f) * .08;
+function выплеск([tx, ty], точкаУдара, h, трасса = null, толчки = ТОЛЧКИ) {
+  let out = '';
+  const рот = толчки === ТОЛЧКИ_РТА;
+  толчки.forEach(([t, f, вид], i) => {
+    const [lx, ly] = точкаУдара(i, f);
+    const hh = h * (.6 + .4 * f), du = полётТолчка(f);
+    let dx = lx - tx, dy = ly - ty, дл = Math.hypot(dx, dy);
+
+
+    const вУпор = дл < hh * 3;
+    if (дл < 1) { dx = 1; dy = 0; дл = 1; }
+    const ux = dx / дл, uy = dy / дл;
+    if (вУпор) {
+      out += `<ellipse class="xr-cum-press" cx="${ф(lx)}" cy="${ф(ly)}" rx="${ф(hh * .75)}" ry="${ф(hh * (1.5 + f))}" transform="rotate(${ф(Math.atan2(uy, ux) * 180 / Math.PI)} ${ф(lx)} ${ф(ly)})" style="--dl:${ф(t)}s"/>`;
+    } else {
+
+
+
+      const путьСтруи = трасса ? трасса(i, f, [lx, ly]) : [[tx, ty], [lx, ly]];
+      if (путьСтруи.length < 2) путьСтруи.push([lx, ly]);
+      out += `<path class="xr-cum-gush${вид === 'roll' ? ' is-roll' : ''}" pathLength="1" d="${ломаная(путьСтруи)}" style="stroke-width:${ф(hh * 1.35)};--dl:${ф(t)}s;--du:${ф(du)}s"/>`;
+    }
+
+
+    if (i < 3 && вид !== 'roll') {
+      for (let j = 0; j < 3; j++) {
+        const назад = (вУпор ? 1.2 : 2.2) + ((i * 7 + j * 5) % 5) * (вУпор ? .4 : .6), вбок = (j % 2 ? 1 : -1) * ((вУпор ? 4 : 2) + ((i * 3 + j * 11) % 5) * .8), сила = .5 + .5 * f;
+        out += `<circle class="xr-cum-splat" cx="${ф(lx)}" cy="${ф(ly)}" r="${ф((.8 + (j % 3) * .3) * (.6 + .4 * f))}" style="--dx:${ф((-ux * назад - uy * вбок) * сила)}px;--dy:${ф((-uy * назад + ux * вбок) * сила)}px;--dl:${ф(t + (вУпор ? .1 : .22))}s"/>`;
+      }
+    }
+  });
+  return out + `<ellipse class="xr-cum-bloom${рот ? ' is-oral' : ''}" cx="${ф(tx + .6)}" cy="${ф(ty)}" rx="${ф(h * .8)}" ry="${ф(h * 1.05)}"/>`;
+}
+
+
+function затекание(кончик, р) {
+  if (кончик < 30) return '';
+
+
+  const x0 = кончик - 9, x1 = 5;
+  return [-1, 1].map((з) => {
+    const низ = з > 0, y = з * (р - 2.2), верх = [], под = [];
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24, x = x0 + (x1 - x0) * t;
+      const капля = Math.max(0, Math.sin(t * Math.PI * (низ ? 5.2 : 4.4) + (низ ? .8 : 2.1))) ** 3;
+      const тол = (низ ? 1.25 : .95) * (1 - t * .68) + капля * (низ ? .9 : .6) * (1 - t * .5);
+      const yc = y + з * Math.sin(x * .09 + (низ ? 1.3 : 0)) * .3;
+      верх.push([x, yc - тол * .45]); под.push([x, yc + тол * .55]);
+    }
+    верх.unshift([x0 + 2.2, y]);
+    return `<path class="xr-cum-seep is-burst${низ ? ' is-low' : ''}" d="${сглаженный([...верх, ...под.reverse()])}"/>`;
+  }).join('');
+}
+
+
+
+
+
+
+function семяНаГоловке(г, r, снаружи = false) {
+  const к = Math.min(1.3, Math.max(.7, r / 17.5)), верхМера = снаружи ? .22 : 1;
+  const bz = (p0, p1, p2, p3, t) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]); };
+  const куски = [
+    [[-г - 6, -r - .6], [-г - 4.5, -r - 1.2], [-г - 3, -r - 1.7], [-г - 2, -r - 1.8]],
+    [[-г - 2, -r - 1.8], [-г * .55, -r - 1.6], [-6, -r * .76], [-1.4, -r * .3]],
+    [[-1.4, -r * .3], [.7, -r * .1], [.7, r * .1], [-1.4, r * .3]],
+    [[-1.4, r * .3], [-6, r * .76], [-г * .55, r + 1.6], [-г - 2, r + 1.8]],
+    [[-г - 2, r + 1.8], [-г - 7, r + 1.5], [-г - 13, r + .9], [-г - 20, r + .5]],
+  ];
+  const точки = [];
+  куски.forEach((c, ci) => { for (let i = ci ? 1 : 0; i <= 12; i++) точки.push(bz(...c, i / 12)); });
+  const n = точки.length - 1;
+
+
+  const тол = (u) => {
+    const верх = u < .45 ? Math.min(1, u / .1) * (1.15 - (u / .45) * .5) * верхМера : 0;
+    const низ = u >= .45 ? (u < .82 ? .65 + (u - .45) / .37 * 1.55 : 2.2 * (1 - (u - .82) / .18)) : 0;
+    const капля = Math.max(0, Math.sin(u * Math.PI * 9 + 1.1)) ** 3 * (u > .5 ? .7 : .35);
+    return Math.max(0, (верх + низ) * (1 + капля * (u < .97 ? 1 : 0))) * к;
+  };
+  const внеш = [], внутр = [];
+  точки.forEach((p, i) => {
+    const a = точки[Math.max(0, i - 1)], b = точки[Math.min(n, i + 1)];
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = dy / l, ny = -dx / l;
+    const t = тол(i / n);
+    внеш.push([p[0] + nx * t, p[1] + ny * t]);
+    внутр.push([p[0] - nx * .45, p[1] - ny * .45]);
+  });
+
+  if (снаружи) { const с = Math.round(n * .4); внеш.splice(0, с); внутр.splice(0, с); }
+  const кл = `xr-cum-cap is-burst${снаружи ? ' is-out' : ''}`;
+
+  const хк = -г * .42, ук = r * .86 + 1;
+  const капля = снаружи ? `<path class="${кл}" d="${d`M${хк - 2.6 * к} ${ук - .6} C${хк - 2.4 * к} ${ук + 4 * к} ${хк - 2.2 * к} ${ук + 7 * к} ${хк} ${ук + 8.6 * к} C${хк + 2.2 * к} ${ук + 7 * к} ${хк + 2.4 * к} ${ук + 4 * к} ${хк + 2.6 * к} ${ук - .6} Z`}"/>` : '';
+  return `<path class="${кл}" d="${сглаженный([...внеш, ...внутр.reverse()])}"/>${капля}`;
+}
+
+
+
+function струиНаружу(h, куда) {
+  const дуга = (i, f, [lx, ly]) => Array.from({ length: 9 }, (_, k) => {
+    const s = k / 8;
+    return [1 + (lx - 1) * s, ly * s * s - 5 * f * 4 * s * (1 - s)];
+  });
+  return выплеск([0, 0], куда, h, дуга);
+}
+
+
+
+
+
+function следыСемени(профиль, метки) {
+  return метки.map(([s0, f, t], i) => {
+    const хвост = 5 + 9 * f + (i % 2) * 2.5, от = Math.max(0, s0 - 2.4 - 2 * f), n = 14;
+    const pts = Array.from({ length: n + 1 }, (_, k) => точкаНа(профиль, от + (s0 + хвост - от) * k / n));
+    const внеш = [], внутр = [];
+    pts.forEach((p, k) => {
+      const a = pts[Math.max(0, k - 1)], b = pts[Math.min(n, k + 1)];
+      const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+      const u = k / n, голова = (s0 - от) / (s0 + хвост - от);
+
+
+      const тол = (u < голова ? .5 + (u / голова) * (1.1 + 1.3 * f) : (1.6 + 1.3 * f) * (1 - (u - голова) / (1 - голова)) ** .8 + .25)
+        + Math.max(0, Math.sin((u - .55 - i * .07) * Math.PI * 5)) ** 4 * .9 * (u > голова ? 1 : 0);
+      внеш.push([p[0] + nx * тол, p[1] + ny * тол]);
+      внутр.push([p[0] - nx * .35, p[1] - ny * .35]);
+    });
+    return `<path class="xr-cum-mark" d="${сглаженный([...внеш, ...внутр.reverse()])}" style="--dl:${ф(t + .25 + полётТолчка(f) * .35)}s"/>`;
+  }).join('');
+}
+
+const точкаНа = (pts, s) => {
+  for (let i = 1; i < pts.length; i++) {
+    const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (s <= l) return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * s / l, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * s / l];
+    s -= l;
+  }
+  return pts[pts.length - 1];
+};
+
+const доТочки = (pts, s) => {
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (s <= l) { out.push(точкаНа([pts[i - 1], pts[i]], s)); return out; }
+    out.push(pts[i]); s -= l;
+  }
+  return out;
+};
 function семяВнутри(куда, кончик, р, сцена, изгиб, кровь = '') {
-  const hb = Math.min(р * .8, 12);
+  const hb = Math.min(р * .8, 12), толщина = Math.max(2.4, Math.min(5, hb * .42));
 
 
   if (куда === 'oral') {
@@ -91965,12 +93751,11 @@ function семяВнутри(куда, кончик, р, сцена, изгиб
     const конецГорла = [xe + Math.cos(а) * 70, ye + Math.sin(а) * 70];
     const горло = изгиб ? [изгиб.кончик, конецГорла] : [[кончик - 2, 0], ...pts.filter(([x]) => x > кончик - 2), конецГорла];
     const [tx, ty] = горло[0];
-    const капли = Array.from({ length: 8 }, (_, i) => {
-      const t = .2 + (i * 37 % 100) / 125, dx = (конецГорла[0] - tx) * t * .5, dy = (конецГорла[1] - ty) * t * .5 + (((i * 53) % 100) / 100 - .5) * 8;
-      return `<circle class="xr-cum-drop" cx="${ф(tx)}" cy="${ф(ty)}" r="${ф(1.4 + (i % 3) * .55)}" style="--dx:${ф(dx)}px;--dy:${ф(dy)}px;--dl:${ф(i * .13)}s"/>`;
-    }).join('');
-    return `<g class="xr-cum"><path class="xr-cum-throat" pathLength="1" d="${ломаная(горло)}" style="stroke-width:${ф(Math.max(10, р * .9))}"/>`
-      + `<path class="xr-cum-tongue" pathLength="1" d="${d`M${Math.max(20, кончик - 70)} ${р + 5.4} C${кончик - 40} ${р + 4.2} ${Math.min(кончик, 100)} ${р + 5} 104 ${р + 10}`}"/>${капли}</g>`;
+
+
+    const толчки = выплеск([tx + 1, ty], (i, f) => точкаНа(горло, 14 + 30 * f), толщина, (i, f) => доТочки(горло, 14 + 30 * f), ТОЛЧКИ_РТА);
+    return `<g class="xr-cum"><path class="xr-cum-throat is-burst is-oral" pathLength="1" d="${ломаная(горло)}" style="stroke-width:${ф(Math.max(10, р * .9))}"/>`
+      + `<path class="xr-cum-tongue is-burst" pathLength="1" d="${d`M${Math.max(20, кончик - 70)} ${р + 5.4} C${кончик - 40} ${р + 4.2} ${Math.min(кончик, 100)} ${р + 5} 104 ${р + 10}`}"/>${толчки}</g>`;
   }
 
 
@@ -91983,36 +93768,50 @@ function семяВнутри(куда, кончик, р, сцена, изгиб
     const путь = [линия[0]]; let дл = 0;
     for (let i = 1; i < линия.length && дл < 98; i++) { дл += Math.hypot(линия[i][0] - линия[i - 1][0], линия[i][1] - линия[i - 1][1]); путь.push(линия[i]); }
     const n = путь.length - 1, нормаль = (i) => { const a = путь[Math.max(0, i - 1)], b = путь[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
-    const шир = (i) => hb * (1 - .72 * Math.pow(i / n, 1.3)) * (i === 0 ? .92 : 1);
+    const шир = (i) => hb * (1 - .65 * Math.pow(i / n, 1.3)) * (i === 0 ? .92 : 1);
     const край = (зн) => путь.map(([x, y], i) => { const [nx, ny] = нормаль(i); return [x + зн * nx * шир(i), y + зн * ny * шир(i)]; });
     const нос_ = [путь[n][0] + (путь[n][0] - путь[n - 1][0]) * .8, путь[n][1] + (путь[n][1] - путь[n - 1][1]) * .8];
-    const лента = сглаженный([[путь[0][0] - hb * .8, 0], ...край(-1), нос_, ...край(1).reverse()]);
-    const капли = Array.from({ length: 9 }, (_, i) => {
-      const [x, y] = путь[Math.min(n, Math.round((.15 + (i * 37 % 100) / 125) * n))];
-      return `<circle class="xr-cum-drop" cx="${ф(кончик + 1)}" cy="0" r="${ф(1.4 + (i % 3) * .55)}" style="--dx:${ф(x - кончик)}px;--dy:${ф(y + ((i * 53 % 100) / 100 - .5) * 6)}px;--dl:${ф(i * .13)}s"/>`;
-    }).join('');
+
+
+    const [kx, ky] = путь[n], [knx, kny] = нормаль(n), кw = шир(n), кl = Math.hypot(kx - путь[n - 1][0], ky - путь[n - 1][1]) || 1;
+    const [kdx, kdy] = [(kx - путь[n - 1][0]) / кl, (ky - путь[n - 1][1]) / кl];
+    const носК = [1, 2, 3, 4, 5].map((k) => { const φ = -Math.PI / 2 + Math.PI * k / 6; return [kx + kdx * кw * 1.15 * Math.cos(φ) + knx * кw * Math.sin(φ), ky + kdy * кw * 1.15 * Math.cos(φ) + kny * кw * Math.sin(φ)]; });
+    const лента = сглаженный([[путь[0][0] - hb * .8, 0], ...край(-1), ...носК, ...край(1).reverse()]);
+
+
+    const докуда = (f) => Math.min(n, Math.max(1, Math.round(n * (.18 + .8 * f))));
+    const толчки = выплеск([кончик + 1, 0], (i, f) => путь[докуда(f)], толщина,
+      (i, f) => [[кончик + 1, 0], ...путь.slice(0, докуда(f) + 1).filter(([x, y], k) => k > 0 && (x > кончик + 2 || Math.abs(y) > 2))]);
+    const капли = толчки;
+
 
     const жилкиЛенты = кровь ? `<clipPath id="__ID__-cb"><path d="${лента}"/></clipPath>` + прожилки([.08, .3, .55].map((t, i) => { const [x, y] = путь[Math.min(n, Math.round(t * n))]; return [x, y + (i % 2 ? 1 : -1) * hb * .25, hb * 1.1, hb * .22, .42 - i * .1]; }), '__ID__-cb') : '';
-    return `<g class="xr-cum${кровь ? ' has-blood' : ''}"><mask id="__ID__-cm" maskUnits="userSpaceOnUse" x="-20" y="-160" width="460" height="320"><rect x="-20" y="-40" width="${ф(кончик + 14)}" height="80" fill="#fff"/><path class="xr-cum-run" pathLength="1" style="stroke-width:${ф(hb * 2.8)}" d="${ломаная([...путь.filter(([x], i) => i > 0 && x > кончик - 10), нос_])}"/></mask>`
+    return `<g class="xr-cum${кровь ? ' has-blood' : ''}"><mask id="__ID__-cm" maskUnits="userSpaceOnUse" x="-20" y="-160" width="460" height="320"><path class="xr-cum-run is-burst" pathLength="1" style="stroke-width:${ф(hb * 2.8)}" d="${ломаная([нос_, ...путь.slice().reverse(), [путь[0][0] - hb * 1.2, 0]])}"/></mask>`
       + `<path class="xr-cum-belt" mask="url(#__ID__-cm)" d="${лента}"/><g mask="url(#__ID__-cm)">${жилкиЛенты}</g><path class="xr-cum-belt-hi" mask="url(#__ID__-cm)" d="${ломаная(путь.slice(1, Math.max(3, Math.round(n * .7))).map(([x, y], i) => { const [nx, ny] = нормаль(i + 1); return [x - nx * шир(i + 1) * .42, y - ny * шир(i + 1) * .42]; }))}"/>${капли}</g>`;
   }
   const x1 = куда === 'vaginal' ? сцена.край + 4 : кончик + 50;
   const нос = кончик - 6;
-  const лужа = d`M${нос} ${-hb} C${нос + 8} ${-hb - 1} ${x1 - hb} ${-hb} ${x1 - 1} ${-hb * .4} Q${x1 + 1} 0 ${x1 - 1} ${hb * .4} C${x1 - hb} ${hb} ${нос + 8} ${hb + 1} ${нос} ${hb} Z`;
-  const размах = Math.max(x1 - кончик, 14) + 10;
-  const капли = Array.from({ length: 9 }, (_, i) => {
-    const dx = -10 + размах * ((i * 37 % 100) / 100), dy = (((i * 53) % 100) / 100 - .5) * hb * 1.5;
-    return `<circle class="xr-cum-drop" cx="${ф(кончик + 1)}" cy="0" r="${ф(1.4 + (i % 3) * .55)}" style="--dx:${ф(dx)}px;--dy:${ф(dy)}px;--dl:${ф(i * .13)}s"/>`;
-  }).join('');
+
+
+  const упёрся = куда === 'vaginal' && сцена.шейка && x1 - нос < 16;
+  const лужа = упёрся ? d`M${нос + 2} ${-hb * .5} C${нос + 5} ${-hb * .85} ${x1 - 1} ${-hb * .95} ${x1 + 1.5} ${-hb * .55} C${x1 + 3} ${-hb * .2} ${x1 + 3} ${hb * .2} ${x1 + 1.5} ${hb * .55} C${x1 - 1} ${hb * .95} ${нос + 5} ${hb * .85} ${нос + 2} ${hb * .5} C${нос + 4} ${hb * .2} ${нос + 4} ${-hb * .2} ${нос + 2} ${-hb * .5} Z`
+    : d`M${нос}${-hb} C${нос + 8} ${-hb - 1} ${x1 - hb} ${-hb} ${x1 - 1} ${-hb * .4} Q${x1 + 1} 0 ${x1 - 1} ${hb * .4} C${x1 - hb} ${hb} ${нос + 8} ${hb + 1} ${нос} ${hb} Z`;
+
 
 
   const ш = сцена.шейка;
-  const струи = [[-2.2, 0], [0, .12], [2.2, .24]].map(([y, з]) => `<path class="xr-cum-jet" pathLength="100" d="${d`M${кончик + 1} ${y * .4} Q${(кончик + ш) / 2} ${y} ${ш + 2} ${y * .3}`}" style="--dl:${з}s"/>`).join('');
+  const цель = куда === 'vaginal' && ш ? ш - 1 : x1 - 2;
+  const капли = выплеск([кончик + 1, 0], (i, f) => [кончик + (цель - кончик) * Math.min(1, .3 + f * .78), ((i * 37) % 5 - 2) * hb * .12], толщина);
+
+
+  const своды = куда === 'vaginal' && ш
+    ? `<path class="xr-cum-fornix is-burst" d="${d`M${ш - 1} -10.4 C${ш + 3} -17 ${ш + 18} -17.4 ${ш + 27} -12.6 C${ш + 19} -15.8 ${ш + 4} -15.4 ${ш} -10 Z`}"/>`
+      + `<path class="xr-cum-fornix is-burst is-low" d="${d`M${ш - 1.2} 10.4 C${ш + 3} 18.8 ${ш + 22} 19.4 ${ш + 33.6} 10.4 C${ш + 22} 16 ${ш + 4} 15.6 ${ш} 10 Z`}"/>` : '';
   const вШейку = куда === 'vaginal'
-    ? `<g clip-path="url(#__ID__-cx)"><circle class="xr-cum-film" cx="${ф(ш - 1)}" cy="0" r="22"/></g>
-      <path class="xr-cum-canal" pathLength="100" d="${d`M${ш - 1} 0 C${ш + 10} -.6 ${ш + 22} .6 ${ш + 31} 0`}"/>${струи}` : '';
+    ? `<g clip-path="url(#__ID__-cx)"><circle class="xr-cum-film is-burst" cx="${ф(ш - 1)}" cy="0" r="22"/></g>${своды}
+      <path class="xr-cum-canal is-burst" pathLength="100" d="${d`M${ш - 1} 0 C${ш + 10} -.6 ${ш + 22} .6 ${ш + 31} 0`}"/>` : '';
   const дл = x1 - нос, жилкиЛужи = кровь && дл > 8 ? `<clipPath id="__ID__-cb"><path d="${лужа}"/></clipPath>` + прожилки([[.22, -.3, .42], [.5, .35, .34], [.78, -.15, .26]].map(([t, y, o]) => [нос + дл * t, y * hb, Math.max(4, дл * .2), hb * .24, o]), '__ID__-cb') : '';
-  return `<g class="xr-cum${кровь ? ' has-blood' : ''}"><clipPath id="__ID__-cx"><path d="${шейка(ш || 0)}"/></clipPath><path class="xr-cum-pool" d="${лужа}"/>${жилкиЛужи}${вШейку}${капли}</g>`;
+  return `<g class="xr-cum${кровь ? ' has-blood' : ''}"><clipPath id="__ID__-cx"><path d="${шейка(ш || 0)}"/></clipPath><path class="xr-cum-pool is-burst" d="${лужа}"/>${жилкиЛужи}${вШейку}${капли}</g>`;
 }
 
 
@@ -92040,7 +93839,8 @@ function ручнаяСцена(п, id, т, член, кончил, влага) 
     : ур === 2 && узор !== 'long' ? [низ + путь * .3, путь * .7, 'по стволу']
     : [низ, путь, 'по всей длине'];
   const лево = -L - 72, право = 70;
-  const капли = кончил ? Array.from({ length: 8 }, (_, i) => `<circle class="xr-cum-drop" cx="2" cy="0" r="${ф(1.4 + (i % 3) * .55)}" style="--dx:${ф(18 + (i * 37 % 50))}px;--dy:${ф(-18 + (i * 53 % 30))}px;--dl:${ф(i * .13)}s"/>`).join('') : '';
+  const струя = Math.max(2.4, Math.min(5, Math.min(р * .8, 12) * .42));
+  const капли = кончил ? струиНаружу(струя, (i, f) => [31 + 70 * f, 12 + 40 * (1 - f)]) : '';
   const svg = `<svg class="xr-film is-hand${влага ? ` is-wet w${влага.уровень}` : ''}" viewBox="${ф(лево)} ${ВЕРХ} ${ф(право - лево)} ${НИЗ - ВЕРХ}" role="img" aria-label="${экран(`руки на члене — ${подпись}`)}">
   <defs>
     <linearGradient id="${id}-s" gradientUnits="userSpaceOnUse" x1="0" y1="${ВЕРХ - 30}" x2="0" y2="${НИЗ + 30}"><stop class="xr-s0" offset="0"/><stop class="xr-s1" offset=".5"/><stop class="xr-s2" offset="1"/></linearGradient>
@@ -92050,7 +93850,7 @@ function ручнаяСцена(п, id, т, член, кончил, влага) 
     <mask id="${id}-m" maskUnits="userSpaceOnUse" x="${ф(лево)}" y="${ВЕРХ}" width="${ф(право - лево)}" height="${НИЗ - ВЕРХ}"><rect x="${ф(лево)}" y="${ВЕРХ}" width="${ф(право - лево)}" height="${НИЗ - ВЕРХ}" fill="url(#${id}-f)"/></mask>
   </defs>
   <rect class="xr-plate" x="${ф(лево)}" y="${ВЕРХ}" width="${ф(право - лево)}" height="${НИЗ - ВЕРХ}"/>
-  <g mask="url(#${id}-m)">${тело}${форма}<ellipse class="xr-hj-drop" cx="1.6" cy="0" rx="1.9" ry="2.4"/></g>
+  <g mask="url(#${id}-m)">${тело}${форма}<ellipse class="xr-hj-drop" cx="1.6" cy="0" rx="1.9" ry="2.4"/>${кончил ? `<g class="xr-cum">${семяНаГоловке(г, р, true)}</g>` : ''}</g>
   ${п.обеими ? еёКисть(основание, р, id, 'is-base', дл, м, мм) : ''}
   <g class="xr-hj-move">${п.обеими ? `<g transform="translate(${ф(2 * база + W)} 0) scale(-1 1)">${еёКисть(база, р, id, '', дл, м, мм)}</g>` : еёКисть(база, р, id, '', дл, м, мм)}</g>
   ${капли ? `<g class="xr-cum">${капли}</g>` : ''}
@@ -92071,7 +93871,16 @@ function языкомСцена(п, id, т, член, кончил) {
   const конец = -7, от = коротко ? Math.max(-г - 3, -38) : -Math.min(L * .56, 82);
   const подпись = !коротко ? 'языком по стволу' : /уздечк|frenulum/.test(т_) ? 'языком по уздечке' : 'языком по головке';
   const лево = -L - 72, право = 112, низ = НИЗ + 22, в = ВЕРХ + 4;
-  const капли = кончил ? Array.from({ length: 8 }, (_, i) => `<circle class="xr-cum-drop" cx="2" cy="0" r="${ф(1.4 + (i % 3) * .55)}" style="--dx:${ф(14 + (i * 37 % 40))}px;--dy:${ф(-8 + (i * 53 % 34))}px;--dl:${ф(i * .13)}s"/>`).join('') : '';
+
+
+  const сдв = [от + 36, р - 2.4 - 15.1];
+
+  const профиль = [[57, -1], [56, 2], [54, 4], [51, 6], [48, 7], [44, 8], [41, 9], [38, 10], [34, 11], [31, 12], [28, 12], [24, 13], [21, 14], [17, 14], [14, 15], [11, 16], [9, 19], [9, 22]].map(([x, y]) => [x + сдв[0], y + сдв[1]]);
+  const гдеНаЛице = [8, 18, 28, 38, 50];
+  const наЛице = гдеНаЛице.map((s) => { const [x, y] = точкаНа(профиль, s); return [x - .4, y - 1]; });
+  const струя = Math.max(2.4, Math.min(5, Math.min(р * .8, 12) * .42));
+  const капли = кончил ? струиНаружу(струя, (i) => наЛице[i]) : '';
+  const следы = кончил ? следыСемени(профиль, ТОЛЧКИ.slice(0, 4).map(([t, f], i) => [гдеНаЛице[i], f, t])) : '';
   const место = `translate(${ф(от)} ${ф(р - 2.4)}) rotate(46) scale(-1 1)`;
   const svg = `<svg class="xr-film is-hand is-lick" viewBox="${ф(лево)} ${в} ${ф(право - лево)} ${низ - в}" role="img" aria-label="${экран(подпись)}">
   <defs>
@@ -92084,12 +93893,228 @@ function языкомСцена(п, id, т, член, кончил) {
   <rect class="xr-plate" x="${ф(лево)}" y="${в}" width="${ф(право - лево)}" height="${низ - в}"/>
   <g mask="url(#${id}-m)">${тело}</g>
   <g class="xr-hj-move"><g transform="${место}">${лицо}</g></g>
-  <g mask="url(#${id}-m)">${форма}<path class="xr-lick-trail" d="${d`M${от - 4} ${р - 1.6} C${от * .6} ${р - .8} ${-г - 6} ${р - 1.8} ${-г} ${р - 1.4} Q${-г * .5} ${р * .94} -8 ${р * .5}`}"/><ellipse class="xr-hj-drop" cx="1.6" cy="0" rx="1.9" ry="2.4"/></g>
+  <g mask="url(#${id}-m)">${форма}<path class="xr-lick-trail" d="${d`M${от - 4} ${р - 1.6} C${от * .6} ${р - .8} ${-г - 6} ${р - 1.8} ${-г} ${р - 1.4} Q${-г * .5} ${р * .94} -8 ${р * .5}`}"/><ellipse class="xr-hj-drop" cx="1.6" cy="0" rx="1.9" ry="2.4"/>${кончил ? `<g class="xr-cum">${семяНаГоловке(г, р, true)}</g>` : ''}</g>
   ${п.рука ? еёКисть(-L + 4, р, id, 'is-base', .42, 1.7, !!п.мм) : ''}
+  ${следы ? `<g class="xr-hj-move"><g class="xr-cum">${следы}</g></g>` : ''}
   <g class="xr-hj-move"><g transform="${место}">${язык}</g></g>
   ${капли ? `<g class="xr-cum">${капли}</g>` : ''}
 </svg>`;
   return { svg, глубинаСм: 0, ход: конец - от, kp: 2, kg: 2, упор: .45, изгиб: null, мокро: false, трение: 0, поворот: 0, дразнит: false, дуга: null, подпись, ведёт: 0 };
+}
+
+
+
+
+
+
+const СЛОИ = () => globalThis.XR_СЛОИ || { кости: 1, органы: 1, ткани: 1, складки: 1 };
+
+
+function безье(P, t) {
+  const [a, b, c, e] = P, u = 1 - t;
+  const x = u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * e[0];
+  const y = u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * e[1];
+  const dx = 3 * u * u * (b[0] - a[0]) + 6 * u * t * (c[0] - b[0]) + 3 * t * t * (e[0] - c[0]);
+  const dy = 3 * u * u * (b[1] - a[1]) + 6 * u * t * (c[1] - b[1]) + 3 * t * t * (e[1] - c[1]);
+  const l = Math.hypot(dx, dy) || 1;
+  return { x, y, nx: -dy / l, ny: dx / l };
+}
+const выборка = (P, n, t0 = 0, t1 = 1) => Array.from({ length: n + 1 }, (_, i) => безье(P, t0 + (t1 - t0) * i / n));
+const пт = ([x, y]) => ф(x) + ' ' + ф(y);
+
+function трубка(pts, w, кап = true) {
+  const A = pts.map((p, i) => [p.x - p.nx * w(i, pts.length), p.y - p.ny * w(i, pts.length)]);
+  const B = pts.map((p, i) => [p.x + p.nx * w(i, pts.length), p.y + p.ny * w(i, pts.length)]).reverse();
+  const we = w(pts.length - 1, pts.length), w0 = w(0, pts.length);
+  return 'M' + A.map(пт).join(' L') + (кап ? ` A${ф(we)} ${ф(we)} 0 0 1 ` : ' L') + B.map(пт).join(' L') + (кап ? ` A${ф(w0)} ${ф(w0)} 0 0 1 ${пт(A[0])}` : '') + ' Z';
+}
+
+const кость = (id, путь, кл = '') => `<path class="xr-bone${кл}" fill="url(#${id}-bn)" d="${путь}"/><path class="xr-bone-sp" fill="url(#${id}-sp)" d="${путь}"/><path class="xr-bone-rim" d="${путь}"/>`;
+
+function пучок(P, n, шаг, кл = '') {
+  let путь = '';
+  for (let k = -n; k <= n; k++) {
+    const q = выборка(P, 10).map((p, i) => { const s = Math.sin(Math.PI * i / 10) * .75 + .25; return [p.x + p.nx * k * шаг * s, p.y + p.ny * k * шаг * s]; });
+    путь += 'M' + q.map(пт).join(' L') + ' ';
+  }
+  return `<path class="xr-fibre${кл}" d="${путь}"/>`;
+}
+
+function сосуды(x0, x1, y, знак, сид = 0) {
+  const з = (i, a, b) => a + (((i + сид) * 53 + 7) % 11) / 10 * (b - a);
+  let арт = `M${ф(x0)} ${ф(y)}`, вен = `M${ф(x0 + 3)} ${ф(y + знак * 2)}`, ветки = '';
+  for (let x = x0, i = 0; x < x1; i++) {
+    const ш = з(i, 11, 19), xn = Math.min(x1, x + ш), yy = y + знак * з(i + 2, -2.6, 2.6);
+    арт += ` Q${ф((x + xn) / 2)} ${ф(yy)} ${ф(xn)} ${ф(y + знак * з(i + 4, -.7, .7))}`;
+    вен += ` Q${ф((x + xn) / 2 + 2)} ${ф(yy + знак * 2.2)} ${ф(Math.min(x1, xn + 3))} ${ф(y + знак * (2 + з(i + 5, -.5, .5)))}`;
+    const bx = x + ш * .45, дл = з(i + 1, 4, 8.5);
+    ветки += `M${ф(bx)} ${ф(yy)} q${ф(з(i + 3, 1, 3))} ${ф(-знак * дл * .5)} ${ф(з(i + 6, 2, 4.5))} ${ф(-знак * дл)} `;
+    if (i % 2) ветки += `M${ф(bx + 1.6)} ${ф(yy - знак * дл * .45)} l${ф(з(i + 7, 1.6, 3))} ${ф(-знак * 1.4)} `;
+    x = xn;
+  }
+  return `<path class="xr-venule" d="${вен}"/><path class="xr-artery" d="${арт} ${ветки}"/>`;
+}
+
+function гребни(р, x0, x1, у0, у1, шаг) {
+  let тень = '', блик = '';
+
+  const сл = (i, a, b) => a + ((i * 47 + 13) % 17) / 16 * (b - a);
+  for (let x = x0, i = 0; x < x1; x += шаг * сл(i, .9, 1.7), i++) {
+    for (const з of [-1, 1]) {
+      const j = i * 2 + (з > 0 ? 1 : 0), п0 = у0(р), п1 = у1(р);
+      const a = з * (п0 + сл(j + 3, 0, .8)), b = з * (п0 + (п1 - п0) * сл(j + 7, .45, 1)), гн = сл(j + 5, -1, 1.6);
+      тень += `M${ф(x)} ${ф(a)} C${ф(x + 1.6 + гн)} ${ф(a + (b - a) * .3)} ${ф(x - .6 + гн)} ${ф(a + (b - a) * .7)} ${ф(x + .8)} ${ф(b)} `;
+      if (j % 3) блик += `M${ф(x + 1.1)} ${ф(a + з * .5)} C${ф(x + 2.6 + гн)} ${ф(a + (b - a) * .3)} ${ф(x + .5 + гн)} ${ф(a + (b - a) * .7)} ${ф(x + 1.8)} ${ф(b - з * .8)} `;
+    }
+  }
+  return `<path class="xr-ruga" d="${тень}"/><path class="xr-ruga-hi" d="${блик}"/>`;
+}
+
+function атлас(куда, сцена, U, р, пол, id) {
+
+
+  const с = СЛОИ(), out = { defs: '', позади: '', поверх: '', жир: '', мышцы: '', язык: '', нёбо: '', кл: [] };
+  if (куда !== 'oral') return out;
+  const сл = (i, a, b) => a + ((i * 47 + 13) % 17) / 16 * (b - a);
+  if (с.складки) {
+
+    let г = '', б = '';
+    for (let x = 12, i = 0; x < 58; x += 5.4 * сл(i, .85, 1.2), i++) {
+      const y = -U - 5 - (x - 12) * (x < 50 ? .02 : 0), h = 1.6 + сл(i + 3, 0, .9) - (x - 12) * .018;
+      г += d`M${x - 2.4} ${y} Q${x} ${y + h} ${x + 2.4} ${y} `;
+      б += d`M${x - 1.4} ${y + .2} Q${x - .2} ${y + h * .6} ${x + 1} ${y + .2} `;
+    }
+    out.нёбо = `<path class="xr-pal-ruga" d="${г}"/><path class="xr-pal-ruga-hi" d="${б}"/>`;
+
+    let п = '';
+    for (let x = 16, i = 0; x < 90; x += 2.2 * сл(i, .8, 1.3), i++) {
+      const t = (x - 16) / 74, y = U + 2.2 - Math.sin(t * Math.PI) * 1.2 + t * 3.4, r = .55 + сл(i + 2, 0, .35);
+      п += d`M${x - r} ${y} a${r} ${r} 0 0 1 ${2 * r} 0 `;
+    }
+    out.язык = `<path class="xr-papilla" d="${п}"/>`;
+  }
+  if (с.ткани) {
+
+
+    const г = сцена.горло, w = Math.max(12, U + 4);
+    if (г && г.путь) {
+      const pts = [[Math.min(88, сцена.глотка - 6), 0], ...г.pts, [г.путь[г.путь.length - 1][0], г.путь[г.путь.length - 1][1]]];
+
+      const дл = []; let всего = 0;
+      for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); дл.push(l); всего += l; }
+      const точка = s => {
+        let k = 0, ост = s;
+        while (k < дл.length - 1 && ост > дл[k]) { ост -= дл[k]; k++; }
+        const a = pts[k], b = pts[k + 1], t = Math.min(1, ост / (дл[k] || 1)), l = дл[k] || 1;
+        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, -(b[1] - a[1]) / l, (b[0] - a[0]) / l];
+      };
+      const рл = w * .52;
+      let кольца = '', складки = '', слой = ['', ''];
+      for (let s = 4, i = 0; s < всего; s += 2.4 * сл(i, .85, 1.25), i++) {
+        const [x, y, nx, ny] = точка(s), tx = ny, ty = -nx;
+        for (const з of [-1, 1]) {
+          const j = i * 2 + (з > 0 ? 1 : 0);
+          const r0 = рл + 1.4 + сл(j + 5, 0, .8), r1 = w - 1.2 - сл(j + 2, 0, .8);
+          кольца += `M${ф(x + nx * з * r0)} ${ф(y + ny * з * r0)} Q${ф(x + nx * з * (r0 + r1) / 2 + tx * .7)} ${ф(y + ny * з * (r0 + r1) / 2 + ty * .7)} ${ф(x + nx * з * r1 + tx * .3)} ${ф(y + ny * з * r1 + ty * .3)} `;
+          if (i % 2 === 0) {
+            const f0 = 1.4 + сл(j + 3, 0, .5), f1 = f0 + 2.6 * сл(j + 7, .6, 1);
+            складки += `M${ф(x + nx * з * f0)} ${ф(y + ny * з * f0)} Q${ф(x + nx * з * (f0 + f1) / 2 + tx * 1.1)} ${ф(y + ny * з * (f0 + f1) / 2 + ty * 1.1)} ${ф(x + nx * з * f1 + tx * .4)} ${ф(y + ny * з * f1 + ty * .4)} `;
+          }
+          const rr = рл + сл(i + (з > 0 ? 9 : 0), -.5, .5);
+          слой[з > 0 ? 1 : 0] += `${слой[з > 0 ? 1 : 0] ? 'L' : 'M'}${ф(x + nx * з * rr)} ${ф(y + ny * з * rr)} `;
+        }
+      }
+      out.мышцы += `<path class="xr-lamina is-throat" d="${слой.join(' ')}"/><path class="xr-circ is-throat" d="${кольца}"/>`
+        + (с.складки ? `<path class="xr-ruga is-flat is-throat" d="${складки}"/>` : '');
+    }
+  }
+  return out;
+}
+
+
+
+
+
+
+function стенкаКанала(р, x1, кончик, вид, id) {
+
+
+
+  const с = СЛОИ(), сл = (i, a, b) => a + ((i * 47 + 13) % 17) / 16 * (b - a);
+  const дуга = (x, a, b, гн) => `M${ф(x)} ${ф(a)} C${ф(x + 1.6 + гн)} ${ф(a + (b - a) * .3)} ${ф(x - .6 + гн)} ${ф(a + (b - a) * .7)} ${ф(x + .8)} ${ф(b)} `;
+  const ряд = (от, до, шаг, длина, гнутость) => {
+    let т = '', б = '';
+    for (let x = от, i = 0; x < до; i++) {
+      for (const з of [-1, 1]) {
+        const j = i * 2 + (з > 0 ? 1 : 0), a = з * (р + 1.2 + сл(j + 3, 0, .6)), b = a + з * длина * сл(j + 7, .55, 1), гн = сл(j + 5, -1, 1.4) * гнутость;
+        т += дуга(x, a, b, гн);
+        if (j % 3) б += дуга(x + 1.1, a + з * .5, b - з * .8, гн);
+      }
+      x += шаг * сл(i, .85, 1.4);
+    }
+    return [т, б];
+  };
+  let стоит = '';
+  if (с.ткани) {
+    let слой = '', сосуд = '', кольца = '', сфинктер = '';
+    for (const з of [-1, 1]) {
+
+      let л = `M2 ${ф(з * (р + 6.9))}`, с_ = `M6 ${ф(з * (р + 7.9))}`;
+      for (let x = 2, i = 0; x < x1; i++) {
+        const ш = 9 + сл(i + (з > 0 ? 4 : 0), 0, 7), xn = Math.min(x1, x + ш);
+        л += ` Q${ф(x + ш / 2)} ${ф(з * (р + 6.9 + сл(i + 2, -.7, .7)))} ${ф(xn)} ${ф(з * (р + 6.9))}`;
+        с_ += ` Q${ф(x + ш / 2 + 3)} ${ф(з * (р + 7.9 + сл(i + 6, -1.3, 1.3)))} ${ф(Math.min(x1, xn + 4))} ${ф(з * (р + 7.9))}`;
+        x = xn;
+      }
+      слой += л + ' ';
+      сосуд += с_ + ' ';
+
+      for (let x = 4, i = 0; x < x1 - 3; i++) {
+        const сф = вид === 'a' ? x < 26 : x > 5 && x < 20;
+
+        if (вид === 'a' && сф) { x += 2.5; continue; }
+        const r0 = з * (р + (сф ? 7.6 : 7.9) + сл(i + (з > 0 ? 5 : 0), 0, .7)), r1 = з * (р + 11.7 - сл(i + 2, 0, .6));
+        const штрих = `M${ф(x)} ${ф(r0)} Q${ф(x + .9)} ${ф((r0 + r1) / 2)} ${ф(x + .3)} ${ф(r1)} `;
+        if (сф) сфинктер += штрих; else кольца += штрих;
+        x += (сф ? 1.5 : 2.5) * сл(i, .85, 1.2);
+      }
+    }
+    стоит += `<path class="xr-lamina" d="${слой}"/><path class="xr-artery is-wall" d="${сосуд}"/>`
+      + (кольца ? `<path class="xr-circ" d="${кольца}"/>` : '') + (сфинктер ? `<path class="xr-circ is-sph" d="${сфинктер}"/>` : '');
+
+
+
+
+    if (вид === 'a') {
+      const манжета = (cx, cy, rx, ry) => `<ellipse class="xr-sph-cuff" cx="${ф(cx)}" cy="${ф(cy)}" rx="${ф(rx)}" ry="${ф(ry)}"/>`
+        + [.68, .38].map(t => `<ellipse class="xr-sph-ring" cx="${ф(cx + rx * (1 - t) * .12)}" cy="${ф(cy)}" rx="${ф(rx * t)}" ry="${ф(ry * t)}"/>`).join('')
+        + `<path class="xr-sph-hi" d="M${ф(cx - rx * .7)} ${ф(cy - Math.sign(cy) * ry * .55)} Q${ф(cx)} ${ф(cy - Math.sign(cy) * ry * 1.05)} ${ф(cx + rx * .7)} ${ф(cy - Math.sign(cy) * ry * .55)}"/>`;
+      for (const з of [-1, 1]) {
+        стоит += манжета(19, з * (р + 6.2), 10.5, 3.4) + манжета(7.5, з * (р + 7.6), 9, 4.2);
+      }
+    }
+  }
+  if (с.складки) {
+    const от = вид === 'a' ? 30 : 3;
+    if (вид === 'a') {
+
+      let столбы = '';
+      for (const з of [-1, 1]) {
+        for (const [y0, дл] of [[1.8, 24], [4.2, 20]]) {
+          let путь = `M3 ${ф(з * (р + y0))}`;
+          for (let x = 3, i = 0; x < дл; x += 5, i++) путь += ` Q${ф(x + 2.5)} ${ф(з * (р + y0 + (i % 2 ? .5 : -.5)))} ${ф(Math.min(дл, x + 5))} ${ф(з * (р + y0))}`;
+          столбы += путь + ' ';
+        }
+        let зуб = `M26 ${ф(з * (р + .6))}`;
+        for (let k = 0; k < 4; k++) зуб += ` L${ф(k % 2 ? 26 : 28.4)} ${ф(з * (р + 1.8 + k * 1.3))}`;
+        столбы += зуб + ' ';
+      }
+      стоит += `<path class="xr-column" d="${столбы}"/>`;
+    }
+    const [пт_, пб] = вид === 'a' ? ряд(от, x1 - 2, 9, 3, .5) : ряд(от, x1 - 2, 4.6, 4.2, .5);
+    стоит += `<g class="xr-drag"><path class="xr-ruga is-flat" d="${пт_}"/><path class="xr-ruga-hi is-flat" d="${пб}"/></g>`;
+  }
+  return { стоит, вид };
 }
 
 function разрез(п, id, пол, т, член, кончил, влага) {
@@ -92188,7 +94213,10 @@ function разрез(п, id, пол, т, член, кончил, влага) {
 
 
   const заполняет = !И.края || Math.max(-И.края[0], И.края[1]) >= р * .9;
-  const тр = сцена.обхват ? обхват(id, р, сцена.обхват, сцена.хвост, сцена.щель, узко, заполняет ? туго : 0) : null;
+  const тр = сцена.обхват ? обхват(id, р, сцена.обхват, сцена.хвост, сцена.щель, узко, заполняет ? (куда === 'anal' ? Math.max(туго, .5) : туго) : 0, СЛОИ().складки ? ({ vaginal: 'v', anal: 'a' }[куда] || '') : '', стенкаКанала(р, сцена.обхват, кончик, куда === 'anal' ? 'a' : 'v', id)) : null;
+  const атл = атлас(куда, сцена, U, р, пол, id);
+  if (атл.нёбо) сцена.внутри = сцена.внутри.replace('<g transform="translate(85', атл.нёбо + '<g transform="translate(85');
+  if (атл.язык && сцена.язык) сцена.язык = сцена.язык.replace('<g transform="translate(36', атл.язык + '<g transform="translate(36');
 
 
   const согнуть = (svg) => {
@@ -92201,10 +94229,10 @@ function разрез(п, id, пол, т, член, кончил, влага) {
     }
     return `<g clip-path="url(#${id}-ba)">${svg}</g>${цепь}`;
   };
-  const просвет = (кл, з) => `<rect class="${кл}" x="-500" y="${ф(-р - з)}" width="${ф(500 + р + з)}" height="${ф(2 * р + 2 * з)}" rx="${ф(р + з)}"/>`;
+  const просвет = (кл, з) => `<rect class="${кл}" x="-500" y="${ф(-р - з)}" width="${ф(500 + з * .6 + .8)}" height="${ф(2 * р + 2 * з)}" rx="${ф(р + з)}"/>`;
 
   const держит = !!(трётся && п.чем === 'penis' && п.держит);
-  const раскрыто = тр ? '' : согнуть(просвет('xr-stretch', 7)) + согнуть(просвет('xr-open', 2.4));
+  const раскрыто = тр ? '' : согнуть(просвет('xr-stretch', 4)) + согнуть(просвет('xr-open', 2.4));
 
 
 
@@ -92217,7 +94245,7 @@ function разрез(п, id, пол, т, член, кончил, влага) {
 
 
   const таетДо = Math.min(-200, лево - кончик + 24), таетОт = таетДо - 100;
-  const svg = `<svg class="xr-film${сцена.тёмный ? ' is-dark' : ''}${тр && узко ? ' is-narrow' : ''}${тр && туго ? ' is-tight' : ''}${мокро ? ` is-wet w${влага.уровень}${влага.лубрикант ? ' is-lube' : ''}` : ''}" viewBox="${vb.map(ф).join(' ')}" role="img" aria-label="${экран(`${ИМЯ_ЧЕМ[п.чем] || п.чем} — ${ИМЯ_КУДА[куда]}, ${см(глубинаСм)} см`)}">
+  const svg = `<svg class="xr-film${сцена.тёмный ? ' is-dark' : ''}${тр && узко ? ' is-narrow' : ''}${тр && туго ? ' is-tight' : ''}${мокро ? ` is-wet w${влага.уровень}${влага.лубрикант ? ' is-lube' : ''}` : ''}${атл.кл.length ? ' ' + атл.кл.join(' ') : ''}" viewBox="${vb.map(ф).join(' ')}" role="img" aria-label="${экран(`${ИМЯ_ЧЕМ[п.чем] || п.чем} — ${ИМЯ_КУДА[куда]}, ${см(глубинаСм)} см`)}">
   <defs>
     ${градиентыРук(id)}
     <radialGradient id="${id}-b" cx=".3" cy=".45" r=".9"><stop class="xr-b0" offset="0"/><stop class="xr-b1" offset=".55"/><stop class="xr-b2" offset="1"/></radialGradient>
@@ -92232,6 +94260,7 @@ function разрез(п, id, пол, т, член, кончил, влага) {
     ${снаружи ? `<clipPath id="${id}-out"><path clip-rule="evenodd" transform="translate(${ф(-кончик)} 0)" d="M-2000 -1000 H2000 V1000 H-2000 Z ${сцена.контур}"/></clipPath>` : ''}
     ${И.пальцы && тр ? `<clipPath id="${id}-fc"><path d="${d`M-2000 -400 H${-кончик + 2} V${-р - 2} H600 V${р + 2} H${-кончик + 2} V400 H-2000 Z`}"/></clipPath>` : ''}
     ${тр ? тр.defs : ''}
+    ${атл.defs}
     ${изгиб ? `<clipPath id="${id}-ba"><rect x="-700" y="-300" width="${ф(700 - изгиб.b + .8)}" height="600"/></clipPath>`
       + Array.from({ length: ЗВЕНЬЯ }, (_, i) => { const ш = (изгиб.b - изгиб.жёстко) / ЗВЕНЬЯ, x0 = -изгиб.b + i * ш; return `<clipPath id="${id}-z${i}"><rect x="${ф(x0 - .8)}" y="-300" width="${ф(i === ЗВЕНЬЯ - 1 ? ш + 100 : ш + 1.6)}" height="600"/></clipPath>`; }).join('') : ''}
   </defs>
@@ -92241,17 +94270,19 @@ function разрез(п, id, пол, т, член, кончил, влага) {
   <path class="xr-body" fill="url(#${id}-b)" d="${сцена.контур}"/>
   <g clip-path="url(#${id}-c)">
     ${сцена.тёмный ? '' : `<ellipse class="xr-flush" fill="url(#${id}-fl)" cx="-2" cy="0" rx="${ф(U + 40)}" ry="${ф(U + 52)}"/>`}
+    ${атл.позади}
     <g class="xr-inside">${сцена.внутри}</g>
+    ${атл.поверх}
     <g class="xr-canal c-${куда}">${сцена.канал}</g>
     ${тр ? `<g class="xr-tube" mask="url(#${id}-k)">${тр.раскрыто}<g transform="${сдвиг}"><g class="xr-move">${тр.заслонка}</g></g>${тр.сомкнуто}</g>`
       : `<g transform="${сдвиг}"><g class="xr-move">${раскрыто}</g></g>`}
     ${сцена.язык || ''}
-    ${сцена.мышцы || ''}
+    ${сцена.мышцы || ''}${атл.мышцы}
     ${точкаG ? `<ellipse class="xr-gspot" cx="46" cy="${ф(-р - 5)}" rx="10" ry="4.4"/>` : ''}
     ${п.чем === 'fist' && куда === 'vaginal' ? `<g transform="${сдвиг}"><g class="xr-move"><ellipse class="xr-bulge" cx="-14" cy="${ф(-р - 16)}" rx="24" ry="7"/></g></g>` : ''}
     <g class="xr-end">${сцена.конец}</g>
     ${кончил ? семяВнутри(куда, кончик, р, сцена, изгиб, п.кровь).replace(/__ID__/g, id) : ''}
-    <path class="xr-fat" d="${сцена.контур}"/>
+    <path class="xr-fat" d="${сцена.контур}"/>${атл.жир}
   </g>
   <path class="xr-skin" d="${сцена.контур}"/>
   <path class="xr-skin-hi" d="${сцена.контур}"/>
@@ -92262,6 +94293,7 @@ function разрез(п, id, пол, т, член, кончил, влага) {
   </g></g>
   ${снаружи ? `<g transform="${сдвиг}" clip-path="url(#${id}-out)"><g class="xr-move p-${п.чем} is-out" mask="url(#${id}-m)">${снаружи}</g></g>` : ''}
   ${тр ? `${!трётся && заполняет ? `<g class="xr-bumps">${тр.вход}</g>` : ''}<g clip-path="url(#${id}-c)"><g class="xr-bumps" mask="url(#${id}-k)">${тр.губа}</g></g>` : ''}
+  ${кончил && (куда === 'vaginal' || куда === 'anal' || куда === 'oral') ? `<g clip-path="url(#${id}-c)"><g class="xr-cum xr-seep-layer">${куда === 'oral' ? `<g transform="${сдвиг}">${согнуть(семяНаГоловке(И.головка, р))}</g>` : затекание(кончик, р)}</g></g>` : ''}
   ${п.кровь === 'first' && тр && (куда === 'vaginal' || куда === 'anal') ? `<g clip-path="url(#${id}-c)"><g class="xr-bumps">${разрывУВхода(р, узко)}</g></g>` : ''}
   <g class="xr-front">${сцена.перед.replace(/__ID__/g, id)}</g>
   ${п.кровь === 'friction' && (куда === 'anal' || куда === 'vaginal') ? следСухогоТрения(р, узко, id, U, куда, кончик) : ''}
@@ -93335,7 +95367,7 @@ let ДВИЖЕНИЕ = слово('толчк|толка|толчок|двига
 
 const ЧУВСТВА = /^\s*(?:ar|ds|fac|sm|pr|vl|pb|an|ch|flu|lb|rct)\s*:/i;
 
-let ТОЛЧКИ = слово('толчк|толчок|толчками|толка(?:ется|ются|лся|лась|ясь)|двига(?:ется|ются|лся|лась|ясь)\\s+(?:\\p{L}+о(?![\\p{L}])|глубже|быстрее|медленнее|резче|сильнее)|фрикци|вбива|вдалбл|долб|трах|насажива|подмахива|вгоня|вталкива|засажива|скач\\p{L}* (?:на|верхом)|двига\\p{L}* (?:в ней|внутри|в н[её]м|тазом|б[её]драми)|покачива\\p{L}* (?:б[её]драми|тазом)|качает б[её]драми|шлепк|шлепок|удар\\p{L}* (?:б[её]дер|б[её]драми|лобк|лобком|таз|плоти)|б[её]дра\\s+(?:\\p{L}+\\s+)?бьются|лоб(?:ок|ком|ковая кость)\\s+(?:\\p{L}+\\s+)?(?:бь|удар|впечатыва)|поршнев|движени\\p{L}* (?:\\p{L}+ )?(?:тазом|б[её]драми|внутри (?:не[её]|него))|прошива|пробива|раз за разом|(?:снова|вновь|опять) (?:\\p{L}+ ){0,3}(?:входит|вонза|врезает|погружа)|входит до упора');
+let render_scene_body_0 = слово('толчк|толчок|толчками|толка(?:ется|ются|лся|лась|ясь)|двига(?:ется|ются|лся|лась|ясь)\\s+(?:\\p{L}+о(?![\\p{L}])|глубже|быстрее|медленнее|резче|сильнее)|фрикци|вбива|вдалбл|долб|трах|насажива|подмахива|вгоня|вталкива|засажива|скач\\p{L}* (?:на|верхом)|двига\\p{L}* (?:в ней|внутри|в н[её]м|тазом|б[её]драми)|покачива\\p{L}* (?:б[её]драми|тазом)|качает б[её]драми|шлепк|шлепок|удар\\p{L}* (?:б[её]дер|б[её]драми|лобк|лобком|таз|плоти)|б[её]дра\\s+(?:\\p{L}+\\s+)?бьются|лоб(?:ок|ком|ковая кость)\\s+(?:\\p{L}+\\s+)?(?:бь|удар|впечатыва)|поршнев|движени\\p{L}* (?:\\p{L}+ )?(?:тазом|б[её]драми|внутри (?:не[её]|него))|прошива|пробива|раз за разом|(?:снова|вновь|опять) (?:\\p{L}+ ){0,3}(?:входит|вонза|врезает|погружа)|входит до упора');
 
 
 
@@ -93362,7 +95394,7 @@ function темпИзТекста(...тексты) {
 
 
   const t = весь.split(';').map(к => !ЧУВСТВА.test(к) ? к
-    : РЕАКЦИЯ.test(к) ? к.replace(РЕАКЦИЯ, '').split(',').filter(ч => ТОЛЧКИ.test(ч)).join(',') : '')
+    : РЕАКЦИЯ.test(к) ? к.replace(РЕАКЦИЯ, '').split(',').filter(ч => render_scene_body_0.test(ч)).join(',') : '')
     .filter(к => к.trim()).join(' ; ').replace(НЕ_ЗАМЕР, м => /^черед/i.test(м) ? м.replace(/(?:останов|пауз|замира)\p{L}*/giu, ' ') : ' ').replace(ХВАТКА, ' ');
 
 
@@ -93376,13 +95408,13 @@ function темпИзТекста(...тексты) {
 
 
   const трётся = есть(ТРЁТСЯ_У_ВХОДА);
-  if ((трётся || (есть(У_ВХОДА) && !есть(ТОЛЧКИ))) && !есть(ВНУТРИ_УЖЕ)) {
+  if ((трётся || (есть(У_ВХОДА) && !есть(render_scene_body_0))) && !есть(ВНУТРИ_УЖЕ)) {
     if (есть(ЗАМЕР)) return { уровень: 0, слово: 'у входа', вМинуту: 0, глубина: 'entrance', рвано: false, сек: 0, фаза: 'entry' };
     return { уровень: 1, слово: трётся ? 'трётся у входа' : 'у входа', узорСлово: '', вМинуту: 0, глубина: 'entrance', рвано: false, узор: 'rub', жёстко: false, сек: 1.6, фаза: 'entry' };
   }
   const замер = есть(ЗАМЕР) && (есть(ВНУТРИ_УЖЕ) || слово('внутри|в ней|в неё|в нее|в н[её]м|оста[её]тся в|проник|вош[её]л|погруж[её]н|inside|in her|in him|penetrat|entered|buried').test(t));
   if (!есть(ДВИЖЕНИЕ) && !есть(КРУГАМИ) && !есть(ДРАЗНИТ) && !есть(НЕИСТОВО) && !есть(БЫСТРО) && !есть(МЕДЛЕННО) && !замедляется && !замер && !проникновенияИзТекста(весь).length) return null;
-  if (!замер && !есть(ТОЛЧКИ) && !есть(КРУГАМИ) && !есть(ДРАЗНИТ) && !проникновенияИзТекста(весь).length) return null;
+  if (!замер && !есть(render_scene_body_0) && !есть(КРУГАМИ) && !есть(ДРАЗНИТ) && !проникновенияИзТекста(весь).length) return null;
   let уровень = 2;
   if (есть(НЕИСТОВО)) уровень = 4;
   else if (есть(БЫСТРО)) уровень = 3;
@@ -93412,7 +95444,7 @@ function темпИзТекста(...тексты) {
 
 
 
-  const движение = !!уровень && (есть(ТОЛЧКИ) || есть(ВЕДЁТ_РОТ) || есть(ДРАЗНИТ) || /кругов|кругами|вращ|покачива|[её]рза|елоз|раскачива|grind/i.test(t));
+  const движение = !!уровень && (есть(render_scene_body_0) || есть(ВЕДЁТ_РОТ) || есть(ДРАЗНИТ) || /кругов|кругами|вращ|покачива|[её]рза|елоз|раскачива|grind/i.test(t));
   return { уровень, слово: слово_, узорСлово, вМинуту, глубина: узор === 'grind' || узор === 'long' ? 'deep' : узор === 'tease' ? (глубина === 'deep' ? 'deep' : '') : глубина, рвано, узор, жёстко, движение, сек: уровень ? +(60 / вМинуту).toFixed(3) : 0 };
 }
 
@@ -93442,7 +95474,7 @@ let ПРОШЛЫЙ_ФИНАЛ = слово('после (?:\\p{L}+ ){0,3}(?:вы�
 let ПОСЛЕ = слово('кончил(?:и|(?![\\p{L}]))|излил(?:ся|ось|ись)|изверг(?:ся|лось|ло|ли)(?![\\p{L}])|обмяк|опада(?:ет|ющ)|теря\\p{L}*\\s+(?:\\p{L}+\\s+)?твердост|остыва\\p{L}* внутри|посткоитал|оста(?:лся|ётся|ется|ваясь) внутри|не вынима|не выходит из|(?:семя|сперма|эякулят)\\p{L}*\\s+(?:медленно\\s+)?(?:вытека|сочится|стека)|вытека\\p{L}*\\s+(?:\\p{L}+\\s+)?(?:семя|сперма)');
 
 let ВЫШЕЛ = слово('вышел из|выходит из|вынул|вынимает|вытащил|выскользнул|выскальзывает');
-let render_scene_body_0 = слово('на (?:её |ее |его )?(?:живот|спину|грудь|лицо|ягодиц|бедр|лобок)|в презерватив|презерватив|резинк|в кулак|в ладонь');
+let render_scene_body_1 = слово('на (?:её |ее |его )?(?:живот|спину|грудь|лицо|ягодиц|бедр|лобок)|в презерватив|презерватив|резинк|в кулак|в ладонь');
 function финалСцены(фаза, ...тексты) {
   const ф_ = текст(фаза);
   if (/^\s*3|aftercare|afterglow/i.test(ф_)) return 'after';
@@ -93451,7 +95483,7 @@ function финалСцены(фаза, ...тексты) {
   const куски = тексты.map(текст).filter(Boolean).join(' ; ').split(/[;,]/).filter(к => !ЕЩЁ_НЕ.test(к) && !ПРОШЛЫЙ_ФИНАЛ.test(к));
   const весь = куски.join(' ; ');
   if (КОНЧАЕТ.test(весь)) return 'climax';
-  const толчки = ТОЛЧКИ.test(весь.replace(ТОЛЧКИ_СЕМЕНИ, ' '));
+  const толчки = render_scene_body_0.test(весь.replace(ТОЛЧКИ_СЕМЕНИ, ' '));
   if (ПОСЛЕ.test(весь) && !толчки) return /climax|кульминац/i.test(ф_) ? 'climax' : 'after';
   return '';
 }
@@ -93461,13 +95493,13 @@ const вышелИзТекста = (...тексты) => ВЫШЕЛ.test(текс
 
 let СЕМЯ_РЯДОМ = слово('кончи(?!к)|конча|изли|излива|изверг|сперм|семен|сем[яе](?![\\p{L}])|эякул|выпл[её]ск|брызн|брыза|струи|струя|вытащ|вынул|вышел|выскольз|en\\s*:|came|cum|semen|ejacul|pull|finish');
 const снаружиИзТекста = (...тексты) => тексты.map(текст).join(' ; ').split(/[;.!?]/)
-  .some(к => render_scene_body_0.test(к) && (/презерватив|резинк|condom|rubber|facial|cumshot|pull-?out/i.test(к) || СЕМЯ_РЯДОМ.test(к)));
+  .some(к => render_scene_body_1.test(к) && (/презерватив|резинк|condom|rubber|facial|cumshot|pull-?out/i.test(к) || СЕМЯ_РЯДОМ.test(к)));
 
 
 function движениеИзОргазма(value) {
   return текст(value).replace(/^\s*\d{1,3}\s*%?\s*[:：,—–-]?\s*/, '').split(',')
     .map(ч => ч.replace(ТОЛЧКИ_СЕМЕНИ, ' '))
-    .filter(ч => (ТОЛЧКИ.test(ч) || /ритм|темп|rhythm|pace/i.test(ч)) && !/сердц|пульс|дыхан|вдох|выдох|heart|pulse|breath/i.test(ч))
+    .filter(ч => (render_scene_body_0.test(ч) || /ритм|темп|rhythm|pace/i.test(ч)) && !/сердц|пульс|дыхан|вдох|выдох|heart|pulse|breath/i.test(ч))
     .join(',');
 }
 
@@ -93477,7 +95509,7 @@ function движениеИзОргазма(value) {
 
 
 
-const render_scene_body_1 = { deep: .96, '': .72, shallow: .4 };
+const render_scene_body_2 = { deep: .96, '': .72, shallow: .4 };
 
 const ВИДЫ_ТЕМПА = ['xray', 'tube', 'metronome', 'springs', 'cradle'];
 const видТемпа = () => ВИДЫ_ТЕМПА.includes(settings .W0.tempoView) ? settings .W0.tempoView : 'xray';
@@ -93668,7 +95700,7 @@ function блокТемпа(т, тело = {}) {
   if ((т.узор === 'rub' || т.узор === 'tease') && Array.isArray(тело.проникн) && тело.проникн.length && тело.проникн.every(п => п.куда === 'oral')) т = { ...т, узор: '' };
 
   if (Array.isArray(тело.проникн) && тело.проникн.length && тело.проникн.every(п => п.снаружи)) т = темпСнаружи(т);
-  const глубина = render_scene_body_1[т.глубина] ?? .72;
+  const глубина = render_scene_body_2[т.глубина] ?? .72;
   const чипы = [т.вМинуту ? т.слово : '', т.узорСлово, т.глубина === 'deep' && т.узор !== 'long' ? 'глубоко' : т.глубина === 'shallow' && т.узор !== 'tease' ? 'неглубоко' : '', т.рвано ? 'рвано' : '', т.жёстко ? 'жёстко' : ''].filter(Boolean);
 
   const цикл = (т.сек || 2) * длинаУзора(т);
@@ -93862,6 +95894,8 @@ function рукаУОснования(...тексты) {
 let ЯЗЫК_СНАРУЖИ = слово('язык\\p{L}* (?:(?!прикуш|заплета)\\p{L}+ ){0,5}(?:клитор|складк|половы\\p{L}* губ|промежност|вход|щел[иьк]|киск)|(?:лиж|лизн|вылиз|облиз|посасыва|вс[ао]сыва|сос[её]т|целу)\\p{L}* (?:(?!губ)\\p{L}+ ){0,3}(?:клитор|складк|киск|половы\\p{L}* губ|щел[иьк])|(?:рот|рта|ртом|губ\\p{L}*) (?:и язык\\p{L}* )?(?:\\p{L}+ )?(?:вс[ао]сыва|ласка|вжима|обхват|смыка|прижа|целу|на)\\p{L}* (?:(?:её|его|к|в|на) )?клитор|куннилингус');
 let ПАЛЬЦЫ_СНАРУЖИ = слово('(?:пальц|палец)\\p{L}* (?:(?!внутр|вош|вход(?:ит|ят)|проник|погру|ввод|в )\\p{L}+ ){0,4}(?:клитор|складк|половы\\p{L}* губ|у входа|щел[иьк])|(?:глад|ласка|тр[её]т|растира|дразн|поглажива|массиру|тереб)\\p{L}* (?:\\p{L}+ )?(?:клитор|складк|половы\\p{L}* губ)\\p{L}* (?:\\p{L}+ ){0,2}пальц');
 let ЛИЖЕТ_ЧЛЕН = слово('(?:лиж|лизн|лиза|облиз|вылиз|слиз)\\p{L}* (?:(?!губ|пальц|при |от |глядя|видя)\\p{L}+ ){0,4}(?:член|ствол|головк|уздечк|венчик|пенис)|язык\\p{L}* (?:(?!заплета|прикуш|прилип|пересох|при |глядя|видя)\\p{L}+ ){0,5}(?:член|ствол|головк|уздечк|венчик|пенис)|губ\\p{L}* и язык\\p{L}* (?:\\p{L}+ ){0,3}(?:член|ствол|головк|уздечк)');
+
+const СЕМЯ_В_РОТ = new RegExp(String.raw`(?<![\p{L}])(?:кончи|конча|изли|излива|сперм|семен|сем[яе](?![\p{L}])|эякул)\p{L}*\s+(?:\p{L}+\s+){0,3}?(?:в|во|на)\s+(?:\p{L}+\s+)?(?:рот|рту|язык)\p{L}*|(?<![\p{L}])(?:cum|came|comes|coming|ejaculat)\p{L}*\s+(?:\p{L}+\s+){0,2}?(?:in(?:to)?|on)\s+(?:her|his)\s+(?:mouth|tongue)`, 'giu');
 let ВЗЯТ_В_РОТ = слово('(?:в|во) (?:\\p{L}+ ){0,2}(?:рот|рту|горл|глотк)|минет|' + СОСЁТ + '|отсос|заглатыва|заглот|вс[ао]сыва|вбира|втягива|губ\\p{L}* (?:\\p{L}+ )?(?:сжима|обхват|облега|смыка|обволак|на (?:его )?(?:член|ствол|головк))|рот\\p{L}* (?:\\p{L}+ ){0,2}(?:на |обхват|облега|обжима|принима)');
 
 let ДЕРЖИТ_ЧЛЕН = слово('(?:направля|держ|обхвати|обхватыва)\\p{L}* (?:\\p{L}+ ){0,2}(?:свой |его )?(?:член|ствол|основани)|направля\\p{L}* (?:\\p{L}+ ){0,2}рук|' + РУКА + ' (?:\\p{L}+ ){0,2}(?:у |на )основани|(?:член|ствол)\\p{L}* (?:\\p{L}+ ){0,2}в (?:своей |его )?(?:руке|кулаке|ладони)');
@@ -93987,7 +96021,10 @@ function проникновенияИзТекста(...тексты) {
     out.push({ ключ: чем + '|vaginal', чем, чемИмя: имя, куда: 'vaginal', кудаИмя: 'лоно', сторона, xy: [x, y], даёт, текст: к.slice(0, 160), снаружи: true });
   }
 
-  const лижет = !ВЗЯТ_В_РОТ.test(весь) && !out.some(п => п.чем === 'penis') && куски.find(к => ЛИЖЕТ_ЧЛЕН.test(к) && !ЧЕРЕЗ_ОДЕЖДУ.test(к));
+
+
+  const безСемениВРот = весь.replace(СЕМЯ_В_РОТ, ' ');
+  const лижет = !ВЗЯТ_В_РОТ.test(безСемениВРот) && !out.some(п => п.чем === 'penis') && куски.find(к => ЛИЖЕТ_ЧЛЕН.test(к) && !ЧЕРЕЗ_ОДЕЖДУ.test(к));
   if (лижет) {
     const [сторона, x, y] = (даёт ? ЧЕМ_НА_ТЕЛЕ.penis : null) || ГДЕ_НА_ТЕЛЕ.oral;
     out.push({ ключ: 'penis|oral', чем: 'penis', чемИмя: 'член', куда: 'oral', кудаИмя: 'рот', сторона, xy: [x, y], даёт, текст: (лижет.split(',').find(ч => ЛИЖЕТ_ЧЛЕН.test(ч)) || лижет).slice(0, 160), лижет: true });
@@ -94034,7 +96071,7 @@ function темпыПроникновений(проникн, т, тексты =
   if (!Array.isArray(проникн) || проникн.length < 2 || !т || т.фаза) return;
 
   const весь = (тексты ? тексты.map(текст).filter(Boolean).join(' ; ') : (проникн[0] && проникн[0].весь) || '')
-    .split(';').map(к => !ЧУВСТВА.test(к) ? к : РЕАКЦИЯ.test(к) ? к.replace(РЕАКЦИЯ, '').split(',').filter(ч => ТОЛЧКИ.test(ч)).join(',') : '').filter(к => к.trim()).join(';');
+    .split(';').map(к => !ЧУВСТВА.test(к) ? к : РЕАКЦИЯ.test(к) ? к.replace(РЕАКЦИЯ, '').split(',').filter(ч => render_scene_body_0.test(ч)).join(',') : '').filter(к => к.trim()).join(';');
   const части = весь.split(/;|,|\.\s|\s+(?:и|а|пока|while|and)\s+/i).map(x => x.trim()).filter(Boolean);
 
 
@@ -94069,7 +96106,7 @@ function темпыПроникновений(проникн, т, тексты =
 
 
 let ПРО_ЧЛЕН = слово('pn\\s*:|an\\s*:|член|пенис|ствол|ху[йяюе]|достоинств|эрекци');
-let render_scene_body_2 = слово('огромн|громадн|гигантск|внушительн|больш(?:ой|ого|им|ом)|крупн|длинн|массивн|впечатляющ|здоров(?:ый|енн)');
+let render_scene_body_3 = слово('огромн|громадн|гигантск|внушительн|больш(?:ой|ого|им|ом)|крупн|длинн|массивн|впечатляющ|здоров(?:ый|енн)');
 let МАЛЕНЬКИЙ = слово('маленьк|небольш|скромн|коротк|миниатюрн|аккуратн\\p{L}* член');
 let ТОЛСТЫЙ = слово('толст|широк|массивн|мясист|увесист|обхват\\p{L}* (?:с|в) запяст');
 let ТОНКИЙ = слово('тонк|узк|изящн');
@@ -94108,7 +96145,7 @@ function членИзТекста(...тексты) {
   const оНём = весь.replace(/(?<![\p{L}])(?:её|ее|ей|she|her)\s+(?:\p{L}+\s+)?\p{L}+/giu, ' ');
   const толщина = ТОЛСТЫЙ.test(оНём) ? 'thick' : ТОНКИЙ.test(оНём) ? 'thin' : '';
   const точно = см !== null;
-  if (!точно) см = render_scene_body_2.test(весь) ? 20 : МАЛЕНЬКИЙ.test(весь) ? 11 : null;
+  if (!точно) см = render_scene_body_3.test(весь) ? 20 : МАЛЕНЬКИЙ.test(весь) ? 11 : null;
   if (см === null && !толщина) return null;
   return { см: см === null ? null : Math.round(см * 10) / 10, точно, толщина };
 }
@@ -94276,7 +96313,7 @@ const сАнгл = (rx, en) => new RegExp(rx.source + '|(?<![\\p{L}])(?:' + en +
 МЕЛКО = сАнгл(МЕЛКО, 'shallow(?:ly)?|just the tip|only the tip|halfway|half-way|barely inside');
 РВАНО = сАнгл(РВАНО, 'ragged|erratic|jerky|uneven|stuttering|broken rhythm|irregular');
 ДВИЖЕНИЕ = сАнгл(ДВИЖЕНИЕ, 'thrust|moving|moves|grind|rides?(?![\\p{L}])|riding|bouncing|bounces|rocking|rocks|pumping|pumps|fucking|fucks|sinking down|sinks down|lowering herself|rolling (?:her|his) hips|pace(?![\\p{L}])|rhythm');
-ТОЛЧКИ = сАнгл(ТОЛЧКИ, 'thrust|strokes?(?![\\p{L}])|stroking|pumping|pounding|slamming|bouncing|riding|rides(?![\\p{L}])|sinking down|sinks down|grinding');
+render_scene_body_0 = сАнгл(render_scene_body_0, 'thrust|strokes?(?![\\p{L}])|stroking|pumping|pounding|slamming|bouncing|riding|rides(?![\\p{L}])|sinking down|sinks down|grinding');
 ДРАЗНИТ = сАнгл(ДРАЗНИТ, 'teas|tantaliz');
 КРУГАМИ = сАнгл(КРУГАМИ, 'circl|circular|grinds?(?![\\p{L}])|grinding|rolls? (?:her|his) hips|rolling (?:her|his) hips');
 НАРАСТАЕТ = сАнгл(НАРАСТАЕТ, 'speeds? up|speeding up|picking up|faster and faster|building up|accelerat');
@@ -94362,10 +96399,10 @@ for (const [id, en] of [['silk', 'silk|satin'], ['lace', 'lace|lacy'], ['sheer',
 КОНЧАЕТ = сАнгл(КОНЧАЕТ, '(?:cumming|coming|comes|cums|spurting|spilling|emptying|unloading|exploding|shooting|pumping|releasing)\\p{L}* (?:\\p{L}+ ){0,2}(?:inside|into (?:her|him)|deep|in (?:her|him)|down (?:her|his) throat|in (?:her|his) mouth)|(?:filling|fills|flooding|floods|pumping|pumps|painting|paints) (?:her|him) (?:\\p{L}+ ){0,2}(?:with (?:his )?(?:cum|come|seed|semen|load))|(?:filling|fills|flooding|floods) (?:her|him) (?:up|full)|breeding (?:her|him)|creampie|(?:hot |thick )?(?:ropes|spurts|jets|streams) of (?:cum|come|seed|semen)|ejaculat|blows? (?:his|a) load|busts? (?:a nut|inside)');
 ПОСЛЕ = сАнгл(ПОСЛЕ, '(?:he|she|they) (?:came|finished|has come|has finished)(?! (?:in(?:to)? the|closer|over|up|back|to|toward|out|down|home|by|across|around|with|from|for))|came (?:inside|in (?:her|him)|hard|deep)|finished (?:inside|in (?:her|him))|spent(?![\\p{L}])|softening|going soft|went soft|stays? inside|staying inside|still inside|afterglow|post-?coital|(?:cum|come|seed|semen)\\p{L}* (?:\\p{L}+ )?(?:leaking|dripping|seeping|oozing|trickling|running) (?:out|down|from)|(?:leaking|dripping|seeping|oozing) (?:\\p{L}+ )?(?:cum|come|seed|semen)|creampied');
 ВЫШЕЛ = сАнгл(ВЫШЕЛ, 'pulls? out|pulled out|pulling out|slips? out|slipped out|sliding out|slid out|withdr[ae]w|withdrawing|withdrawn|out of (?:her|him)(?![\\p{L}])');
-render_scene_body_0 = сАнгл(render_scene_body_0, '(?:on|over|across) (?:her |his )?(?:belly|stomach|back|breasts|tits|chest|face|ass|butt|thighs|mound)|in(?:to)? (?:the |a )?condom|condom|rubber(?![\\p{L}])|in(?:to)? (?:his |her )?(?:fist|hand|palm)|facial|cumshot|pull-?out');
+render_scene_body_1 = сАнгл(render_scene_body_1, '(?:on|over|across) (?:her |his )?(?:belly|stomach|back|breasts|tits|chest|face|ass|butt|thighs|mound)|in(?:to)? (?:the |a )?condom|condom|rubber(?![\\p{L}])|in(?:to)? (?:his |her )?(?:fist|hand|palm)|facial|cumshot|pull-?out');
 
 ПРО_ЧЛЕН = сАнгл(ПРО_ЧЛЕН, 'cock|dick|penis|shaft|member|length|girth|erection|manhood');
-render_scene_body_2 = сАнгл(render_scene_body_2, 'huge|massive|enormous|giant|big(?![\\p{L}])|large|long(?![\\p{L}])|impressive|monster|hung|well-endowed');
+render_scene_body_3 = сАнгл(render_scene_body_3, 'huge|massive|enormous|giant|big(?![\\p{L}])|large|long(?![\\p{L}])|impressive|monster|hung|well-endowed');
 МАЛЕНЬКИЙ = сАнгл(МАЛЕНЬКИЙ, 'small|little|short(?![\\p{L}])|tiny|modest|average');
 ТОЛСТЫЙ = сАнгл(ТОЛСТЫЙ, 'thick|fat(?![\\p{L}])|girthy|wide|chunky|veiny');
 ТОНКИЙ = сАнгл(ТОНКИЙ, 'thin|slim|slender|narrow');
@@ -100531,14 +102568,338 @@ const медаль = (имя, класс = '') => `<i class="hud-v-medal${кла
   "./render/view-props.js"
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-  __webpack_require__.d(__webpack_exports__, {
-    CA: () => (  рисунокВещи),
-    KW: () => (  холст),
-    Xn: () => (  видВещи),
-    _6: () => (  знакомаяВещь)
-  });
 
-  var _clothes_art_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("./render/clothes-art.js");
+
+__webpack_require__.d(__webpack_exports__, {
+  Xn: () => (  видВещи),
+  _6: () => (  знакомаяВещь),
+  CA: () => (  рисунокВещи),
+  KW: () => (  холст)
+});
+
+
+
+
+var clothes_art = __webpack_require__("./render/clothes-art.js");
+;
+
+
+
+
+
+
+
+const ВБОК = [0, 0, 1, 0], НАИСК = [0, 0, 1, 1];
+const ЗОЛОТО = ['#fff0b8', '#e2b552', '#8f611c'], СТАЛЬ = ['#f3f6fa', '#aab3bf', '#5a636f'], КОЖА = ['#a8683c', '#7a4524', '#4a2712'];
+const ЧЁРНОЕ = ['#4a4f5c', '#23262e', '#101217'], СТЕКЛО = [['#f4fbff', 0, .75], ['#b9d3e2', .5, .38], ['#e8f4fb', 1, .6]];
+
+
+const ключКарта = (фон, тиснение, край, полоса) => ({ л }) => { const т = л(тиснение, НАИСК); return `<g transform="rotate(-9 32 37)"><rect x="3.5" y="16" width="57" height="39" rx="5" fill="${л(фон, НАИСК)}"/><path d="M4 47h56v3.5H4Z" fill="${полоса}"/><rect x="4.7" y="17.2" width="54.6" height="36.6" rx="4.2" fill="none" stroke="${край}" stroke-width="1.2"/><circle cx="17.5" cy="30" r="5.6" fill="none" stroke="${т}" stroke-width="3.4"/><path d="M23 30h19.5M35 30v6M40.5 30v4.8" fill="none" stroke="${т}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 25.5c2.6 2.7 2.6 6.3 0 9M51.5 22.7c4.3 4.4 4.3 10.2 0 14.6" fill="none" stroke="${т}" stroke-width="1.9" stroke-linecap="round"/><path d="M11 42.3h17" stroke="${т}" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3.5 2.2"/><path d="M8 17h19L13 54H7.5a3 3 0 0 1-3-3V21a4 4 0 0 1 3.5-4Z" fill="#fff" opacity=".1"/></g>`; };
+
+
+const палочка = (цвет, поворот) => `<g transform="rotate(${поворот} 32 46)"><path d="M29.6 62 30.9 12h2.2l1.3 50a2.4 2.4 0 0 1-4.8 0Z" fill="${цвет}"/><ellipse cx="32" cy="8.2" rx="3.3" ry="5.4" fill="${цвет}"/><ellipse cx="31" cy="6.6" rx="1" ry="2" fill="#fff" opacity=".6"/><path d="M30.2 40h3.7M30.1 44h3.8" stroke="#6e3f1a" stroke-width="1.3" opacity=".7"/></g>`;
+
+
+const цитрус = (кожа, мякоть, дольки, носик = 0) => ({ л, р }) => { const д = л(дольки); return `<path d="M37 9c2-6 9-8 15-6-2 6-9 9-15 6Z" fill="${л(['#8fc46a', '#3f7a35'])}"/><g transform="rotate(-28 40 26)"><ellipse cx="40" cy="26" rx="20" ry="18" fill="${р(кожа)}"/>${носик ? `<path d="M56 17c3 3 ${носик + 1} 5 ${носик + 1} 9s-${носик - 2} 6-${носик + 1} 9Z" fill="${кожа[1]}"/>` : ''}<path d="M29 18c3-3 7-4.5 12-4.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></g><circle cx="23" cy="42" r="20" fill="${р(кожа)}"/><circle cx="23" cy="42" r="17.3" fill="${мякоть}"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((у) => `<path transform="rotate(${у} 23 42)" d="M23 40.2 17.8 29.2c-.5-1.2.1-2.2 1.3-2.5 2.6-.7 5.2-.7 7.8 0 1.2.3 1.8 1.3 1.3 2.5Z" fill="${д}"/>`).join('')}<path d="M21 31.5l-1-2.5M30.5 36l2.5-1.2M32.5 45h2.5M15 37l-2.3-1.4" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>`; };
+
+const НОВЫЕ_ПРЕДМЕТЫ = {
+
+  keycard: ключКарта(['#4b4e59', '#1d1f26', '#0c0d11'], ЗОЛОТО, '#c79a45', '#000'),
+  keycardlight: ключКарта(['#ffffff', '#c9d1db', '#8c97a6'], ['#3c4a60', '#20293a'], '#f7fafc', '#39424f'),
+
+  carkey: ({ л, р }) => `<circle cx="32" cy="8.5" r="6" fill="none" stroke="${л(СТАЛЬ, НАИСК)}" stroke-width="2.6"/><g transform="rotate(24 32 20)"><path d="M29 30h6v28l-3 4-3-4Z" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M35 41h3.5v4H35ZM35 48h4.5v4H35Z" fill="#8b95a3"/></g><g transform="rotate(-12 32 20)"><path d="M21 23c0-6 4-9.5 11-9.5S43 17 43 23v25c0 8-4 12.5-11 12.5S21 56 21 48Z" fill="${л(ЧЁРНОЕ, НАИСК)}"/><path d="M22.8 23c0-5 3.5-7.7 9.2-7.7s9.2 2.7 9.2 7.7" fill="none" stroke="#9aa4b2" stroke-width="1.2"/><circle cx="32" cy="24.5" r="5" fill="${р(['#ff8f8f', '#cf2233', '#7a0d1b'])}"/><path d="M29.8 24.3a2.2 2.2 0 1 1 4.4 0M32 22.1v-1.3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><rect x="25" y="33" width="14" height="6.5" rx="2.6" fill="#5b6270"/><path d="M29.8 36.3v-1.4a2.2 2.2 0 0 1 4.4 0M28.8 36.2h6.4v2h-6.4Z" fill="none" stroke="#e9eef5" stroke-width="1"/><rect x="25" y="42" width="14" height="6.5" rx="2.6" fill="#5b6270"/><path d="M28 45.3h8" stroke="#e9eef5" stroke-width="1.2" stroke-linecap="round"/><circle cx="32" cy="54" r="2.6" fill="none" stroke="${л(ЗОЛОТО)}" stroke-width="1.4"/></g>`,
+
+  badge: ({ л }) => `<path d="M17 1l12 15M47 1 35 16" stroke="${л(['#3f6fd0', '#24458f'])}" stroke-width="5"/><rect x="28" y="12" width="8" height="8" rx="2" fill="${л(СТАЛЬ, ВБОК)}"/><rect x="13" y="18" width="38" height="45" rx="4" fill="${л(['#ffffff', '#dfe6ee'])}"/><path d="M13 22a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v6H13Z" fill="${л(['#3f6fd0', '#2a4f9f'])}"/><rect x="27.5" y="20.5" width="9" height="2.6" rx="1.3" fill="#16284f"/><rect x="17" y="32" width="15" height="18" rx="1.8" fill="#c5d4ea"/><circle cx="24.5" cy="38" r="3.6" fill="#6c82a8"/><path d="M17.5 50c0-5 3-7.3 7-7.3s7 2.3 7 7.3Z" fill="#6c82a8"/><path d="M36 34h11M36 39h11M36 44h7" stroke="#7b879a" stroke-width="2" stroke-linecap="round"/><path d="M18 54v5M20.5 54v5M22 54v5M25 54v5M27 54v5M30 54v5M32 54v5M34.5 54v5M37.5 54v5M39 54v5M42 54v5M45 54v5" stroke="#2b3442" stroke-width="1.1"/>`,
+
+
+
+  tablet: ({ л, р }) => `<g transform="rotate(-5 32 34)"><rect x="5" y="3" width="46" height="59" rx="5.5" fill="${л(['#a3afc2', '#566178', '#2f384a'], НАИСК)}"/><rect x="7.3" y="5.3" width="41.4" height="54.4" rx="3.8" fill="#0b0e14"/><circle cx="28" cy="7.7" r="1" fill="#5b6a80"/><rect x="10" y="10" width="36" height="46.5" rx="1.6" fill="${л(['#ffb48a', '#d9679a', '#5a4bb0', '#232a5e'])}"/><circle cx="36.5" cy="20" r="4.6" fill="#fff0c2" opacity=".95"/><path d="M10 37l9-11 7 8 6-6 14 14v14.5H10Z" fill="#2b2f6b" opacity=".75"/><path d="M13.5 14.5h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M13.5 19h8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>${[['#5fd08a', 13.2], ['#62b4f2', 21.1], ['#ffcf5c', 29], ['#f2708f', 36.9]].map(([ц, x]) => `<rect x="${x}" y="35" width="6" height="6" rx="1.7" fill="${ц}"/><rect x="${x}" y="44" width="6" height="6" rx="1.7" fill="#fff" opacity=".82"/>`).join('')}<path d="M10 10h22L10 47Z" fill="#fff" opacity=".1"/><rect x="53" y="9" width="4.6" height="42" rx="2.3" fill="${л(['#ffffff', '#b9c2cf'], ВБОК)}"/><path d="M53.3 51h4l-2 6Z" fill="${р(['#e9edf3', '#7c8696'])}"/><path d="M53 15.5h4.6" stroke="#8a94a3" stroke-width="1.1"/></g>`,
+
+  tabletrug: ({ л }) => `<g transform="rotate(-4 32 35)"><rect x="4" y="11" width="56" height="46" rx="5" fill="${л(['#7d8471', '#4b5243', '#2b3026'], НАИСК)}"/><path d="M2 20v-6a5 5 0 0 1 5-5h9v5l-6 6ZM62 20v-6a5 5 0 0 0-5-5h-9v5l6 6ZM2 48v6a5 5 0 0 0 5 5h9v-5l-6-6ZM62 48v6a5 5 0 0 1-5 5h-9v-5l6-6Z" fill="${л(['#616957', '#272c23'])}"/><path d="M5 12.5l4-1.5M59 12.5l-4-1.5" stroke="#9aa390" stroke-width="1.3" stroke-linecap="round"/><rect x="10" y="15.5" width="39" height="36.5" rx="2" fill="${л(['#1d4a3e', '#0c211d'], НАИСК)}"/><path d="M10 25.5c9-4 12 4 20 1s10-7 19-4M10 32c8-4 13 4 21 1s10-6 18-3M10 39c9-3 13 4 21 1s11-5 18-2" fill="none" stroke="#5fc79a" stroke-width="1.1" opacity=".65"/><path d="M15.5 46l6-8 8 1.5 8.5-13" fill="none" stroke="#ffc94d" stroke-width="2.2" stroke-dasharray="3.4 2.4" stroke-linecap="round"/><circle cx="15.5" cy="46" r="2.3" fill="#ffc94d"/><path d="M38.5 27.5c-4-5-4.5-9 0-9s4 4 0 9Z" fill="#ff6a5c"/><circle cx="38.5" cy="21.6" r="1.3" fill="#fff"/><path d="M34 46.5h11" stroke="#bff2d8" stroke-width="1.7" stroke-linecap="round"/><path d="M10 15.5h16L10 40Z" fill="#fff" opacity=".09"/><circle cx="54" cy="23" r="1.9" fill="#f0584c"/><path d="M52.3 30h3.4M52.3 35h3.4M52.3 40h3.4" stroke="#c9d1bd" stroke-width="2.2" stroke-linecap="round"/></g>`,
+
+  clipboard: ({ л }) => `<g transform="rotate(4 32 34)"><rect x="10" y="6" width="44" height="57" rx="4" fill="${л(['#c98d4e', '#8a5524', '#5c3513'], НАИСК)}"/><rect x="14" y="12" width="36" height="47" rx="1.5" fill="${л(['#ffffff', '#e4e8ef'])}"/><path d="M22 4h20a2 2 0 0 1 2 2v9H20V6a2 2 0 0 1 2-2Z" fill="${л(СТАЛЬ)}"/><path d="M27 4a5 5 0 0 1 10 0Z" fill="${л(СТАЛЬ)}"/><path d="M20 12.5h24" stroke="#5a636f" stroke-width="1.4"/>${[22, 31, 40, 49].map((y, i) => `<rect x="18" y="${y - 2.5}" width="5" height="5" rx="1" fill="none" stroke="#6b7484" stroke-width="1.3"/>${i < 2 ? `<path d="M18.8 ${y}l1.7 1.9 3.6-4.7" fill="none" stroke="#2f9a62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ''}<path d="M27 ${y}h${[18, 14, 17, 11][i]}" stroke="#7d8796" stroke-width="1.9" stroke-linecap="round"/>`).join('')}</g>`,
+
+  monitor: ({ л }) => `<path d="M27 46h10l2 11H25Z" fill="${л(['#5a6270', '#8d96a5', '#4a515d'], ВБОК)}"/><path d="M17 57h30a3 3 0 0 1 3 3v2H14v-2a3 3 0 0 1 3-3Z" fill="${л(['#b6bfca', '#5f6977'])}"/><rect x="2" y="5" width="60" height="42" rx="3.5" fill="${л(['#6f7a8c', '#2c333f'])}"/><rect x="4.5" y="7.5" width="55" height="34" rx="1.5" fill="${л(['#2f6f8f', '#1b3560', '#131a38'], НАИСК)}"/><rect x="9" y="12" width="26" height="20" rx="1.6" fill="#f4f8fc"/><path d="M9 13.6A1.6 1.6 0 0 1 10.6 12h22.8A1.6 1.6 0 0 1 35 13.6V16H9Z" fill="#62b4f2"/><path d="M12.5 20h15M12.5 24h19M12.5 28h11" stroke="#7d8da0" stroke-width="1.7" stroke-linecap="round"/><rect x="31" y="20" width="24" height="17" rx="1.6" fill="#101829" stroke="#3d5480" stroke-width=".8"/><path d="M34 33l5-5 4 2.5 8-7.5" fill="none" stroke="#5fd08a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 7.5h24L8 41.5H4.5Z" fill="#fff" opacity=".08"/><circle cx="32" cy="44.3" r="1.1" fill="#7fe0a6"/>`,
+  flip: ({ л }) => `<g transform="rotate(5 32 34)"><path d="M18 5a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v25H18Z" fill="${л(['#8f98a8', '#4b5261', '#2b303b'], НАИСК)}"/><rect x="21.5" y="5.5" width="21" height="19" rx="1.8" fill="${л(['#a9dfe8', '#4c93ad'])}"/><path d="M24.5 9.5h7M24.5 13h12" stroke="#123a49" stroke-width="1.6" stroke-linecap="round"/><path d="M36 22.5v-3M38.3 22.5v-4.6M40.6 22.5v-6.3" stroke="#123a49" stroke-width="1.4"/><rect x="16.5" y="27" width="31" height="6" rx="3" fill="${л(СТАЛЬ)}"/><path d="M17.5 33h29v25a5 5 0 0 1-5 5h-19a5 5 0 0 1-5-5Z" fill="${л(['#5d6575', '#2f3540'], НАИСК)}"/><circle cx="32" cy="39.5" r="4" fill="none" stroke="#c6cfdb" stroke-width="1.6"/><path d="M21.5 38.5h4" stroke="#58c272" stroke-width="2.2" stroke-linecap="round"/><path d="M38.5 38.5h4" stroke="#e2505a" stroke-width="2.2" stroke-linecap="round"/>${[47, 52, 57].map(y => [22.5, 29.7, 36.9].map(x => `<rect x="${x}" y="${y}" width="4.8" height="3.2" rx="1.2" fill="#d4dbe5"/>`).join('')).join('')}</g>`,
+  pager: ({ л }) => `<path d="M44 14V6h6v12" fill="none" stroke="#3a404c" stroke-width="3"/><rect x="5" y="14" width="54" height="42" rx="7" fill="${л(ЧЁРНОЕ)}"/><path d="M8 20a5 5 0 0 1 5-4h38a5 5 0 0 1 5 4" fill="none" stroke="#8a93a3" stroke-width="1.4"/><rect x="11" y="21" width="42" height="17" rx="2.5" fill="${л(['#cfe8a0', '#8fb55a'])}"/><path d="M15 26h22M15 30h30M15 34h14" stroke="#2c4216" stroke-width="2" stroke-dasharray="2.6 1.2"/><path d="M49 25.5v4" stroke="#2c4216" stroke-width="2.2"/><circle cx="18" cy="47" r="4" fill="#c8323c"/><circle cx="18" cy="46" r="2.2" fill="#ff8f8f" opacity=".7"/><rect x="28" y="44" width="9" height="6" rx="3" fill="#6b7382"/><rect x="41" y="44" width="9" height="6" rx="3" fill="#6b7382"/>`,
+  flash: ({ л }) => `<g transform="rotate(-28 32 34)"><rect x="24" y="2" width="16" height="17" rx="1.2" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M27 7h3.6v4H27ZM33.4 7H37v4h-3.6Z" fill="#3c4450"/><path d="M19 18h26v34c0 6-4 10-13 10s-13-4-13-10Z" fill="${л(['#3f4653', '#191c23'], НАИСК)}"/><path d="M21 20h22" stroke="#7d8798" stroke-width="1.3"/><rect x="24" y="26" width="16" height="13" rx="2" fill="${л(['#3d7be0', '#21489a'])}"/><path d="M27.5 30.5h9M27.5 34.5h6" stroke="#dbe8ff" stroke-width="1.7" stroke-linecap="round"/><circle cx="32" cy="45.5" r="2" fill="#62e08a"/><circle cx="32" cy="55" r="3.3" fill="none" stroke="#aab3bf" stroke-width="2.2"/></g>`,
+  remote: ({ л }) => `<g transform="rotate(14 32 34)"><rect x="19" y="2" width="26" height="60" rx="7" fill="${л(ЧЁРНОЕ, НАИСК)}"/><path d="M21 9c0-3.5 2-5 5-5h12" fill="none" stroke="#8a93a3" stroke-width="1.3" stroke-linecap="round"/><circle cx="26" cy="10.5" r="3" fill="#dc3545"/><rect x="34" y="8.5" width="6.5" height="4" rx="2" fill="#79839a"/><circle cx="32" cy="24" r="8" fill="#39404d"/><circle cx="32" cy="24" r="8" fill="none" stroke="#9aa4b6" stroke-width="1.3"/><circle cx="32" cy="24" r="2.8" fill="#dfe5ee"/><path d="M32 18v1.5M32 28.5V30M26 24h1.5M36.5 24H38" stroke="#dfe5ee" stroke-width="1.5" stroke-linecap="round"/>${[38, 44.5, 51].map(y => [25, 32, 39].map((x, i) => `<circle cx="${x}" cy="${y}" r="2.1" fill="${y === 51 ? ['#4f93e6', '#f2c14e', '#55bd72'][i] : '#c3cbd8'}"/>`).join('')).join('')}</g>`,
+  mic: ({ л, р }) => `<g transform="rotate(28 32 34)"><path d="M25 26h14l-3.5 34a3.5 3.5 0 0 1-7 0Z" fill="${л(['#5b6270', '#1b1e26', '#3a404c'], ВБОК)}"/><rect x="23.5" y="21" width="17" height="6.5" rx="2" fill="${л(ЗОЛОТО, ВБОК)}"/><circle cx="32" cy="12.5" r="11.5" fill="${р(['#eef2f7', '#98a2b0', '#4a525e'])}"/><path d="M22 7.5c6 3.5 14 3.5 20 0M20.7 12.5c7 3.8 15.6 3.8 22.6 0M22.5 18c6 2.8 13 2.8 19 0M26.5 2.8c-3 6-3 13.5 0 19.4M32 1v23M37.5 2.8c3 6 3 13.5 0 19.4" fill="none" stroke="#4a525e" stroke-width=".9" opacity=".75"/><rect x="30" y="33" width="4" height="8" rx="2" fill="#d8dfe8"/></g>`,
+  binoculars: ({ л, р }) => `<path d="M27 15h10v22H27Z" fill="#20242c"/>${[18, 46].map((x, i) => `<path d="M${x - 7} 8h14l4 40h-22Z" fill="${л(['#6a7280', '#2a2f39', '#14171d'], ВБОК)}"/><rect x="${x - 8}" y="4" width="16" height="7" rx="2.5" fill="#0f1116"/><ellipse cx="${x}" cy="50" rx="12.5" ry="10.5" fill="#14171d"/><ellipse cx="${x}" cy="50" rx="9.5" ry="7.8" fill="${р(['#d6c4ff', '#6b62c9', '#201f4f'])}"/><ellipse cx="${x - 3}" cy="47" rx="3" ry="2" fill="#fff" opacity=".65"/><path d="M${x - 8.5} 20h17" stroke="#8d97a7" stroke-width="1.2" opacity="${i ? .6 : .8}"/>`).join('')}<circle cx="32" cy="20" r="4.5" fill="${л(ЗОЛОТО)}"/>`,
+
+
+  cash: ({ л }) => { const бумага = л(['#a9d8a2', '#6fae72', '#4b8a57'], НАИСК); return `<g transform="rotate(-15 30 40)"><rect x="6" y="20" width="50" height="27" rx="2" fill="#4b8a57"/><rect x="6" y="20" width="50" height="27" rx="2" fill="none" stroke="#dff2d8" stroke-width="1" opacity=".7"/></g><g transform="rotate(-4 32 42)"><rect x="5" y="22" width="54" height="29" rx="2" fill="#5c9c66"/></g><g transform="rotate(6 32 42)"><rect x="4.5" y="26" width="55" height="30" rx="2" fill="${бумага}"/><rect x="7.5" y="29" width="49" height="24" rx="1.5" fill="none" stroke="#2f6b3f" stroke-width="1.3"/><circle cx="32" cy="41" r="8.3" fill="#cfeac6" stroke="#2f6b3f" stroke-width="1.3"/><path d="M35 37.5c-1-1.3-5.8-1.6-5.8 1s6 1.7 6 4.5-5.4 2.5-6.5.8M32 34.5v13" fill="none" stroke="#2f6b3f" stroke-width="1.7" stroke-linecap="round"/><path d="M12 34h4M12 48h4M48 34h4M48 48h4" stroke="#2f6b3f" stroke-width="2.2" stroke-linecap="round"/></g>`; },
+  newspaper: ({ л }) => `<path d="M10 7h44v52a3 3 0 0 1-3 3H10Z" fill="#b9b2a4" transform="rotate(4 32 34)"/><path d="M8 5h45v53a4 4 0 0 1-4 4H8Z" fill="${л(['#fbf8f0', '#ddd6c6'])}"/><path d="M12 10.5h37" stroke="#2c2830" stroke-width="5"/><path d="M12 16.5h37" stroke="#2c2830" stroke-width="1"/><rect x="12" y="20" width="18" height="15" fill="${л(['#8d93a3', '#545b6b'])}"/><path d="M12 35l6-7 4 4 3-3 5 6Z" fill="#343a47"/><circle cx="25.5" cy="24" r="2" fill="#f2efe6"/><path d="M34 21.5h15M34 25.5h15M34 29.5h15M34 33.5h11M12 39.5h15M12 43.5h15M12 47.5h15M12 51.5h10M31 39.5h18M31 43.5h18M31 47.5h18M31 51.5h13M12 56h37" stroke="#777080" stroke-width="1.5"/>`,
+  catalog: ({ л }) => `<g transform="rotate(-6 32 34)"><path d="M14 7h37v54H14Z" fill="#cfc6d2" transform="rotate(5 32 34)"/><path d="M12 4h38v57H12Z" fill="${л(['#f2708f', '#a4305a', '#5f1a44'], НАИСК)}"/><path d="M12 4h4v57h-4Z" fill="#000" opacity=".2"/><path d="M20 10.5h26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 20l3.4 8.5 9.1.6-7 5.8 2.3 8.9-7.8-4.9-7.8 4.9 2.3-8.9-7-5.8 9.1-.6Z" fill="${л(ЗОЛОТО, НАИСК)}"/><path d="M20 50h15M20 54.5h22" stroke="#ffe3ec" stroke-width="2" stroke-linecap="round"/></g>`,
+  sticker: ({ л }) => `<path d="M9 10h40v40H9Z" fill="#c99a2a" transform="rotate(7 30 30)" opacity=".7"/><path d="M8 8h44v34L40 54H8Z" fill="${л(['#fff2a0', '#f7d64f', '#e8b92e'])}"/><path d="M52 42H43a3 3 0 0 0-3 3v9Z" fill="#b98714"/><path d="M15 19c6-3 8 2 13 0s8-1 13-1M15 28c5-2 9 1 14 0s9-2 15-1M15 37c5-2 8 1 15-1" fill="none" stroke="#4a3a68" stroke-width="2.2" stroke-linecap="round"/><path d="M8 8h44v5H8Z" fill="#fff" opacity=".35"/>`,
+  blueprint: ({ л }) => `<path d="M8 12h46v42H8Z" fill="${л(['#4f86d8', '#2a559f', '#1b3a78'], НАИСК)}"/><path d="M8 20h46M8 28h46M8 36h46M8 44h46M16 12v42M24 12v42M32 12v42M40 12v42M48 12v42" stroke="#9cc2f5" stroke-width=".7" opacity=".45"/><path d="M15 46V24h13v-5h20v27Z M28 24v9M28 39v7M28 33h11M39 19v9" fill="none" stroke="#fff" stroke-width="2"/><path d="M39 33a6 6 0 0 1 6-6" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M15 50h33M15 48.5v3M48 48.5v3" stroke="#cfe2ff" stroke-width="1.1"/>${[7, 57].map(x => `<rect x="${x - 4}" y="8" width="8" height="50" rx="4" fill="${л(['#8fb6ee', '#dbe8fb', '#5f8ed3'], ВБОК)}"/><ellipse cx="${x}" cy="10" rx="2.4" ry="1.3" fill="#2a559f"/>`).join('')}`,
+
+
+  drumsticks: ({ л }) => { const дерево = л(['#f8deb0', '#d9a766', '#a8743a'], ВБОК); return палочка(дерево, -27) + палочка(дерево, 27); },
+  drum: ({ л }) => `<g transform="rotate(-32 46 12)"><path d="M44.8 -2h2.4l.8 26h-4Z" fill="#d9a766"/><ellipse cx="46" cy="25" rx="2.8" ry="4" fill="#e9c489"/></g><path d="M5 24v28c0 5 12 9.5 27 9.5S59 57 59 52V24Z" fill="${л(['#8f1f33', '#e0495f', '#b52a41', '#6c1425'], ВБОК)}"/><ellipse cx="32" cy="24" rx="27" ry="10" fill="${л(['#ffffff', '#dcd6cc'])}"/><ellipse cx="32" cy="24" rx="27" ry="10" fill="none" stroke="${л(СТАЛЬ, ВБОК)}" stroke-width="3.5"/><path d="M5 51c0 5 12 9.5 27 9.5S59 56 59 51" fill="none" stroke="#aab3bf" stroke-width="3.5"/><path d="M13 34v19M25 36.5v20M39 36.5v20M51 34v19" stroke="#e8edf3" stroke-width="2"/><path d="M11 41h4v5h-4ZM23 44h4v5h-4ZM37 44h4v5h-4ZM49 41h4v5h-4Z" fill="#dfe5ec"/>`,
+  dice: ({ л }) => `<g transform="rotate(-12 20 40)"><rect x="4" y="25" width="32" height="32" rx="6" fill="${л(['#ffffff', '#d6d2dc'], НАИСК)}"/><circle cx="12" cy="33" r="2.9" fill="#a3183a"/><circle cx="20" cy="41" r="2.9" fill="#a3183a"/><circle cx="28" cy="49" r="2.9" fill="#a3183a"/></g><g transform="rotate(14 44 26)"><rect x="28" y="8" width="31" height="31" rx="6" fill="${л(['#f0566f', '#9c1733'], НАИСК)}"/><circle cx="36" cy="16" r="2.7" fill="#fff"/><circle cx="51" cy="16" r="2.7" fill="#fff"/><circle cx="36" cy="31" r="2.7" fill="#fff"/><circle cx="51" cy="31" r="2.7" fill="#fff"/><circle cx="43.5" cy="23.5" r="2.7" fill="#fff"/></g>`,
+  billiard: ({ л, р }) => `<path d="M3 60 49 5l5 4L8 62Z" fill="${л(['#8a4b22', '#e0a765', '#6e3817'], НАИСК)}"/><path d="M47 7.4 50.5 3l5 4.2-3.5 4.4Z" fill="#f4efe4"/><path d="M50.5 3l1.4-1.7 5 4.2L55.5 7.2Z" fill="#3f78c8"/><path d="M3 60 15 45.7l5 4.1L8 62Z" fill="#231a20"/><circle cx="41" cy="44" r="18" fill="${р(['#5b6070', '#1a1b22', '#05060a'])}"/><circle cx="39" cy="41" r="8" fill="#fff"/><path d="M39 40.7c-2.3 0-2.6-3.7 0-3.7s2.3 3.7 0 3.7Zm0 0c-3.2 0-3.2 4.7 0 4.7s3.2-4.7 0-4.7Z" fill="none" stroke="#14151b" stroke-width="1.7"/><ellipse cx="33" cy="33" rx="4" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-35 33 33)"/>`,
+  painting: ({ л }) => `<path d="M32 1 20 12M32 1l12 11" stroke="#b9a58a" stroke-width="1.5"/><rect x="3" y="11" width="58" height="47" rx="2" fill="${л(ЗОЛОТО, НАИСК)}"/><rect x="5.5" y="13.5" width="53" height="42" rx="1" fill="none" stroke="#8f611c" stroke-width="1.2" opacity=".8"/><rect x="10" y="18" width="44" height="33" fill="${л(['#f7b07a', '#e58aa0', '#7f76b8'])}"/><circle cx="42" cy="28" r="4.5" fill="#fff0c0"/><path d="M10 43c8-9 14-9 21-3s14 3 23-5v16H10Z" fill="#4f6fa8"/><path d="M10 47c10-5 18-3 26 0s12 1 18-1v5H10Z" fill="#2f4a7c"/><path d="M20 42V28M20 28c-5 0-6 5-4 8M20 28c5 0 6 5 4 8" fill="none" stroke="#39503a" stroke-width="2.6" stroke-linecap="round"/><path d="M10 18h44v3H10Z" fill="#000" opacity=".16"/>`,
+
+
+  rifle: ({ л }) => `<g transform="rotate(-24 32 34)"><path d="M1 30h13l4 4-3 11H6L1 46Z" fill="${л(['#3b414d', '#181b21'])}"/><rect x="13" y="28" width="26" height="11" rx="2" fill="${л(['#6b7484', '#2f3540', '#191c22'])}"/><path d="M36 29h17v7.5H36Z" fill="${л(['#4a515e', '#22262e'])}"/><path d="M40 31v4M44 31v4M48 31v4" stroke="#0f1115" stroke-width="1.5"/><path d="M53 31h11v3H53Z" fill="${л(СТАЛЬ)}"/><path d="M62 29.8h2.5v5.4H62Z" fill="#2a2f38"/><path d="M28 39h8l3 15-7.5 2Z" fill="${л(['#4b5361', '#1d2027'], ВБОК)}"/><path d="M18.5 39h6.5l-2 11.5h-6Z" fill="#20242c"/><path d="M25 39c0 4 1 5 4 5" fill="none" stroke="#3b414d" stroke-width="1.6"/><rect x="17" y="20.5" width="17" height="5.5" rx="2.7" fill="${л(['#525a68', '#1b1e25'])}"/><path d="M20 26v3M31 26v3" stroke="#2a2f38" stroke-width="2.5"/><circle cx="34" cy="23.2" r="2" fill="#8fc7ff"/><path d="M15 29.5h22" stroke="#a5afbd" stroke-width="1" opacity=".7"/></g>`,
+  baton: ({ л }) => `<g transform="rotate(38 32 34)"><rect x="29.7" y="-4" width="4.6" height="20" rx="2" fill="${л(СТАЛЬ, ВБОК)}"/><circle cx="32" cy="-4" r="3.7" fill="#8a94a3"/><rect x="28.6" y="13" width="6.8" height="19" rx="1.5" fill="${л(['#9aa4b2', '#eef2f7', '#5a636f'], ВБОК)}"/><rect x="26.5" y="30" width="11" height="36" rx="4" fill="${л(['#14161b', '#5a6270', '#1b1e24'], ВБОК)}"/><path d="M26.7 37h10.6M26.7 41h10.6M26.7 45h10.6M26.7 49h10.6M26.7 53h10.6M26.7 57h10.6" stroke="#07080a" stroke-width="1.4"/><path d="M28 32.5h8" stroke="#9aa4b2" stroke-width="1.2"/></g>`,
+  crowbar: ({ л }) => `<g transform="rotate(30 32 34)"><path d="M29.5 62V13c0-9 12-11 14.5-3.5l1 4-4.5 1-1.3-3c-1-2-4.2-1.3-4.2 2V62Z" fill="${л(['#f0685a', '#c02b2b', '#7d1418'], ВБОК)}"/><path d="M41.5 14.7 45 13.5l2.5 7-2.8-1.7-1.5 2.6Z" fill="${л(СТАЛЬ)}"/><path d="M29.5 55h5.5l1.5 8.5h-8.5Z" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M31.2 54V15" stroke="#ffc2b8" stroke-width="1.1" opacity=".7"/></g>`,
+  hose: ({ л }) => `<ellipse cx="29" cy="52" rx="25" ry="8.5" fill="none" stroke="#1d6b3f" stroke-width="6"/><ellipse cx="29" cy="45" rx="25" ry="8.5" fill="none" stroke="#2f9a5c" stroke-width="6"/><ellipse cx="29" cy="38" rx="25" ry="8.5" fill="none" stroke="#1f7d48" stroke-width="6"/><ellipse cx="29" cy="31" rx="25" ry="8.5" fill="none" stroke="#3fb572" stroke-width="6"/><path d="M6 29c5-5 14-7 23-7s17 1.5 22 5" fill="none" stroke="#b6f0cd" stroke-width="1.4" stroke-linecap="round" opacity=".8"/><path d="M53 33c6-6 3-14-4-16" fill="none" stroke="#3fb572" stroke-width="6"/><g transform="rotate(-64 47 15)"><path d="M42 10h10v8H42Z" fill="${л(ЗОЛОТО)}"/><path d="M43 10 45-2h4l2 12Z" fill="${л(ЗОЛОТО, ВБОК)}"/><path d="M44.5 12v5M47 12v5M49.5 12v5" stroke="#8f611c" stroke-width="1"/></g><path d="M29 6l-5-2M29 9.5l-6 .5M30 13l-5 3" stroke="#8fd6ff" stroke-width="2" stroke-linecap="round"/>`,
+  spray: ({ л }) => `<path d="M50 6h3M49 11l4 2M50 1.5l3.5-1" stroke="#dbe8f5" stroke-width="1.8" stroke-linecap="round"/><path d="M26 3h13v8H26Z" fill="${л(['#f0f4f9', '#98a2b0'], ВБОК)}"/><path d="M39 5h5v3h-5Z" fill="#5a636f"/><path d="M22 20c0-6 4-9 10-9s10 3 10 9Z" fill="${л(СТАЛЬ, ВБОК)}"/><rect x="19" y="19" width="26" height="43" rx="3.5" fill="${л(['#17603f', '#4fc08a', '#22895c', '#0e4029'], ВБОК)}"/><path d="M19 30h26v16H19Z" fill="#f6f3e6"/><path d="M25 42c0-8 6-9 14-9-1 8-5 11-11 10M25 44c2-4 5-6 9-8" fill="none" stroke="#22895c" stroke-width="2" stroke-linecap="round"/><path d="M19 52h26" stroke="#bff0d8" stroke-width="1.6"/><path d="M23 21v39" stroke="#fff" stroke-width="1.8" opacity=".4"/>`,
+
+
+  tumbler: ({ л }) => `<path d="M10 12h44l-4 45a5 5 0 0 1-5 4.5H19a5 5 0 0 1-5-4.5Z" fill="${л(СТЕКЛО, ВБОК)}"/><path d="M12.3 31h39.4l-2.2 23a4 4 0 0 1-4 3.5h-27a4 4 0 0 1-4-3.5Z" fill="${л(['#f6b64c', '#cf7a1c', '#8f4a10'])}"/><ellipse cx="32" cy="31" rx="19.7" ry="3.4" fill="#ffd584"/><g transform="rotate(-14 24 30)"><rect x="17" y="22" width="14" height="14" rx="2.5" fill="#f3fbff" opacity=".82"/><path d="M19.5 24.5h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(18 40 32)"><rect x="33.5" y="25" width="13" height="13" rx="2.5" fill="#dff2fb" opacity=".75"/></g><ellipse cx="32" cy="12" rx="22" ry="3.6" fill="none" stroke="#f4fbff" stroke-width="2"/><path d="M17 41l6 13M26 42l5 13M47 41l-6 13M38 42l-5 13" stroke="#ffe3ac" stroke-width="1.2" opacity=".6"/><path d="M15 17l2.5 30" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`,
+  water: ({ л }) => `<path d="M43 2 35 26" stroke="#ef6d86" stroke-width="3.5" stroke-linecap="round"/><path d="M14 8h36l-4 50a4 4 0 0 1-4 3.7H22A4 4 0 0 1 18 58Z" fill="${л(СТЕКЛО, ВБОК)}"/><path d="M15.3 22h33.4l-2.9 35a3 3 0 0 1-3 2.5H21.2a3 3 0 0 1-3-2.5Z" fill="${л([['#bfe9fb', 0, .9], ['#63b6e0', .6, .85], ['#3b8abd', 1, .9]])}"/><ellipse cx="32" cy="22" rx="16.7" ry="2.9" fill="#e2f7ff"/><g transform="rotate(-12 27 32)"><rect x="21" y="26" width="11" height="11" rx="2" fill="#fff" opacity=".6"/></g><g transform="rotate(16 38 42)"><rect x="33" y="37" width="10" height="10" rx="2" fill="#fff" opacity=".45"/></g><circle cx="25" cy="48" r="1.3" fill="#fff" opacity=".8"/><circle cx="30" cy="52" r="1" fill="#fff" opacity=".8"/><ellipse cx="32" cy="8" rx="18" ry="3" fill="none" stroke="#f4fbff" stroke-width="2"/><path d="M19 13l2.8 36" stroke="#fff" stroke-width="2.3" stroke-linecap="round" opacity=".7"/>`,
+  jug: ({ л }) => `<path d="M43 20c15-4 18 22 2 25" fill="none" stroke="#d5e8f2" stroke-width="4.5" stroke-linecap="round"/><path d="M19 3h24l-3 15c8 6 9 12 9 22 0 15-6 22-18 22S13 55 13 40c0-10 1-16 9-22L14 6Z" fill="${л(СТЕКЛО, ВБОК)}"/><path d="M14 33h34c1.5 16-2 26.5-17 26.5S12.5 49 14 33Z" fill="${л(['#ffe08a', '#f0b03f', '#c9821f'])}"/><ellipse cx="31" cy="33" rx="17" ry="3.2" fill="#fff0bd"/><circle cx="25" cy="42" r="6" fill="#fff6c8" stroke="#eab62f" stroke-width="2"/><path d="M25 37v10M20.7 39.5l8.6 5M29.3 39.5l-8.6 5" stroke="#eab62f" stroke-width="1"/><path d="M14 6 19 3h24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M18 27c-2 6-2 13 0 20" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" opacity=".7"/>`,
+  kettle: ({ л, р }) => `<path d="M17 24C17 2 47 2 47 24" fill="none" stroke="#3a2a20" stroke-width="4.5"/><path d="M50 36c6-1 6-10 12-13l1 4c-4 4-4 15-13 18Z" fill="${л(['#8ec6d2', '#3c7f90'])}"/><path d="M8 44c0-14 10-22 24-22s24 8 24 22c0 8-3 14-7 17H15c-4-3-7-9-7-17Z" fill="${р(['#c5ecf2', '#5aa7b8', '#2a6273'])}"/><ellipse cx="32" cy="23.5" rx="12" ry="3.8" fill="${л(['#a9dbe5', '#4f9aab'])}"/><circle cx="32" cy="17.5" r="3.7" fill="${р(ЗОЛОТО)}"/><path d="M15 61h34" stroke="#1f4b58" stroke-width="2.5"/><path d="M14 42c1-7 5-11 11-13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/><circle cx="32" cy="44" r="3" fill="#fff" opacity=".85"/><path d="M32 38v-3M32 53v-3M26 44h-3M41 44h-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>`,
+  flask: ({ л }) => `<g transform="rotate(7 32 34)"><rect x="26" y="1" width="12" height="9" rx="2.5" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M28.5 2v7M32 2v7M35.5 2v7" stroke="#5a636f" stroke-width="1"/><rect x="27.5" y="9" width="9" height="5" fill="#7b8593"/><path d="M12 22c0-6 5-9 20-9s20 3 20 9v34c0 5-7 7-20 7s-20-2-20-7Z" fill="${л(['#7f8a99', '#f5f8fb', '#aeb8c5', '#5d6775'], ВБОК)}"/><path d="M12.2 27h39.6v24H12.2Z" fill="${л(КОЖА)}"/><path d="M12.2 29.5h39.6M12.2 48.5h39.6" stroke="#f0c9a0" stroke-width="1.2" stroke-dasharray="2.6 2"/><path d="M32 33l6.5 6-6.5 6-6.5-6Z" fill="none" stroke="${л(ЗОЛОТО)}" stroke-width="1.8"/><path d="M17 17.5c4-2 9-2.3 15-2.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></g>`,
+  bucket: ({ л }) => `<path d="M26 26 20 5l6-2 7 21" fill="${л(['#2f7a4c', '#174a2c'], ВБОК)}"/><path d="M19.5 5.5 18 1l5.5-1.5L26 3.2Z" fill="${л(ЗОЛОТО)}"/><rect x="33" y="13" width="12" height="12" rx="2.5" fill="#eaf7fd" transform="rotate(16 39 19)"/><rect x="42" y="17" width="10" height="10" rx="2.2" fill="#cfe7f3" transform="rotate(-14 47 22)"/><path d="M9 24h46l-5.5 34a4 4 0 0 1-4 3.4h-27a4 4 0 0 1-4-3.4Z" fill="${л(['#7f8a99', '#f5f8fb', '#aeb8c5', '#5d6775'], ВБОК)}"/><rect x="7" y="21" width="50" height="6" rx="3" fill="${л(СТАЛЬ)}"/><circle cx="8" cy="31" r="4.5" fill="none" stroke="#8a94a3" stroke-width="2.4"/><circle cx="56" cy="31" r="4.5" fill="none" stroke="#8a94a3" stroke-width="2.4"/><path d="M13 47h38" stroke="#5d6775" stroke-width="1.3" opacity=".7"/>`,
+
+
+  pizza: ({ л, р }) => `<path d="M5 15C19 4 45 4 59 15L33 61a2 2 0 0 1-3 0Z" fill="${л(['#ffd774', '#f2ac3c'])}"/><path d="M3.5 13.5C18-1.5 46-1.5 60.5 13.5c2 4-1.5 7-5 5C42 9.5 22 9.5 8.5 18.5c-3.5 2-7-1-5-5Z" fill="${л(['#e6a75c', '#a8622a'])}"/>${[[23, 22], [41, 23], [32, 37]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="${р(['#f0654a', '#b32a22'])}"/><circle cx="${x - 2}" cy="${y - 1.5}" r="1" fill="#ffb59a"/><circle cx="${x + 2}" cy="${y + 2}" r="1" fill="#ffb59a"/>`).join('')}<path d="M31 17c2-3 5-3 7-1-2 2-5 3-7 1ZM26 31c-3-1-4-3-3-5 3 0 4 2 3 5ZM38 32c0-3 2-4 4-4 0 3-2 5-4 4Z" fill="#4f9a45"/><path d="M12 12c10-7 30-7 40 0" fill="none" stroke="#ffdba0" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`,
+  croissant: ({ л, р }) => `<path d="M3 47C1 26 15 11 32 11s31 15 29 36c-.5 6-7 7-9 1-3-6-10-9.5-20-9.5s-17 3.5-20 9.5c-2 6-8.5 5-9-1Z" fill="${р(['#ffdb94', '#dd9440', '#98541a'], [.5, .15, .9])}"/><path d="M12 24c4 4 6 9 5 15M22 14c4 6 5 13 3 20.5M42 14c-4 6-5 13-3 20.5M52 24c-4 4-6 9-5 15" fill="none" stroke="#8a4a16" stroke-width="2" stroke-linecap="round" opacity=".75"/><path d="M27 15c3-1 7-1 10 0M15.5 20c1.5-1.7 3-2.7 4.5-3.5M9 31c.5-2 1-3.5 2-5" fill="none" stroke="#fff3cf" stroke-width="2.3" stroke-linecap="round" opacity=".85"/><ellipse cx="32" cy="58" rx="24" ry="2.6" fill="#000" opacity=".2"/><circle cx="22" cy="54" r="1.5" fill="#dd9440"/><circle cx="42" cy="53" r="1.2" fill="#dd9440"/>`,
+  bread: ({ л }) => `<path d="M6 27C3 15 12 9 32 9s29 6 26 18c-.7 2.7-2 4-3.5 5v24a5 5 0 0 1-5 5h-35a5 5 0 0 1-5-5V32C8 31 6.7 29.7 6 27Z" fill="${л(['#d99247', '#96531c'])}"/><path d="M10.5 26c-1.5-8 5-12.5 21.5-12.5S55 18 53.5 26c-.5 2-2 3-3.5 3.5V54a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V29.5c-1.5-.5-3-1.5-3.5-3.5Z" fill="${л(['#fff0cf', '#f0cf96'])}"/><path d="M22 25h.1M30 21h.1M41 26h.1M25 36h.1M36 34h.1M44 42h.1M21 47h.1M33 48h.1" stroke="#d3a566" stroke-width="3" stroke-linecap="round"/>`,
+  basket: ({ л, р }) => `<path d="M10 32C10 2 54 2 54 32" fill="none" stroke="${л(['#c98d4e', '#8a5524'])}" stroke-width="5"/><path d="M12 30C13 5 51 5 52 30" fill="none" stroke="#f0c68c" stroke-width="1.2" stroke-dasharray="4 3"/>${[[18, 27], [30, 22], [43, 26], [25, 32], [38, 31]].map(([x, y]) => `<path d="M${x - 7} ${y - 2}c0-5 14-5 14 0 0 5-4 10-7 12-3-2-7-7-7-12Z" fill="${р(['#ff7f84', '#d91f3c', '#8e0e27'])}"/><path d="M${x - 5} ${y - 5}l3 1 2-3 2 3 3-1-2.5 3h-5Z" fill="#4f9a45"/><path d="M${x - 3} ${y + 1}h.1M${x + 2} ${y}h.1M${x} ${y + 4}h.1" stroke="#ffe3a8" stroke-width="1.5" stroke-linecap="round"/>`).join('')}<path d="M5 34h54l-6 24a4.5 4.5 0 0 1-4.4 3.5H15.4A4.5 4.5 0 0 1 11 58Z" fill="${л(['#d9a05c', '#8f5a28'])}"/><path d="M7 41h50M8.5 48h47M10.5 55h43" stroke="#6e4219" stroke-width="1.5" opacity=".7"/><path d="M15 36l3 24M24 36l1.5 25M32 36v25M40 36l-1.5 25M49 36l-3 24" stroke="#f5cf98" stroke-width="2" opacity=".55"/><rect x="3" y="32" width="58" height="6" rx="3" fill="${л(['#e8b675', '#a56c34'])}"/>`,
+
+  lime: цитрус(['#a9d65a', '#5f9f2c', '#2f6318'], '#eef7cf', ['#dff0a0', '#a8cf52']),
+  lemon: цитрус(['#fff08a', '#f2c52e', '#b98412'], '#fffbe6', ['#fff3a0', '#f3d24e'], 7),
+  orange: цитрус(['#ffbe63', '#ee8420', '#a84c0c'], '#fff1dc', ['#ffcf80', '#f59a35']),
+  pear: ({ л, р }) => `<path d="M32 13c0-5 2-8 5-10" fill="none" stroke="#6b4423" stroke-width="3.2" stroke-linecap="round"/><path d="M34 11c3-7 11-8 16-5-3 6-10 8-16 5Z" fill="${л(['#8fc46a', '#3f7a35'])}"/><path d="M32 12c7 0 9 6 9.5 13 .6 7 12.5 11 12.5 22 0 10-9 15-22 15S10 57 10 47c0-11 11.9-15 12.5-22C23 18 25 12 32 12Z" fill="${р(['#f3f0a0', '#c3cf4e', '#7c8f27'])}"/><path d="M43 34c6 4 8.5 8 8.5 13 0 6-4 10-10 12 4-7 5-17 1.5-25Z" fill="#e58a4e" opacity=".4"/><path d="M26 20c-1 7-2 10-6 14-3 3-5 6-5 10" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity=".65"/><path d="M33 45h.1M28 52h.1M38 53h.1M24 41h.1" stroke="#7c8f27" stroke-width="1.7" stroke-linecap="round"/>`,
+  banana: ({ л }) => `<path d="M52 3c2 20-3 40-23 51-8 4-17 5-22 2-3-2-2-5 1-6C29 44 41 29 45 5Z" fill="${л(['#fff08a', '#f4c832', '#c98f14'], НАИСК)}"/><path d="M52 3c8 21 4 43-15 55-8 5-18 6-25 3-4-2-6-4-5-5 5 3 14 2 22-2C49 43 54 23 52 3Z" fill="${л(['#ffe25e', '#e0a420', '#a86f0e'], НАИСК)}"/><path d="M44.5 5.5 45.5 0h6l1 4Z" fill="#6b4423"/><path d="M7 56c-3-1-3-4 0-5.5 1 2 2 4 3.5 6.5Z" fill="#5a3a1a"/><path d="M48 10c0 16-6 30-20 38" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>`,
+  grapes: ({ л, р }) => `<path d="M32 14c0-6 2-9 5-12" fill="none" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/><path d="M33 12c2-7 9-10 19-7 1 7-5 12-12 10l-2 3Z" fill="${л(['#8fc46a', '#3f7a35'])}"/><path d="M36 12c5-3 9-4 13-4" stroke="#2f5f28" stroke-width="1" fill="none"/>${[[17, 20], [29, 18], [41, 21], [12, 30], [23, 30], [35, 30], [47, 31], [18, 41], [30, 41], [41, 41], [24, 51], [35, 51], [30, 59]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${y > 55 ? 4.5 : 7}" fill="${р(['#c79be8', '#7a3fae', '#3d1763'])}"/><circle cx="${x - 2.3}" cy="${y - 2.5}" r="1.5" fill="#fff" opacity=".7"/>`).join('')}`,
+  peach: ({ л, р }) => `<path d="M33 15c0-5 1-8 3-11" fill="none" stroke="#6b4423" stroke-width="3.2" stroke-linecap="round"/><path d="M35 12c4-8 13-9 19-6-3 8-12 11-19 6Z" fill="${л(['#8fc46a', '#3f7a35'])}"/><path d="M32 17c5-5 26-5 26 17 0 16-13 27-26 27S6 50 6 34c0-22 21-22 26-17Z" fill="${р(['#ffe0a0', '#ffab6b', '#dc5f52'])}"/><path d="M32 17c-9 9-10 30 0 44" fill="none" stroke="#b8433f" stroke-width="1.8" stroke-linecap="round" opacity=".6"/><path d="M44 21c8 3 11 11 9 20-2 8-8 13-14 15 7-9 10-22 5-35Z" fill="#d94a4f" opacity=".35"/><path d="M13 31c1-6 4-9 9-10.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`,
+  bun: ({ л, р }) => `<path d="M4 44C2 24 14 11 32 11s30 13 28 33c-1 10-13 15-28 15S5 54 4 44Z" fill="${р(['#ffdf9c', '#dd9440', '#95511a'], [.42, .2, .85])}"/><path d="M5 47c7 6 47 6 54 0-1 9-13 13-27 13S6 56 5 47Z" fill="${л(['#f6d9a0', '#d9a15c'])}"/><path d="M16 27c3-6 8-9 14-9.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>${[[26, 25], [36, 21], [45, 27], [32, 32], [21, 35], [42, 36], [51, 37], [14, 42]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="2.4" ry="1.4" transform="rotate(${i * 37 % 90 - 40} ${x} ${y})" fill="#fff3d6" stroke="#b87430" stroke-width=".5"/>`).join('')}`,
+  sandwich: ({ л }) => `<path d="M4 29C6 14 18 8 32 8s26 6 28 21Z" fill="${л(['#f3bf72', '#bb7430'])}"/><path d="M13 20c4-5 10-7 17-7.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"/><path d="M26 17h.1M36 15h.1M46 20h.1M34 22h.1M22 23h.1M50 25h.1" stroke="#fff3d6" stroke-width="2.8" stroke-linecap="round"/><path d="M2 32c4-5 7 1 11-2s7 2 11 0 7 2 11-1 7 3 11 0 8 1 12 0 5 3 4 5H3Z" fill="#62b04a"/><rect x="5" y="34" width="54" height="5" rx="2.5" fill="#e2453f"/><path d="M4 39h56l-7 2-5 6-6-6H4Z" fill="#ffcf4a"/><rect x="4" y="42" width="56" height="7" rx="3.5" fill="${л(['#8a4a2a', '#57290f'])}" opacity=".95"/><path d="M5 50h54v3c0 5-3 8-8 8H13c-5 0-8-3-8-8Z" fill="${л(['#eab468', '#b06a2a'])}"/>`,
+  hamper: ({ л }) => `<path d="M10 32C10 2 54 2 54 32" fill="none" stroke="${л(['#c98d4e', '#8a5524'])}" stroke-width="5"/><path d="M12 30C13 5 51 5 52 30" fill="none" stroke="#f0c68c" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M8 34c3-12 12-15 19-10 5-7 15-6 17 1 7-2 12 2 12 9Z" fill="${л(['#ffffff', '#ddd6da'])}"/><path d="M14 31c3-4 7-5 11-3M29 27c3-3 8-3 11 0M44 30c3-2 6-1 8 1M20 25v8M33 23v10M47 27v6" fill="none" stroke="#d2566c" stroke-width="1.6" opacity=".75"/><path d="M5 34h54l-6 24a4.5 4.5 0 0 1-4.4 3.5H15.4A4.5 4.5 0 0 1 11 58Z" fill="${л(['#d9a05c', '#8f5a28'])}"/><path d="M7 41h50M8.5 48h47M10.5 55h43" stroke="#6e4219" stroke-width="1.5" opacity=".7"/><path d="M15 36l3 24M24 36l1.5 25M32 36v25M40 36l-1.5 25M49 36l-3 24" stroke="#f5cf98" stroke-width="2" opacity=".55"/><rect x="3" y="32" width="58" height="6" rx="3" fill="${л(['#e8b675', '#a56c34'])}"/><path d="M9 35l9 14 4-6 6 1-7-9Z" fill="#fff"/><path d="M13 38l6 7M19 37l5 5" stroke="#d2566c" stroke-width="1.4" opacity=".8"/>`,
+  meat: ({ л, р }) => `<path d="M7 38C2 20 18 6 36 8c17 2 26 16 21 30-4 12-14 9-22 15-9 7-24 0-28-15Z" fill="${р(['#ffe9dc', '#f1c3b0', '#d99a88'])}"/><path d="M12 36C9 22 21 12 35 13.5c13 1.5 20 12 16.5 22.5-3 8-11 7-19 12.5-8 5-18 0-20.5-12.5Z" fill="${р(['#e2585c', '#b32a35', '#7a1522'])}"/><path d="M19 32c5-7 11-8 16-6M24 42c5-5 11-5 16-9M40 20c3 2 5 4 6 7" fill="none" stroke="#ffc9bd" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><circle cx="23" cy="24" r="5.5" fill="#fff6ea"/><circle cx="23" cy="24" r="2.6" fill="#e8c9ae"/><path d="M48 50c2 3 4 2 5 5M14 54c-2 2-1 5-4 6" stroke="#4f9a45" stroke-width="2.4" stroke-linecap="round"/><path d="M50 52l5-1M12 57l-4-1M52 54l-2 4" stroke="#6fbb5d" stroke-width="1.8" stroke-linecap="round"/>`,
+  cloche: ({ л, р }) => `<circle cx="32" cy="9" r="4" fill="${р(ЗОЛОТО)}"/><path d="M7 47C7 26 17 13 32 13s25 13 25 34Z" fill="${л(['#77818f', '#f7fafc', '#b4bdc9', '#5d6775'], ВБОК)}"/><path d="M15 42c0-11 4-19 11-23" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M8 42h48" stroke="#5d6775" stroke-width="1.3" opacity=".7"/><ellipse cx="32" cy="50" rx="31" ry="6" fill="${л(['#f3f6fa', '#8a94a3'])}"/><ellipse cx="32" cy="49" rx="25" ry="3.6" fill="#c9d1db"/><path d="M3 52c3 5 14 8 29 8s26-3 29-8" fill="none" stroke="#6b7582" stroke-width="2"/>`,
+  icecream: ({ л, р }) => `<path d="M17 30h30L33.5 62a1.7 1.7 0 0 1-3 0Z" fill="${л(['#efb469', '#b87430'])}"/><path d="M20 37l17 16M24.5 47l9 9M44 37 27 53M39 47l-9 9M27 30l15 14M37 30 22 44" stroke="#8a5220" stroke-width="1.2" opacity=".7"/><circle cx="23" cy="23" r="10" fill="${р(['#ffe7ef', '#f59ab7', '#cf6188'])}"/><circle cx="41" cy="23" r="10" fill="${р(['#fffbe9', '#f5dfa5', '#cfa962'])}"/><circle cx="32" cy="12.5" r="10.5" fill="${р(['#d9a07a', '#8a4f2f', '#5a2d18'])}"/><path d="M13.5 27c2 4 5 1 7 3.5s5 2 7-.5 5 3 8 .5 5 1.5 7-.5 6 1 8-3" fill="none" stroke="#ffe7ef" stroke-width="3" stroke-linecap="round"/><path d="M25 9c1.5-2.5 4-3.5 6.5-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M38 9l3-8" stroke="#e8c06a" stroke-width="3.5" stroke-linecap="round"/><path d="M28 14l2 1M35 16l2-1M32 9l1.5 1" stroke="#ffd66b" stroke-width="1.7" stroke-linecap="round"/>`,
+  cake: ({ л, р }) => `<path d="M4 30 40 13l20 11v31L24 62 4 54Z" fill="#e9b879"/><path d="M4 30l20 9v23L4 54Z" fill="${л(['#f7d9a3', '#dca865'])}"/><path d="M24 39l36-15v31L24 62Z" fill="${л(['#ecc282', '#c48a46'])}"/><path d="M4 30 40 12c8 1 15 5 20 12L24 39Z" fill="${л(['#ffeef4', '#f7a8c2'])}"/><path d="M4 30l20 9 36-15v5c-3 3-4-1-7 1s-3 5-6 4-4 0-6 3-4 1-7 2-3 5-6 4-3-2-6-4-4 0-6-2-4 0-6-3Z" fill="#f48fb1"/><path d="M4 42l20 8 36-12v4L24 54 4 46Z" fill="#d6456f"/><circle cx="38" cy="14.5" r="6.5" fill="${р(['#ff8f96', '#d41f3b', '#8a0d26'])}"/><path d="M38 8.5c0-4 3-6 6-6.5" fill="none" stroke="#4f7d35" stroke-width="1.8" stroke-linecap="round"/><circle cx="36" cy="12.5" r="1.5" fill="#fff" opacity=".8"/>`,
+  popcorn: ({ л }) => `${[[17, 18, 7], [28, 11, 8], [40, 13, 7.5], [49, 20, 6.5], [35, 20, 7], [23, 22, 6]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff6d8"/><circle cx="${x + r * .5}" cy="${y + r * .3}" r="${r * .6}" fill="#f9dd92"/><circle cx="${x - r * .35}" cy="${y - r * .3}" r="${r * .45}" fill="#fff"/>`).join('')}<path d="M9 24h46l-5 35a3 3 0 0 1-3 2.6H17A3 3 0 0 1 14 59Z" fill="${л(['#fff', '#e6dfe2'])}"/><path d="M9 24h9l3 37.6h-4A3 3 0 0 1 14 59ZM27 24h10l-1 37.6h-8ZM46 24h9l-5 35a3 3 0 0 1-3 2.6h-4Z" fill="${л(['#ec4b5d', '#a81c34'])}"/><path d="M9 24h46" stroke="#fff" stroke-width="2.4"/>`,
+  bowl: ({ л }) => `<path d="M23 15c-4-5 4-6 0-12M33 14c-4-5 4-6 0-12M43 15c-4-5 4-6 0-12" fill="none" stroke="#f2ece4" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M4 28h56c0 17-9 28-18 30v3.5H22V58C13 56 4 45 4 28Z" fill="${л(['#5f8fd6', '#2f5596'])}"/><ellipse cx="32" cy="28" rx="28" ry="8.5" fill="#dfeafc"/><ellipse cx="32" cy="28.5" rx="24" ry="6.3" fill="${л(['#f6bd62', '#d98a2e'])}"/><path d="M15 29c6-4 10 3 16-1s11 2 17-1" fill="none" stroke="#fff0c2" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="26" r="2.4" fill="#4f9a45"/><circle cx="41" cy="30" r="2.4" fill="#4f9a45"/><circle cx="35" cy="25.5" r="2.6" fill="#e2564a"/><path d="M9 39c12 5 34 5 46 0" fill="none" stroke="#dfeafc" stroke-width="2.2" stroke-dasharray="4 3"/>`,
+  chocolate: ({ л }) => `<g transform="rotate(-7 32 34)"><path d="M13 4h38v34H13Z" fill="${л(['#8a5230', '#552c16'], НАИСК)}"/>${[[15, 6], [27.3, 6], [39.6, 6], [15, 17], [27.3, 17], [39.6, 17]].map(([x, y]) => `<rect x="${x}" y="${y}" width="9.6" height="8.8" rx="1.5" fill="#754223"/><path d="M${x + 1} ${y + 7.6}V${y + 1}h7.6" fill="none" stroke="#c98a5a" stroke-width="1.3" stroke-linecap="round"/>`).join('')}<path d="M10 30l4 2 4-3 5 3 5-3 4 3 5-3 5 3 4-3 4 3 4-2v32H10Z" fill="${л(['#f4f7fb', '#a7b1bf'])}"/><path d="M10 36h44v26H10Z" fill="${л(['#b8324f', '#6f1230'])}"/><path d="M10 39h44M10 59h44" stroke="#f0c865" stroke-width="1.4"/><path d="M32 55s-7-4-7-8.3a3.7 3.7 0 0 1 7-1.6 3.7 3.7 0 0 1 7 1.6C39 51 32 55 32 55Z" fill="#f0c865"/></g>`,
+  cheese: ({ л, р }) => `<path d="M3 31 38 10c13 1 21 9 23 21Z" fill="${л(['#ffeaa0', '#f6c84c'])}"/><path d="M3 31h58v25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="${л(['#fbcf52', '#df9a22'])}"/><path d="M3 31h58" stroke="#fff3c4" stroke-width="1.8"/>${[[15, 43, 5.5], [33, 50, 4.5], [45, 39, 5], [54, 52, 3], [25, 37.5, 2.6]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${р(['#a8660f', '#cf8a1c', '#e8ac3a'], [.5, .25, .8])}"/>`).join('')}<ellipse cx="36" cy="20" rx="5" ry="2.6" fill="#dfa02c"/><ellipse cx="48" cy="25" rx="3.5" ry="1.8" fill="#dfa02c"/>`,
+  lunchbox: ({ л }) => `<path d="M21 16v-5a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v5" fill="none" stroke="#3d7f86" stroke-width="4"/><rect x="5" y="15" width="54" height="15" rx="5" fill="${л(['#9fe0dc', '#4fa9a8'])}"/><path d="M6 28h52v27a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6Z" fill="${л(['#64bdb9', '#2f8085'])}"/><path d="M5 29h54" stroke="#1f5f66" stroke-width="2"/><rect x="26" y="24" width="12" height="11" rx="2.5" fill="${л(['#ffd98a', '#d8993a'])}"/><path d="M29 31h6" stroke="#8a5a1c" stroke-width="1.6" stroke-linecap="round"/><path d="M32 54s-8-4.5-8-9.5a4.2 4.2 0 0 1 8-1.8 4.2 4.2 0 0 1 8 1.8c0 5-8 9.5-8 9.5Z" fill="#fff" opacity=".85"/><path d="M11 19.5h20" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>`,
+
+
+  vial: ({ л }) => `<rect x="24" y="2" width="16" height="12" rx="2.5" fill="${л(['#dbe2ea', '#ffffff', '#9aa4b2'], ВБОК)}"/><path d="M27 3.5v9M30.3 3.5v9M33.7 3.5v9M37 3.5v9" stroke="#8a94a3" stroke-width="1"/><path d="M26 14h12v5c6 2 10 6 10 12v25a5.5 5.5 0 0 1-5.5 5.5h-21A5.5 5.5 0 0 1 16 56V31c0-6 4-10 10-12Z" fill="${л(['#6a3614', '#c9803a', '#8a4a1c', '#4a240c'], ВБОК)}"/><rect x="16" y="33" width="32" height="20" fill="#fbf6ea"/><path d="M29.5 36h5v4.5H39v5h-4.5V50h-5v-4.5H25v-5h4.5Z" fill="#2f9a7c"/><path d="M20 24v34" stroke="#ffd9a8" stroke-width="2" stroke-linecap="round" opacity=".55"/>`,
+  syringe: ({ л }) => `<g transform="rotate(40 32 34)"><path d="M32 72V56" stroke="#aab3bf" stroke-width="1.6"/><path d="M29 51h6l-1 7h-4Z" fill="#5f8fd6"/><rect x="24" y="16" width="16" height="36" rx="2" fill="${л(СТЕКЛО, ВБОК)}" stroke="#d5e6f0" stroke-width="1.3"/><path d="M25.3 32h13.4v18.7H25.3Z" fill="${л(['#9fe8d8', '#45b39a'])}"/><rect x="25" y="28" width="14" height="4.5" rx="1" fill="#39404c"/><path d="M32 28V4" stroke="#c9d1db" stroke-width="3.5"/><rect x="24" y="0" width="16" height="4.5" rx="2" fill="${л(СТАЛЬ)}"/><rect x="18" y="14" width="28" height="4" rx="2" fill="#dbe4ec"/><path d="M35 22h4M36.5 26h2.5M35 36h4M36.5 40h2.5M35 44h4" stroke="#2a3c4a" stroke-width="1.2"/></g>`,
+  stethoscope: ({ л, р }) => `<path d="M14 5c-5 18 2 27 12 27S43 23 38 5" fill="none" stroke="${л(['#4f7fd0', '#274a90'])}" stroke-width="4.5" stroke-linecap="round"/><path d="M26 32v10c0 14 20 15 22 2" fill="none" stroke="#2f5aa8" stroke-width="4.5"/><path d="M13 7V1.5h5M39 7V1.5h-5" fill="none" stroke="#c9d1db" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="36" r="11" fill="${р(СТАЛЬ)}"/><circle cx="48" cy="36" r="7" fill="#f4f8fc" stroke="#7b8593" stroke-width="1.4"/><path d="M42.5 36h3l1.5-3.5 2.5 6 1.3-2.5h2.7" fill="none" stroke="#d6405a" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 12c-1.5 8 1 14 6 17" fill="none" stroke="#b6cdf5" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>`,
+  thermometer: ({ л }) => `<g transform="rotate(-34 32 34)"><path d="M29.5 2h5l1 13h-7Z" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M24.5 17c0-3 3-4.5 7.5-4.5s7.5 1.5 7.5 4.5v38c0 5-3 8-7.5 8s-7.5-3-7.5-8Z" fill="${л(['#ffffff', '#cfe0ea'], ВБОК)}"/><rect x="27" y="23" width="10" height="18" rx="2" fill="${л(['#cfe8a0', '#8fb55a'])}"/><path d="M29.5 27h5M29.5 31h5M29.5 35h3" stroke="#2c4216" stroke-width="2"/><circle cx="32" cy="49" r="3.6" fill="#3f8fd0"/><path d="M26.5 17v38" stroke="#fff" stroke-width="1.5"/><path d="M25 58c2 4 12 4 14 0" fill="none" stroke="#3f8fd0" stroke-width="2.6"/></g><path d="M50 40c0 4-6 6-6 11a6 6 0 0 0 12 0c0-5-6-7-6-11Z" fill="#e2505a" opacity=".9"/><path d="M47.3 51c0 2 1 3 2.5 3.3" fill="none" stroke="#ffd0d0" stroke-width="1.4" stroke-linecap="round"/>`,
+  tweezers: ({ л }) => `<g transform="rotate(26 32 34)"><path d="M29 2h6l-1 4c5 16 5 34-1 56l-1.5-.5c2-20 2-36-1-52Z" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M29 2h3l-1 7c-3 17-3 33 .5 52.5L30 62c-7-21-6-40-1-56Z" fill="${л(['#8a94a3', '#dfe5ec', '#6b7582'], ВБОК)}"/><path d="M26.5 24h2M26 27.5h2.3M26 31h2.3M36.5 24h-1.7M37 27.5h-2M37 31h-2" stroke="#4a525d" stroke-width="1.2"/></g><g transform="rotate(-28 32 34)"><rect x="29.5" y="26" width="5.5" height="37" rx="2" fill="${л(['#dbe2ea', '#8a94a3', '#5a636f'], ВБОК)}"/><path d="M30 42h4.5M30 46h4.5M30 50h4.5M30 54h4.5" stroke="#4a525d" stroke-width="1.1"/><path d="M29.8 27V9c0-5 3-8 5-9 1 9 1 18-.2 27Z" fill="${л(['#ffffff', '#b4bdc9'], НАИСК)}"/></g>`,
+  cotton: ({ л, р }) => `<ellipse cx="25" cy="53" rx="21" ry="8" fill="#d9dee6"/><ellipse cx="25" cy="50" rx="21" ry="8" fill="#f5f8fb"/><ellipse cx="25" cy="44" rx="21" ry="8" fill="#d9dee6"/><ellipse cx="25" cy="41" rx="21" ry="8" fill="#f5f8fb"/><ellipse cx="25" cy="35" rx="21" ry="8" fill="#d9dee6"/><ellipse cx="25" cy="32" rx="21" ry="8" fill="${р(['#ffffff', '#eef2f7', '#ccd4de'])}"/><path d="M12 32c4-3 8 2 13 0s9-3 13 0M16 36c5-2 12 2 18 0" fill="none" stroke="#c3ccd8" stroke-width="1.2"/><g transform="rotate(24 50 30)"><path d="M50 11v40" stroke="#6fb4de" stroke-width="3"/><ellipse cx="50" cy="9" rx="4" ry="6.5" fill="#fff"/><ellipse cx="50" cy="52" rx="4" ry="6.5" fill="#fff"/><path d="M48 7c1 2 3 2 4 4" stroke="#d5dce5" stroke-width="1" fill="none"/></g>`,
+  makeup: ({ л, р }) => `<path d="M6 33 11 5a4 4 0 0 1 4-3h34a4 4 0 0 1 4 3l5 28Z" fill="${л(['#3b2f3b', '#1a141c'])}"/><path d="M12 29 16 7h32l4 22Z" fill="${л(['#e9f3fa', '#a9bccb'], НАИСК)}"/><path d="M18 26 25 9M25 26l6-15" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/><path d="M4 33h56v22a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z" fill="${л(['#4a3b4a', '#231b26'])}"/><path d="M4 34h56" stroke="#d6a445" stroke-width="1.8"/>${[['#f7b7c6', 15], ['#d9738f', 26.5], ['#b98a5a', 38], ['#7a5a9a', 49.5]].map(([ц, x]) => `<circle cx="${x}" cy="42.5" r="4.7" fill="${ц}"/><path d="M${x - 2.5} 40.5c1-1.3 2.5-1.5 3.5-1" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/>`).join('')}<path d="M12 54.5h26" stroke="#e2b552" stroke-width="3" stroke-linecap="round"/><path d="M38 51.5h6c5 0 7 1.5 9 3-2 1.5-4 3-9 3h-6Z" fill="${р(['#ffe0d0', '#d99a86'])}"/>`,
+  jewelbox: ({ л, р }) => `<path d="M7 31 12 9a5 5 0 0 1 5-4h30a5 5 0 0 1 5 4l5 22Z" fill="${л(['#8f2a4a', '#4f1230'])}"/><path d="M13 29 17 11h30l4 18Z" fill="${л(['#fbe9ee', '#d9a9ba'])}"/><path d="M4 31h56v25a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="${л(['#a8355a', '#5f1738'])}"/><path d="M9 31h46v4c-15 5-31 5-46 0Z" fill="#3f0e26"/><path d="M14 32c5-4 9 1 14-1s8-3 12 0 7 1 10 0" fill="none" stroke="#fff8ee" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 4.6"/><path d="M32 17l6 6-6 8-6-8Z" fill="${л(['#d9fbff', '#49b7d6', '#1f6f96'], НАИСК)}"/><path d="M26 23h12M30 23l2 8 2-8-2-6Z" fill="none" stroke="#eaffff" stroke-width=".9"/><path d="M4 39h56" stroke="#e2b552" stroke-width="1.6"/><rect x="26" y="40" width="12" height="11" rx="2.5" fill="${л(ЗОЛОТО, НАИСК)}"/><circle cx="32" cy="44.5" r="1.9" fill="#5a3a10"/><path d="M32 45v3.5" stroke="#5a3a10" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="56" r="1.7" fill="${р(ЗОЛОТО)}"/><circle cx="54" cy="56" r="1.7" fill="${р(ЗОЛОТО)}"/>`,
+
+
+  babybottle: ({ л }) => `<path d="M28 12c0-3 1-4 1-7a3 3 0 0 1 6 0c0 3 1 4 1 7Z" fill="${л(['#ffe0b8', '#d9a066'])}"/><path d="M22 20c0-6 4-8 10-8s10 2 10 8Z" fill="${л(['#fff0d8', '#e8bb82'])}"/><rect x="19" y="18" width="26" height="8" rx="3" fill="${л(['#8fd0f5', '#3f8fc8'])}"/><path d="M22.5 19.5v5M27 19.5v5M32 19.5v5M37 19.5v5M41.5 19.5v5" stroke="#2f74a8" stroke-width="1.2"/><rect x="18" y="26" width="28" height="36" rx="6" fill="${л(СТЕКЛО, ВБОК)}" stroke="#dcecf5" stroke-width="1.2"/><path d="M19.3 34h25.4v22a5 5 0 0 1-5 5H24.3a5 5 0 0 1-5-5Z" fill="${л(['#ffffff', '#f0e8da'])}"/><path d="M37 36.5h5M39 41h3M37 45.5h5M39 50h3M37 54.5h5" stroke="#3f8fc8" stroke-width="1.7" stroke-linecap="round"/><path d="M27 52s-5-3-5-6.2a2.7 2.7 0 0 1 5-1.2 2.7 2.7 0 0 1 5 1.2C32 49 27 52 27 52Z" fill="#f58fae"/>`,
+  pacifier: ({ л, р }) => `<path d="M26 22c-2-6-5-7-5-12a11 11 0 0 1 22 0c0 5-3 6-5 12Z" fill="${л(['#ffe9c8', '#e0ae74'])}"/><path d="M26 6c1-2 3-3 5-3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M4 29c0-8 9-9 15-7 8 2 18 2 26 0 6-2 15-1 15 7s-9 13-15 11c-8-2-18-2-26 0-6 2-15-3-15-11Z" fill="${р(['#c9ecff', '#67b4e6', '#2f78b0'])}"/><circle cx="12.5" cy="29" r="2.6" fill="#2f78b0"/><circle cx="51.5" cy="29" r="2.6" fill="#2f78b0"/><circle cx="32" cy="31" r="7.5" fill="${р(['#fff', '#ffd1de', '#e887a6'])}"/><circle cx="32" cy="48" r="12" fill="none" stroke="${л(['#ffb3c8', '#d9648c'])}" stroke-width="5"/><path d="M22.5 43.5c1.5-3 4-5 7-5.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`,
+  bunny: ({ л, р }) => `<path d="M23 25C15 15 15 2 21 1.5S30 12 29 23Z" fill="${л(['#ffffff', '#dcd4dc'])}"/><path d="M41 25c8-10 8-23 2-23.5S34 12 35 23Z" fill="${л(['#ffffff', '#dcd4dc'])}"/><path d="M23.5 20C20 13 20 6 22 5.5s4.5 6 4 13ZM40.5 20c3.5-7 3.5-14 1.5-14.5s-4.5 6-4 13Z" fill="#f7b3c4"/><ellipse cx="32" cy="53" rx="17" ry="10" fill="${р(['#ffffff', '#d3cad4'])}"/><circle cx="32" cy="33" r="16.5" fill="${р(['#ffffff', '#f1ebf1', '#c9bfcb'])}"/><circle cx="25.5" cy="31" r="2.3" fill="#3a2a36"/><circle cx="38.5" cy="31" r="2.3" fill="#3a2a36"/><path d="M29.8 36.5h4.4L32 39Z" fill="#ee7f9c"/><path d="M32 39v2.3M28.7 41.5c1.5 1.6 5.1 1.6 6.6 0" fill="none" stroke="#a88a9c" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="21.5" cy="37.5" rx="3" ry="1.9" fill="#f9c3d0" opacity=".8"/><ellipse cx="42.5" cy="37.5" rx="3" ry="1.9" fill="#f9c3d0" opacity=".8"/><path d="M22 48l10 4 10-4v8l-10-3-10 3Z" fill="${л(['#7fb2ee', '#3a6ab8'])}"/>`,
+  dolphin: ({ л, р }) => `<path d="M3 32C9 14 28 8 42 15c8 4 12 11 12 19 0 5-1 9-3 13 5 1 9 4 11 9-6 1-11 0-15-3-3 4-8 7-14 8 1-5 4-9 9-11 2-10-5-17-15-16-7 1-13 3-19 3-4 0-6-2-5-5Z" fill="${л(['#ffc1d5', '#f07fa6', '#b84a78'])}"/><path d="M25 12c1-6 6-10 12-10-2 4-2 8 1 12Z" fill="#dd6a95"/><path d="M26 32c0 7-4 11-9 13-1-6 1-11 5-14Z" fill="#dd6a95"/><path d="M4 33c8 1 15-4 24-3 6 .5 10 2 13 6-5-3-10-3-15-2-7 1-13 3-18 3-2 0-4-1-4-4Z" fill="#fff0f5"/><circle cx="17" cy="25" r="2.4" fill="#3a1a2a"/><circle cx="16.3" cy="24.3" r=".8" fill="#fff"/><path d="M22 18c6-3 13-3 19 1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><path d="M30 36l2 2M36 20l2 2M45 30l2.5 1M44 40l2.5.5" stroke="#a83c68" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>`,
+  toycar: ({ л, р }) => `<path d="M14 30c2-12 6-17 15-17h9c8 0 12 5 15 17Z" fill="${л(['#f0685a', '#c02b2b'])}"/><path d="M19 29c1.5-8 4-11.5 10-11.5h2V29ZM35 29V17.5h3c5 0 8 3.5 10 11.5Z" fill="${л(['#dff4ff', '#7fb8d8'])}"/><path d="M3 40c0-7 4-11 11-11h37c7 0 10 4 10 11v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="${л(['#f4574d', '#a81c26'])}"/><path d="M4 40h57" stroke="#ffd76a" stroke-width="3"/><circle cx="57.5" cy="36" r="2.8" fill="#fff0b0"/><rect x="2.5" y="34" width="4" height="4.5" rx="1.5" fill="#ffb03a"/>${[17, 47].map(x => `<circle cx="${x}" cy="53" r="8.8" fill="#23262e"/><circle cx="${x}" cy="53" r="4.6" fill="${р(['#fff0b8', '#e2b552', '#a8741f'])}"/>`).join('')}<path d="M32.8 31.5v17M36 33.5h4" stroke="#7a1018" stroke-width="1.4" stroke-linecap="round"/><path d="M20 15c-3 3-4 8-4.5 12" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".5"/>`,
+  blocks: ({ л }) => { const куб = (x, y, с, знак) => `<rect x="${x}" y="${y}" width="27" height="27" rx="3.5" fill="${л(с, НАИСК)}"/><rect x="${x + 3}" y="${y + 3}" width="21" height="21" rx="2" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75"/>${знак}`; return куб(4, 34.5, ['#7fb8ec', '#3a74b8'], '<path d="M17.5 41v13M17.5 41c5-1 6 5 0 6 7-.5 7 7.5 0 7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/>') + куб(33, 34.5, ['#f7c65a', '#cf8a22'], '<path d="M51 43.5c-7-5-11 9-.5 9.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>') + `<g transform="rotate(-7 32 20)">${куб(18.5, 5, ['#f3859b', '#c03a5c'], '<path d="M27 25l5-13 5 13M28.8 20.5h6.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>')}</g>`; },
+  blaster: ({ л }) => `<path d="M58 15c3 1 4 3 6 2M59 20c2 2 3 1 5 3" stroke="#8fd6ff" stroke-width="2.2" stroke-linecap="round" fill="none"/><rect x="14" y="4" width="26" height="15" rx="7" fill="${л([['#b7ecff', 0, .95], ['#3fa4dc', 1, .95]])}"/><path d="M17 11c5-2 9 2 14 0s5-1 7-1" stroke="#fff" stroke-width="1.8" fill="none" opacity=".8"/><path d="M6 19h42l9-3v9l-9 2v4H22l-4 27a3 3 0 0 1-3 2.5H8a3 3 0 0 1-3-3.5l3-25a6 6 0 0 1-4-6v-3a4 4 0 0 1 2-4Z" fill="${л(['#ffb03a', '#f07a1f', '#c0500f'])}"/><path d="M30 31h20a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4H30Z" fill="${л(['#64d08a', '#2a9a5a'])}"/><path d="M35 32v7M40 32v7M45 32v7" stroke="#1c6f3f" stroke-width="1.6"/><path d="M21 31c0 6 1 9 7 9" fill="none" stroke="#c0500f" stroke-width="2.6"/><path d="M9 22.5h33" stroke="#ffe3a8" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 42h7M9 47h7M8.5 52h7" stroke="#8f3a08" stroke-width="1.5"/>`,
+  helmet: ({ л, р }) => `<path d="M5 37C4 17 16 4 33 4c16 0 27 12 27 28 0 12-4 20-9 25-3 3-8 4-14 4H22c-8 0-16-10-17-24Z" fill="${р(['#6b7484', '#2a2e38', '#0c0d11'])}"/><path d="M4.5 27C14 21 30 21 42 27c3 2 3 9 0 13-6 5-26 6-36.5 2C4 37 4 31 4.5 27Z" fill="${л(['#9fd6ff', '#3c5f9a', '#16203c'], НАИСК)}"/><path d="M9 29c7-3 15-3.5 21-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/><path d="M33 4c5 5 9 11 11 19M25 5c4 5 7 10 9 16" fill="none" stroke="#e2505a" stroke-width="3.2"/><circle cx="46" cy="33" r="3.5" fill="#9aa4b2"/><path d="M10 51h13M13 55h12" stroke="#7b8593" stroke-width="2" stroke-linecap="round"/><path d="M14 13c4-4 9-6 14-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>`,
+  leash: ({ л }) => `<path d="M48 42c14-4 14-22 2-26S26 8 20 4" fill="none" stroke="${л(['#4f86c8', '#274a86'])}" stroke-width="5" stroke-linecap="round"/><path d="M48 42c14-4 14-22 2-26S26 8 20 4" fill="none" stroke="#cfe0f7" stroke-width="1" stroke-dasharray="3 2.5"/><ellipse cx="14" cy="9" rx="10" ry="6.5" fill="none" stroke="#274a86" stroke-width="5" transform="rotate(28 14 9)"/><path d="M45 36l5 1-1 8-5-1Z" fill="${л(СТАЛЬ, ВБОК)}"/><ellipse cx="28" cy="43" rx="22" ry="12" fill="none" stroke="${л(['#e0495f', '#8a1830'])}" stroke-width="7"/><ellipse cx="28" cy="42" rx="22" ry="12" fill="none" stroke="#ffc0c8" stroke-width="1" stroke-dasharray="3 2.5"/><rect x="36" y="48" width="9" height="8" rx="1.5" fill="none" stroke="#e2b552" stroke-width="2.4" transform="rotate(-20 40 52)"/><circle cx="24" cy="59" r="4.5" fill="${л(ЗОЛОТО, НАИСК)}"/><circle cx="24" cy="54.5" r="1.8" fill="none" stroke="#c79a45" stroke-width="1.4"/>`,
+
+
+  tube: ({ л }) => `<g transform="rotate(14 32 34)"><path d="M17 3h30v6H17Z" fill="${л(['#eef3f8', '#a9b6c4'])}"/><path d="M19 4.5v3M23 4.5v3M27 4.5v3M31 4.5v3M35 4.5v3M39 4.5v3M43 4.5v3" stroke="#7d8b9a" stroke-width="1"/><path d="M17.5 9h29L44 45c-.4 3-3 4-6 4H26c-3 0-5.6-1-6-4Z" fill="${л(['#ffffff', '#dfe8f0', '#aebccb'], ВБОК)}"/><path d="M18.4 22h27.2l-1.3 17H19.7Z" fill="${л(['#4fb39a', '#2a7f6c'])}"/><path d="M29.7 25h4.6v3.7H38v4.6h-3.7V37h-4.6v-3.7H26v-4.6h3.7Z" fill="#fff"/><path d="M22 11l1.2 33" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/><path d="M25 49h14v4H25Z" fill="#aebccb"/><path d="M24 52h16l-1.5 10h-13Z" fill="${л(['#4fb39a', '#1f6152'])}"/><path d="M28 54v6M32 54v6M36 54v6" stroke="#fff" stroke-width="1" opacity=".45"/></g>`,
+
+  drip: ({ л }) => `<path d="M32 8V3c0-2 4-2 4 0" fill="none" stroke="#8b95a3" stroke-width="2.4" stroke-linecap="round"/><path d="M18 7h28c3 0 4 2 4 4v24c0 6-7 9-12 10H26c-5-1-12-4-12-10V11c0-2 1-4 4-4Z" fill="${л([['#f4fbff', 0, .9], ['#cfe3ef', 1, .8]])}" stroke="#9fb3c4" stroke-width="1.3"/><path d="M15 21c6-3 10 2 17 0s11-2 17-.5V35c0 5-6 8-11 9H26c-5-1-11-4-11-9Z" fill="${л([['#9ad8f4', 0, .9], ['#4a9fd0', 1, .9]])}"/><rect x="21" y="14" width="22" height="18" rx="2" fill="#fff"/><path d="M29.8 17h4.4v3.8H38v4.4h-3.8V29h-4.4v-3.8H26v-4.4h3.8Z" fill="#d94a5a"/><path d="M19 11v22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M29 45h6v10c0 2-6 2-6 0Z" fill="${л([['#f4fbff', 0, .95], ['#9fc4da', 1, .9]])}" stroke="#8fa6b8" stroke-width="1"/><path d="M32 47v2.5" stroke="#4a9fd0" stroke-width="2" stroke-linecap="round"/><path d="M32 56c0 7 12 7 14 2s7-4 9 1" fill="none" stroke="#9fc4da" stroke-width="2.2" stroke-linecap="round"/>`,
+
+  ptest: ({ л }) => `<g transform="rotate(-32 32 34)"><rect x="0" y="26" width="15" height="12" rx="4" fill="${л(['#ffffff', '#d5dbe4'])}"/><rect x="9" y="22" width="55" height="20" rx="8" fill="${л(['#ffffff', '#eceff5', '#bcc6d3'])}"/><path d="M46 22h10a8 8 0 0 1 8 8v4a8 8 0 0 1-8 8H46Z" fill="${л(['#f6a8c2', '#d2608a'])}"/><rect x="17" y="26.5" width="23" height="11" rx="3" fill="#f7f0e6" stroke="#aab4c2" stroke-width="1"/><path d="M25 28v8M32 28v8" stroke="#d2386a" stroke-width="2.6"/><path d="M14 24.5h40" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/><path d="M50 32h9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></g>`,
+
+  cezve: ({ л, р }) => `<path d="M37 21 61 9l2.5 4.5L41 28Z" fill="${л(['#7a4a2a', '#3f2110'])}"/><path d="M24 7c-3-2 2-4-1-6M31 7c-3-2 2-4-1-6" stroke="#d9cfd3" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".75"/><path d="M15 17h25l-2 11c8 5 11 12 10 20-1 9-7 13-20 13S9 57 8 48c-1-8 2-15 9-20Z" fill="${р(['#ffcf9a', '#c8743a', '#6e3216'])}"/><path d="M13 14c2-4 27-4 29 0l-2 5H15Z" fill="${л(['#e59a62', '#8f4a22'])}"/><ellipse cx="27.5" cy="14" rx="13" ry="3.6" fill="#4a2413"/><path d="M17 13.5c3-3 7-1.5 9-2.5s8-1.5 11 1.5c-3 2.5-16 3.5-20 1Z" fill="#c99a6a"/><path d="M10 45c9 4 27 4 37 0M13 36c8 3 22 3 31 0" stroke="#7a3a1a" stroke-width="1.4" fill="none" opacity=".7"/><path d="M28 38l3 3-3 3-3-3ZM18 38l2 2.5-2 2.5-2-2.5ZM38 38l2 2.5-2 2.5-2-2.5Z" fill="#ffdfb8" opacity=".8"/><path d="M15 34c-3 5-3 10-1 15" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".6"/>`,
+
+  pencase: ({ л }) => `<g transform="rotate(8 20 24)"><path d="M14 6h7v28h-7Z" fill="#f2b632"/><path d="M14 6l3.5-6L21 6Z" fill="#f6dcb4"/><path d="M16.4 2l1.1-2 1.1 2Z" fill="#33323c"/></g><path d="M27 8h7v26h-7Z" fill="#4f86c8"/><path d="M27 8l3.5-6L34 8Z" fill="#f6dcb4"/><path d="M29.4 4l1.1-2 1.1 2Z" fill="#274a86"/><path d="M41 12h8v22h-8Z" fill="#e9eef4"/><path d="M41 12h8v5h-8Z" fill="#d9566e"/><rect x="2" y="28" width="60" height="33" rx="11" fill="${л(['#a78be0', '#6d4fb0', '#452e7c'])}"/><path d="M6 36h52" stroke="#2c1c55" stroke-width="3.6" stroke-linecap="round"/><path d="M7 36h50" stroke="#e9d9a0" stroke-width="2" stroke-dasharray="1.6 1.4"/><path d="M52 34h6v5l-2 8h-2l-2-8Z" fill="${л(ЗОЛОТО)}"/><path d="M9 54c12 3 34 3 46 0" stroke="#d8c8ff" stroke-width="1.2" stroke-dasharray="3 2.2" fill="none" opacity=".8"/><path d="M9 32c4-1.5 9-1.5 13-1.5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M27 43l2 3.6 4 .6-3 2.9.7 4-3.7-1.9-3.7 1.9.7-4-3-2.9 4-.6Z" fill="#ffd86a"/>`,
+
+  ruler: ({ л }) => `<g transform="rotate(-38 32 32)"><rect x="-2" y="22" width="68" height="20" rx="2.5" fill="${л(['#ffe39a', '#e9b64c', '#b9832a'])}"/><path d="M2 22v9M12 22v9M22 22v9M32 22v9M42 22v9M52 22v9M62 22v9" stroke="#5b3a10" stroke-width="1.6"/><path d="M7 22v5.5M17 22v5.5M27 22v5.5M37 22v5.5M47 22v5.5M57 22v5.5" stroke="#5b3a10" stroke-width="1.1"/><path d="M0 39.5h64" stroke="#fff5d0" stroke-width="1.3" opacity=".8"/><circle cx="59" cy="36.5" r="2.2" fill="#5b3a10" opacity=".75"/></g>`,
+
+  lock: ({ л }) => `<path d="M18 32V19C18 1 46 1 46 19v13" fill="none" stroke="${л(СТАЛЬ, ВБОК)}" stroke-width="7.5"/><path d="M19.5 30V19c0-7 4-11 8-12" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".8"/><rect x="9" y="28" width="46" height="34" rx="7" fill="${л(['#ffe29a', '#dda340', '#8f611c'])}"/><path d="M10 37h44M10 54h44" stroke="#8f611c" stroke-width="1.3" opacity=".55"/><path d="M15 31.5h32" stroke="#fff6d8" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><circle cx="32" cy="42.5" r="5" fill="#3a2608"/><path d="M30 44h4l2 10h-8Z" fill="#3a2608"/>`,
+
+  racket: ({ л, р }) => `<g transform="rotate(38 32 32)"><path d="M26 38l4 9v6h4v-6l4-9" fill="none" stroke="${л(['#f0685a', '#a81c26'])}" stroke-width="3.4" stroke-linejoin="round"/><path d="M21 -3v40M26 -6v46M32 -7v48M38 -6v46M43 -3v40M15 6h34M14 12h36M14 18h36M14 24h36M16 30h32M20 36h24" stroke="#f3f6fa" stroke-width="1" opacity=".85"/><ellipse cx="32" cy="17" rx="17.5" ry="23" fill="none" stroke="${л(['#f4574d', '#c02b2b', '#7a1018'])}" stroke-width="4.2"/><path d="M17 8c2-7 7-11 13-12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".7"/><rect x="28.5" y="50" width="7" height="21" rx="2.5" fill="${л(['#4a4f5c', '#15171d'])}"/><path d="M28.5 56l7-3M28.5 61l7-3M28.5 66l7-3" stroke="#8b95a3" stroke-width="1"/></g><circle cx="52" cy="53" r="9" fill="${р(['#f6ff9a', '#c9e23a', '#87a01c'])}"/><path d="M45 47c5 2 7 7 5.5 14.5M59.5 48c-4 2-5 6-3.5 11" fill="none" stroke="#fff" stroke-width="1.6"/>`,
+
+  knuckles: ({ л }) => `<path fill-rule="evenodd" d="M4 26c0-7 4-11 8.5-11 3 0 5.5 1.5 6.5 3.5 1.5-3 4-4.5 6.5-4.5s5 1.5 6.5 4c1.5-2.5 4-4 6.5-4s5 1.5 6.5 4.5c1-2 3.5-3.5 6.5-3.5C56 15 60 19 60 26c0 9-5 11-7 17-2 7-9 11-21 11S13 50 11 43c-2-6-7-8-7-17Zm8.5-5a5 6 0 1 0 .01 12 5 6 0 0 0-.01-12Zm13 0a5 6 0 1 0 .01 12 5 6 0 0 0-.01-12Zm13 0a5 6 0 1 0 .01 12 5 6 0 0 0-.01-12Zm13 0a5 6 0 1 0 .01 12 5 6 0 0 0-.01-12Z" fill="${л(['#f3f6fa', '#aab3bf', '#5a636f'])}"/><path d="M8 20c2-3 6-3.5 8-1.5M21.5 18c2-2.5 5.5-2.5 7.5-.5M34.5 18c2-2.5 5.5-2.5 7.5-.5M48 18c2-2 5-2 7 .5" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity=".9"/><path d="M15 42c7 6 27 6 34 0" stroke="#5a636f" stroke-width="1.5" fill="none"/><path d="M17 40c8 4 22 4 30 0" stroke="#fff" stroke-width="1.3" fill="none" opacity=".6"/>`,
+
+  pearls: ({ р, л }) => { const ж = р(['#ffffff', '#f2e6ee', '#b9a5b4']); return `<path d="M9 9C4 34 16 58 32 58S60 34 55 9" fill="none" stroke="#a892a2" stroke-width="1.2"/><path d="M9 9c8-7 38-7 46 0" fill="none" stroke="${л(ЗОЛОТО)}" stroke-width="1.8" stroke-dasharray="2.4 1.4"/>${[[8.5, 13, 3.4], [8, 21, 3.8], [9, 29.5, 4.2], [12, 38, 4.6], [17, 46, 5], [24, 52.5, 5.4], [32, 55.5, 6.2], [40, 52.5, 5.4], [47, 46, 5], [52, 38, 4.6], [55, 29.5, 4.2], [56, 21, 3.8], [55.5, 13, 3.4]].map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${ж}"/><circle cx="${x - q * .35}" cy="${y - q * .4}" r="${(q * .28).toFixed(1)}" fill="#fff"/>`).join('')}`; },
+
+  chips: ({ л }) => `<path d="M11 6l3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2c-2 18-2 34 0 52l-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2c2-18 2-34 0-52Z" fill="${л(['#ffd24a', '#f0a322', '#c26a10'], ВБОК)}"/><path d="M12.5 25c13-5 26-5 39 0v18c-13 5-26 5-39 0Z" fill="${л(['#e5484d', '#a81c26'])}"/><ellipse cx="32" cy="34" rx="11" ry="8" transform="rotate(-18 32 34)" fill="${л(['#ffe9a8', '#e9b64c'])}"/><path d="M24 36c5-6 11-7 16-6" fill="none" stroke="#b9832a" stroke-width="1.5" stroke-linecap="round"/><path d="M15 12h34M15 54h34" stroke="#fff" stroke-width="1.3" opacity=".55"/><path d="M17 15c-1 12-1 22 0 34" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>`,
+
+  ice: ({ л }) => { const куб = (x, y, у) => `<g transform="translate(${x} ${y}) rotate(${у})"><path d="M-13-8 0-14l13 6v15L0 14l-13-7Z" fill="${л([['#f4fcff', 0, .95], ['#a8dcf2', .55, .9], ['#5fb0d8', 1, .9]])}"/><path d="M-13-8 0-2l13-6M0-2v16" stroke="#fff" stroke-width="1.7" fill="none" opacity=".9"/><path d="M-9-2v6M4 3l5-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>`; return `${куб(32, 18, 8)}${куб(18, 42, -10)}${куб(46, 43, 6)}<path d="M8 60c10 3 38 3 48 0-4-3-44-3-48 0Z" fill="#8fd0ee" opacity=".55"/>`; },
+
+  signet: ({ л }) => `<path fill-rule="evenodd" d="M32 19c14 0 23 9 23 21.5S45 63 32 63 9 53 9 40.5 18 19 32 19Zm0 10c-9 0-14.5 5-14.5 12S24 55.5 32 55.5 46.5 48 46.5 41 41 29 32 29Z" fill="${л(ЗОЛОТО, НАИСК)}"/><path d="M13 34c-3 12 4 23 16 26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M12 30 17 10h30l5 20c-6 6-34 6-40 0Z" fill="${л(['#e2b552', '#8f611c'])}"/><ellipse cx="32" cy="14.5" rx="19" ry="12.5" fill="${л(ЗОЛОТО, НАИСК)}"/><ellipse cx="32" cy="14.5" rx="15" ry="9.2" fill="#b98630"/><ellipse cx="32" cy="14.5" rx="15" ry="9.2" fill="none" stroke="#7a5216" stroke-width="1.2"/><path d="M25 11.5l3.5 2.5L32 9l3.5 5 3.5-2.5-1.5 8h-11Z" fill="#fff0b8"/><path d="M26 21.5h12" stroke="#fff0b8" stroke-width="1.4" stroke-linecap="round"/><path d="M16 10c3-4 8-6 13-6.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>`,
+
+  shard: ({ л }) => `<path d="M30 2 44 26 36 48 22 30Z" fill="${л([['#f6fdff', 0, .95], ['#9fd0e8', 1, .9]], НАИСК)}" stroke="#e6f7ff" stroke-width="1.2"/><path d="M30 2 33 29 22 30M33 29l11-3M33 29l3 19" stroke="#fff" stroke-width="1.2" opacity=".85" fill="none"/><path d="M6 40l14-6 7 17-14 9Z" fill="${л([['#eafaff', 0, .95], ['#7fbcdc', 1, .9]], НАИСК)}" stroke="#e6f7ff" stroke-width="1.1"/><path d="M6 40l11 8 10 3M17 48l-4 12" stroke="#fff" stroke-width="1" opacity=".8" fill="none"/><path d="M42 50l12-15 6 14-10 12Z" fill="${л([['#f6fdff', 0, .95], ['#8cc6e2', 1, .9]], НАИСК)}" stroke="#e6f7ff" stroke-width="1.1"/><path d="M42 50l10-1 8 0M52 49l-2 12" stroke="#fff" stroke-width="1" opacity=".8" fill="none"/><path d="M30 57l4-3 3 4-4 3ZM50 12l3-2 2 4-3 1Z" fill="#cdeaf7"/>`,
+};
+
+
+
+;
+
+
+
+
+
+
+
+const view_props_color_ = 'fff0b8 e2b552 8f611c', render_view_props_color_ = 'f3f6fa aab3bf 5a636f', render_view_props_color_0 = 'a8683c 7a4524 4a2712', render_view_props_color_1 = '4a4f5c 23262e 101217';
+
+
+
+const ТЕЛО = {
+  card: '6d8fe0 3d55a8 26376f', cards: 'a83242 6d1826', flowers: 'e8748c a82e4c/f0b45a b8702c/f6eef2 c9b4c4/c9455e 7a1c34', candle: 'fff8e8 e6d3ac c4aa7a', potion: 'b77cf0 6d2fb8 3a1470 d9b3ff e3c8ff cfa3ff',
+  blanket: '7d9ac8 4a6697/eddcc2 c2a882/d9707f 9a3a4e', guitar: 'f0b45f b86f2a 6d3a12', disc: 'd97a4a 8d3a4a', pen: '7088c8 34478a 1c2757', compass: `${view_props_color_} c49236`, crystal: 'd6f1ff 7fb9e6 3f6db0 c4e4fb 5a8fc8 b4dcf8 4f82bd',
+  shield: ['a83242 6d1826', `a83242 6d1826/${render_view_props_color_}`], bow: 'a8683c 5a3015', staff: 'a8683c 4a2712 7a4524', chain: `${render_view_props_color_} 4a525e 8b95a3`, aid: 'fbf8f5 d3ccc8 b8aeaa', medal: ['5a74b8 2f4180', view_props_color_], scissors: 'c8323c', pot: `${render_view_props_color_} dfe5ec 8b95a3`, rope: 'e8c890 b98d4e 7a5528 8a6230',
+  axe: 'b97a44 6b3f1d', comb: 'd9a06a 8f5a2c a86f3a', paper: 'fffdf8 e9e0d0 cfc5b4 c4b79e', pin: `c3cbd6 8a94a2 b4bdc9/${view_props_color_} 7a5216`, folder: 'b98a4a 7e5626 f3cf8c dcab5c b98236', goblet: 'eef4fa 9fb0c4 8fa2b8 f6fafd b3c2d2 8496ab dfe9f3 c6d4e2 a9b8c8 7d8fa5',
+  lighter: `${render_view_props_color_} 8d97a5 eef2f6 a4adb9 5f6977 c9d0da 7d8795 b9c1cc 8993a1 8a94a2`, radio: '4b5361 20242c 59616f 3a414c 5d6675 353c47 20252d', napkin: '8fc0d8 5b94b5 3d6f92 c6e2ee 93c3d9 2f5876', notebook: '4d6a8f 22344f', case: 'a8683c 6b3d1e b97a48 8a5229 5c3216 42230f 3a1e0e',
+  backpack: '3f7a74 204440 67aaa0 3f7d77 25504c 7cbdb2 5a9c93 2f625d 1f3a38 1a3634', mirror: `${view_props_color_} ffe9a8 d6a445 7a5216`, cutlery: '8a94a2 f3f6fa b4bdc9 6d7683 9aa4b1 f6f9fc b9c2cd dfe5ec', cufflinks: ['6f86d8 26387f 0f1838', `${view_props_color_} b98630 7a5216`], can: '8f1a2c e84a58 c02a3c 7a1020', toothbrush: 'ff9ab0 e0486c a0254a 7a1738',
+  plate: 'ffffff dfe6ef aebbcb e6ecf3 c3cedc', soap: 'f7a8bd e27a98 b04a6c f6a5bb ffdbe4 c8607f', thread: '8f1a3a f0647f c9304f 7a1030 d93a58 6a0e28', phone: '7d8696 2b303a 4b5361 1b1e25', laptop: '6d7583 343a45 c4cbd5 7b8492', tablet: 'a3afc2 566178 2f384a', tabletrug: '7d8471 4b5243 2b3026', clipboard: 'c98d4e 8a5524 5c3513', monitor: '6f7a8c 2c333f b6bfca 5f6977 5a6270 8d96a5 4a515d', headphones: '8c95a5 3a404b 6b7382 2b303a 15181e', watch: [render_view_props_color_0, `${view_props_color_} c49236`],
+  camera: ['3a2a24 241814', 'a4adba 6b7482'], powerbank: 'f1f3f7 b9c0cb 808997', letter: 'e6dac2 d8c19a b2946a f3e3c2 cfb48a', doc: '8d2f3d 631a28 3f0e18 2b070e', ticket: 'f6d58c d39a45', key: `${view_props_color_} b98630 7a5216`, earring: ['ff9ec0 d92f6d 6d0c35', `${view_props_color_} b07f2a d6a445`], ring: ['a9d8f5 4f8fc4', `${view_props_color_} b98630 7a5216`],
+  gem: ['c9f7e4 2fa67e 0c4a3b', `${view_props_color_} d6a445`], dagger: [render_view_props_color_0, 'f7fafc c5cdd7 8b95a3 dfe5ec'], pistol: '8a94a3 464e5a 23272e 1a1d23 2a2f37 3a414c', wallet: `${render_view_props_color_0} 8a5230 5a3018`, coins: `${view_props_color_} ffe08a a8752a`, book: '3f7a86 23525f 123039 0e2830', pill: 'c86a1c ffb25a d0701e 8a420c', cup: 'e9dccb a88e74 b9a48c fbf3e6 e6d6c0 a08468 f4e9da',
+  bottle: '1c4a34 4f9a70 22593e 0d2a1c', thermos: '7c1f2c d0505f 8f2836 4c0f19', food: 'ff9a7a d2333a 7a0f1c', smoke: 'c33244 8a1828', lipstick: 'a3123a f0486f c01c48 7a0a2a ff8fa8', perfume: 'fbe6ee e3a9c0 b56c8c c75a86 a05a78', glasses: '5a3a22 6d472a 7a4e2c', umbrella: '6d86d8 3a4c9e 1f2a63 1a2358', bag: `${render_view_props_color_0} b97847 86502b`, tool: '7a1a1a ee5a4a a82a22 5a0f0f',
+  torch: '3a414c 9aa4b2 2a2f38 1c2027 7d8796 14171c', star: ['5a6fc0 2a3478 131a44', `${view_props_color_} d6a445`], toy: 'c98f55 8a5a2c d9a268 a06a35 7a4a20 a8733f', heart: 'ff9ab4 d43f70 8a1746',
+  keycard: '4b4e59 1d1f26 0c0d11', keycardlight: 'ffffff c9d1db 8c97a6 f7fafc', carkey: render_view_props_color_1, badge: '3f6fd0 24458f 2a4f9f', flip: '8f98a8 4b5261 2b303b 5d6575 2f3540', pager: render_view_props_color_1, flash: '3f4653 191c23 7d8798', remote: `${render_view_props_color_1} 39404d`, mic: ['5b6270 1b1e26 3a404c', 'eef2f7 98a2b0 4a525e'], binoculars: '6a7280 2a2f39 14171d 0f1116 20242c',
+  catalog: 'f2708f a4305a 5f1a44', sticker: 'fff2a0 f7d64f e8b92e c99a2a b98714', drumsticks: 'f8deb0 d9a766 a8743a', drum: '8f1f33 e0495f b52a41 6c1425', dice: 'f0566f 9c1733', rifle: '3b414d 181b21 6b7484 2f3540 191c22 4a515e 22262e 4b5361 1d2027 525a68 1b1e25 20242c', baton: '14161b 5a6270 1b1e24', crowbar: 'f0685a c02b2b 7d1418 ffc2b8',
+  hose: '1d6b3f 2f9a5c 1f7d48 3fb572 b6f0cd', spray: '17603f 4fc08a 22895c 0e4029', kettle: '8ec6d2 3c7f90 c5ecf2 5aa7b8 2a6273 a9dbe5 4f9aab 1f4b58', flask: [render_view_props_color_0, '7f8a99 f5f8fb aeb8c5 5d6775'], bucket: '7f8a99 f5f8fb aeb8c5 5d6775 f3f6fa aab3bf 8a94a3', basket: 'd9a05c 8f5a28 e8b675 a56c34 c98d4e 8a5524 f5cf98 6e4219 f0c68c', hamper: 'd9a05c 8f5a28 e8b675 a56c34 c98d4e 8a5524 f5cf98 6e4219 f0c68c', grapes: 'c79be8 7a3fae 3d1763', pear: 'f3f0a0 c3cf4e 7c8f27', orange: 'ffbe63 ee8420 a84c0c ffcf80 f59a35',
+  cloche: '77818f f7fafc b4bdc9 5d6775 f3f6fa 8a94a3 c9d1db 6b7582', bowl: '5f8fd6 2f5596', chocolate: 'b8324f 6f1230', lunchbox: '9fe0dc 4fa9a8 64bdb9 2f8085 3d7f86 1f5f66', vial: '6a3614 c9803a 8a4a1c 4a240c', stethoscope: '4f7fd0 274a90 2f5aa8 b6cdf5', tweezers: `${render_view_props_color_} 8a94a3 dfe5ec 6b7582 dbe2ea b4bdc9`, makeup: '3b2f3b 1a141c 4a3b4a 231b26',
+  jewelbox: '8f2a4a 4f1230 a8355a 5f1738 3f0e26', babybottle: '8fd0f5 3f8fc8 2f74a8', pacifier: 'c9ecff 67b4e6 2f78b0', bunny: 'ffffff dcd4dc d3cad4 f1ebf1 c9bfcb', dolphin: 'ffc1d5 f07fa6 b84a78 dd6a95 a83c68', toycar: 'f0685a c02b2b f4574d a81c26 7a1018', blocks: '7fb8ec 3a74b8/f7c65a cf8a22/f3859b c03a5c',
+  blaster: 'ffb03a f07a1f c0500f 8f3a08', helmet: '6b7484 2a2e38 0c0d11', leash: 'e0495f 8a1830 ffc0c8/4f86c8 274a86 cfe0f7',
+  cezve: 'ffcf9a c8743a 6e3216 e59a62 8f4a22', pencase: 'a78be0 6d4fb0 452e7c', ruler: 'ffe39a e9b64c b9832a', lock: 'ffe29a dda340 8f611c', racket: 'f0685a a81c26 f4574d c02b2b 7a1018', knuckles: render_view_props_color_, signet: `${view_props_color_} b98630 7a5216`, pearls: 'f2e6ee b9a5b4', chips: 'ffd24a f0a322 c26a10', car: 'f0685a c02b2b f4574d a81c26 7a1018',
+};
+
+const ЗНАК = { aid: 'e0525a a8232f 8a2530', cup: 'c8505f', book: 'e8c26a', doc: 'e8c26a', catalog: view_props_color_, card: view_props_color_ };
+const КАМНИ = [['изумруд|emerald', '#1f9d68'], ['рубин|гранат|ruby|garnet', '#d3263f'], ['сапфир|sapphire', '#2f5fd0'], ['аметист|amethyst', '#8a55c8'], ['топаз|topaz', '#e8a23a'], ['бирюз|turquoise', '#35b5b5'], ['оникс|onyx', '#2c2b36'], ['янтар|amber', '#e08a1e'], ['жемч|pearl', '#efe6ea']].map(([rx, ц]) => [new RegExp(`(?<![а-яёa-z])(?:${rx})`, 'i'), ц]);
+const НАПИТКИ = [['молок|молоч|кефир|milk', '#f3eee6'], ['кол(?:[аыу]|ой)(?![а-яё])|квас|cola|coke|root beer', '#5b2c1a'], ['апельсин[а-яё]* сок|мангов|морковн|orange juice|mango', '#f2952e'], ['томатн|вишн[её]в|гранатов|клюкв|морс|вин[оа](?![а-яё])|cranberry|tomato|cherry|wine(?![a-z])', '#b8283c'], ['яблочн|сок(?:а|ом)?(?![а-яё])|juice', '#efb53c'], ['лимонад|lemonade', '#f4dc74'], ['чай|чая|tea(?![a-z])|орчат', '#b5652a'], ['абсент|мохито|mojito', '#8fce72'], ['вод(?:[аыу]|ой)(?![а-яё])|льд|минерал|water', '#7cc4ea']].map(([rx, ц]) => [new RegExp(`(?<![а-яёa-z])(?:${rx})`, 'i'), ц]);
+const ВИНО = 'c02a44 8a1730 4f0a1c f0738a a81f3a', СТЁКЛА = 'bfe4ff 5f8fc0';
+
+
+
+
+const КРАСКИ = [
+  ['бордо|бургунд|вишн|марсал|burgundy|maroon|crimson', '#8a2440'], ['ал(?:ый|ая|ое|ые|ого|ую|ой|ым|ом)$|красн(?!ояр|одар)|рубин|кровав|scarlet|red$|ruby', '#cf2f3b'], ['роз(?:ов|ат)|пудров|фукси|малинов|коралл|персиков|pink|fuchsia|coral|peach', '#ee7fa6'],
+  ['оранж|рыж|терракот|морковн|orange$|terracotta|ginger$', '#e07a30'], ['ж[её]лт|горчич|лимонн|янтарн|yellow|mustard|amber$', '#eebf35'], ['(?:по)?золо[тч]|gold', '#dfae48', 1], ['салатов|мятн|лайм|mint|lime$', '#8fd3a2'], ['олив|хаки|болотн|olive|khaki', '#7f8048'],
+  ['изумруд|зел[её]н|малахит|emerald|green', '#2f9a62'], ['бирюз|turquoise|teal|cyan', '#2aa7a8'], ['голуб|небесн|лазур|sky$|azure', '#7cb8ec'], ['син(?:ий|яя|ее|ие|его|юю|ей|ем|им|их|е$)|кобальт|индиго|сапфир|navy|blue|indigo|sapphire', '#3560bd'],
+  ['сирен|лаванд|лилов|lilac|lavender|mauve', '#b194da'], ['фиолет|пурпур|аметист|purple|violet|plum$|amethyst', '#7446ae'], ['шоколадн|коричн|каштан|brown|chestnut', '#7a4a2c'], ['беж|песочн|кремов|телесн|верблюж|camel|beige|tan$|cream$', '#d9bd94'], ['молочн|айвор|слонов|ivory', '#ece2cf'],
+  ['(?:по)?сереб|silver', '#c3cad6', 1], ['платин|platinum', '#d3dae2', 1], ['латун|brass', '#c99f42', 1], ['медн|copper', '#c4713f', 1], ['бронз|bronze', '#a8753a', 1], ['ворон[её]н|blued', '#323a4c', 1], ['графит|антрацит|угольн|charcoal|graphite', '#474a54'], ['сер(?:ый|ая|ое|ые|ого|ую|ой|ым|ом|о$)|пепельн|дымчат|gr[ae]y', '#8d929c'],
+  ['бел(?:ый|ая|ое|ые|ого|ую|ой|ым|ом|ых|о$|осн)|white', '#f0edf1'], ['ч[её]рн(?!ик|ил|ов)|black', '#2d2c35'],
+];
+
+const МАТЕРИАЛЫ = [['стальн|титанов|хромиров|никелир|металлическ|железн|оловянн|steel|titanium|chrome|metal', '#b6bfca', 1], ['деревянн|дубов|бер[её]зов|кленов|буков|сосновы|wooden|oak$', '#b98549', 1], ['кожан|leather', '#8a5330']];
+
+const ИЗ_МАТЕРИАЛА = [['розов(?:ого|ое) золот[ао]|rose gold', '#e6a08c', 1], ['бел(?:ого|ое) золот[ао]|white gold', '#d9dde4', 1], ['золот[ао]|gold', '#dfae48', 1], ['серебр[ао]|silver', '#c3cad6', 1], ['платин[аы]|platinum', '#d3dae2', 1], ['латун[ьи]|brass', '#c99f42', 1], ['мед[ьи]|copper', '#c4713f', 1], ['бронз[аы]|bronze', '#a8753a', 1], ['(?:нержаве[а-яё]+ )?стал[ьи]|титан[а]?|steel|titanium', '#b6bfca', 1], ['дерев[оа]|дуб[а]?|wood|oak', '#b98549', 1], ['кож[аи]|leather', '#8a5330']]
+  .map(([rx, ц, металл]) => [new RegExp(`(?:(?<![а-яёa-z])(?:из|made of|made from)\\s+(?:(?:чист|настоящ|матов|цельн|pure|solid)[а-яёa-z]*\\s+)?|(?:^|[,;.(])\\s*)(?:${rx})(?=\\s*(?:$|[,;.()]|(?:и|с|со|with|and)\\s))`, 'i'), { цвет: ц, металл: !!металл, сдвиг: 0 }]);
+const изМатериала = (т) => ИЗ_МАТЕРИАЛА.find(([rx]) => rx.test(т))?.[1] || null;
+const корни = (с) => с.map(([rx, ц, металл]) => [new RegExp(`^(?:${rx})`, 'i'), ц, !!металл]);
+const СЛОВА = корни(КРАСКИ), ИЗ_ЧЕГО = корни(МАТЕРИАЛЫ);
+const КОНЕЦ = /(?:[ыио]й|[ая]я|[ое]е|[ыи]е|[ое]го|[ое]му|[ую]ю|[ыи]х|[ыи]м|[ыи]ми|[ое]м|ей)$/i, ИМЕНИТЕЛЬНЫЙ = /(?:[ыи]й|ая|яя|ое|ее|ые|ие|ую|юю|(?:голуб|золот)ой)$/i;
+const ГРАНИЦА = /^(?:и|в|во|на|из|с|со|под|для|у|за|к|по|без|при|около|возле|and|with|in|on|from|for|without|of|under)$/i;
+
+
+function изСлова(слово, словарь) {
+  const с = слово.toLowerCase(), рус = /[а-яё]/.test(с);
+  if (рус && !КОНЕЦ.test(с) && !/^хаки$/.test(с)) return null;
+  for (const часть of с.split('-')) for (const [rx, цвет, металл] of словарь) if (rx.test(часть)) return { цвет, металл, сдвиг: /т[её]мн|dark|deep/.test(с) ? -1 : /светл|бледн|нежн|light|pale/.test(с) ? 1 : 0 };
+  return null;
+}
+const слова = (т) => т.match(/[a-zа-яё]+(?:-[a-zа-яё]+)*/gi) || [];
+
+const ближний = (список) => { for (const словарь of [СЛОВА, ИЗ_ЧЕГО]) for (let i = список.length - 1; i >= 0; i--) { const ц = изСлова(список[i], словарь); if (ц) return { ...ц, сдвиг: ц.сдвиг || (/^(?:т[её]мн|dark|deep)/i.test(список[i - 1] || '') ? -1 : /^(?:светл|бледн|нежн|light|pale)/i.test(список[i - 1] || '') ? 1 : 0) }; } return null; };
+
+const ОПИСАНО = [/(?<![а-яё])цвет(?:а|ом)\s+((?:[а-яё-]+\s*){1,2})/i, /((?:[а-яё-]+\s+){1,2})цвета(?![а-яё])/i, /(?<![а-яё])(?:в|с|из)\s+((?:[а-яё-]+\s+){1,3}?)(?:чехл|корпус|обложк|перепл|оправ|сафьян|кож[еуи](?![а-яё])|упаковк|обёртк|обертк|атлас|бархат|ш[её]лк|замш|дерев|металл|стал[ьи]|пластик|фарфор|стекл|мрамор)/i, /(?:^|[,;.(])\s*((?:[а-яё-]+\s+){1,2})(?:кожа|замша|бархат|атлас|ш[её]лк|ткань|металл|пластик|дерево)(?![а-яё])/i, /(?<![a-z])in (?:a |an )?((?:[a-z-]+ ){1,3})(?:case|cover|binding|wrapping|frame)(?![a-z])/i];
+
+
+
+
+
+function назван(до, узнано, после, описание) {
+  let рядом = слова(до.split(/[,;:()]/).pop()); const стоп = рядом.findLastIndex((с) => ГРАНИЦА.test(с)); рядом = рядом.slice(стоп + 1);
+
+  const ц = ближний([...рядом, ...слова(узнано).slice(0, -1)]); if (ц) return ц;
+  const хвост = после.replace(/^[a-zа-яё]*/i, '');
+
+  const при = /^\s+от\s+((?:[^ ,;]+\s+){1,3})/i.exec(/ключ|key/i.test(узнано) ? хвост : '') || /^\s+((?:[а-яё-]+\s+){1,2})бумаг/i.exec(хвост), н = при && ближний(слова(при[1]));
+  return н || изОписания(хвост)?.ц || изМатериала(хвост) || изОписания(описание)?.ц || изМатериала(описание);
+}
+const ОСОБЫЕ = [[/хаки/i, '#7f8048'], [/слонов/i, '#ece2cf']];
+
+function изОписания(текст) {
+  for (const rx of ОПИСАНО) { const м = rx.exec(текст); if (!м) continue; const о = ОСОБЫЕ.find(([r]) => r.test(м[1])), ц = ближний(слова(м[1])) || (о && { цвет: о[1], металл: false, сдвиг: 0 }); if (ц) return { ц, слово: м[1].trim() }; }
+  for (const м of текст.matchAll(/(?<![a-zа-яё-])([a-zа-яё]+(?:-[a-zа-яё]+)*)(?=\s*(?:$|[,;.()]|(?:и|с|со|из|and|with)\s))/gi)) {
+    if (/[а-яё]/i.test(м[1]) && !ИМЕНИТЕЛЬНЫЙ.test(м[1])) continue;
+    const перед = слова(текст.slice(0, м.index).split(/[,;.()]/).pop()); if (перед.some((с) => ГРАНИЦА.test(с) || !(КОНЕЦ.test(с) || /^(?:dark|light|deep|pale|bright)$/i.test(с)))) continue;
+    const ц = ближний([...перед, м[1]]); if (ц) return { ц, слово: [...перед, м[1]].join(' ') };
+  }
+  return null;
+}
+
+const словоЦвета = (описание) => изОписания(String(описание ?? ''))?.слово || '';
+
+
+
+const вОклаб = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+  return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
+};
+const вКод = ([L, a, b]) => {
+  const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
+  return '#' + [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s]
+    .map((v) => Math.round(Math.min(1, Math.max(0, v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055)) * 255).toString(16).padStart(2, '0')).join('');
+};
+const между = (x, от, до) => Math.min(до, Math.max(от, x));
+const ГОТОВО = new Map();
+
+function палитра(тело, ц) {
+  const ключ = `${тело}|${ц.цвет}|${ц.сдвиг}`; if (ГОТОВО.has(ключ)) return ГОТОВО.get(ключ);
+  let [L, a, b] = вОклаб(ц.цвет); if (ц.сдвиг < 0) { L *= .72; a *= .9; b *= .9; } else if (ц.сдвиг > 0) { L += (1 - L) * .45; a *= .7; b *= .7; }
+  const карта = new Map();
+  for (const часть of тело.split('/')) {
+    const оттенки = часть.trim().split(/\s+/).map((h) => [h, вОклаб('#' + h)[0]]), по = оттенки.map((о) => о[1]).sort((x, y) => x - y), середина = (по[0] + по.at(-1)) / 2;
+    for (const [h, l] of оттенки) {
+      const д = l - середина, свет = между(L + д * (L < .4 ? .75 : L > .85 ? .6 : .9), .13, .985), сочность = между(1 - Math.abs(д) * (д > 0 ? 1.5 : .7), .25, 1);
+      карта.set(h, вКод([свет, a * сочность, b * сочность]));
+    }
+  }
+  ГОТОВО.set(ключ, карта); return карта;
+}
+const красить = (svg, карта) => svg.replace(/#([0-9a-f]{6})(?![0-9a-f])/gi, (всё, h) => карта.get(h.toLowerCase()) || всё);
+const одним = (список, цвет) => new Map(список.split(' ').map((h) => [h, цвет]));
+const далеко = (x, y) => { const p = вОклаб(x), q = вОклаб(y); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+
+
+function вЦвете(имя, рисуй, название, rx, описание = '') {
+  const м = rx?.exec(название); if (!м) return рисуй(имя);
+  const всё = `${название} ${описание}`;
+
+  if (имя === 'goblet') { const в = /(бел|роз|красн)[а-яё]* (?:[а-яё]+ )?вин|(шампанск|просекко|игрист|champagne|prosecco|sparkling)|(white|ros[eé]) wine/i.exec(всё), ц = !в ? '' : в[2] || /^бел|white/i.test(в[1] || в[3]) ? '#ecd58a' : /^роз|ros/i.test(в[1] || в[3]) ? '#f2a0a8' : ''; if (в) return ц ? красить(рисуй(имя), палитра(ВИНО, { цвет: ц, сдвиг: 0 })) : рисуй(имя); }
+
+  const сам = имя === 'cup' && /(?<![а-яё])в\s+((?:[а-яё-]+\s+){1,3})(?:кружк|чашк|стакан)/i.exec(всё) || имя === 'flowers' && /((?:[а-яё-]+\s+){1,3})(?:роз|тюльпан|пион|хризантем|лили|гвоздик|ирис|орхиде|гортензи|ромаш|цвет(?:ы|ов|ами)(?![а-яё]))/i.exec(всё);
+  const ц = (сам && ближний(слова(сам[1]))) || назван(название.slice(0, м.index), м[0], название.slice(м.index + м[0].length), String(описание ?? ''));
+  if (имя === 'glasses') { const svg = /т[её]мн[а-яё]* (?:[а-яё]+ )*очк|солнцезащ|солнечн|sun ?glasses|shades|dark glasses/i.test(всё) ? красить(рисуй(имя), new Map([['bfe4ff', '#5b6078'], ['5f8fc0', '#1b1c26']])) : рисуй(имя); return ц ? красить(svg, палитра(ТЕЛО.glasses, ц)) : svg; }
+
+  const камень = /^(?:ring|gem|earring)$/.test(имя) && КАМНИ.find(([r]) => r.test(всё)), оправа = камень && красить(рисуй(имя), палитра(ТЕЛО[имя][0], { цвет: камень[1], сдвиг: 0 }));
+  if (камень) return ц?.металл ? красить(оправа, палитра(ТЕЛО[имя][1], ц)) : оправа;
+
+  if (имя === 'food' || имя === 'grapes') { const ф = /(зел[её]н|ж[её]лт|бел)[а-яё]* (?:[а-яё]+ )?(?:яблок|виногр)|(green|white|yellow) (?:apple|grape)/i.exec(всё); if (ф) return красить(рисуй(имя), палитра(ТЕЛО[имя], { цвет: /^(?:ж|yellow)/i.test(ф[1] || ф[2]) ? '#eebf35' : имя === 'grapes' ? '#a3c95a' : '#6fae3c', сдвиг: 0 })); }
+
+  if (имя === 'water' || имя === 'jug') { const н = НАПИТКИ.find(([r]) => r.test(всё)); return н ? красить(рисуй(имя), палитра(имя === 'water' ? 'bfe9fb 63b6e0 3b8abd e2f7ff' : 'ffe08a f0b03f c9821f fff0bd', { цвет: н[1], сдвиг: 0 })) : рисуй(имя); }
+  if (!ц || !Object.hasOwn(ТЕЛО, имя)) return рисуй(имя);
+
+  if (имя === 'notebook') имя = 'book';
+
+  if (имя === 'keycard' || имя === 'keycardlight') имя = вОклаб(ц.цвет)[0] > .6 && ц.сдвиг >= 0 ? 'keycardlight' : 'keycard';
+  const тело = ТЕЛО[имя], список = Array.isArray(тело) ? тело[ц.металл ? 1 : 0] : тело, карта = палитра(список, ц);
+  if (ЗНАК[имя] && далеко('#' + ЗНАК[имя].split(' ')[0], ц.цвет) < .16) for (const [h, c] of одним(ЗНАК[имя], вОклаб(ц.цвет)[0] > .72 ? '#3a2a20' : '#fff6e8')) карта.has(h) || карта.set(h, c);
+  return красить(рисуй(имя), карта);
+}
+const КРАСИТСЯ = (  null && (ТЕЛО));
+
+
+
+;
+
+
 
 
 
@@ -100568,166 +102929,254 @@ function холст(окно, класс, рисуй, атрибуты = 'aria-h
   return `<svg class="${класс}" viewBox="${окно}" ${атрибуты}><defs>${опр}</defs>${тело}</svg>`;
 }
 
-const ВБОК = [0, 0, 1, 0], НАИСК = [0, 0, 1, 1];
-const ЗОЛОТО = ['#fff0b8', '#e2b552', '#8f611c'], СТАЛЬ = ['#f3f6fa', '#aab3bf', '#5a636f'], КОЖА = ['#a8683c', '#7a4524', '#4a2712'];
+const view_props_ = [0, 0, 1, 0], render_view_props_ = [0, 0, 1, 1];
+const render_view_props_0 = ['#fff0b8', '#e2b552', '#8f611c'], render_view_props_1 = ['#f3f6fa', '#aab3bf', '#5a636f'], render_view_props_2 = ['#a8683c', '#7a4524', '#4a2712'];
 
 const ПРЕДМЕТЫ = {
   map: ({ л }) => `<path d="M4 16l18-7 20 7 18-7v42l-18 7-20-7-18 7Z" fill="${л(['#f6ead0', '#d8c199'])}"/><path d="M22 9v42M42 16v42" stroke="#a58a5c" stroke-width="1.3"/><path d="M22 9l20 7v42l-20-7Z" fill="#8a6a3a" opacity=".16"/><path d="M5 30c7-4 11 2 17 0s9-8 20-5 11-3 17-4" fill="none" stroke="#6fa3c4" stroke-width="3"/><path d="M11 46c5-6 11-3 15-7s8 3 13 0 6-7 11-7" fill="none" stroke="#b3232f" stroke-width="2" stroke-dasharray="3.500 2.800"/><path d="M50 21c4 0 6.500 3 6.500 6 0 4-4 6-6.500 10-2.500-4-6.500-6-6.500-10 0-3 2.500-6 6.500-6Z" fill="#c8323c"/><circle cx="50" cy="27" r="2.300" fill="#fff"/>`,
-  card: ({ л }) => `<g transform="rotate(-9 32 36)"><rect x="6" y="21" width="52" height="33" rx="4" fill="#1d2b4d"/><rect x="4" y="17" width="52" height="33" rx="4" fill="${л(['#6d8fe0', '#3d55a8', '#26376f'], НАИСК)}"/><path d="M4 25h52v6H4Z" fill="#16203d"/><rect x="9" y="35" width="10" height="8" rx="1.500" fill="${л(ЗОЛОТО)}"/><path d="M9 39h10M14 35v8" stroke="#7a5216" stroke-width=".8"/><path d="M24 41h13" stroke="#d9e3ff" stroke-width="2" stroke-linecap="round"/><circle cx="45" cy="42" r="4" fill="#f0a24a"/><circle cx="50" cy="42" r="4" fill="#d9433f"/></g>`,
+  card: ({ л }) => `<g transform="rotate(-9 32 36)"><rect x="6" y="21" width="52" height="33" rx="4" fill="#1d2b4d"/><rect x="4" y="17" width="52" height="33" rx="4" fill="${л(['#6d8fe0', '#3d55a8', '#26376f'], render_view_props_)}"/><path d="M4 25h52v6H4Z" fill="#16203d"/><rect x="9" y="35" width="10" height="8" rx="1.500" fill="${л(render_view_props_0)}"/><path d="M9 39h10M14 35v8" stroke="#7a5216" stroke-width=".8"/><path d="M24 41h13" stroke="#d9e3ff" stroke-width="2" stroke-linecap="round"/><circle cx="45" cy="42" r="4" fill="#f0a24a"/><circle cx="50" cy="42" r="4" fill="#d9433f"/></g>`,
   cards: ({ л }) => `<g transform="rotate(-20 32 60)"><rect x="17" y="14" width="29" height="42" rx="3.500" fill="${л(['#a83242', '#6d1826'])}"/><path d="M21 18h21v34H21Z" fill="none" stroke="#f1c9a8" stroke-width="1.200"/></g><g transform="rotate(-3 32 60)"><rect x="18" y="12" width="29" height="43" rx="3.500" fill="#e9e2d6"/></g><g transform="rotate(14 32 60)"><rect x="19" y="11" width="29" height="43" rx="3.500" fill="${л(['#fffdf8', '#ece5d8'])}" stroke="#b9ae9c" stroke-width=".7"/><path d="M33.500 24c-4 5-8 7-8 11 0 4 5 5 7 2 0 3-1 4-3 5h8c-2-1-3-2-3-5 2 3 7 2 7-2 0-4-4-6-8-11Z" fill="#23202b"/><path d="M23 16.500c-1.500 2-3 2.500-3 4s2 2 3 .8c1 1.200 3 .7 3-.8s-1.500-2-3-4Z" fill="#23202b"/></g>`,
   flowers: ({ л, р }) => `<path d="M32 36 24 62M32 36v26M32 36l8 26" stroke="#4d7a45" stroke-width="2.400" stroke-linecap="round"/><path d="M18 34 50 34 41 60q-9 4-18 0Z" fill="${л(['#f3e6d0', '#cdb48c'])}"/><path d="M18 34 34 40 23 60ZM50 34 34 40 41 60Z" fill="#fff" opacity=".25"/><path d="M24 48h17l-1 4H25Z" fill="#c8425a"/>${[[20, 22, '#e8748c', '#a82e4c'], [44, 21, '#f0b45a', '#b8702c'], [32, 13, '#f6eef2', '#c9b4c4'], [31, 29, '#c9455e', '#7a1c34']].map(([x, y, а, б]) => `<g fill="${р([а, б], [.4, .35, .75])}">${[0, 72, 144, 216, 288].map(u => `<ellipse cx="${x}" cy="${y - 5.500}" rx="4.600" ry="5.600" transform="rotate(${u} ${x} ${y})"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="2.900" fill="#ffe08a"/>`).join('')}<path d="M10 33c5-5 9-4 11 0-4 3-8 3-11 0ZM54 32c-5-5-9-4-11 0 4 3 8 3 11 0Z" fill="#6f9a58"/>`,
-  candle: ({ л, р }) => `<circle cx="32" cy="15" r="14" fill="${р([['#ffe9a8', 0, .7], ['#ffc65a', 1, 0]], [.5, .5, .5])}"/><path d="M32 3c5 6 7 9 7 13a7 7 0 0 1-14 0c0-4 2-7 7-13Z" fill="#ff9f3a"/><path d="M32 9c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8Z" fill="#fff3c4"/><path d="M32 18v6" stroke="#3a2412" stroke-width="1.600"/><path d="M23 26q9-4 18 0v27H23Z" fill="${л(['#fff8e8', '#e6d3ac', '#c4aa7a'], ВБОК)}"/><path d="M23 26q9-4 18 0v5q-1 5-3 1-1 9-4 2-3 6-4-1-3 7-4 0-2 3-3-2Z" fill="#fffaf0"/><path d="M10 53h44l-5 8H15Z" fill="${л(ЗОЛОТО)}"/><path d="M53 56q7-6 8 0t-10 4" fill="none" stroke="#c49236" stroke-width="2.600"/>`,
-  potion: ({ л, р }) => `<path d="M26 6h12v15l12 23a12 12 0 0 1-10 18H24a12 12 0 0 1-10-18l12-23Z" fill="${л([['#e8f4f6', 0, .85], ['#9fc0c8', 1, .85]], ВБОК)}"/><path d="M20 36h24l5 10a11 11 0 0 1-9 15H24a11 11 0 0 1-9-15Z" fill="${р(['#b77cf0', '#6d2fb8', '#3a1470'], [.4, .3, .8])}"/><ellipse cx="32" cy="36" rx="12" ry="2.600" fill="#d9b3ff"/><circle cx="27" cy="47" r="2.400" fill="#e3c8ff"/><circle cx="36" cy="43" r="1.700" fill="#e3c8ff"/><circle cx="34" cy="53" r="3" fill="#cfa3ff"/><path d="M25 2h14v7H25Z" fill="${л(['#b98a58', '#7a5230'])}"/><path d="M24 10h16" stroke="#6b7f86" stroke-width="2.400" stroke-linecap="round"/><path d="M29 14v9l-9 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`,
+  candle: ({ л, р }) => `<circle cx="32" cy="15" r="14" fill="${р([['#ffe9a8', 0, .7], ['#ffc65a', 1, 0]], [.5, .5, .5])}"/><path d="M32 3c5 6 7 9 7 13a7 7 0 0 1-14 0c0-4 2-7 7-13Z" fill="#ff9f3a"/><path d="M32 9c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8Z" fill="#fff3c4"/><path d="M32 18v6" stroke="#3a2412" stroke-width="1.600"/><path d="M23 26q9-4 18 0v27H23Z" fill="${л(['#fff8e8', '#e6d3ac', '#c4aa7a'], view_props_)}"/><path d="M23 26q9-4 18 0v5q-1 5-3 1-1 9-4 2-3 6-4-1-3 7-4 0-2 3-3-2Z" fill="#fffaf0"/><path d="M10 53h44l-5 8H15Z" fill="${л(render_view_props_0)}"/><path d="M53 56q7-6 8 0t-10 4" fill="none" stroke="#c49236" stroke-width="2.600"/>`,
+  potion: ({ л, р }) => `<path d="M26 6h12v15l12 23a12 12 0 0 1-10 18H24a12 12 0 0 1-10-18l12-23Z" fill="${л([['#e8f4f6', 0, .85], ['#9fc0c8', 1, .85]], view_props_)}"/><path d="M20 36h24l5 10a11 11 0 0 1-9 15H24a11 11 0 0 1-9-15Z" fill="${р(['#b77cf0', '#6d2fb8', '#3a1470'], [.4, .3, .8])}"/><ellipse cx="32" cy="36" rx="12" ry="2.600" fill="#d9b3ff"/><circle cx="27" cy="47" r="2.400" fill="#e3c8ff"/><circle cx="36" cy="43" r="1.700" fill="#e3c8ff"/><circle cx="34" cy="53" r="3" fill="#cfa3ff"/><path d="M25 2h14v7H25Z" fill="${л(['#b98a58', '#7a5230'])}"/><path d="M24 10h16" stroke="#6b7f86" stroke-width="2.400" stroke-linecap="round"/><path d="M29 14v9l-9 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`,
   scroll: ({ л }) => `<path d="M14 10h36v42H14Z" fill="${л(['#f6e8c6', '#dcc391'])}"/><path d="M20 21h24M20 27h20M20 33h24M20 39h15" stroke="#7a5a30" stroke-width="1.700" stroke-linecap="round"/><path d="M9 5h46v10H9Z" fill="${л(['#fff3d4', '#d9bd86', '#a5844c'])}"/><path d="M9 49h46v10H9Z" fill="${л(['#fff3d4', '#d9bd86', '#a5844c'])}"/><path d="M5 4h5v12H5ZM54 4h5v12h-5ZM5 48h5v12H5ZM54 48h5v12h-5Z" fill="#7a4524"/><circle cx="43" cy="43" r="5" fill="#b3232f"/><circle cx="43" cy="43" r="3" fill="none" stroke="#6a0e18"/>`,
   blanket: ({ л }) => `<path d="M8 44h48q5 0 5 8t-5 9H8q-5 0-5-9t5-8Z" fill="${л(['#7d9ac8', '#4a6697'])}"/><path d="M8 28h47q5 0 5 8t-5 9H8q-5 0-5-9t5-8Z" fill="${л(['#eddcc2', '#c2a882'])}"/><path d="M9 11h45q6 0 6 9t-6 9H9q-6 0-6-9t6-9Z" fill="${л(['#d9707f', '#9a3a4e'])}"/><path d="M14 11.500v17M24 11v18M34 11v18M44 11v18M4 20h56" stroke="#f3c9c9" stroke-width="1.500" opacity=".7"/><path d="M8 52h46M8 36h45" stroke="#2a2a3a" stroke-width="1.200" opacity=".35"/><path d="M57 15v11M57 32v9M58 48v9" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".5"/>`,
   guitar: ({ л, р }) => `<g transform="rotate(28 32 34)"><path d="M29.500 1h5v32h-5Z" fill="#5a3315"/><path d="M27 0h10l-1 8h-8Z" fill="#8b5729"/><path d="M25.500 2h2M25.500 5.500h2M36.500 2h2M36.500 5.500h2" stroke="#d9dde4" stroke-width="2" stroke-linecap="round"/><path d="M32 26c6 0 10 3 10 8 0 3-2 4-1 7 4 2 6 6 6 10 0 8-7 12-15 12s-15-4-15-12c0-4 2-8 6-10 1-3-1-4-1-7 0-5 4-8 10-8Z" fill="${р(['#f0b45f', '#b86f2a', '#6d3a12'], [.4, .3, .85])}" stroke="#4a260c" stroke-width="1"/><circle cx="32" cy="42" r="5" fill="#24130a"/><path d="M26 54h12" stroke="#3a1c0a" stroke-width="3"/><path d="M30.800 8v46M33.200 8v46" stroke="#f6ead0" stroke-width=".8"/></g>`,
   disc: ({ л, р }) => `<path d="M4 8h38v50H4Z" fill="${л(['#d97a4a', '#8d3a4a'])}"/><path d="M9 47h20M9 52h13" stroke="#ffe0bd" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="34" r="23" fill="${р(['#3c3a44', '#17151b'], [.4, .35, .8])}"/><g fill="none" stroke="#57535f" stroke-width=".9"><circle cx="38" cy="34" r="19"/><circle cx="38" cy="34" r="15.500"/><circle cx="38" cy="34" r="12"/></g><circle cx="38" cy="34" r="8" fill="#e6bd66"/><circle cx="38" cy="34" r="1.800" fill="#17151b"/><path d="M22 26a18 18 0 0 1 8-8M54 42a18 18 0 0 1-8 8" fill="none" stroke="#d9d6e0" stroke-width="2.200" stroke-linecap="round"/>`,
-  pen: ({ л }) => `<g transform="rotate(38 32 34)"><path d="M27 6q5-6 10 0v38H27Z" fill="${л(['#7088c8', '#34478a', '#1c2757'], ВБОК)}"/><path d="M27 20h10v4H27Z" fill="#e2b552"/><path d="M27 44h10l-4 15q-1 3-2 0Z" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M32 47v10" stroke="#3a424d" stroke-width="1"/><path d="M36.500 9q4 1 4 5v12" fill="none" stroke="#e2b552" stroke-width="2" stroke-linecap="round"/><path d="M29.500 8v32" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".5"/></g><path d="M5 59q6-5 11-1t10-1" fill="none" stroke="#7088c8" stroke-width="2" stroke-linecap="round"/>`,
-  compass: ({ л, р }) => `<circle cx="32" cy="7" r="5" fill="none" stroke="#c49236" stroke-width="2.600"/><circle cx="32" cy="36" r="25" fill="${л(ЗОЛОТО, НАИСК)}"/><circle cx="32" cy="36" r="20.500" fill="${р(['#fffaf0', '#e3d3b0'], [.4, .3, .9])}"/><path d="M32 17.500v4M32 50.500v4M13.500 36h4M46.500 36h4" stroke="#4a3520" stroke-width="2.200"/><path d="M42 24 35 38.500 29 33.500Z" fill="#c8323c"/><path d="M22 48 29 33.500 35 38.500Z" fill="#3f4a5c"/><circle cx="32" cy="36" r="2.300" fill="#7a5216"/>`,
+  pen: ({ л }) => `<g transform="rotate(38 32 34)"><path d="M27 6q5-6 10 0v38H27Z" fill="${л(['#7088c8', '#34478a', '#1c2757'], view_props_)}"/><path d="M27 20h10v4H27Z" fill="#e2b552"/><path d="M27 44h10l-4 15q-1 3-2 0Z" fill="${л(render_view_props_1, view_props_)}"/><path d="M32 47v10" stroke="#3a424d" stroke-width="1"/><path d="M36.500 9q4 1 4 5v12" fill="none" stroke="#e2b552" stroke-width="2" stroke-linecap="round"/><path d="M29.500 8v32" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".5"/></g><path d="M5 59q6-5 11-1t10-1" fill="none" stroke="#7088c8" stroke-width="2" stroke-linecap="round"/>`,
+  compass: ({ л, р }) => `<circle cx="32" cy="7" r="5" fill="none" stroke="#c49236" stroke-width="2.600"/><circle cx="32" cy="36" r="25" fill="${л(render_view_props_0, render_view_props_)}"/><circle cx="32" cy="36" r="20.500" fill="${р(['#fffaf0', '#e3d3b0'], [.4, .3, .9])}"/><path d="M32 17.500v4M32 50.500v4M13.500 36h4M46.500 36h4" stroke="#4a3520" stroke-width="2.200"/><path d="M42 24 35 38.500 29 33.500Z" fill="#c8323c"/><path d="M22 48 29 33.500 35 38.500Z" fill="#3f4a5c"/><circle cx="32" cy="36" r="2.300" fill="#7a5216"/>`,
   crystal: ({ л }) => `<path d="M32 3 45 19 40 58H24L19 19Z" fill="${л(['#d6f1ff', '#7fb9e6', '#3f6db0'])}"/><path d="M32 3 27 21l3 37h-6L19 19ZM27 21l5-18 13 16Z" fill="#fff" opacity=".45"/><path d="M15 32 21 41 22 58H10L7 41Z" fill="${л(['#c4e4fb', '#5a8fc8'])}"/><path d="M50 30 57 40 54 58H42L43 39Z" fill="${л(['#b4dcf8', '#4f82bd'])}"/><path d="M4 58h56l-6 4H10Z" fill="#5b5462"/>`,
-  shield: ({ л }) => `<path d="M32 4q12 7 24 6c1 24-5 42-24 52C13 52 7 34 8 10q12 1 24-6Z" fill="${л(СТАЛЬ, НАИСК)}"/><path d="M32 10q9 5 18 5c0 19-4 32-18 40-14-8-18-21-18-40q9 0 18-5Z" fill="${л(['#a83242', '#6d1826'])}"/><path d="M32 10v45M14.500 27h35" stroke="#e8c26a" stroke-width="4"/><circle cx="32" cy="27" r="6" fill="${л(ЗОЛОТО)}"/>`,
+  shield: ({ л }) => `<path d="M32 4q12 7 24 6c1 24-5 42-24 52C13 52 7 34 8 10q12 1 24-6Z" fill="${л(render_view_props_1, render_view_props_)}"/><path d="M32 10q9 5 18 5c0 19-4 32-18 40-14-8-18-21-18-40q9 0 18-5Z" fill="${л(['#a83242', '#6d1826'])}"/><path d="M32 10v45M14.500 27h35" stroke="#e8c26a" stroke-width="4"/><circle cx="32" cy="27" r="6" fill="${л(render_view_props_0)}"/>`,
   bow: ({ л }) => `<path d="M14 4C44 12 50 40 42 61" fill="none" stroke="${л(['#a8683c', '#5a3015'])}" stroke-width="5" stroke-linecap="round"/><path d="M14 4 42 61" stroke="#e9dcc2" stroke-width="1.300"/><path d="M8 48 53 16" stroke="#c9a06a" stroke-width="2.600"/><path d="M60 11 48.500 14 54 21.500Z" fill="#cfd6df"/><path d="M4 45 13 39.500 15 43 8 53Z" fill="#c8425a"/><path d="M39 24q5 6 6 12" stroke="#2f190a" stroke-width="6"/>`,
-  staff: ({ л, р }) => `<path d="M27 22h6l3 40h-8Z" fill="${л(['#a8683c', '#4a2712'], ВБОК)}"/><path d="M30 26C16 24 14 8 24 3M31 26C46 24 48 8 38 3" fill="none" stroke="#7a4524" stroke-width="4.500" stroke-linecap="round"/><circle cx="31" cy="13" r="8.500" fill="${р(['#d9f6ff', '#58b0d9', '#1f5a8c'], [.35, .3, .8])}"/><circle cx="28" cy="10" r="2.200" fill="#fff"/><path d="M27 32h7M27.500 36h7" stroke="#e2b552" stroke-width="2.400"/>`,
-  chain: ({ л }) => `<g fill="none" stroke-linecap="round"><g stroke="#4a525e" stroke-width="7"><circle cx="16" cy="40" r="12"/><circle cx="48" cy="40" r="12"/></g><g stroke="${л(СТАЛЬ, НАИСК)}" stroke-width="5"><circle cx="16" cy="40" r="12"/><circle cx="48" cy="40" r="12"/></g><path d="M18 27q2-13 9-12M46 27q-2-13-9-12M28 14h8" stroke="#8b95a3" stroke-width="4"/></g>`,
+  staff: ({ л, р }) => `<path d="M27 22h6l3 40h-8Z" fill="${л(['#a8683c', '#4a2712'], view_props_)}"/><path d="M30 26C16 24 14 8 24 3M31 26C46 24 48 8 38 3" fill="none" stroke="#7a4524" stroke-width="4.500" stroke-linecap="round"/><circle cx="31" cy="13" r="8.500" fill="${р(['#d9f6ff', '#58b0d9', '#1f5a8c'], [.35, .3, .8])}"/><circle cx="28" cy="10" r="2.200" fill="#fff"/><path d="M27 32h7M27.500 36h7" stroke="#e2b552" stroke-width="2.400"/>`,
+  chain: ({ л }) => `<g fill="none" stroke-linecap="round"><g stroke="#4a525e" stroke-width="7"><circle cx="16" cy="40" r="12"/><circle cx="48" cy="40" r="12"/></g><g stroke="${л(render_view_props_1, render_view_props_)}" stroke-width="5"><circle cx="16" cy="40" r="12"/><circle cx="48" cy="40" r="12"/></g><path d="M18 27q2-13 9-12M46 27q-2-13-9-12M28 14h8" stroke="#8b95a3" stroke-width="4"/></g>`,
   aid: ({ л }) => `<path d="M22 16v-6q0-3 3-3h14q3 0 3 3v6" fill="none" stroke="#8a2530" stroke-width="4"/><rect x="4" y="15" width="56" height="45" rx="6" fill="${л(['#fbf8f5', '#d3ccc8'])}"/><path d="M4 34h56v4H4Z" fill="#b8aeaa"/><path d="M27 23h10v8h8v10h-8v8H27v-8h-8V31h8Z" fill="${л(['#e0525a', '#a8232f'])}"/>`,
-  medal: ({ л, р }) => `<path d="M16 3h12l6 24h-9ZM48 3H36l-6 24h9Z" fill="${л(['#5a74b8', '#2f4180'])}"/><path d="M21 3h3l6 24h-3ZM43 3h-3l-6 24h3Z" fill="#f0e6d0"/><circle cx="32" cy="43" r="18" fill="${р(ЗОЛОТО, [.38, .3, .85])}"/><circle cx="32" cy="43" r="13.500" fill="none" stroke="#8f611c" stroke-width="1.600"/><path d="m32 33 3 6.500 7 .7-5.300 4.700 1.600 7L32 48.200l-6.300 3.700 1.600-7-5.300-4.700 7-.7Z" fill="#fff0b8" stroke="#8f611c" stroke-width=".8"/>`,
-  scissors: ({ л }) => `<path d="M42 3 29 37l4 4L48 9ZM22 3l13 34-4 4L16 9Z" fill="${л(СТАЛЬ, ВБОК)}"/><circle cx="32" cy="35" r="2.200" fill="#4a525e"/><g fill="none" stroke="#c8323c" stroke-width="5"><ellipse cx="21" cy="51" rx="8" ry="9" transform="rotate(24 21 51)"/><ellipse cx="43" cy="51" rx="8" ry="9" transform="rotate(-24 43 51)"/></g>`,
-  pot: ({ л }) => `<path d="M8 28h48v24q0 9-9 9H17q-9 0-9-9Z" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M3 32h6v8H3ZM55 32h6v8h-6Z" fill="#3a424d"/><path d="M6 23q26-14 52 0v6H6Z" fill="${л(['#dfe5ec', '#8b95a3'])}"/><circle cx="32" cy="12.500" r="4" fill="#3a424d"/><path d="M15 33v18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`,
+  medal: ({ л, р }) => `<path d="M16 3h12l6 24h-9ZM48 3H36l-6 24h9Z" fill="${л(['#5a74b8', '#2f4180'])}"/><path d="M21 3h3l6 24h-3ZM43 3h-3l-6 24h3Z" fill="#f0e6d0"/><circle cx="32" cy="43" r="18" fill="${р(render_view_props_0, [.38, .3, .85])}"/><circle cx="32" cy="43" r="13.500" fill="none" stroke="#8f611c" stroke-width="1.600"/><path d="m32 33 3 6.500 7 .7-5.300 4.700 1.600 7L32 48.200l-6.300 3.700 1.600-7-5.300-4.700 7-.7Z" fill="#fff0b8" stroke="#8f611c" stroke-width=".8"/>`,
+  scissors: ({ л }) => `<path d="M42 3 29 37l4 4L48 9ZM22 3l13 34-4 4L16 9Z" fill="${л(render_view_props_1, view_props_)}"/><circle cx="32" cy="35" r="2.200" fill="#4a525e"/><g fill="none" stroke="#c8323c" stroke-width="5"><ellipse cx="21" cy="51" rx="8" ry="9" transform="rotate(24 21 51)"/><ellipse cx="43" cy="51" rx="8" ry="9" transform="rotate(-24 43 51)"/></g>`,
+  pot: ({ л }) => `<path d="M8 28h48v24q0 9-9 9H17q-9 0-9-9Z" fill="${л(render_view_props_1, view_props_)}"/><path d="M3 32h6v8H3ZM55 32h6v8h-6Z" fill="#3a424d"/><path d="M6 23q26-14 52 0v6H6Z" fill="${л(['#dfe5ec', '#8b95a3'])}"/><circle cx="32" cy="12.500" r="4" fill="#3a424d"/><path d="M15 33v18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`,
   rope: ({ л }) => `<g fill="none" stroke-linecap="round"><g stroke="#7a5528" stroke-width="9"><ellipse cx="32" cy="42" rx="24" ry="13"/><ellipse cx="32" cy="32" rx="24" ry="13"/><ellipse cx="32" cy="22" rx="24" ry="13"/></g><g stroke="${л(['#e8c890', '#b98d4e'])}" stroke-width="6.500"><ellipse cx="32" cy="42" rx="24" ry="13"/><ellipse cx="32" cy="32" rx="24" ry="13"/><ellipse cx="32" cy="22" rx="24" ry="13"/><path d="M52 46q4 8-4 13"/></g><g stroke="#8a6230" stroke-width="1.200"><ellipse cx="32" cy="42" rx="24" ry="13" stroke-dasharray="1.500 5"/><ellipse cx="32" cy="32" rx="24" ry="13" stroke-dasharray="1.500 5"/><ellipse cx="32" cy="22" rx="24" ry="13" stroke-dasharray="1.500 5"/></g></g>`,
-  axe: ({ л }) => `<g transform="rotate(20 32 34)"><path d="M29 4h7l1 56h-9Z" fill="${л(['#b97a44', '#6b3f1d'], ВБОК)}"/><path d="M36 9C48 4 56 8 59 19 56 28 48 32 36 27ZM29 11h-9v14h9Z" fill="${л(СТАЛЬ)}"/><path d="M55 9.500C58 13 59 16 59 19s-1 6-4 9" fill="none" stroke="#fff" stroke-width="2"/></g>`,
+  axe: ({ л }) => `<g transform="rotate(20 32 34)"><path d="M29 4h7l1 56h-9Z" fill="${л(['#b97a44', '#6b3f1d'], view_props_)}"/><path d="M36 9C48 4 56 8 59 19 56 28 48 32 36 27ZM29 11h-9v14h9Z" fill="${л(render_view_props_1)}"/><path d="M55 9.500C58 13 59 16 59 19s-1 6-4 9" fill="none" stroke="#fff" stroke-width="2"/></g>`,
   comb: ({ л }) => `<g transform="rotate(-18 32 32)"><path d="M6 18q0-7 7-7h38q7 0 7 7v9H6Z" fill="${л(['#d9a06a', '#8f5a2c'])}"/><path d="M8 27v25M13 27v25M18 27v25M23 27v25M28 27v25M33 27v25M38 27v25M43 27v25M48 27v25M54 27v25" stroke="#a86f3a" stroke-width="3" stroke-linecap="round"/><path d="M12 16h38" stroke="#ffe0b8" stroke-width="2" stroke-linecap="round"/></g>`,
   paper: ({ л }) => `<g transform="rotate(-5 32 34)"><path d="M14 6h36v52H14Z" fill="#cfc5b4" transform="rotate(8 32 34)"/><path d="M12 4h30l9 9v47H12Z" fill="${л(['#fffdf8', '#e9e0d0'])}"/><path d="M42 4v9h9Z" fill="#c4b79e"/><path d="M18 14h18M18 22h27M18 28h27M18 34h22" stroke="#6f6578" stroke-width="1.900" stroke-linecap="round"/><path d="M19 50q5-9 7-3t5-1 8 1" fill="none" stroke="#3c54a0" stroke-width="1.900" stroke-linecap="round"/><circle cx="43" cy="47" r="5" fill="none" stroke="#b3232f" stroke-width="1.800"/></g>`,
-  pin: ({ л, р }) => `<g transform="rotate(28 32 34)"><path d="M39 13V46c0 8-2.500 13-7.500 13-4 0-6.500-2.800-6.500-6.200s2.600-5.800 6-5.800 5 2.200 5 4.600" fill="none" stroke="#4a525d" stroke-width="4.600" stroke-linecap="round"/><path d="M39 13V46c0 8-2.500 13-7.500 13-4 0-6.500-2.800-6.500-6.200s2.600-5.800 6-5.800 5 2.200 5 4.600" fill="none" stroke="${л(['#ffffff', '#c3cbd6', '#8a94a2'], ВБОК)}" stroke-width="3.200" stroke-linecap="round"/><path d="M26.700 52 25 15" stroke="#4a525d" stroke-width="3.800" stroke-linecap="round"/><path d="M26.500 51 24.900 15" stroke="${л(['#ffffff', '#b4bdc9'], ВБОК)}" stroke-width="2.500" stroke-linecap="round"/>`
-    + `<path d="M20 17V10.500C20 5.500 24.500 2 32 2s12 3.500 12 8.500V17c0 2-1.300 3-3 3-2.200 0-2.600-1.800-4.500-1.800h-9C25.600 18.200 25.200 20 23 20c-1.700 0-3-1-3-3Z" fill="${л(ЗОЛОТО, НАИСК)}" stroke="#7a5216" stroke-width=".9"/><path d="M24 11.500c.6-3.500 3.500-5.400 7.500-5.600" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" opacity=".8"/><circle cx="36.500" cy="11.500" r="2.600" fill="${р(['#ff9a9a', '#b3232f', '#5e0c16'])}"/></g>`,
+  pin: ({ л, р }) => `<g transform="rotate(28 32 34)"><path d="M39 13V46c0 8-2.500 13-7.500 13-4 0-6.500-2.800-6.500-6.200s2.600-5.800 6-5.800 5 2.200 5 4.600" fill="none" stroke="#4a525d" stroke-width="4.600" stroke-linecap="round"/><path d="M39 13V46c0 8-2.500 13-7.500 13-4 0-6.500-2.800-6.500-6.200s2.600-5.800 6-5.800 5 2.200 5 4.600" fill="none" stroke="${л(['#ffffff', '#c3cbd6', '#8a94a2'], view_props_)}" stroke-width="3.200" stroke-linecap="round"/><path d="M26.700 52 25 15" stroke="#4a525d" stroke-width="3.800" stroke-linecap="round"/><path d="M26.500 51 24.900 15" stroke="${л(['#ffffff', '#b4bdc9'], view_props_)}" stroke-width="2.500" stroke-linecap="round"/>`
+    + `<path d="M20 17V10.500C20 5.500 24.500 2 32 2s12 3.500 12 8.500V17c0 2-1.300 3-3 3-2.200 0-2.600-1.800-4.500-1.800h-9C25.600 18.200 25.200 20 23 20c-1.700 0-3-1-3-3Z" fill="${л(render_view_props_0, render_view_props_)}" stroke="#7a5216" stroke-width=".9"/><path d="M24 11.500c.6-3.500 3.500-5.400 7.500-5.600" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" opacity=".8"/><circle cx="36.500" cy="11.500" r="2.600" fill="${р(['#ff9a9a', '#b3232f', '#5e0c16'])}"/></g>`,
   folder: ({ л }) => `<path d="M5 15a3 3 0 0 1 3-3h15.500l5 6H56a3 3 0 0 1 3 3v37H5Z" fill="${л(['#b98a4a', '#7e5626'])}"/><g transform="rotate(-4 32 30)"><path d="M12 8h36v34H12Z" fill="#d9cfbd"/></g><g transform="rotate(3 32 30)"><path d="M15 6h31l7 7v30H15Z" fill="${л(['#fffdf8', '#ece3d3'])}"/><path d="M46 6v7h7Z" fill="#c4b79e"/><path d="M20 13h19M20 18h27M20 23h27" stroke="#756b80" stroke-width="1.800" stroke-linecap="round"/></g>`
     + `<path d="M2.500 28.500A2.500 2.500 0 0 1 5 26h54a2.500 2.500 0 0 1 2.500 2.800l-3.700 30A3.500 3.500 0 0 1 54.300 62H9.700a3.500 3.500 0 0 1-3.500-3.200Z" fill="${л(['#f3cf8c', '#dcab5c', '#b98236'])}"/><path d="M5 28.500h54" stroke="#fff3d6" stroke-width="1.300" opacity=".8"/><rect x="12" y="35" width="24" height="12" rx="1.500" fill="#fffaf0"/><path d="M15.500 39h17M15.500 43h11" stroke="#8a6a3c" stroke-width="1.600" stroke-linecap="round"/><path d="M48 36c-6 5-6 11 0 15M48 36c6 5 6 11 0 15" fill="none" stroke="#8f2431" stroke-width="1.400"/><circle cx="48" cy="36" r="3.400" fill="#b3232f"/><circle cx="48" cy="51" r="3.400" fill="#b3232f"/><circle cx="47.200" cy="35.200" r="1" fill="#ffb3b3"/><circle cx="47.200" cy="50.200" r="1" fill="#ffb3b3"/>`,
-  goblet: ({ л, р }) => `<ellipse cx="32" cy="58.500" rx="14.500" ry="3.700" fill="${л(['#eef4fa', '#9fb0c4'], ВБОК)}" stroke="#7d8fa5" stroke-width=".9"/><path d="M30.300 34h3.400l.7 17c.2 3.500 3 5 6.600 6.300H23c3.600-1.300 6.400-2.800 6.600-6.300Z" fill="${л(['#8fa2b8', '#f6fafd', '#b3c2d2', '#8496ab'], ВБОК)}"/><path d="M17.500 3h29c3 15-1.500 32-14.500 32S14.500 18 17.500 3Z" fill="${л(['#dfe9f3', '#ffffff', '#c6d4e2'], ВБОК)}" opacity=".62"/><path d="M16.500 14.500h31c.2 10.500-5 18.700-15.500 18.700S16.300 25 16.500 14.500Z" fill="${л(['#c02a44', '#8a1730', '#4f0a1c'], НАИСК)}"/><ellipse cx="32" cy="14.500" rx="15.500" ry="3.200" fill="${р(['#f0738a', '#a81f3a'], [.4, .4, .7])}"/>`
+  goblet: ({ л, р }) => `<ellipse cx="32" cy="58.500" rx="14.500" ry="3.700" fill="${л(['#eef4fa', '#9fb0c4'], view_props_)}" stroke="#7d8fa5" stroke-width=".9"/><path d="M30.300 34h3.400l.7 17c.2 3.500 3 5 6.600 6.300H23c3.600-1.300 6.400-2.800 6.600-6.300Z" fill="${л(['#8fa2b8', '#f6fafd', '#b3c2d2', '#8496ab'], view_props_)}"/><path d="M17.500 3h29c3 15-1.500 32-14.500 32S14.500 18 17.500 3Z" fill="${л(['#dfe9f3', '#ffffff', '#c6d4e2'], view_props_)}" opacity=".62"/><path d="M16.500 14.500h31c.2 10.500-5 18.700-15.500 18.700S16.300 25 16.500 14.500Z" fill="${л(['#c02a44', '#8a1730', '#4f0a1c'], render_view_props_)}"/><ellipse cx="32" cy="14.500" rx="15.500" ry="3.200" fill="${р(['#f0738a', '#a81f3a'], [.4, .4, .7])}"/>`
     + `<path d="M17.500 3h29c3 15-1.500 32-14.500 32S14.500 18 17.500 3Z" fill="none" stroke="#8496ab" stroke-width="1.200"/><ellipse cx="32" cy="3.400" rx="14.500" ry="2" fill="none" stroke="#a9b8c8" stroke-width="1"/><path d="M20.500 8c-.8 8 .6 15 4.500 20" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".75"/><path d="M43.700 9c.2 4 0 7-.7 10" fill="none" stroke="#fff" stroke-width="1.400" stroke-linecap="round" opacity=".5"/>`,
-  lighter: ({ л, р }) => `<path d="M25 21c-6.500-3.500-6.500-10.500-1-15 .4 2.600 1.500 3.600 3 4.200-.4-3.500.6-6.700 3.500-9.200 0 5 5 7.300 5 13 0 3.600-2.500 6-5.500 7Z" fill="${л(['#ffd25e', '#ff8a2a', '#e04a1a'])}"/><path d="M26.500 20.500c-2.800-2-2.600-5 0-7.500.5 1.500 1.500 2 2.500 2 .5 2.500 1 4-.5 5.500Z" fill="#fff6cf"/><g transform="rotate(24 44 32)"><path d="M44 15a4 4 0 0 1 4-4h10a3 3 0 0 1 3 3v18H44Z" fill="${л(['#8d97a5', '#eef2f6', '#a4adb9', '#5f6977'], ВБОК)}" stroke="#4a525d" stroke-width=".8"/><path d="M47.500 15v13" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".7"/></g>`
-    + `<rect x="19" y="20" width="19" height="13" rx="1.500" fill="${л(СТАЛЬ, ВБОК)}" stroke="#4a525d" stroke-width=".8"/><g fill="#39414c"><circle cx="23" cy="24" r="1.300"/><circle cx="27.500" cy="24" r="1.300"/><circle cx="23" cy="28.300" r="1.300"/><circle cx="27.500" cy="28.300" r="1.300"/></g><circle cx="35.500" cy="22.500" r="4.300" fill="${р(['#c9d0da', '#5a636f'])}" stroke="#39414c" stroke-width="1.200" stroke-dasharray="1.300 1"/><path d="M14 32h30v27a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3Z" fill="${л(['#7d8795', '#f3f6fa', '#b9c1cc', '#8993a1', '#5a636f'], ВБОК)}" stroke="#4a525d" stroke-width=".8"/><path d="M14 35.500h30" stroke="#5a636f" stroke-width=".9" opacity=".6"/><path d="M29 41l6 7-6 8-6-8Z" fill="none" stroke="#5f6977" stroke-width="1.400"/><path d="M29 45l2.700 3.100L29 51.700l-2.700-3.600Z" fill="#8a94a2"/><path d="M18 38v19" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity=".75"/>`,
-  radio: ({ л }) => `<path d="M44 4c4 2.500 6 6 6 10.500M40.500 8.500c2.200 1.500 3.300 3.500 3.300 6" fill="none" stroke="#e2a13a" stroke-width="2.300" stroke-linecap="round"/><rect x="20.500" y="1.500" width="6" height="22" rx="2.600" fill="${л(['#4b5361', '#20242c'], ВБОК)}"/><path d="M22.300 4v15" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".35"/><rect x="33" y="14" width="9" height="7" rx="2" fill="${л(['#59616f', '#aab3bf', '#3a414c'], ВБОК)}"/><path d="M12.500 32h4v13h-4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="#d9772a"/><rect x="15" y="19" width="34" height="43" rx="6" fill="${л(['#5d6675', '#353c47', '#20252d'], НАИСК)}" stroke="#14171c" stroke-width=".9"/>`
+  lighter: ({ л, р }) => `<path d="M25 21c-6.500-3.500-6.500-10.500-1-15 .4 2.600 1.500 3.600 3 4.200-.4-3.500.6-6.700 3.500-9.200 0 5 5 7.300 5 13 0 3.600-2.500 6-5.500 7Z" fill="${л(['#ffd25e', '#ff8a2a', '#e04a1a'])}"/><path d="M26.500 20.500c-2.800-2-2.600-5 0-7.500.5 1.500 1.500 2 2.500 2 .5 2.500 1 4-.5 5.500Z" fill="#fff6cf"/><g transform="rotate(24 44 32)"><path d="M44 15a4 4 0 0 1 4-4h10a3 3 0 0 1 3 3v18H44Z" fill="${л(['#8d97a5', '#eef2f6', '#a4adb9', '#5f6977'], view_props_)}" stroke="#4a525d" stroke-width=".8"/><path d="M47.500 15v13" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".7"/></g>`
+    + `<rect x="19" y="20" width="19" height="13" rx="1.500" fill="${л(render_view_props_1, view_props_)}" stroke="#4a525d" stroke-width=".8"/><g fill="#39414c"><circle cx="23" cy="24" r="1.300"/><circle cx="27.500" cy="24" r="1.300"/><circle cx="23" cy="28.300" r="1.300"/><circle cx="27.500" cy="28.300" r="1.300"/></g><circle cx="35.500" cy="22.500" r="4.300" fill="${р(['#c9d0da', '#5a636f'])}" stroke="#39414c" stroke-width="1.200" stroke-dasharray="1.300 1"/><path d="M14 32h30v27a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3Z" fill="${л(['#7d8795', '#f3f6fa', '#b9c1cc', '#8993a1', '#5a636f'], view_props_)}" stroke="#4a525d" stroke-width=".8"/><path d="M14 35.500h30" stroke="#5a636f" stroke-width=".9" opacity=".6"/><path d="M29 41l6 7-6 8-6-8Z" fill="none" stroke="#5f6977" stroke-width="1.400"/><path d="M29 45l2.700 3.100L29 51.700l-2.700-3.600Z" fill="#8a94a2"/><path d="M18 38v19" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity=".75"/>`,
+  radio: ({ л }) => `<path d="M44 4c4 2.500 6 6 6 10.500M40.500 8.500c2.200 1.500 3.300 3.500 3.300 6" fill="none" stroke="#e2a13a" stroke-width="2.300" stroke-linecap="round"/><rect x="20.500" y="1.500" width="6" height="22" rx="2.600" fill="${л(['#4b5361', '#20242c'], view_props_)}"/><path d="M22.300 4v15" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".35"/><rect x="33" y="14" width="9" height="7" rx="2" fill="${л(['#59616f', '#aab3bf', '#3a414c'], view_props_)}"/><path d="M12.500 32h4v13h-4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="#d9772a"/><rect x="15" y="19" width="34" height="43" rx="6" fill="${л(['#5d6675', '#353c47', '#20252d'], render_view_props_)}" stroke="#14171c" stroke-width=".9"/>`
     + `<rect x="20" y="24" width="24" height="11.500" rx="2" fill="${л(['#c9f0b8', '#7fbf86'])}" stroke="#14171c" stroke-width="1"/><path d="M23.500 28h8M23.500 31.700h12" stroke="#1f4a30" stroke-width="1.700" stroke-linecap="round"/><path d="M38.500 32.500v-2M41 32.500v-4.500" stroke="#1f4a30" stroke-width="1.700"/><path d="M22 41h20M22 45h20M22 49h20M22 53h20" stroke="#0f1216" stroke-width="2.100" stroke-linecap="round"/><circle cx="23" cy="57.700" r="1.700" fill="#e04a3a"/><path d="M18 24v32" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".28"/>`,
-  napkin: ({ л }) => `<path d="M18 33C16 24 21 21 19 11c5 2 7-1 10-7 3 5 7 5 9 3 0 6 4 8 8 8-4 6-1 11-1 18Z" fill="${л(['#ffffff', '#e8edf4', '#c6d0dd'], НАИСК)}" stroke="#a9b6c6" stroke-width=".9"/><path d="M29 8c-2 8 1 15-2 24M37.500 11c-3 7 1 13-1.500 21M22.500 17c2 5-.5 10 .8 15" fill="none" stroke="#aab7c7" stroke-width="1.300" stroke-linecap="round"/><path d="M4 31 14 25h36l10 6v27a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="${л(['#8fc0d8', '#5b94b5', '#3d6f92'])}"/><path d="M4 31 14 25h36l10 6Z" fill="${л(['#c6e2ee', '#93c3d9'])}"/><path d="M17 32.500c0-3 6-4.500 15-4.500s15 1.500 15 4.500Z" fill="#2f5876"/><path d="M18 32C18 27 46 27 46 32Z" fill="#f5f8fb"/>`
+  napkin: ({ л }) => `<path d="M18 33C16 24 21 21 19 11c5 2 7-1 10-7 3 5 7 5 9 3 0 6 4 8 8 8-4 6-1 11-1 18Z" fill="${л(['#ffffff', '#e8edf4', '#c6d0dd'], render_view_props_)}" stroke="#a9b6c6" stroke-width=".9"/><path d="M29 8c-2 8 1 15-2 24M37.500 11c-3 7 1 13-1.500 21M22.500 17c2 5-.5 10 .8 15" fill="none" stroke="#aab7c7" stroke-width="1.300" stroke-linecap="round"/><path d="M4 31 14 25h36l10 6v27a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="${л(['#8fc0d8', '#5b94b5', '#3d6f92'])}"/><path d="M4 31 14 25h36l10 6Z" fill="${л(['#c6e2ee', '#93c3d9'])}"/><path d="M17 32.500c0-3 6-4.500 15-4.500s15 1.500 15 4.500Z" fill="#2f5876"/><path d="M18 32C18 27 46 27 46 32Z" fill="#f5f8fb"/>`
     + `<path d="M4 31h56" stroke="#e6f3f9" stroke-width="1.200" opacity=".8"/><g fill="none" stroke="#e6f3f9" stroke-width="1.700" stroke-linecap="round"><path d="M32 39v12M26.500 42l11 6M37.500 42l-11 6"/><path d="M14 41v8M10.500 43l7 4M17.500 43l-7 4M50 41v8M46.500 43l7 4M53.500 43l-7 4" opacity=".75"/></g><path d="M7 56h50" stroke="#e6f3f9" stroke-width="1.300" stroke-dasharray="3 2.400" opacity=".7"/>`,
-  notebook: ({ л }) => `<g transform="rotate(-5 32 34)"><rect x="12" y="9" width="42" height="53" rx="3" fill="${л(['#4d6a8f', '#22344f'], НАИСК)}"/><path d="M10 8h40v46l-8 7H10Z" fill="${л(['#fffdf6', '#ece2cf'])}"/><path d="M50 54l-8 7v-7Z" fill="#c4b79e"/><path d="M15 22h30M15 29h30M15 36h30M15 43h30M15 50h22" stroke="#b9c9dc" stroke-width="1.200"/><path d="M15 48c5-14 9-15 12-8s5 2 7-3 5-7 10-9" fill="none" stroke="#54496b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="22" r="4" fill="none" stroke="#54496b" stroke-width="1.700"/>`
-    + `${[15, 22, 29, 36, 43].map(x => `<circle cx="${x}" cy="13" r="1.700" fill="#6f6578"/><path d="M${x} 13c-3-2-3-9 .6-9s2.600 6-.2 8.500" fill="none" stroke="#59616f" stroke-width="2"/><path d="M${x - 1.500} 7.500c.4-1.500 1-2.300 1.900-2.400" fill="none" stroke="#e9edf3" stroke-width=".9"/>`).join('')}</g><g transform="rotate(24 54 34)"><path d="M50.500 14h7v34h-7Z" fill="${л(['#ffd76a', '#e2a13a', '#a96a1c'], ВБОК)}"/><path d="M50.500 14v-3a3.500 3.500 0 0 1 7 0v3Z" fill="#d4647a"/><path d="M50.500 13h7v3.500h-7Z" fill="#c3cbd6"/><path d="M50.500 48h7L54 57.500Z" fill="#f0d3a8"/><path d="M52.800 54.200h2.400L54 57.500Z" fill="#2f2a36"/></g>`,
+  notebook: ({ л }) => `<g transform="rotate(-5 32 34)"><rect x="12" y="9" width="42" height="53" rx="3" fill="${л(['#4d6a8f', '#22344f'], render_view_props_)}"/><path d="M10 8h40v46l-8 7H10Z" fill="${л(['#fffdf6', '#ece2cf'])}"/><path d="M50 54l-8 7v-7Z" fill="#c4b79e"/><path d="M15 22h30M15 29h30M15 36h30M15 43h30M15 50h22" stroke="#b9c9dc" stroke-width="1.200"/><path d="M15 48c5-14 9-15 12-8s5 2 7-3 5-7 10-9" fill="none" stroke="#54496b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="22" r="4" fill="none" stroke="#54496b" stroke-width="1.700"/>`
+    + `${[15, 22, 29, 36, 43].map(x => `<circle cx="${x}" cy="13" r="1.700" fill="#6f6578"/><path d="M${x} 13c-3-2-3-9 .6-9s2.600 6-.2 8.500" fill="none" stroke="#59616f" stroke-width="2"/><path d="M${x - 1.500} 7.500c.4-1.500 1-2.300 1.900-2.400" fill="none" stroke="#e9edf3" stroke-width=".9"/>`).join('')}</g><g transform="rotate(24 54 34)"><path d="M50.500 14h7v34h-7Z" fill="${л(['#ffd76a', '#e2a13a', '#a96a1c'], view_props_)}"/><path d="M50.500 14v-3a3.500 3.500 0 0 1 7 0v3Z" fill="#d4647a"/><path d="M50.500 13h7v3.500h-7Z" fill="#c3cbd6"/><path d="M50.500 48h7L54 57.500Z" fill="#f0d3a8"/><path d="M52.800 54.200h2.400L54 57.500Z" fill="#2f2a36"/></g>`,
   case: ({ л }) => `<path d="M22 20v-7a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v7" fill="none" stroke="#3a1e0e" stroke-width="5.500"/><path d="M22 20v-7a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v7" fill="none" stroke="${л(['#a8683c', '#6b3d1e'])}" stroke-width="3.400"/><rect x="3" y="18" width="58" height="43" rx="6" fill="${л(['#b97a48', '#8a5229', '#5c3216'])}" stroke="#3a1e0e" stroke-width=".9"/><path d="M3 33.500h58" stroke="#3a1e0e" stroke-width="1.800"/><path d="M3.500 35h57" stroke="#d9a070" stroke-width=".9" opacity=".7"/><rect x="6" y="21" width="52" height="37" rx="3.800" fill="none" stroke="#e9c49a" stroke-width="1" stroke-dasharray="2.300 1.800" opacity=".65"/>`
-    + `<path d="M13 18h6v43h-6ZM45 18h6v43h-6Z" fill="${л(['#6b3d1e', '#42230f'])}"/>${[16, 48].map(x => `<rect x="${x - 4.500}" y="29" width="9" height="10" rx="1.800" fill="${л(ЗОЛОТО, НАИСК)}" stroke="#7a5216" stroke-width=".8"/><path d="M${x} 31.500v5" stroke="#7a5216" stroke-width="1.700"/>`).join('')}<rect x="27.500" y="30" width="9" height="8" rx="1.500" fill="${л(ЗОЛОТО, НАИСК)}" stroke="#7a5216" stroke-width=".8"/><circle cx="32" cy="34" r="1.500" fill="#4a2f0c"/><path d="M8 23.500c12-2 36-2 48 0" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".3"/>`,
-  backpack: ({ л }) => `<path d="M26 9c0-8 12-8 12 0" fill="none" stroke="#1f3a38" stroke-width="3.400" stroke-linecap="round"/><path d="M14 30c-6 1-8 6-8 13v11a4 4 0 0 0 4 4h6ZM50 30c6 1 8 6 8 13v11a4 4 0 0 1-4 4h-6Z" fill="${л(['#3f7a74', '#204440'])}"/><path d="M12 26C12 13 20 7 32 7s20 6 20 19v30a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="${л(['#67aaa0', '#3f7d77', '#25504c'], НАИСК)}" stroke="#1a3634" stroke-width=".9"/><path d="M17 25c1-8 6-12.500 15-12.500S46 17 47 25" fill="none" stroke="#1a3634" stroke-width="1.800" stroke-dasharray="1.800 1.300"/><path d="M18 20c2-5 5-7.500 10-8.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".4"/>`
-    + `<path d="M21 8.500h5.500V30H21ZM37.500 8.500H43V30h-5.500Z" fill="${л(КОЖА)}"/><path d="M12 29h40v5c0 3-9 5-20 5s-20-2-20-5Z" fill="${л(['#7cbdb2', '#3f7d77'])}"/><rect x="17" y="40" width="30" height="18" rx="4" fill="${л(['#5a9c93', '#2f625d'])}" stroke="#1a3634" stroke-width=".9"/><path d="M20 45.500h24" stroke="#1a3634" stroke-width="1.700" stroke-dasharray="1.700 1.200"/><path d="M42 45.500v5" stroke="#e2b552" stroke-width="2" stroke-linecap="round"/>${[23.800, 40.200].map(x => `<rect x="${x - 3.800}" y="26" width="7.600" height="6.500" rx="1.500" fill="none" stroke="${л(ЗОЛОТО, НАИСК)}" stroke-width="2"/>`).join('')}`,
-  mirror: ({ л }) => `<path d="M28.500 42h7l2 13c.5 4-2 7-5.500 7s-6-3-5.500-7Z" fill="${л(['#8f611c', '#ffe9a8', '#d6a445', '#8f611c'], ВБОК)}" stroke="#7a5216" stroke-width=".8"/><path d="M28 47h8M27.600 50.500h8.800" stroke="#7a5216" stroke-width="1.200"/><ellipse cx="32" cy="23" rx="20" ry="21.500" fill="${л(ЗОЛОТО, НАИСК)}" stroke="#7a5216" stroke-width=".9"/><ellipse cx="32" cy="23" rx="17.600" ry="19" fill="none" stroke="#7a5216" stroke-width="1.600" stroke-dasharray=".2 3.400" stroke-linecap="round"/><ellipse cx="32" cy="23" rx="15" ry="16.500" fill="${л(['#eef8ff', '#a9cfe6', '#5f8fb3'], НАИСК)}" stroke="#8a5f1a" stroke-width="1"/>`
-    + `<path d="M20 29 35 8.500l5.500 2L23.500 35Z" fill="#fff" opacity=".6"/><path d="M28 37.500 44 15l1.700 3-14.500 21Z" fill="#fff" opacity=".4"/><path d="M28 2.500c1-2.500 7-2.500 8 0l-4 3Z" fill="${л(ЗОЛОТО)}" stroke="#7a5216" stroke-width=".7"/>`,
-  cutlery: ({ л }) => `<g transform="rotate(-15 32 60)"><path d="M17.500 2.500v13c0 4 2 6 4.500 7L21 58a3.300 3.300 0 0 0 6.600 0l-1-35.500c2.500-1 4.500-3 4.500-7v-13c0-1.300-2.200-1.300-2.200 0V14h-2V2.500c0-1.300-2.300-1.300-2.300 0V14h-2V2.500c0-1.300-2.300-1.300-2.300 0V14" fill="${л(['#8a94a2', '#f3f6fa', '#b4bdc9', '#6d7683'], ВБОК)}" stroke="#4a525d" stroke-width=".9" stroke-linejoin="round"/><path d="M23.600 26l.5 28" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".8"/></g>`
-    + `<g transform="rotate(15 32 60)"><path d="M40 1.500c5 0 8 5 8 11 0 5.500-2.600 9.300-5.700 10.400L43.400 58a3.400 3.400 0 0 1-6.800 0l1.100-35.100C34.600 21.800 32 18 32 12.500c0-6 3-11 8-11Z" fill="${л(['#9aa4b1', '#f6f9fc', '#b9c2cd', '#6d7683'], ВБОК)}" stroke="#4a525d" stroke-width=".9"/><ellipse cx="40" cy="12.300" rx="5.300" ry="7.800" fill="${л(['#8a94a2', '#dfe5ec', '#ffffff'], НАИСК)}"/><path d="M39.300 27l-.6 27" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".8"/></g>`,
-  palette: ({ л, р }) => `<path d="M31 11C14 11 2 22 2 36.500S14 61 27 61c7 0 7.500-4.500 6-8.500s1.500-7.500 8-7.500h9c8 0 12-5 12-11.500C62 20 48 11 31 11Z" fill="${л(['#eec794', '#cf9a5c', '#9a6430'], НАИСК)}" stroke="#6b4320" stroke-width=".9"/><path d="M8 33c3-10 12-16 24-16M7 42c1 6 6 11 13 13" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".45"/><path d="M12 50c6 5 13 6 17 4M47 41c6 0 10-3 10-8" fill="none" stroke="#7a4f24" stroke-width="1" opacity=".5"/><ellipse cx="24" cy="49" rx="4.800" ry="4" fill="#4a2c12"/>`
-    + `${[[13, 38, '#f2604f', '#a31c22'], [17, 27, '#ffd65c', '#d08a1a'], [28, 22, '#7fcf7a', '#2f7d3c'], [40, 23, '#6fb6ec', '#2459a8'], [50, 31, '#c68be6', '#6a2f9a']].map(([x, y, a, b]) => `<path d="M${x - 5} ${y}c-.5-4 3-5.500 5.500-4.500s5.500.5 5.500 4-2.500 5-5.500 4.500-5-.5-5.500-4Z" fill="${р([a, b])}"/><ellipse cx="${x - 1.300}" cy="${y - 1.800}" rx="1.700" ry="1" fill="#fff" opacity=".7"/>`).join('')}<g transform="rotate(42 40 30)"><path d="M37.800 20h4.400l-.7 32h-3Z" fill="${л(['#b3232f', '#7a121c'], ВБОК)}"/><path d="M37.300 11h5.400v10h-5.400Z" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M37.300 11C36 5 39 3 40-2c1.500 5 4 7 2.700 13Z" fill="${л(['#2459a8', '#8a5a34'])}"/></g>`,
-  cufflinks: ({ л, р }) => `${[[21, 21, -24], [43, 42, -24]].map(([x, y, a]) => `<g transform="rotate(${a} ${x} ${y})"><path d="M${x + 6} ${y - 2.300}h12v4.600h-12Z" fill="${л(['#fff0b8', '#b98630'])}" stroke="#7a5216" stroke-width=".7"/><rect x="${x + 15}" y="${y - 8}" width="5.500" height="16" rx="2.700" fill="${л(ЗОЛОТО, НАИСК)}" stroke="#7a5216" stroke-width=".8"/></g><circle cx="${x}" cy="${y}" r="16" fill="${л(ЗОЛОТО, НАИСК)}" stroke="#7a5216" stroke-width=".9"/><circle cx="${x}" cy="${y}" r="13.300" fill="none" stroke="#7a5216" stroke-width="1.500" stroke-dasharray=".2 2.800" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="11" fill="${р(['#6f86d8', '#26387f', '#0f1838'])}" stroke="#8a5f1a" stroke-width=".8"/><path d="M${x} ${y - 7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="${л(['#fff0b8', '#e2b552'])}"/><path d="M${x - 11.500} ${y - 7.500}c2.500-3.800 5.500-5.700 9.500-6.300" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".75"/>`).join('')}`,
-  can: ({ л }) => `<path d="M17 9 14 14v40l3.500 6c6 2.500 23 2.500 29 0L50 54V14l-3-5Z" fill="${л(['#7d8795', '#f3f6fa', '#c3cbd6', '#8993a1', '#5f6977'], ВБОК)}" stroke="#4a525d" stroke-width=".8"/><path d="M14 15.500c10 3.500 26 3.500 36 0v37c-10 3.500-26 3.500-36 0Z" fill="${л(['#8f1a2c', '#e84a58', '#c02a3c', '#7a1020'], ВБОК)}"/><path d="M14 40c9-9 15 3 36-10v9C36 51 24 38 14 49Z" fill="#fff" opacity=".9"/><path d="M14 44c9-8 16 3 36-10" fill="none" stroke="#f2c14e" stroke-width="2"/><path d="M34 19l-9 11h6l-3 9 10-12h-6.500Z" fill="#ffe08a"/>`
-    + `<ellipse cx="32" cy="9" rx="15" ry="4" fill="${л(['#f6f9fc', '#9aa4b1'], НАИСК)}" stroke="#5a636f" stroke-width=".9"/><ellipse cx="32" cy="9.300" rx="12" ry="2.700" fill="${л(['#aab3bf', '#dfe5ec'])}"/><ellipse cx="34.500" cy="8.600" rx="5" ry="1.700" fill="none" stroke="#4a525d" stroke-width="1.400"/><path d="M19 19v32" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".5"/>`,
-  toothbrush: ({ л }) => `<g transform="rotate(-15 20 60)"><path d="M12 24 15 8h14l3 16v31H12Z" fill="${л(['#dfe7f0', '#ffffff', '#c3cfdd'], ВБОК)}" stroke="#8fa0b5" stroke-width=".9"/><path d="M12 29h20v18H12Z" fill="${л(['#3aa6b8', '#1f6f86'], НАИСК)}"/><path d="M15.500 34h13M15.500 38.500h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M16 43c4-3 8 2 12-1" fill="none" stroke="#ffe08a" stroke-width="1.800" stroke-linecap="round"/><path d="M14 5h16v4H14Z" fill="#b9c6d5"/><path d="M16.500 5v4M20 5v4M23.500 5v4M27 5v4" stroke="#7f90a5" stroke-width=".9"/><rect x="16.500" y="54" width="11" height="8" rx="1.500" fill="${л(['#1f6f86', '#3aa6b8', '#15505f'], ВБОК)}"/></g>`
-    + `<g transform="rotate(14 46 60)"><path d="M43 3.500a3 3 0 0 1 6 0V24c0 4 1.700 5 1.700 10v24a4.700 4.700 0 0 1-9.400 0V34c0-5 1.700-6 1.700-10Z" fill="${л(['#ff9ab0', '#e0486c', '#a0254a'], ВБОК)}" stroke="#7a1738" stroke-width=".8"/><path d="M34.500 3h8.500v15h-8.500Z" fill="#fff" stroke="#9fb0c4" stroke-width=".8"/><path d="M34.500 6.500h8.500M34.500 10.300h8.500M34.500 14.200h8.500" stroke="#8fc3e6" stroke-width="1.700"/><path d="M44 36v18" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity=".6"/></g>`,
+    + `<path d="M13 18h6v43h-6ZM45 18h6v43h-6Z" fill="${л(['#6b3d1e', '#42230f'])}"/>${[16, 48].map(x => `<rect x="${x - 4.500}" y="29" width="9" height="10" rx="1.800" fill="${л(render_view_props_0, render_view_props_)}" stroke="#7a5216" stroke-width=".8"/><path d="M${x} 31.500v5" stroke="#7a5216" stroke-width="1.700"/>`).join('')}<rect x="27.500" y="30" width="9" height="8" rx="1.500" fill="${л(render_view_props_0, render_view_props_)}" stroke="#7a5216" stroke-width=".8"/><circle cx="32" cy="34" r="1.500" fill="#4a2f0c"/><path d="M8 23.500c12-2 36-2 48 0" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".3"/>`,
+  backpack: ({ л }) => `<path d="M26 9c0-8 12-8 12 0" fill="none" stroke="#1f3a38" stroke-width="3.400" stroke-linecap="round"/><path d="M14 30c-6 1-8 6-8 13v11a4 4 0 0 0 4 4h6ZM50 30c6 1 8 6 8 13v11a4 4 0 0 1-4 4h-6Z" fill="${л(['#3f7a74', '#204440'])}"/><path d="M12 26C12 13 20 7 32 7s20 6 20 19v30a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="${л(['#67aaa0', '#3f7d77', '#25504c'], render_view_props_)}" stroke="#1a3634" stroke-width=".9"/><path d="M17 25c1-8 6-12.500 15-12.500S46 17 47 25" fill="none" stroke="#1a3634" stroke-width="1.800" stroke-dasharray="1.800 1.300"/><path d="M18 20c2-5 5-7.500 10-8.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".4"/>`
+    + `<path d="M21 8.500h5.500V30H21ZM37.500 8.500H43V30h-5.500Z" fill="${л(render_view_props_2)}"/><path d="M12 29h40v5c0 3-9 5-20 5s-20-2-20-5Z" fill="${л(['#7cbdb2', '#3f7d77'])}"/><rect x="17" y="40" width="30" height="18" rx="4" fill="${л(['#5a9c93', '#2f625d'])}" stroke="#1a3634" stroke-width=".9"/><path d="M20 45.500h24" stroke="#1a3634" stroke-width="1.700" stroke-dasharray="1.700 1.200"/><path d="M42 45.500v5" stroke="#e2b552" stroke-width="2" stroke-linecap="round"/>${[23.800, 40.200].map(x => `<rect x="${x - 3.800}" y="26" width="7.600" height="6.500" rx="1.500" fill="none" stroke="${л(render_view_props_0, render_view_props_)}" stroke-width="2"/>`).join('')}`,
+  mirror: ({ л }) => `<path d="M28.500 42h7l2 13c.5 4-2 7-5.500 7s-6-3-5.500-7Z" fill="${л(['#8f611c', '#ffe9a8', '#d6a445', '#8f611c'], view_props_)}" stroke="#7a5216" stroke-width=".8"/><path d="M28 47h8M27.600 50.500h8.800" stroke="#7a5216" stroke-width="1.200"/><ellipse cx="32" cy="23" rx="20" ry="21.500" fill="${л(render_view_props_0, render_view_props_)}" stroke="#7a5216" stroke-width=".9"/><ellipse cx="32" cy="23" rx="17.600" ry="19" fill="none" stroke="#7a5216" stroke-width="1.600" stroke-dasharray=".2 3.400" stroke-linecap="round"/><ellipse cx="32" cy="23" rx="15" ry="16.500" fill="${л(['#eef8ff', '#a9cfe6', '#5f8fb3'], render_view_props_)}" stroke="#8a5f1a" stroke-width="1"/>`
+    + `<path d="M20 29 35 8.500l5.500 2L23.500 35Z" fill="#fff" opacity=".6"/><path d="M28 37.500 44 15l1.700 3-14.500 21Z" fill="#fff" opacity=".4"/><path d="M28 2.500c1-2.500 7-2.500 8 0l-4 3Z" fill="${л(render_view_props_0)}" stroke="#7a5216" stroke-width=".7"/>`,
+  cutlery: ({ л }) => `<g transform="rotate(-15 32 60)"><path d="M17.500 2.500v13c0 4 2 6 4.500 7L21 58a3.300 3.300 0 0 0 6.600 0l-1-35.500c2.500-1 4.500-3 4.500-7v-13c0-1.300-2.200-1.300-2.200 0V14h-2V2.500c0-1.300-2.300-1.300-2.300 0V14h-2V2.500c0-1.300-2.300-1.300-2.300 0V14" fill="${л(['#8a94a2', '#f3f6fa', '#b4bdc9', '#6d7683'], view_props_)}" stroke="#4a525d" stroke-width=".9" stroke-linejoin="round"/><path d="M23.600 26l.5 28" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".8"/></g>`
+    + `<g transform="rotate(15 32 60)"><path d="M40 1.500c5 0 8 5 8 11 0 5.500-2.600 9.300-5.700 10.400L43.400 58a3.400 3.400 0 0 1-6.800 0l1.100-35.100C34.600 21.800 32 18 32 12.500c0-6 3-11 8-11Z" fill="${л(['#9aa4b1', '#f6f9fc', '#b9c2cd', '#6d7683'], view_props_)}" stroke="#4a525d" stroke-width=".9"/><ellipse cx="40" cy="12.300" rx="5.300" ry="7.800" fill="${л(['#8a94a2', '#dfe5ec', '#ffffff'], render_view_props_)}"/><path d="M39.300 27l-.6 27" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".8"/></g>`,
+  palette: ({ л, р }) => `<path d="M31 11C14 11 2 22 2 36.500S14 61 27 61c7 0 7.500-4.500 6-8.500s1.500-7.500 8-7.500h9c8 0 12-5 12-11.500C62 20 48 11 31 11Z" fill="${л(['#eec794', '#cf9a5c', '#9a6430'], render_view_props_)}" stroke="#6b4320" stroke-width=".9"/><path d="M8 33c3-10 12-16 24-16M7 42c1 6 6 11 13 13" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".45"/><path d="M12 50c6 5 13 6 17 4M47 41c6 0 10-3 10-8" fill="none" stroke="#7a4f24" stroke-width="1" opacity=".5"/><ellipse cx="24" cy="49" rx="4.800" ry="4" fill="#4a2c12"/>`
+    + `${[[13, 38, '#f2604f', '#a31c22'], [17, 27, '#ffd65c', '#d08a1a'], [28, 22, '#7fcf7a', '#2f7d3c'], [40, 23, '#6fb6ec', '#2459a8'], [50, 31, '#c68be6', '#6a2f9a']].map(([x, y, a, b]) => `<path d="M${x - 5} ${y}c-.5-4 3-5.500 5.500-4.500s5.500.5 5.500 4-2.500 5-5.500 4.500-5-.5-5.500-4Z" fill="${р([a, b])}"/><ellipse cx="${x - 1.300}" cy="${y - 1.800}" rx="1.700" ry="1" fill="#fff" opacity=".7"/>`).join('')}<g transform="rotate(42 40 30)"><path d="M37.800 20h4.400l-.7 32h-3Z" fill="${л(['#b3232f', '#7a121c'], view_props_)}"/><path d="M37.300 11h5.400v10h-5.400Z" fill="${л(render_view_props_1, view_props_)}"/><path d="M37.300 11C36 5 39 3 40-2c1.500 5 4 7 2.700 13Z" fill="${л(['#2459a8', '#8a5a34'])}"/></g>`,
+  cufflinks: ({ л, р }) => `${[[21, 21, -24], [43, 42, -24]].map(([x, y, a]) => `<g transform="rotate(${a} ${x} ${y})"><path d="M${x + 6} ${y - 2.300}h12v4.600h-12Z" fill="${л(['#fff0b8', '#b98630'])}" stroke="#7a5216" stroke-width=".7"/><rect x="${x + 15}" y="${y - 8}" width="5.500" height="16" rx="2.700" fill="${л(render_view_props_0, render_view_props_)}" stroke="#7a5216" stroke-width=".8"/></g><circle cx="${x}" cy="${y}" r="16" fill="${л(render_view_props_0, render_view_props_)}" stroke="#7a5216" stroke-width=".9"/><circle cx="${x}" cy="${y}" r="13.300" fill="none" stroke="#7a5216" stroke-width="1.500" stroke-dasharray=".2 2.800" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="11" fill="${р(['#6f86d8', '#26387f', '#0f1838'])}" stroke="#8a5f1a" stroke-width=".8"/><path d="M${x} ${y - 7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="${л(['#fff0b8', '#e2b552'])}"/><path d="M${x - 11.500} ${y - 7.500}c2.500-3.800 5.500-5.700 9.500-6.300" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" opacity=".75"/>`).join('')}`,
+  can: ({ л }) => `<path d="M17 9 14 14v40l3.500 6c6 2.500 23 2.500 29 0L50 54V14l-3-5Z" fill="${л(['#7d8795', '#f3f6fa', '#c3cbd6', '#8993a1', '#5f6977'], view_props_)}" stroke="#4a525d" stroke-width=".8"/><path d="M14 15.500c10 3.500 26 3.500 36 0v37c-10 3.500-26 3.500-36 0Z" fill="${л(['#8f1a2c', '#e84a58', '#c02a3c', '#7a1020'], view_props_)}"/><path d="M14 40c9-9 15 3 36-10v9C36 51 24 38 14 49Z" fill="#fff" opacity=".9"/><path d="M14 44c9-8 16 3 36-10" fill="none" stroke="#f2c14e" stroke-width="2"/><path d="M34 19l-9 11h6l-3 9 10-12h-6.500Z" fill="#ffe08a"/>`
+    + `<ellipse cx="32" cy="9" rx="15" ry="4" fill="${л(['#f6f9fc', '#9aa4b1'], render_view_props_)}" stroke="#5a636f" stroke-width=".9"/><ellipse cx="32" cy="9.300" rx="12" ry="2.700" fill="${л(['#aab3bf', '#dfe5ec'])}"/><ellipse cx="34.500" cy="8.600" rx="5" ry="1.700" fill="none" stroke="#4a525d" stroke-width="1.400"/><path d="M19 19v32" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".5"/>`,
+  toothbrush: ({ л }) => `<g transform="rotate(-15 20 60)"><path d="M12 24 15 8h14l3 16v31H12Z" fill="${л(['#dfe7f0', '#ffffff', '#c3cfdd'], view_props_)}" stroke="#8fa0b5" stroke-width=".9"/><path d="M12 29h20v18H12Z" fill="${л(['#3aa6b8', '#1f6f86'], render_view_props_)}"/><path d="M15.500 34h13M15.500 38.500h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M16 43c4-3 8 2 12-1" fill="none" stroke="#ffe08a" stroke-width="1.800" stroke-linecap="round"/><path d="M14 5h16v4H14Z" fill="#b9c6d5"/><path d="M16.500 5v4M20 5v4M23.500 5v4M27 5v4" stroke="#7f90a5" stroke-width=".9"/><rect x="16.500" y="54" width="11" height="8" rx="1.500" fill="${л(['#1f6f86', '#3aa6b8', '#15505f'], view_props_)}"/></g>`
+    + `<g transform="rotate(14 46 60)"><path d="M43 3.500a3 3 0 0 1 6 0V24c0 4 1.700 5 1.700 10v24a4.700 4.700 0 0 1-9.400 0V34c0-5 1.700-6 1.700-10Z" fill="${л(['#ff9ab0', '#e0486c', '#a0254a'], view_props_)}" stroke="#7a1738" stroke-width=".8"/><path d="M34.500 3h8.500v15h-8.500Z" fill="#fff" stroke="#9fb0c4" stroke-width=".8"/><path d="M34.500 6.500h8.500M34.500 10.300h8.500M34.500 14.200h8.500" stroke="#8fc3e6" stroke-width="1.700"/><path d="M44 36v18" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity=".6"/></g>`,
   cookie: ({ л, р }) => `<circle cx="42" cy="22" r="18" fill="${р(['#e9b878', '#b87a3c', '#7e4a1e'])}"/><g fill="#4a2712"><circle cx="40" cy="10.500" r="2.300"/><circle cx="50" cy="15" r="2.600"/><circle cx="53.500" cy="25" r="2.200"/><circle cx="33" cy="13" r="2"/></g><path d="M26 18c3.500 0 6 1.500 8 4 .4 3.500 2.600 5.400 6 5.400.4 3.600 2.800 5.800 6.300 6.100A22 22 0 1 1 26 18Z" fill="${р(['#f6cd90', '#d1954f', '#93591f'], [.38, .32, .8])}" stroke="#7e4a1e" stroke-width=".9"/><path d="M9 33c2-6 7-10 13-11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>`
     + `${[[17, 31, 3.200], [27.500, 28, 2.700], [13, 43, 2.700], [25, 40, 3.600], [36, 37, 2.600], [20, 52, 3], [33, 50, 3.300], [41, 45, 2.500]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${р(['#8a5230', '#3f200d'])}"/>`).join('')}<circle cx="53" cy="52" r="2.300" fill="#c98b47"/><circle cx="57" cy="58" r="1.600" fill="#a86d30"/><circle cx="51" cy="59" r="1.200" fill="#c98b47"/>`,
-  ammo: ({ л }) => `${[[13, 7], [32, 0], [51, 7]].map(([x, y]) => `<path d="M${x - 6} ${y + 23}c0-10 2.500-16 6-20 3.500 4 6 10 6 20Z" fill="${л(['#8a4a24', '#f0b184', '#c27444', '#6d3516'], ВБОК)}" stroke="#5a2a10" stroke-width=".7"/><path d="M${x - 7} ${y + 22}h14v${35 - y}h-14Z" fill="${л(['#8f611c', '#fff0b8', '#d6a445', '#8f611c'], ВБОК)}" stroke="#7a5216" stroke-width=".7"/><path d="M${x - 7} ${y + 26}h14M${x - 7} 53h14" stroke="#7a5216" stroke-width="1" opacity=".7"/><rect x="${x - 8}" y="57" width="16" height="4.500" rx="1.300" fill="${л(['#7a5216', '#f3d68a', '#a8752a'], ВБОК)}" stroke="#5f3f10" stroke-width=".7"/><path d="M${x - 2.800} ${y + 10}c-.8 3-1 6-1 9.500M${x - 3.500} ${y + 30}V51" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".6"/>`).join('')}`,
+  ammo: ({ л }) => `${[[13, 7], [32, 0], [51, 7]].map(([x, y]) => `<path d="M${x - 6} ${y + 23}c0-10 2.500-16 6-20 3.500 4 6 10 6 20Z" fill="${л(['#8a4a24', '#f0b184', '#c27444', '#6d3516'], view_props_)}" stroke="#5a2a10" stroke-width=".7"/><path d="M${x - 7} ${y + 22}h14v${35 - y}h-14Z" fill="${л(['#8f611c', '#fff0b8', '#d6a445', '#8f611c'], view_props_)}" stroke="#7a5216" stroke-width=".7"/><path d="M${x - 7} ${y + 26}h14M${x - 7} 53h14" stroke="#7a5216" stroke-width="1" opacity=".7"/><rect x="${x - 8}" y="57" width="16" height="4.500" rx="1.300" fill="${л(['#7a5216', '#f3d68a', '#a8752a'], view_props_)}" stroke="#5f3f10" stroke-width=".7"/><path d="M${x - 2.800} ${y + 10}c-.8 3-1 6-1 9.500M${x - 3.500} ${y + 30}V51" stroke="#fff" stroke-width="1.500" stroke-linecap="round" opacity=".6"/>`).join('')}`,
   plate: ({ л, р }) => `<g transform="translate(0 -22) scale(1 1.450)"><ellipse cx="32" cy="45" rx="30" ry="14" fill="#6f7f96" opacity=".5"/><ellipse cx="32" cy="41" rx="30" ry="15.500" fill="${л(['#ffffff', '#dfe6ef', '#aebbcb'])}" stroke="#8fa0b5" stroke-width=".9"/><ellipse cx="32" cy="40" rx="26.500" ry="13" fill="none" stroke="#3f6fb0" stroke-width="2.200"/><ellipse cx="32" cy="40" rx="23.500" ry="11.200" fill="none" stroke="#3f6fb0" stroke-width="1.600" stroke-dasharray=".2 3.600" stroke-linecap="round"/><ellipse cx="32" cy="40" rx="18" ry="8.300" fill="${р(['#ffffff', '#e6ecf3', '#c3cedc'], [.45, .3, .8])}" stroke="#a9b8c8" stroke-width=".9"/>`
     + `<path d="M19.500 38c2.500-3.500 7-5 12-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M32 46.500c-4-2.500-5-5.500-2.500-7 1.300-.7 2.300 0 2.500 1.200.2-1.200 1.200-1.900 2.500-1.200 2.500 1.500 1.500 4.500-2.500 7Z" fill="#3f6fb0"/><path d="M6 36c3-5 9-8 17-9.400" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" opacity=".9"/></g>`,
   soap: ({ л, р }) => `<path d="M3 46h58l-4.500 12a5 5 0 0 1-4.700 3.300H12.200A5 5 0 0 1 7.500 58Z" fill="${л(['#8fc7c0', '#4f8f8b', '#2c5f5f'])}" stroke="#1f4a4a" stroke-width=".9"/><ellipse cx="32" cy="46" rx="29" ry="5" fill="${л(['#b6e0da', '#5fa39d'])}" stroke="#1f4a4a" stroke-width=".8"/><path d="M10 33c0-7 5-11 12-11h20c7 0 12 4 12 11v6c0 6-5 9-12 9H22c-7 0-12-3-12-9Z" fill="${л(['#f7a8bd', '#e27a98', '#b04a6c'])}" stroke="#8a3452" stroke-width=".9"/><path d="M10 33c0-7 5-11 12-11h20c7 0 12 4 12 11s-5 9-12 9H22c-7 0-12-2-12-9Z" fill="${л(['#ffdbe4', '#f6a5bb'])}"/>`
     + `<rect x="17" y="26.500" width="30" height="11" rx="5.500" fill="none" stroke="#c8607f" stroke-width="1.500"/><path d="M32 35.500c-3.200-1.800-4.200-4.200-2.200-5.300 1-.6 2 0 2.200.9.200-.9 1.200-1.500 2.200-.9 2 1.100 1 3.500-2.200 5.300Z" fill="#c8607f"/><path d="M15 29c1.500-2.800 4-4.200 7.500-4.400" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>${[[46, 15, 7], [34, 9, 4.500], [55, 27, 4], [22, 15, 3.200], [57.500, 9, 2.500]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${р([['#ffffff', 0, .15], ['#c8ecff', .6, .45], ['#9fb8ff', 1, .9]], [.4, .35, .7])}" stroke="#8fb4d8" stroke-width=".8"/><path d="M${x - r * .55} ${y - r * .1}q${r * .1}-${r * .5} ${r * .6}-${r * .55}" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/>`).join('')}`,
-  thread: ({ л }) => `<rect x="8" y="14" width="32" height="38" fill="${л(['#8f1a3a', '#f0647f', '#c9304f', '#7a1030'], ВБОК)}"/><path d="M8 18.500l32-3M8 23.500l32-3M8 28.500l32-3M8 33.500l32-3M8 38.500l32-3M8 43.500l32-3M8 48.500l32-3" stroke="#6a0e28" stroke-width="1" opacity=".65"/><path d="M14 15v36" stroke="#fff" stroke-width="2.200" opacity=".3"/><path d="M6 6.500h36l-3 8H9ZM9 51.500h30l3 8H6Z" fill="${л(['#a87142', '#f0cb98', '#c98f55', '#7e4f26'], ВБОК)}" stroke="#6b4320" stroke-width=".8"/><ellipse cx="24" cy="6.500" rx="18" ry="3.200" fill="${л(['#f6dcb2', '#cf9a5c'])}" stroke="#6b4320" stroke-width=".8"/><ellipse cx="24" cy="6.500" rx="4" ry="1.300" fill="#5a3416"/>`
-    + `<path d="M40 44c9 3 14-4 10-11s2-15 5.500-22" fill="none" stroke="#d93a58" stroke-width="1.900" stroke-linecap="round"/><path d="M57.500 5.500c2.300.6 2.500 3.500 2 6L49 61 55 10.500c.3-2.600.8-5.400 2.500-5Z" fill="${л(['#ffffff', '#aab3bf', '#5a636f'], ВБОК)}" stroke="#4a525d" stroke-width=".8" stroke-linejoin="round"/><path d="M57.300 9l-.8 4.500" stroke="#2a2f37" stroke-width="1.300" stroke-linecap="round"/>`,
-  phone: ({ л }) => `<g transform="rotate(7 32 34)"><rect x="16.5" y="3" width="31" height="59" rx="6.5" fill="${л(['#7d8696', '#2b303a', '#4b5361', '#1b1e25'], ВБОК)}"/><rect x="18.4" y="5" width="27.2" height="55" rx="4.8" fill="#0b0d12"/>`
-    + `<rect x="19.6" y="6.4" width="24.8" height="52.2" rx="3.8" fill="${л(['#8f7bd6', '#4b5fa8', '#1c2a4d'], НАИСК)}"/><path d="M19.6 44c7-9 13 1 24.8-9v19.8a3.8 3.8 0 0 1-3.8 3.8H23.4a3.8 3.8 0 0 1-3.8-3.8Z" fill="#0f1a38" opacity=".55"/>`
+  thread: ({ л }) => `<rect x="8" y="14" width="32" height="38" fill="${л(['#8f1a3a', '#f0647f', '#c9304f', '#7a1030'], view_props_)}"/><path d="M8 18.500l32-3M8 23.500l32-3M8 28.500l32-3M8 33.500l32-3M8 38.500l32-3M8 43.500l32-3M8 48.500l32-3" stroke="#6a0e28" stroke-width="1" opacity=".65"/><path d="M14 15v36" stroke="#fff" stroke-width="2.200" opacity=".3"/><path d="M6 6.500h36l-3 8H9ZM9 51.500h30l3 8H6Z" fill="${л(['#a87142', '#f0cb98', '#c98f55', '#7e4f26'], view_props_)}" stroke="#6b4320" stroke-width=".8"/><ellipse cx="24" cy="6.500" rx="18" ry="3.200" fill="${л(['#f6dcb2', '#cf9a5c'])}" stroke="#6b4320" stroke-width=".8"/><ellipse cx="24" cy="6.500" rx="4" ry="1.300" fill="#5a3416"/>`
+    + `<path d="M40 44c9 3 14-4 10-11s2-15 5.500-22" fill="none" stroke="#d93a58" stroke-width="1.900" stroke-linecap="round"/><path d="M57.500 5.500c2.300.6 2.500 3.500 2 6L49 61 55 10.500c.3-2.600.8-5.400 2.500-5Z" fill="${л(['#ffffff', '#aab3bf', '#5a636f'], view_props_)}" stroke="#4a525d" stroke-width=".8" stroke-linejoin="round"/><path d="M57.300 9l-.8 4.500" stroke="#2a2f37" stroke-width="1.300" stroke-linecap="round"/>`,
+  phone: ({ л }) => `<g transform="rotate(7 32 34)"><rect x="16.5" y="3" width="31" height="59" rx="6.5" fill="${л(['#7d8696', '#2b303a', '#4b5361', '#1b1e25'], view_props_)}"/><rect x="18.4" y="5" width="27.2" height="55" rx="4.8" fill="#0b0d12"/>`
+    + `<rect x="19.6" y="6.4" width="24.8" height="52.2" rx="3.8" fill="${л(['#8f7bd6', '#4b5fa8', '#1c2a4d'], render_view_props_)}"/><path d="M19.6 44c7-9 13 1 24.8-9v19.8a3.8 3.8 0 0 1-3.8 3.8H23.4a3.8 3.8 0 0 1-3.8-3.8Z" fill="#0f1a38" opacity=".55"/>`
     + `<rect x="27.5" y="8" width="9" height="2.6" rx="1.3" fill="#06070a"/><path d="M26 18h12M28.5 22.2h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".92"/><rect x="22.5" y="29" width="19" height="7.5" rx="2.6" fill="#fff" opacity=".3"/><path d="M24.8 31.6h8M24.8 34h11" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".85"/><path d="M20 8.5 34 6.4 21 40Z" fill="#fff" opacity=".14"/></g>`,
-  laptop: ({ л }) => `<path d="M10 12a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v33H10Z" fill="${л(['#6d7583', '#343a45'])}"/><path d="M12.5 11.5h39V42h-39Z" fill="${л(['#7fb2d8', '#3b5f94', '#1d2c50'], НАИСК)}"/><path d="M12.5 11.5h24L20 42h-7.5Z" fill="#fff" opacity=".12"/><path d="M18 19h15M18 24h22M18 29h18" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".75"/><path d="M10 45h44l7 10.5a2.6 2.6 0 0 1-2.2 4H5.2A2.6 2.6 0 0 1 3 55.5Z" fill="${л(['#c4cbd5', '#7b8492', '#4a515d'])}"/><path d="M13.5 47.5h37l3 4.5h-43Z" fill="#2a2f38"/><path d="M27 54h10l1 2.5H26Z" fill="#5c6470"/>`,
+  laptop: ({ л }) => `<path d="M10 12a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v33H10Z" fill="${л(['#6d7583', '#343a45'])}"/><path d="M12.5 11.5h39V42h-39Z" fill="${л(['#7fb2d8', '#3b5f94', '#1d2c50'], render_view_props_)}"/><path d="M12.5 11.5h24L20 42h-7.5Z" fill="#fff" opacity=".12"/><path d="M18 19h15M18 24h22M18 29h18" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".75"/><path d="M10 45h44l7 10.5a2.6 2.6 0 0 1-2.2 4H5.2A2.6 2.6 0 0 1 3 55.5Z" fill="${л(['#c4cbd5', '#7b8492', '#4a515d'])}"/><path d="M13.5 47.5h37l3 4.5h-43Z" fill="#2a2f38"/><path d="M27 54h10l1 2.5H26Z" fill="#5c6470"/>`,
   headphones: ({ л, р }) => `<path d="M11 41V31a21 21 0 0 1 42 0v10" fill="none" stroke="${л(['#8c95a5', '#3a404b'])}" stroke-width="6" stroke-linecap="round"/><path d="M12.5 30a19.5 19.5 0 0 1 32-14" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".5"/>${[[13.5, 1], [50.5, -1]].map(([x, s]) => `<rect x="${x - 8}" y="35" width="16" height="25" rx="7.5" fill="${р(['#6b7382', '#2b303a', '#15181e'], [.4, .3, .8])}"/><rect x="${x + (s > 0 ? 3 : -8)}" y="37.5" width="5" height="20" rx="2.5" fill="#c98f6a"/><path d="M${x - 4 * s} 41v10" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".35"/>`).join('')}`,
-  watch: ({ л, р }) => `<path d="M23 2h18l2.5 17h-23Z" fill="${л(КОЖА, ВБОК)}"/><path d="M20.5 46h23L41 62H23Z" fill="${л(КОЖА, ВБОК)}"/><path d="M25 5h14M24.5 60h15" stroke="#e9c49a" stroke-width="1" stroke-dasharray="2 1.6" opacity=".6"/><circle cx="32" cy="32" r="18" fill="${л(ЗОЛОТО, НАИСК)}"/><rect x="49" y="29" width="4.5" height="6" rx="1.5" fill="#c49236"/><circle cx="32" cy="32" r="14.8" fill="${р(['#fffaf0', '#e9dcc2'], [.4, .3, .9])}"/>${Array.from({ length: 12 }, (_, i) => `<path d="M32 19.2v${i % 3 ? 1.6 : 3.2}" stroke="#4a3520" stroke-width="${i % 3 ? .9 : 1.7}" transform="rotate(${i * 30} 32 32)"/>`).join('')}<path d="M32 32V23M32 32l6.5 3.5" stroke="#2a1c10" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="1.7" fill="#a33"/><path d="M21 27a12.5 12.5 0 0 1 10-7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`,
-  camera: ({ л, р }) => `<path d="M21 20l3.5-8h15l3.5 8Z" fill="#4d5562"/><rect x="4" y="18" width="56" height="42" rx="6" fill="${л(['#a4adba', '#6b7482'])}"/><path d="M4 28h56v22H4Z" fill="${л(['#3a2a24', '#241814'])}"/><circle cx="32" cy="39" r="15.5" fill="${л(СТАЛЬ, НАИСК)}"/><circle cx="32" cy="39" r="12" fill="#14171d"/><circle cx="32" cy="39" r="8.5" fill="${р(['#a9c7ff', '#4557a0', '#141a38'], [.35, .3, .8])}"/><circle cx="28.5" cy="35.5" r="2.4" fill="#fff" opacity=".85"/><rect x="47" y="21" width="8" height="4.5" rx="1.5" fill="#fff4cf"/><circle cx="12" cy="23" r="2.2" fill="#c33"/>`,
-  powerbank: ({ л }) => `<path d="M32 17V8a5 5 0 0 1 10 0v4" fill="none" stroke="#e8e8ee" stroke-width="2.4" stroke-linecap="round"/><rect x="38" y="11" width="8" height="9" rx="1.5" fill="${л(СТАЛЬ, ВБОК)}"/><rect x="15" y="17" width="34" height="45" rx="7" fill="${л(['#f1f3f7', '#b9c0cb', '#808997'], ВБОК)}"/><path d="M20 23h24" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".9"/><path d="M34 29l-8 12h6l-2 10 9-13h-6Z" fill="#3c8f5e"/>`,
+  watch: ({ л, р }) => `<path d="M23 2h18l2.5 17h-23Z" fill="${л(render_view_props_2, view_props_)}"/><path d="M20.5 46h23L41 62H23Z" fill="${л(render_view_props_2, view_props_)}"/><path d="M25 5h14M24.5 60h15" stroke="#e9c49a" stroke-width="1" stroke-dasharray="2 1.6" opacity=".6"/><circle cx="32" cy="32" r="18" fill="${л(render_view_props_0, render_view_props_)}"/><rect x="49" y="29" width="4.5" height="6" rx="1.5" fill="#c49236"/><circle cx="32" cy="32" r="14.8" fill="${р(['#fffaf0', '#e9dcc2'], [.4, .3, .9])}"/>${Array.from({ length: 12 }, (_, i) => `<path d="M32 19.2v${i % 3 ? 1.6 : 3.2}" stroke="#4a3520" stroke-width="${i % 3 ? .9 : 1.7}" transform="rotate(${i * 30} 32 32)"/>`).join('')}<path d="M32 32V23M32 32l6.5 3.5" stroke="#2a1c10" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="1.7" fill="#a33"/><path d="M21 27a12.5 12.5 0 0 1 10-7.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`,
+  camera: ({ л, р }) => `<path d="M21 20l3.5-8h15l3.5 8Z" fill="#4d5562"/><rect x="4" y="18" width="56" height="42" rx="6" fill="${л(['#a4adba', '#6b7482'])}"/><path d="M4 28h56v22H4Z" fill="${л(['#3a2a24', '#241814'])}"/><circle cx="32" cy="39" r="15.5" fill="${л(render_view_props_1, render_view_props_)}"/><circle cx="32" cy="39" r="12" fill="#14171d"/><circle cx="32" cy="39" r="8.5" fill="${р(['#a9c7ff', '#4557a0', '#141a38'], [.35, .3, .8])}"/><circle cx="28.5" cy="35.5" r="2.4" fill="#fff" opacity=".85"/><rect x="47" y="21" width="8" height="4.5" rx="1.5" fill="#fff4cf"/><circle cx="12" cy="23" r="2.2" fill="#c33"/>`,
+  powerbank: ({ л }) => `<path d="M32 17V8a5 5 0 0 1 10 0v4" fill="none" stroke="#e8e8ee" stroke-width="2.4" stroke-linecap="round"/><rect x="38" y="11" width="8" height="9" rx="1.5" fill="${л(render_view_props_1, view_props_)}"/><rect x="15" y="17" width="34" height="45" rx="7" fill="${л(['#f1f3f7', '#b9c0cb', '#808997'], view_props_)}"/><path d="M20 23h24" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".9"/><path d="M34 29l-8 12h6l-2 10 9-13h-6Z" fill="#3c8f5e"/>`,
 
   letter: ({ л, р }) => `<g transform="rotate(-4 32 38)"><path d="M9 34V15a2 2 0 0 1 2-2h42a2 2 0 0 1 2 2v19Z" fill="${л(['#fffaf0', '#e6dac2'])}"/><path d="M15 18.5h24M15 22.5h32" stroke="#7a6a86" stroke-width="1.5" stroke-linecap="round"/><path d="M2 26h60v28a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Z" fill="${л(['#d8c19a', '#b2946a'])}"/><path d="M3 56 25 40M61 56 39 40" stroke="#94754a" stroke-width="1.3"/><path d="M2 26 28.5 43.5a6 6 0 0 0 7 0L62 26Z" fill="${л(['#f3e3c2', '#cfb48a'])}" stroke="#977a50" stroke-width=".8"/>`
     + `<path d="M32 33.5c3 0 4 1 6 2.500s2.500 3 2 5.500.5 4-1.500 5.500-4 2.500-6.500 2.300-5 0-6.500-2-2-3.500-1.800-6 .8-4 2.800-5.500 3-2.300 5.500-2.300Z" fill="${р(['#ef6b6b', '#b3232f', '#6a0e18'])}"/><circle cx="32" cy="41.500" r="4.800" fill="none" stroke="#7a121c"/><path d="M32 44.600s-3.300-2-3.300-4.200a1.700 1.700 0 0 1 3.300-.6 1.700 1.700 0 0 1 3.300.6c0 2.200-3.300 4.200-3.300 4.200Z" fill="#f29a9a"/></g>`,
-  doc: ({ л }) => `<g transform="rotate(6 32 34)"><rect x="17" y="5" width="34" height="54" rx="3" fill="#ece2cd"/><rect x="13" y="4" width="36" height="57" rx="3.5" fill="${л(['#8d2f3d', '#631a28', '#3f0e18'], НАИСК)}"/><path d="M16.5 4v57" stroke="#2b070e" stroke-width="1.5" opacity=".5"/><circle cx="32.5" cy="27" r="9" fill="none" stroke="#e8c26a" stroke-width="1.8"/><path d="M23.5 27h18M32.5 18c5.5 5 5.5 13 0 18-5.5-5-5.5-13 0-18Z" fill="none" stroke="#e8c26a" stroke-width="1.2"/><path d="M23 12h19M25 45h15M28 50h9" stroke="#e8c26a" stroke-width="2" stroke-linecap="round"/><path d="M20 6.5h27" stroke="#fff" stroke-width="1" opacity=".3"/></g>`,
+  doc: ({ л }) => `<g transform="rotate(6 32 34)"><rect x="17" y="5" width="34" height="54" rx="3" fill="#ece2cd"/><rect x="13" y="4" width="36" height="57" rx="3.5" fill="${л(['#8d2f3d', '#631a28', '#3f0e18'], render_view_props_)}"/><path d="M16.5 4v57" stroke="#2b070e" stroke-width="1.5" opacity=".5"/><circle cx="32.5" cy="27" r="9" fill="none" stroke="#e8c26a" stroke-width="1.8"/><path d="M23.5 27h18M32.5 18c5.5 5 5.5 13 0 18-5.5-5-5.5-13 0-18Z" fill="none" stroke="#e8c26a" stroke-width="1.2"/><path d="M23 12h19M25 45h15M28 50h9" stroke="#e8c26a" stroke-width="2" stroke-linecap="round"/><path d="M20 6.5h27" stroke="#fff" stroke-width="1" opacity=".3"/></g>`,
   photo: ({ л }) => `<g transform="rotate(-9 32 34)"><rect x="17" y="6" width="38" height="46" rx="2" fill="#cfc6b8" transform="rotate(14 36 30)"/><rect x="11" y="6" width="42" height="52" rx="2" fill="${л(['#fffdf8', '#e6dfd2'])}"/><rect x="15" y="10" width="34" height="34" fill="${л(['#f3b07c', '#c7668a', '#43396f'])}"/><circle cx="38" cy="21" r="5" fill="#ffe9b0"/><path d="M15 36c7-9 12-3 17-1s9-9 17-4v13H15Z" fill="#2b2550"/><path d="M27 44c0-6 1-9 3.5-9s3 3 3 9M34 44c0-5 1-8 3-8s3 3 3 8" fill="#14102c"/><circle cx="30.5" cy="32.5" r="2.5" fill="#14102c"/><circle cx="37" cy="34" r="2.2" fill="#14102c"/></g>`,
   ticket: ({ л }) => `<g transform="rotate(-12 32 34)"><path d="M8 18h48v9a5 5 0 0 0 0 10v11H8V37a5 5 0 0 0 0-10Z" fill="${л(['#f6d58c', '#d39a45'])}"/><path d="M44 19v29" stroke="#8a5a1c" stroke-width="1.5" stroke-dasharray="2.5 2.5"/><path d="M15 25h22M15 41h16" stroke="#6b4212" stroke-width="2.4" stroke-linecap="round"/><path d="M15 33h24" stroke="#6b4212" stroke-width="4.5" stroke-linecap="round"/><path d="M49 24v19" stroke="#6b4212" stroke-width="3" stroke-dasharray="1.5 1.2"/></g>`,
 
-  key: ({ л, р }) => `<circle cx="32" cy="12" r="9" fill="none" stroke="${л(СТАЛЬ, НАИСК)}" stroke-width="3"/><g transform="rotate(20 32 17)"><circle cx="32" cy="25" r="8.5" fill="${р(ЗОЛОТО)}"/><circle cx="32" cy="22.5" r="3.2" fill="#2a1c0a"/><path d="M29.3 33h5.4v26l-2.7 3-2.7-3Z" fill="${л(ЗОЛОТО, ВБОК)}"/><path d="M34.7 43h4.6v4h-4.6Zm0 7h6v4h-6Z" fill="#b98630"/><path d="M31 34v23" stroke="#7a5216" stroke-width="1" opacity=".6"/></g>`
-    + `<g transform="rotate(-18 32 17)"><path d="M23.5 19.5h17v9l-5 5h-7l-5-5Z" fill="${л(СТАЛЬ, НАИСК)}" stroke="#4a525d" stroke-width=".8"/><circle cx="32" cy="23" r="2.8" fill="#1b1f26"/><path d="M29.2 33h5.6v24L32 60l-2.8-3Z" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M29.2 39l-3 1.5 3 2M29.2 45l-3 1.5 3 2M29.2 51l-2.5 1.3 2.5 1.7" fill="#8d96a3"/><path d="M33 34v22" stroke="#fff" stroke-width=".9" opacity=".7"/></g>`,
-  earring: ({ л, р }) => `<path d="M32 17c0-7-2.5-13.5-8-13.5S16.5 8 17.5 12" fill="none" stroke="${л(ЗОЛОТО)}" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="20" r="4.3" fill="${р(['#fff', '#d9e6ff', '#8f9fd0'])}" stroke="#b07f2a" stroke-width="1.4"/><path d="M32 25v4" stroke="#d6a445" stroke-width="2"/><path d="M32 27c7 8.5 11.5 14.5 11.5 21.5a11.5 11.5 0 0 1-23 0C20.5 41.5 25 35.5 32 27Z" fill="${л(ЗОЛОТО, НАИСК)}"/><path d="M32 32.5c5 6.5 8 11 8 15.7a8 8 0 0 1-16 0c0-4.7 3-9.2 8-15.7Z" fill="${л(['#ff9ec0', '#d92f6d', '#6d0c35'], НАИСК)}"/><path d="M32 32.5 27 46l5 10.3L37 46Z" fill="#fff" opacity=".22"/><path d="M24.3 46H40M27 46l-2.5 5M37 46l2.5 5" stroke="#fff" stroke-width=".8" opacity=".5"/><path d="M27.5 42.5 30.5 37" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>`,
-  ring: ({ л }) => `<ellipse cx="32" cy="43" rx="18" ry="17.5" fill="none" stroke="${л(ЗОЛОТО, НАИСК)}" stroke-width="6"/><ellipse cx="32" cy="43" rx="15.2" ry="14.7" fill="none" stroke="#7a5216" stroke-width="1" opacity=".7"/><path d="M17 36c2-6 6-9 11-10.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M24 26l2-6h12l2 6-8 5Z" fill="#b98630"/><path d="M19.5 13 25 5h14l5.5 8L32 28Z" fill="${л(['#f2fbff', '#a9d8f5', '#4f8fc4'], НАИСК)}"/><path d="M19.5 13h25M25 5l2.5 8L32 28l4.5-15L39 5M32 5l-4.5 8M32 5l4.5 8" fill="none" stroke="#fff" stroke-width=".9" opacity=".85"/><path d="M25 5h7l-4.5 8h-8Z" fill="#fff" opacity=".5"/>`,
-  gem: ({ л, р }) => `<path d="M8 3c2 17 12 27 24 29C44 30 54 20 56 3" fill="none" stroke="${л(ЗОЛОТО, ВБОК)}" stroke-width="2.6" stroke-dasharray="3.4 1.5"/><circle cx="32" cy="32" r="3.6" fill="none" stroke="#d6a445" stroke-width="2"/><path d="M32 35.5 44 42v10l-12 9-12-9V42Z" fill="${л(ЗОЛОТО, НАИСК)}"/><path d="M32 39l8.5 4.7v7L32 57l-8.5-6.3v-7Z" fill="${р(['#c9f7e4', '#2fa67e', '#0c4a3b'])}"/><path d="M23.5 43.7 32 47l8.5-3.3M32 47v10" stroke="#fff" stroke-width=".9" fill="none" opacity=".6"/><path d="M26 43.5l5-2.7" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>`,
+  key: ({ л, р }) => `<circle cx="32" cy="12" r="9" fill="none" stroke="${л(render_view_props_1, render_view_props_)}" stroke-width="3"/><g transform="rotate(20 32 17)"><circle cx="32" cy="25" r="8.5" fill="${р(render_view_props_0)}"/><circle cx="32" cy="22.5" r="3.2" fill="#2a1c0a"/><path d="M29.3 33h5.4v26l-2.7 3-2.7-3Z" fill="${л(render_view_props_0, view_props_)}"/><path d="M34.7 43h4.6v4h-4.6Zm0 7h6v4h-6Z" fill="#b98630"/><path d="M31 34v23" stroke="#7a5216" stroke-width="1" opacity=".6"/></g>`
+    + `<g transform="rotate(-18 32 17)"><path d="M23.5 19.5h17v9l-5 5h-7l-5-5Z" fill="${л(render_view_props_1, render_view_props_)}" stroke="#4a525d" stroke-width=".8"/><circle cx="32" cy="23" r="2.8" fill="#1b1f26"/><path d="M29.2 33h5.6v24L32 60l-2.8-3Z" fill="${л(render_view_props_1, view_props_)}"/><path d="M29.2 39l-3 1.5 3 2M29.2 45l-3 1.5 3 2M29.2 51l-2.5 1.3 2.5 1.7" fill="#8d96a3"/><path d="M33 34v22" stroke="#fff" stroke-width=".9" opacity=".7"/></g>`,
+  earring: ({ л, р }) => `<path d="M32 17c0-7-2.5-13.5-8-13.5S16.5 8 17.5 12" fill="none" stroke="${л(render_view_props_0)}" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="20" r="4.3" fill="${р(['#fff', '#d9e6ff', '#8f9fd0'])}" stroke="#b07f2a" stroke-width="1.4"/><path d="M32 25v4" stroke="#d6a445" stroke-width="2"/><path d="M32 27c7 8.5 11.5 14.5 11.5 21.5a11.5 11.5 0 0 1-23 0C20.5 41.5 25 35.5 32 27Z" fill="${л(render_view_props_0, render_view_props_)}"/><path d="M32 32.5c5 6.5 8 11 8 15.7a8 8 0 0 1-16 0c0-4.7 3-9.2 8-15.7Z" fill="${л(['#ff9ec0', '#d92f6d', '#6d0c35'], render_view_props_)}"/><path d="M32 32.5 27 46l5 10.3L37 46Z" fill="#fff" opacity=".22"/><path d="M24.3 46H40M27 46l-2.5 5M37 46l2.5 5" stroke="#fff" stroke-width=".8" opacity=".5"/><path d="M27.5 42.5 30.5 37" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>`,
+  ring: ({ л }) => `<ellipse cx="32" cy="43" rx="18" ry="17.5" fill="none" stroke="${л(render_view_props_0, render_view_props_)}" stroke-width="6"/><ellipse cx="32" cy="43" rx="15.2" ry="14.7" fill="none" stroke="#7a5216" stroke-width="1" opacity=".7"/><path d="M17 36c2-6 6-9 11-10.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M24 26l2-6h12l2 6-8 5Z" fill="#b98630"/><path d="M19.5 13 25 5h14l5.5 8L32 28Z" fill="${л(['#f2fbff', '#a9d8f5', '#4f8fc4'], render_view_props_)}"/><path d="M19.5 13h25M25 5l2.5 8L32 28l4.5-15L39 5M32 5l-4.5 8M32 5l4.5 8" fill="none" stroke="#fff" stroke-width=".9" opacity=".85"/><path d="M25 5h7l-4.5 8h-8Z" fill="#fff" opacity=".5"/>`,
+  gem: ({ л, р }) => `<path d="M8 3c2 17 12 27 24 29C44 30 54 20 56 3" fill="none" stroke="${л(render_view_props_0, view_props_)}" stroke-width="2.6" stroke-dasharray="3.4 1.5"/><circle cx="32" cy="32" r="3.6" fill="none" stroke="#d6a445" stroke-width="2"/><path d="M32 35.5 44 42v10l-12 9-12-9V42Z" fill="${л(render_view_props_0, render_view_props_)}"/><path d="M32 39l8.5 4.7v7L32 57l-8.5-6.3v-7Z" fill="${р(['#c9f7e4', '#2fa67e', '#0c4a3b'])}"/><path d="M23.5 43.7 32 47l8.5-3.3M32 47v10" stroke="#fff" stroke-width=".9" fill="none" opacity=".6"/><path d="M26 43.5l5-2.7" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>`,
 
-  dagger: ({ л, р }) => `<circle cx="32" cy="6" r="4.5" fill="${р(ЗОЛОТО)}"/><rect x="28.3" y="9.5" width="7.4" height="16" rx="2.2" fill="${л(КОЖА, ВБОК)}"/><path d="M28.3 13h7.4M28.3 16.8h7.4M28.3 20.6h7.4" stroke="#2a1408" stroke-width="1.5"/><path d="M15 27c0-2 1.5-3 3.5-2.6 9 1.6 18 1.6 27 0 2-.4 3.5.6 3.5 2.6s-1.5 3-3.5 3h-27c-2 0-3.5-1-3.5-3Z" fill="${л(ЗОЛОТО)}"/><path d="M26 30h12l-1.2 22L32 62l-4.8-10Z" fill="${л(['#f7fafc', '#c5cdd7', '#8b95a3', '#dfe5ec'], ВБОК)}"/><path d="M32 30v31" stroke="#66707e" stroke-width="1.2"/><path d="M28.5 32l.8 18" stroke="#fff" stroke-width="1.3" opacity=".9"/>`,
-  pistol: ({ л }) => `<g transform="rotate(-8 32 34)"><path d="M4 17a3 3 0 0 1 3-3h49a3 3 0 0 1 3 3v10H4Z" fill="${л(['#8a94a3', '#464e5a', '#23272e'])}"/><path d="M4 25h50l-3 6H8a4 4 0 0 1-4-4Z" fill="#2a2f37"/><path d="M42 17v8M45.5 17v8M49 17v8M52.5 17v8" stroke="#1a1d23" stroke-width="1.5"/><path d="M37 30h17l5 27a3 3 0 0 1-3 3.5H44a3 3 0 0 1-3-2.4Z" fill="${л(['#5d4030', '#33201a'], ВБОК)}"/><path d="M43 38l11-1M44 43l11-1M45 48l11-1M46 53l11-1" stroke="#1c0f0a" stroke-width="1.4"/><path d="M23 31c0 9 3 13 9 13h7" fill="none" stroke="#3a414c" stroke-width="3"/><path d="M31 31c-.5 4 0 6 2 8" fill="none" stroke="#8a94a3" stroke-width="2.2" stroke-linecap="round"/><path d="M7 16h46" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".55"/><path d="M57 13v-3h-4v3M7 13v-2h3v2" fill="#23272e"/><rect x="24" y="17" width="12" height="5" rx="1" fill="#1a1d23"/></g>`,
-  wallet: ({ л }) => `<g transform="rotate(-6 32 30)"><path d="M12 8h38v24H12Z" fill="${л(['#a9d3ac', '#5f9a70'])}"/><circle cx="31" cy="18" r="6" fill="none" stroke="#2f6a45" stroke-width="1.5"/><path d="M16 12h5M41 12h5M31 14.5v7" stroke="#2f6a45" stroke-width="1.7" stroke-linecap="round"/></g><path d="M5 25a4 4 0 0 1 4-4h43a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4Z" fill="${л(КОЖА)}"/><path d="M8.5 25h45v33.5h-45Z" fill="none" stroke="#e0b48a" stroke-width="1" stroke-dasharray="2.6 2" opacity=".55"/><path d="M43 35h17a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H43a6.5 6.5 0 0 1 0-13Z" fill="${л(['#8a5230', '#5a3018'])}"/><circle cx="45" cy="41.5" r="3" fill="${л(ЗОЛОТО)}"/><path d="M8 22.5h44" stroke="#fff" stroke-width="1" opacity=".25"/>`,
-  coins: ({ л, р }) => `${[[22, 56], [22, 50], [22, 44], [22, 38]].map(([x, y]) => `<path d="M${x - 15} ${y - 4}v4c0 3 6.7 5.5 15 5.5S${x + 15} ${y + 3} ${x + 15} ${y}v-4Z" fill="${л(['#8f611c', '#ffe08a', '#a8752a'], ВБОК)}"/><ellipse cx="${x}" cy="${y - 4}" rx="15" ry="5.5" fill="${л(ЗОЛОТО, НАИСК)}"/>`).join('')}<ellipse cx="22" cy="34" rx="10.5" ry="3.5" fill="none" stroke="#8f611c" stroke-width="1"/><g transform="rotate(12 47 42)"><circle cx="47" cy="42" r="15" fill="${р(ЗОЛОТО)}"/><circle cx="47" cy="42" r="11.5" fill="none" stroke="#8f611c" stroke-width="1.3"/><path d="M47 34.5l2.3 4.9 5.3.7-3.9 3.7 1 5.3-4.7-2.6-4.7 2.6 1-5.3-3.9-3.7 5.3-.7Z" fill="#a8752a"/><path d="M36 37a12.5 12.5 0 0 1 7-7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></g>`,
-  book: ({ л }) => `<g transform="rotate(-5 32 34)"><path d="M48 8h5v50a3 3 0 0 1-3 3H18v-5Z" fill="#efe4cc"/><path d="M50.5 9v47M20 59h30" stroke="#b8a680" stroke-width="1"/><rect x="11" y="3" width="38" height="55" rx="3" fill="${л(['#3f7a86', '#23525f', '#123039'], НАИСК)}"/><path d="M11 6a3 3 0 0 1 3-3h4v55h-4a3 3 0 0 1-3-3Z" fill="#0e2830" opacity=".65"/><path d="M22.5 8h22v45h-22Z" fill="none" stroke="#e8c26a" stroke-width="1.3"/><path d="M33.5 17c4 4.5 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 2-6 6-10.5Z" fill="#e8c26a"/><path d="M27 41h13M29.5 45.5h8" stroke="#e8c26a" stroke-width="1.8" stroke-linecap="round"/><path d="M41 58v5l-2.5-2-2.5 2v-5Z" fill="#c8384a"/><path d="M20.5 5h26" stroke="#fff" stroke-width="1" opacity=".35"/></g>`,
+  dagger: ({ л, р }) => `<circle cx="32" cy="6" r="4.5" fill="${р(render_view_props_0)}"/><rect x="28.3" y="9.5" width="7.4" height="16" rx="2.2" fill="${л(render_view_props_2, view_props_)}"/><path d="M28.3 13h7.4M28.3 16.8h7.4M28.3 20.6h7.4" stroke="#2a1408" stroke-width="1.5"/><path d="M15 27c0-2 1.5-3 3.5-2.6 9 1.6 18 1.6 27 0 2-.4 3.5.6 3.5 2.6s-1.5 3-3.5 3h-27c-2 0-3.5-1-3.5-3Z" fill="${л(render_view_props_0)}"/><path d="M26 30h12l-1.2 22L32 62l-4.8-10Z" fill="${л(['#f7fafc', '#c5cdd7', '#8b95a3', '#dfe5ec'], view_props_)}"/><path d="M32 30v31" stroke="#66707e" stroke-width="1.2"/><path d="M28.5 32l.8 18" stroke="#fff" stroke-width="1.3" opacity=".9"/>`,
+  pistol: ({ л }) => `<g transform="rotate(-8 32 34)"><path d="M4 17a3 3 0 0 1 3-3h49a3 3 0 0 1 3 3v10H4Z" fill="${л(['#8a94a3', '#464e5a', '#23272e'])}"/><path d="M4 25h50l-3 6H8a4 4 0 0 1-4-4Z" fill="#2a2f37"/><path d="M42 17v8M45.5 17v8M49 17v8M52.5 17v8" stroke="#1a1d23" stroke-width="1.5"/><path d="M37 30h17l5 27a3 3 0 0 1-3 3.5H44a3 3 0 0 1-3-2.4Z" fill="${л(['#5d4030', '#33201a'], view_props_)}"/><path d="M43 38l11-1M44 43l11-1M45 48l11-1M46 53l11-1" stroke="#1c0f0a" stroke-width="1.4"/><path d="M23 31c0 9 3 13 9 13h7" fill="none" stroke="#3a414c" stroke-width="3"/><path d="M31 31c-.5 4 0 6 2 8" fill="none" stroke="#8a94a3" stroke-width="2.2" stroke-linecap="round"/><path d="M7 16h46" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".55"/><path d="M57 13v-3h-4v3M7 13v-2h3v2" fill="#23272e"/><rect x="24" y="17" width="12" height="5" rx="1" fill="#1a1d23"/></g>`,
+  wallet: ({ л }) => `<g transform="rotate(-6 32 30)"><path d="M12 8h38v24H12Z" fill="${л(['#a9d3ac', '#5f9a70'])}"/><circle cx="31" cy="18" r="6" fill="none" stroke="#2f6a45" stroke-width="1.5"/><path d="M16 12h5M41 12h5M31 14.5v7" stroke="#2f6a45" stroke-width="1.7" stroke-linecap="round"/></g><path d="M5 25a4 4 0 0 1 4-4h43a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4Z" fill="${л(render_view_props_2)}"/><path d="M8.5 25h45v33.5h-45Z" fill="none" stroke="#e0b48a" stroke-width="1" stroke-dasharray="2.6 2" opacity=".55"/><path d="M43 35h17a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H43a6.5 6.5 0 0 1 0-13Z" fill="${л(['#8a5230', '#5a3018'])}"/><circle cx="45" cy="41.5" r="3" fill="${л(render_view_props_0)}"/><path d="M8 22.5h44" stroke="#fff" stroke-width="1" opacity=".25"/>`,
+  coins: ({ л, р }) => `${[[22, 56], [22, 50], [22, 44], [22, 38]].map(([x, y]) => `<path d="M${x - 15} ${y - 4}v4c0 3 6.7 5.5 15 5.5S${x + 15} ${y + 3} ${x + 15} ${y}v-4Z" fill="${л(['#8f611c', '#ffe08a', '#a8752a'], view_props_)}"/><ellipse cx="${x}" cy="${y - 4}" rx="15" ry="5.5" fill="${л(render_view_props_0, render_view_props_)}"/>`).join('')}<ellipse cx="22" cy="34" rx="10.5" ry="3.5" fill="none" stroke="#8f611c" stroke-width="1"/><g transform="rotate(12 47 42)"><circle cx="47" cy="42" r="15" fill="${р(render_view_props_0)}"/><circle cx="47" cy="42" r="11.5" fill="none" stroke="#8f611c" stroke-width="1.3"/><path d="M47 34.5l2.3 4.9 5.3.7-3.9 3.7 1 5.3-4.7-2.6-4.7 2.6 1-5.3-3.9-3.7 5.3-.7Z" fill="#a8752a"/><path d="M36 37a12.5 12.5 0 0 1 7-7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></g>`,
+  book: ({ л }) => `<g transform="rotate(-5 32 34)"><path d="M48 8h5v50a3 3 0 0 1-3 3H18v-5Z" fill="#efe4cc"/><path d="M50.5 9v47M20 59h30" stroke="#b8a680" stroke-width="1"/><rect x="11" y="3" width="38" height="55" rx="3" fill="${л(['#3f7a86', '#23525f', '#123039'], render_view_props_)}"/><path d="M11 6a3 3 0 0 1 3-3h4v55h-4a3 3 0 0 1-3-3Z" fill="#0e2830" opacity=".65"/><path d="M22.5 8h22v45h-22Z" fill="none" stroke="#e8c26a" stroke-width="1.3"/><path d="M33.5 17c4 4.5 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 2-6 6-10.5Z" fill="#e8c26a"/><path d="M27 41h13M29.5 45.5h8" stroke="#e8c26a" stroke-width="1.8" stroke-linecap="round"/><path d="M41 58v5l-2.5-2-2.5 2v-5Z" fill="#c8384a"/><path d="M20.5 5h26" stroke="#fff" stroke-width="1" opacity=".35"/></g>`,
 
-  pill: ({ л }) => `<rect x="16" y="17" width="32" height="45" rx="6" fill="${л(['#c86a1c', '#ffb25a', '#d0701e', '#8a420c'], ВБОК)}"/><path d="M19 19v38" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/><rect x="13" y="3" width="38" height="13" rx="3" fill="${л(['#cfd5dd', '#ffffff', '#d5dae1', '#98a1ad'], ВБОК)}"/><path d="M18 5v9M23 5v9M28 5v9M33 5v9M38 5v9M43 5v9" stroke="#98a1ad" stroke-width="1"/><path d="M16 27h32v24H16Z" fill="#fdfbf6"/><path d="M29.5 30.5h5V35H39v5h-4.5v4.5h-5V40H25v-5h4.5Z" fill="#cf3b45"/><path d="M20 47.5h24" stroke="#a8a29a" stroke-width="1.5" stroke-linecap="round"/>`,
-  cup: ({ л }) => `<path d="M22 15c-3-4 3-6 0-11M31 14c-3-4 3-6 0-11M40 15c-3-4 3-6 0-11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".45"/><path d="M47 29h4a8 8 0 0 1 0 17.5h-5" fill="none" stroke="${л(['#e9dccb', '#a88e74'])}" stroke-width="4.5"/><path d="M11 22h38v28a11 11 0 0 1-11 11H22a11 11 0 0 1-11-11Z" fill="${л(['#b9a48c', '#fbf3e6', '#e6d6c0', '#a08468'], ВБОК)}"/><ellipse cx="30" cy="22" rx="19" ry="5" fill="#f4e9da"/><ellipse cx="30" cy="22.5" rx="16.5" ry="3.8" fill="${л(['#7a4724', '#3c1e0c'])}"/><path d="M30 50s-7.5-4.5-7.5-9.5a4 4 0 0 1 7.5-1.6 4 4 0 0 1 7.5 1.6C37.5 45.5 30 50 30 50Z" fill="#c8505f"/>`,
-  bottle: ({ л }) => `<rect x="27" y="2" width="10" height="8" rx="2" fill="${л(['#a33446', '#6a1626'], ВБОК)}"/><path d="M28 9h8v11c0 4 8 6 8 14v24a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V34c0-8 8-10 8-14Z" fill="${л(['#1c4a34', '#4f9a70', '#22593e', '#0d2a1c'], ВБОК)}"/><path d="M20 37h24v16H20Z" fill="#f3e7cd"/><path d="M24.5 42h15M27 46h10M29 49.5h6" stroke="#8a6a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M30 11v10c0 4-6 6-6.5 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>`,
-  thermos: ({ л }) => `<path d="M44 26h6a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5h-6" fill="none" stroke="#394250" stroke-width="4"/><path d="M22 3h20a2 2 0 0 1 2 2v13H20V5a2 2 0 0 1 2-2Z" fill="${л(['#7f8996', '#eef2f6', '#a4adb9', '#5b6470'], ВБОК)}"/><rect x="18" y="18" width="28" height="44" rx="4" fill="${л(['#7c1f2c', '#d0505f', '#8f2836', '#4c0f19'], ВБОК)}"/><path d="M18 24h28M18 55h28" stroke="#dfe5ec" stroke-width="2.2"/><path d="M22 28v23" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".4"/><path d="M22.5 8.5h19M22.5 12.5h19" stroke="#5b6470" stroke-width="1" opacity=".7"/>`,
+  pill: ({ л }) => `<rect x="16" y="17" width="32" height="45" rx="6" fill="${л(['#c86a1c', '#ffb25a', '#d0701e', '#8a420c'], view_props_)}"/><path d="M19 19v38" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/><rect x="13" y="3" width="38" height="13" rx="3" fill="${л(['#cfd5dd', '#ffffff', '#d5dae1', '#98a1ad'], view_props_)}"/><path d="M18 5v9M23 5v9M28 5v9M33 5v9M38 5v9M43 5v9" stroke="#98a1ad" stroke-width="1"/><path d="M16 27h32v24H16Z" fill="#fdfbf6"/><path d="M29.5 30.5h5V35H39v5h-4.5v4.5h-5V40H25v-5h4.5Z" fill="#cf3b45"/><path d="M20 47.5h24" stroke="#a8a29a" stroke-width="1.5" stroke-linecap="round"/>`,
+  cup: ({ л }) => `<path d="M22 15c-3-4 3-6 0-11M31 14c-3-4 3-6 0-11M40 15c-3-4 3-6 0-11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".45"/><path d="M47 29h4a8 8 0 0 1 0 17.5h-5" fill="none" stroke="${л(['#e9dccb', '#a88e74'])}" stroke-width="4.5"/><path d="M11 22h38v28a11 11 0 0 1-11 11H22a11 11 0 0 1-11-11Z" fill="${л(['#b9a48c', '#fbf3e6', '#e6d6c0', '#a08468'], view_props_)}"/><ellipse cx="30" cy="22" rx="19" ry="5" fill="#f4e9da"/><ellipse cx="30" cy="22.5" rx="16.5" ry="3.8" fill="${л(['#7a4724', '#3c1e0c'])}"/><path d="M30 50s-7.5-4.5-7.5-9.5a4 4 0 0 1 7.5-1.6 4 4 0 0 1 7.5 1.6C37.5 45.5 30 50 30 50Z" fill="#c8505f"/>`,
+  bottle: ({ л }) => `<rect x="27" y="2" width="10" height="8" rx="2" fill="${л(['#a33446', '#6a1626'], view_props_)}"/><path d="M28 9h8v11c0 4 8 6 8 14v24a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V34c0-8 8-10 8-14Z" fill="${л(['#1c4a34', '#4f9a70', '#22593e', '#0d2a1c'], view_props_)}"/><path d="M20 37h24v16H20Z" fill="#f3e7cd"/><path d="M24.5 42h15M27 46h10M29 49.5h6" stroke="#8a6a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M30 11v10c0 4-6 6-6.5 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>`,
+  thermos: ({ л }) => `<path d="M44 26h6a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5h-6" fill="none" stroke="#394250" stroke-width="4"/><path d="M22 3h20a2 2 0 0 1 2 2v13H20V5a2 2 0 0 1 2-2Z" fill="${л(['#7f8996', '#eef2f6', '#a4adb9', '#5b6470'], view_props_)}"/><rect x="18" y="18" width="28" height="44" rx="4" fill="${л(['#7c1f2c', '#d0505f', '#8f2836', '#4c0f19'], view_props_)}"/><path d="M18 24h28M18 55h28" stroke="#dfe5ec" stroke-width="2.2"/><path d="M22 28v23" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".4"/><path d="M22.5 8.5h19M22.5 12.5h19" stroke="#5b6470" stroke-width="1" opacity=".7"/>`,
   food: ({ л, р }) => `<path d="M32 17c-2-7 1-11 6-13" fill="none" stroke="#6b4423" stroke-width="2.6" stroke-linecap="round"/><path d="M35 11c4-6 11-6 14-4-2 6-9 8-14 4Z" fill="${л(['#8fc46a', '#3f7a35'])}"/><path d="M32 18c6-5 22-3 22 15 0 16-10 28-16 28-3 0-4-1.5-6-1.5S29 61 26 61C20 61 10 49 10 33c0-18 16-20 22-15Z" fill="${р(['#ff9a7a', '#d2333a', '#7a0f1c'])}"/><path d="M17 29c1-5 4-7.5 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`,
-  smoke: ({ л }) => `<g transform="rotate(5 32 34)"><rect x="21" y="3" width="6" height="26" rx="1" fill="#fbf8f2"/><rect x="21" y="3" width="6" height="9" rx="1" fill="#d99a4e"/><rect x="29" y="7" width="6" height="22" rx="1" fill="#f3efe6"/><rect x="29" y="7" width="6" height="9" rx="1" fill="#c98a40"/><rect x="37" y="10" width="6" height="19" rx="1" fill="#e9e4d8"/><rect x="37" y="10" width="6" height="8" rx="1" fill="#b87b36"/><path d="M14 21h36v38a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3Z" fill="${л(['#d9dee6', '#fbfcfd', '#c5ccd6'], ВБОК)}"/><path d="M14 21h36v14L32 45 14 35Z" fill="${л(['#c33244', '#8a1828'])}"/><circle cx="32" cy="50" r="4.5" fill="none" stroke="#b8923c" stroke-width="1.6"/><path d="M14 24h36" stroke="#fff" stroke-width="1" opacity=".35"/></g>`,
-  lipstick: ({ л }) => `<path d="M25 24V11c0-4 8-9 14-9v22Z" fill="${л(['#a3123a', '#f0486f', '#c01c48', '#7a0a2a'], ВБОК)}"/><path d="M25 11c0-4 8-9 14-9-1 5-7 10-14 9Z" fill="#ff8fa8"/><rect x="22" y="23" width="20" height="13" rx="1.5" fill="${л(['#8f611c', '#fff0b8', '#d6a445', '#8f611c'], ВБОК)}"/><path d="M22 29h20" stroke="#7a5216" stroke-width="1"/><rect x="18" y="35" width="28" height="27" rx="3" fill="${л(['#15151b', '#5a5a68', '#2a2a33', '#0c0c10'], ВБОК)}"/><path d="M18 40h28" stroke="#d6a445" stroke-width="2"/>`,
-  perfume: ({ л }) => `<rect x="25" y="3" width="14" height="11" rx="2.5" fill="${л(['#8f611c', '#fff0b8', '#c49236'], ВБОК)}"/><rect x="28" y="14" width="8" height="5" fill="#b98630"/><path d="M15 24a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v33a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5Z" fill="${л(['#fbe6ee', '#e3a9c0', '#b56c8c'], НАИСК)}"/><path d="M19.5 34h25v21a3 3 0 0 1-3 3h-19a3 3 0 0 1-3-3Z" fill="#c75a86" opacity=".6"/><rect x="24" y="37" width="16" height="13" rx="1.5" fill="#fff7ee"/><path d="M27.5 41.5h9M29.5 45.5h5" stroke="#a05a78" stroke-width="1.5" stroke-linecap="round"/><path d="M19 25v14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>`,
-  shirt: ({ л }) => `<path d="M13 10c12-9 26-9 38 0 2 6-1 11-6 13-9 3-17 3-26 0-5-2-8-7-6-13Z" fill="${л(['#e08a5a', '#a84f34'])}"/><path d="M20 12c8 6 16 6 24 0" fill="none" stroke="#6d2c1c" stroke-width="2.5" stroke-linecap="round" opacity=".6"/><path d="M34 19l14 3-3 32-14-2Z" fill="${л(['#d27448', '#93412a'], ВБОК)}"/><path d="M21 20l13 2 1 34-15 1Z" fill="${л(['#a84f34', '#ee9a68', '#bd6040'], ВБОК)}"/><path d="M20.7 32l13.8-.5M20.5 37l14.2-.5M20.3 46l14.5-.5" stroke="#ffe0bd" stroke-width="2.4" opacity=".75"/><path d="M21 56v6M24 56v6M27 56v6M30 56v6M33 55.5v6M33.5 53v5M37 53.5v5M40 54v5M43.5 54v5" stroke="#d27448" stroke-width="1.6" stroke-linecap="round"/>`,
-  glasses: ({ л }) => `<path d="M8 38 14 15c1-4 5-5 8-3M56 38l-6-23c-1-4-5-5-8-3" fill="none" stroke="#5a3a22" stroke-width="3" stroke-linecap="round"/><path d="M27 40c3-4 7-4 10 0" fill="none" stroke="#6d472a" stroke-width="3.5"/>${[17, 47].map(x => `<rect x="${x - 13}" y="31" width="26" height="23" rx="10" fill="${л([['#bfe4ff', 0, .75], ['#5f8fc0', 1, .55]], НАИСК)}" stroke="#7a4e2c" stroke-width="4"/><path d="M${x - 7} 45l8-9M${x} 47l6-7" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`).join('')}`,
+  smoke: ({ л }) => `<g transform="rotate(5 32 34)"><rect x="21" y="3" width="6" height="26" rx="1" fill="#fbf8f2"/><rect x="21" y="3" width="6" height="9" rx="1" fill="#d99a4e"/><rect x="29" y="7" width="6" height="22" rx="1" fill="#f3efe6"/><rect x="29" y="7" width="6" height="9" rx="1" fill="#c98a40"/><rect x="37" y="10" width="6" height="19" rx="1" fill="#e9e4d8"/><rect x="37" y="10" width="6" height="8" rx="1" fill="#b87b36"/><path d="M14 21h36v38a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3Z" fill="${л(['#d9dee6', '#fbfcfd', '#c5ccd6'], view_props_)}"/><path d="M14 21h36v14L32 45 14 35Z" fill="${л(['#c33244', '#8a1828'])}"/><circle cx="32" cy="50" r="4.5" fill="none" stroke="#b8923c" stroke-width="1.6"/><path d="M14 24h36" stroke="#fff" stroke-width="1" opacity=".35"/></g>`,
+  lipstick: ({ л }) => `<path d="M25 24V11c0-4 8-9 14-9v22Z" fill="${л(['#a3123a', '#f0486f', '#c01c48', '#7a0a2a'], view_props_)}"/><path d="M25 11c0-4 8-9 14-9-1 5-7 10-14 9Z" fill="#ff8fa8"/><rect x="22" y="23" width="20" height="13" rx="1.5" fill="${л(['#8f611c', '#fff0b8', '#d6a445', '#8f611c'], view_props_)}"/><path d="M22 29h20" stroke="#7a5216" stroke-width="1"/><rect x="18" y="35" width="28" height="27" rx="3" fill="${л(['#15151b', '#5a5a68', '#2a2a33', '#0c0c10'], view_props_)}"/><path d="M18 40h28" stroke="#d6a445" stroke-width="2"/>`,
+  perfume: ({ л }) => `<rect x="25" y="3" width="14" height="11" rx="2.5" fill="${л(['#8f611c', '#fff0b8', '#c49236'], view_props_)}"/><rect x="28" y="14" width="8" height="5" fill="#b98630"/><path d="M15 24a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v33a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5Z" fill="${л(['#fbe6ee', '#e3a9c0', '#b56c8c'], render_view_props_)}"/><path d="M19.5 34h25v21a3 3 0 0 1-3 3h-19a3 3 0 0 1-3-3Z" fill="#c75a86" opacity=".6"/><rect x="24" y="37" width="16" height="13" rx="1.5" fill="#fff7ee"/><path d="M27.5 41.5h9M29.5 45.5h5" stroke="#a05a78" stroke-width="1.5" stroke-linecap="round"/><path d="M19 25v14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>`,
+  shirt: ({ л }) => `<path d="M13 10c12-9 26-9 38 0 2 6-1 11-6 13-9 3-17 3-26 0-5-2-8-7-6-13Z" fill="${л(['#e08a5a', '#a84f34'])}"/><path d="M20 12c8 6 16 6 24 0" fill="none" stroke="#6d2c1c" stroke-width="2.5" stroke-linecap="round" opacity=".6"/><path d="M34 19l14 3-3 32-14-2Z" fill="${л(['#d27448', '#93412a'], view_props_)}"/><path d="M21 20l13 2 1 34-15 1Z" fill="${л(['#a84f34', '#ee9a68', '#bd6040'], view_props_)}"/><path d="M20.7 32l13.8-.5M20.5 37l14.2-.5M20.3 46l14.5-.5" stroke="#ffe0bd" stroke-width="2.4" opacity=".75"/><path d="M21 56v6M24 56v6M27 56v6M30 56v6M33 55.5v6M33.5 53v5M37 53.5v5M40 54v5M43.5 54v5" stroke="#d27448" stroke-width="1.6" stroke-linecap="round"/>`,
+  glasses: ({ л }) => `<path d="M8 38 14 15c1-4 5-5 8-3M56 38l-6-23c-1-4-5-5-8-3" fill="none" stroke="#5a3a22" stroke-width="3" stroke-linecap="round"/><path d="M27 40c3-4 7-4 10 0" fill="none" stroke="#6d472a" stroke-width="3.5"/>${[17, 47].map(x => `<rect x="${x - 13}" y="31" width="26" height="23" rx="10" fill="${л([['#bfe4ff', 0, .75], ['#5f8fc0', 1, .55]], render_view_props_)}" stroke="#7a4e2c" stroke-width="4"/><path d="M${x - 7} 45l8-9M${x} 47l6-7" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`).join('')}`,
   umbrella: ({ л }) => `<path d="M32 3v7M32 26v28c0 8-11 8-11 0" fill="none" stroke="#b98a5a" stroke-width="3.5" stroke-linecap="round"/><path d="M4 32C6 16 18 8 32 8s26 8 28 24c-3-4-8-4-10 0-3-4-7-4-9 0-3-4-15-4-18 0-2-4-6-4-9 0-2-4-7-4-10 0Z" fill="${л(['#6d86d8', '#3a4c9e', '#1f2a63'])}"/><path d="M32 8c-7 6-9 14-9 24M32 8c7 6 9 14 9 24" fill="none" stroke="#1a2358" stroke-width="1.2" opacity=".7"/><path d="M10 24c3-7 9-11 15-12.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>`,
-  bag: ({ л }) => `<path d="M21 23V14a11 11 0 0 1 22 0v9" fill="none" stroke="${л(КОЖА)}" stroke-width="4"/><path d="M11 21h42l5 37a3.5 3.5 0 0 1-3.5 4h-45A3.5 3.5 0 0 1 6 58Z" fill="${л(КОЖА)}"/><path d="M11 21h42l2 14c-13 9-33 9-46 0Z" fill="${л(['#b97847', '#86502b'])}"/><path d="M9.8 33c13 8.5 31.5 8.5 44.4 0" fill="none" stroke="#f0c9a0" stroke-width="1.2" stroke-dasharray="2.6 2" opacity=".75"/><rect x="26.5" y="36" width="11" height="10" rx="2" fill="${л(ЗОЛОТО, НАИСК)}"/><path d="M32 39v3.5" stroke="#5a3a10" stroke-width="2" stroke-linecap="round"/><path d="M14 23.5h35" stroke="#fff" stroke-width="1" opacity=".3"/>`,
-  tool: ({ л }) => `<g transform="rotate(16 32 34)"><path d="M29 62V24c-6-2-9-7-8-13 .5-3 2-5 4-7v9l5 3.5L35 13V4c4 2.5 6 6 5 11-.5 4-3 7.5-6 9v38Z" fill="${л(СТАЛЬ, ВБОК)}" stroke="#4a525d" stroke-width=".8"/><path d="M31.5 26v33" stroke="#4a525d" stroke-width="1.3" opacity=".6"/></g><g transform="rotate(-20 32 34)"><rect x="26" y="4" width="13" height="26" rx="5" fill="${л(['#7a1a1a', '#ee5a4a', '#a82a22'], ВБОК)}"/><path d="M29.5 8v18M33 8v18M36 8v18" stroke="#5a0f0f" stroke-width="1.2" opacity=".7"/><rect x="30" y="29" width="5" height="26" fill="${л(СТАЛЬ, ВБОК)}"/><path d="M29.5 54h6l-1 7h-4Z" fill="#8a94a3"/></g>`,
-  torch: ({ л, р }) => `<path d="M12 4h40l-7 18H19Z" fill="${л(['#3a414c', '#9aa4b2', '#2a2f38'], ВБОК)}"/><ellipse cx="32" cy="5.5" rx="19.5" ry="4.2" fill="${р(['#fffbe0', '#ffd76a', '#b87b1c'], [.5, .5, .6])}"/><rect x="20" y="21" width="24" height="41" rx="4" fill="${л(['#1c2027', '#7d8796', '#3a414c', '#14171c'], ВБОК)}"/><rect x="28" y="27" width="8" height="10" rx="3" fill="#c33244"/><path d="M20 43h24M20 47h24M20 51h24M20 55h24" stroke="#0e1014" stroke-width="1.5" opacity=".7"/>`,
-  star: ({ л, р }) => `<path d="M10 3c3 13 11 20 22 22C43 23 51 16 54 3" fill="none" stroke="#7a4524" stroke-width="2.6"/><circle cx="32" cy="24" r="3.5" fill="none" stroke="#d6a445" stroke-width="2.2"/><circle cx="32" cy="44" r="17.5" fill="${р(ЗОЛОТО)}"/><circle cx="32" cy="44" r="13.8" fill="${р(['#5a6fc0', '#2a3478', '#131a44'])}" stroke="#8f611c" stroke-width="1.2"/><path d="M32 33.5l2.6 7.5 7.9.2-6.3 4.7 2.2 7.6-6.4-4.5-6.4 4.5 2.2-7.6-6.3-4.7 7.9-.2Z" fill="#ffe08a"/><path d="M18.5 38a15 15 0 0 1 8-8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>`,
+  bag: ({ л }) => `<path d="M21 23V14a11 11 0 0 1 22 0v9" fill="none" stroke="${л(render_view_props_2)}" stroke-width="4"/><path d="M11 21h42l5 37a3.5 3.5 0 0 1-3.5 4h-45A3.5 3.5 0 0 1 6 58Z" fill="${л(render_view_props_2)}"/><path d="M11 21h42l2 14c-13 9-33 9-46 0Z" fill="${л(['#b97847', '#86502b'])}"/><path d="M9.8 33c13 8.5 31.5 8.5 44.4 0" fill="none" stroke="#f0c9a0" stroke-width="1.2" stroke-dasharray="2.6 2" opacity=".75"/><rect x="26.5" y="36" width="11" height="10" rx="2" fill="${л(render_view_props_0, render_view_props_)}"/><path d="M32 39v3.5" stroke="#5a3a10" stroke-width="2" stroke-linecap="round"/><path d="M14 23.5h35" stroke="#fff" stroke-width="1" opacity=".3"/>`,
+  tool: ({ л }) => `<g transform="rotate(16 32 34)"><path d="M29 62V24c-6-2-9-7-8-13 .5-3 2-5 4-7v9l5 3.5L35 13V4c4 2.5 6 6 5 11-.5 4-3 7.5-6 9v38Z" fill="${л(render_view_props_1, view_props_)}" stroke="#4a525d" stroke-width=".8"/><path d="M31.5 26v33" stroke="#4a525d" stroke-width="1.3" opacity=".6"/></g><g transform="rotate(-20 32 34)"><rect x="26" y="4" width="13" height="26" rx="5" fill="${л(['#7a1a1a', '#ee5a4a', '#a82a22'], view_props_)}"/><path d="M29.5 8v18M33 8v18M36 8v18" stroke="#5a0f0f" stroke-width="1.2" opacity=".7"/><rect x="30" y="29" width="5" height="26" fill="${л(render_view_props_1, view_props_)}"/><path d="M29.5 54h6l-1 7h-4Z" fill="#8a94a3"/></g>`,
+  torch: ({ л, р }) => `<path d="M12 4h40l-7 18H19Z" fill="${л(['#3a414c', '#9aa4b2', '#2a2f38'], view_props_)}"/><ellipse cx="32" cy="5.5" rx="19.5" ry="4.2" fill="${р(['#fffbe0', '#ffd76a', '#b87b1c'], [.5, .5, .6])}"/><rect x="20" y="21" width="24" height="41" rx="4" fill="${л(['#1c2027', '#7d8796', '#3a414c', '#14171c'], view_props_)}"/><rect x="28" y="27" width="8" height="10" rx="3" fill="#c33244"/><path d="M20 43h24M20 47h24M20 51h24M20 55h24" stroke="#0e1014" stroke-width="1.5" opacity=".7"/>`,
+  star: ({ л, р }) => `<path d="M10 3c3 13 11 20 22 22C43 23 51 16 54 3" fill="none" stroke="#7a4524" stroke-width="2.6"/><circle cx="32" cy="24" r="3.5" fill="none" stroke="#d6a445" stroke-width="2.2"/><circle cx="32" cy="44" r="17.5" fill="${р(render_view_props_0)}"/><circle cx="32" cy="44" r="13.8" fill="${р(['#5a6fc0', '#2a3478', '#131a44'])}" stroke="#8f611c" stroke-width="1.2"/><path d="M32 33.5l2.6 7.5 7.9.2-6.3 4.7 2.2 7.6-6.4-4.5-6.4 4.5 2.2-7.6-6.3-4.7 7.9-.2Z" fill="#ffe08a"/><path d="M18.5 38a15 15 0 0 1 8-8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>`,
   toy: ({ л, р }) => `<circle cx="17" cy="11" r="8" fill="#a8733f"/><circle cx="47" cy="11" r="8" fill="#a8733f"/><circle cx="17" cy="11" r="4.3" fill="#e2b98a"/><circle cx="47" cy="11" r="4.3" fill="#e2b98a"/><ellipse cx="32" cy="52" rx="18" ry="11" fill="${р(['#c98f55', '#8a5a2c'])}"/><circle cx="32" cy="23" r="18.5" fill="${р(['#d9a268', '#a06a35', '#7a4a20'])}"/><ellipse cx="32" cy="30" rx="8.5" ry="6.8" fill="#f0d3ab"/><path d="M29 27h6l-3 3.5Z" fill="#3a2212"/><path d="M32 30.5V33M28.5 33.5c2 1.5 5 1.5 7 0" fill="none" stroke="#3a2212" stroke-width="1.3" stroke-linecap="round"/><circle cx="24.5" cy="20.5" r="2.2" fill="#1f120a"/><circle cx="39.5" cy="20.5" r="2.2" fill="#1f120a"/><path d="M22 43l10 5 10-5v9l-10-4-10 4Z" fill="${л(['#e2566a', '#9a2238'])}"/>`,
-  heart: ({ л }) => `<g transform="rotate(-10 32 34)"><path d="M10 12l3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2v42l-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2Z" fill="${л(['#ff9ab4', '#d43f70', '#8a1746'], НАИСК)}"/><rect x="14" y="16" width="34" height="34" rx="3" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><path d="M31 44s-10-6-10-13a5.3 5.3 0 0 1 10-2.3A5.3 5.3 0 0 1 41 31c0 7-10 13-10 13Z" fill="#ffe3ea"/><path d="M15 17h20L15 40Z" fill="#fff" opacity=".2"/></g>`,
+  heart: ({ л }) => `<g transform="rotate(-10 32 34)"><path d="M10 12l3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2v42l-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2Z" fill="${л(['#ff9ab4', '#d43f70', '#8a1746'], render_view_props_)}"/><rect x="14" y="16" width="34" height="34" rx="3" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><path d="M31 44s-10-6-10-13a5.3 5.3 0 0 1 10-2.3A5.3 5.3 0 0 1 41 31c0 7-10 13-10 13Z" fill="#ffe3ea"/><path d="M15 17h20L15 40Z" fill="#fff" opacity=".2"/></g>`,
   box: ({ л }) => `<path d="M4 20l28 11.5V62L4 50Z" fill="${л(['#c4935a', '#9a6a38'])}"/><path d="M60 20 32 31.5V62l28-12Z" fill="${л(['#a5723c', '#6f4a22'])}"/><path d="M4 20 32 8l28 12-28 11.5Z" fill="${л(['#e6bd84', '#c9995e'])}"/><path d="M18 14l28 11.7V56M46 14 18 25.7V56" fill="none" stroke="#f6ecd6" stroke-width="2.2"/><path d="M32 20c-4-9-13-10-13-5s8 5 13 5c5 0 13 0 13-5s-9-4-13 5Z" fill="none" stroke="#f6ecd6" stroke-width="2.4"/>`,
+
+  ...НОВЫЕ_ПРЕДМЕТЫ,
+
+  car: (х) => НОВЫЕ_ПРЕДМЕТЫ.toycar({ ...х, р: () => х.р(['#f3f6fa', '#aab3bf', '#5a636f']) }).replace('stroke="#ffd76a" stroke-width="3"', 'stroke="#1d2027" stroke-width="1.3" opacity=".55"'),
 };
 
 
 
 const ПО_СЛОВУ = [
 
+  [/(?<![а-яё])(?:(?:кольц[оа]|перстень)-печатк[аиу]|печатк[аиу](?![а-яё])|перст(?:ень|ня|ни)(?![а-яё])(?!.*(?:камн|камеш|рубин|сапфир|изумруд|бриллиант|алмаз|топаз|опал|оникс|аметист|агат|гранат|карат)))|signet/i, 'signet'], [/(?<![а-яё])солитер(?![а-яё])|solitaire/i, 'ring'], [/breitling|richard mille|rolex|omega seamaster|audemars/i, 'watch'], [/(?<![а-яё])авиатор(?:ы|ов|ах)(?![а-яё])|aviators/i, 'glasses'],
+  [/(?<![а-яё])(?:пачк[а-яё]* )?(?:sobranie|marlboro|parliament|winston|davidoff|dunhill)(?![a-z])/i, 'smoke'], [/remington|benelli|(?<![a-z])(?:m4a1|ar-?15|ak-?47)(?!\d)|калашников|(?<![а-яё])дробовик/i, 'rifle'], [/(?<![а-яё])штык(?:а|и|ом)?(?![а-яё])|bayonet/i, 'dagger'],
+  [/(?<![а-яё])кастет|brass knuckles|knuckle ?duster/i, 'knuckles'], [/(?<![а-яё])ридикюл/i, 'bag'], [/(?<![а-яё])багаж(?!ник)|luggage/i, 'case'], [/(?<![a-z])vertu(?![a-z])|криптофон/i, 'phone'], [/(?<![а-яё])стилус|stylus/i, 'pen'],
+  [/(?<![а-яё])(?:бурбон|bourbon)(?![а-яё])|(?<![a-z])bourbon(?! street)/i, 'tumbler'], [/(?<![а-яё])(?<!(?:от|с|со|из|под|для|в) )(?:эспрессо|капучино|латте)(?![а-яё])|espresso|cappuccino|latte(?![a-z])/i, 'cup'], [/(?<![а-яё])заварник/i, 'kettle'], [/(?<![а-яё])медикамент/i, 'aid'], [/(?<![а-яё])солдатик/i, 'toy'],
+  [/(?<![а-яё])(?:оксикодон|ибупрофен|парацетамол|аспирин)|oxycodone|ibuprofen|aspirin/i, 'pill'], [/бумажн[а-яё]* полотен|полотен[а-яё]* бумажн|paper towel/i, 'napkin'], [/(?<![а-яё])(?:тезис|ведомост|пресс-релиз|повестк[аиу](?![а-яё]))|press release/i, 'paper'], [/(?<![а-яё])сдоб[аыу](?![а-яё])/i, 'bun'], [/(?<![а-яё])(?:десертн[а-яё]* )?вилочк/i, 'cutlery'],
+  [/^(?:пуст[а-яё]* |полн[а-яё]* |запасн[а-яё]* )?магазин(?:а|ы)?$/i, 'ammo'], [/(?<![а-яё])(?:автомобил[ьи]|внедорожник|кабриолет)(?![а-яё])/i, 'car'], [/(?<![а-яё])щ[её]тк[аиу](?![а-яё]| (?:зубн|от пылесос))/i, 'comb'],
+  [/(?<![а-яё])(?:маз[ьи](?![а-яё])|тюбик(?! (?:помад|зубн))|крем от (?:ожог|ушиб|синяк))|ointment|(?<![a-z])tube of (?:cream|gel)/i, 'tube'], [/(?<![а-яё])(?:капельниц|физраствор)|iv (?:bag|drip)|saline/i, 'drip'], [/(?<![а-яё])(?:экспресс-)?тест[а-яё]* на беременност|pregnancy test/i, 'ptest'],
+  [/(?<![а-яё])(?:турк[аиу](?![а-яё])|джезв)|cezve|turkish coffee pot/i, 'cezve'], [/(?<![а-яё])пенал(?![ьт])|pencil case/i, 'pencase'], [/(?<![а-яё])линейк[аиу](?![а-яё])|(?<![a-z])ruler(?![a-z])/i, 'ruler'], [/(?<![а-яё])(?:навесн[а-яё]* |дверн[а-яё]* |кодов[а-яё]* )?(?<!(?:воздушн|застёжк|застежк)[а-яё]*[ -])замо?к(?:а|и|ов|ом)?(?![а-яё])|padlock/i, 'lock'],
+  [/(?<![а-яё])ракетк[аиу](?![а-яё])|racket|racquet/i, 'racket'], [/(?<![а-яё])(?:жемчужн[а-яё]* (?:нить|бус|ожерель|кол[ьй]е)|нить жемчуг|(?:бусы|ожерелье|колье) из жемчуг)|(?<![а-яё])жемчуг(?:а)?(?![а-яё])|(?:string of pearls|pearl necklace|(?<![a-z])pearls(?![a-z]))/i, 'pearls'], [/(?<![а-яё])(?:пачк[а-яё]* |пакет[а-яё]* )?чипс|(?<![a-z])(?:potato )?chips(?![a-z])/i, 'chips'],
+  [/(?<![а-яё])(?:(?:пачк|пакет|кусо?ч?к|кубик|остатк)[а-яё]* льда|л[её]д(?![а-яё])|льдинк)|ice (?:pack|cubes?)(?![a-z])/i, 'ice'], [/(?<![а-яё])(?:осколок|осколк[аи]|черепк[аи])(?![а-яё])|(?<![a-z])shards?(?![a-z])/i, 'shard'],
+
+  [/(?:бел|серебр|серебрист|платинов|стальн|гостинич|магнитн|электронн|гостев)[а-яё]* (?:[а-яё-]+ )?(?:(?:мастер|ключ|смарт|чип)[- ]?карт(?:а|ы|у|е|ой|очка|очку|очки|очкой)(?![а-яё])|(?:магнитн|электронн|гостев|гостинич|пропускн|ключев|биометрическ|бесконтактн|служебн)[а-яё]* (?:[а-яё-]+ )?(?:ключ-)?карт(?:а|ы|у|е|ой|очка|очку|очки|очкой)(?![а-яё])|карт(?:а|ы|у|е|ой|очка|очку|очки|очкой)(?![а-яё]) (?:[а-яё]+ )?(?:доступ|допуск|мастер-ключ)|карт(?:а|ы|у|е|ой|очка|очку|очки|очкой)(?![а-яё]) от (?:[а-яё-]+ )?(?:номер|двер|комнат|квартир|офис|апартамент|люкс|пентхаус|сейф|ворот|лифт|гараж|этаж))|(?:магнитн|электронн|гостев|гостинич)[а-яё]* карт(?:а|ы|у|е|ой|очка|очку|очки|очкой)(?![а-яё])|(?:white|silver|platinum|steel|hotel|room) (?:[a-z]+ )?(?:master |access )?(?:key ?)?card/i, 'keycardlight'],
+  [/(?:(?:мастер|ключ|смарт|чип)[- ]?карт(?:а|ы|у|е|ой|очка|очку|очки|очкой)(?![а-яё])|(?:магнитн|электронн|гостев|гостинич|пропускн|ключев|биометрическ|бесконтактн|служебн)[а-яё]* (?:[а-яё-]+ )?(?:ключ-)?карт(?:а|ы|у|е|ой|очка|очку|очки|очкой)(?![а-яё])|карт(?:а|ы|у|е|ой|очка|очку|очки|очкой)(?![а-яё]) (?:[а-яё]+ )?(?:доступ|допуск|мастер-ключ)|карт(?:а|ы|у|е|ой|очка|очку|очки|очкой)(?![а-яё]) от (?:[а-яё-]+ )?(?:номер|двер|комнат|квартир|офис|апартамент|люкс|пентхаус|сейф|ворот|лифт|гараж|этаж))|(?:master|access|key|security|swipe) ?-?(?:key ?)?card/i, 'keycard'],
+  [/ключ[а-яё]*[- ]брелок|брелок[а-яё]* (?:от|с) (?:[а-яё-]+ )?(?:машин|автомобил|авто(?![а-яё])|внедорожник|джип|седан|пикап|фургон|броневик|кабриолет|спорткар|купе|мотоцикл|байк|мотобайк|скутер|грузовик|лимузин|сигнализац)|ключ[а-яё]* (?:зажигани|от (?:(?!(?:и|в|на|из|у|с|под) )[^ ,;]+ ){0,3}(?:машин|автомобил|авто(?![а-яё])|внедорожник|джип|седан|пикап|фургон|броневик|кабриолет|спорткар|купе|мотоцикл|байк|мотобайк|скутер|грузовик|лимузин|bmw|бмв|audi|ауди|mercedes|мерседес|maybach|майбах|porsche|порше|ferrari|феррари|mclaren|макларен|lamborghini|ламборгини|bugatti|бугатти|aston martin|bentley|бентли|rolls|роллс|maserati|jaguar|ягуар|lexus|лексус|toyota|тойот|honda|хонд|ford(?![a-z])|форд|mustang|мустанг|chevrolet|шевроле|suburban|cadillac|кадиллак|dodge|jeep|land rover|range rover|ровер|volvo|вольво|tesla|тесл|mini(?![a-z])|volkswagen|фольксваген|ducati|дукати|harley|харле|yamaha|kawasaki|triumph|lada|лад[аы](?![а-яё])))|(?:car|truck|motorcycle|bike|bmw|бмв|audi|ауди|mercedes|мерседес|maybach|майбах|porsche|порше|ferrari|феррари|mclaren|макларен|lamborghini|ламборгини|bugatti|бугатти|aston martin|bentley|бентли|rolls|роллс|maserati|jaguar|ягуар|lexus|лексус|toyota|тойот|honda|хонд|ford(?![a-z])|форд|mustang|мустанг|chevrolet|шевроле|suburban|cadillac|кадиллак|dodge|jeep|land rover|range rover|ровер|volvo|вольво|tesla|тесл|mini(?![a-z])|volkswagen|фольксваген|ducati|дукати|harley|харле|yamaha|kawasaki|triumph|lada|лад[аы](?![а-яё])) (?:[a-z0-9]+ )?keys?(?![a-z])|key ?fob|keys? to (?:the |his |her |my |a )?(?:[a-z-]+ )?(?:car|truck|suv|motorcycle|bmw|бмв|audi|ауди|mercedes|мерседес|maybach|майбах|porsche|порше|ferrari|феррари|mclaren|макларен|lamborghini|ламборгини|bugatti|бугатти|aston martin|bentley|бентли|rolls|роллс|maserati|jaguar|ягуар|lexus|лексус|toyota|тойот|honda|хонд|ford(?![a-z])|форд|mustang|мустанг|chevrolet|шевроле|suburban|cadillac|кадиллак|dodge|jeep|land rover|range rover|ровер|volvo|вольво|tesla|тесл|mini(?![a-z])|volkswagen|фольксваген|ducati|дукати|harley|харле|yamaha|kawasaki|triumph|lada|лад[аы](?![а-яё]))/i, 'carkey'],
+  [/бейдж|(?:магнитн|служебн|гостев|пластиков|электронн)[а-яё]* (?:[а-яё-]+ )?пропуск|пропуск(?:а|ом|у)?(?![а-яё])|name ?tag|(?:id|staff|visitor|press|security) (?:badge|pass)/i, 'badge'],
+
+  [/(?:телефон|смартфон)[а-яё]*[- ]раскладушк|раскладушк|звонилк|(?:раскладн|кнопочн)[а-яё]* (?:[а-яё-]+ )?(?:телефон|смартфон|мобильн|раскладушк|аппарат)|(?:flip|burner|feature) ?phone/i, 'flip'], [/пейджер|pager|beeper/i, 'pager'],
+  [/(?:[а-яё]+о)?фл[еэ]ш(?:к|[- ]?накопител)|(?:usb|юсб)(?![a-zа-яё])(?![- ]?(?:кабел|провод|шнур|заряд|адаптер|cable|charger|cord|hub))|накопител|(?:flash|thumb|usb|hard|external) ?drive|memory stick/i, 'flash'], [/пульт|remote(?: control)?(?![a-z])/i, 'remote'],
+  [/аппарат[а-яё]* (?:[а-яё]+ )?(?:связи|правительственн)/i, 'phone'], [/шланг|брандспойт|(?:garden |fire )?hose(?![a-z])/i, 'hose'], [/patek|патек|rolex|ролекс|vacheron|breguet/i, 'watch'], [/ключ-код|ключ-карандаш/i, 'key'],
+  [/микронаушник|эйрподс|airpods?|ear ?(?:piece|bud)/i, 'headphones'], [/микрофон|диктофон|micro?phone|mic(?![a-z])|voice recorder/i, 'mic'], [/бинокл|прибор[а-яё]* ночного|монокуляр|тепловизор|binocular|monocular|night.?vision/i, 'binoculars'],
+  [/глушилк|подавител[а-яё]* (?:сигнал|связи)|(?:signal )?jammer/i, 'radio'],
+
+  [/водян[а-яё]* (?:[а-яё-]+ )?(?:пистолет|бластер|автомат)|(?:помпов|двуручн)[а-яё]* (?:водян|бластер)|бластер|игрушечн[а-яё]* (?:[а-яё-]+ )?(?:пистолет|автомат|ружь)|water ?(?:gun|pistol|blaster)|squirt gun|nerf|super ?soaker|toy gun/i, 'blaster'],
+  [/(?:штурмов|снайперск|укороченн|охотничь|пневматическ)[а-яё]* (?:[а-яё-]+ )?(?:винтовк|карабин|ружь)|винтовк|карабин(?![а-яё]*чик)|автомат(?:а|ы|ом)?(?![а-яё])(?! (?:с|для) )|дробовик|ружь[её]|ружья|пистолет-пулем|пулем[её]т|(?:assault |sniper |hunting )?rifle|shotgun|carbine|submachine gun/i, 'rifle'],
+  [/дубинк|baton(?![a-z])|nightstick|truncheon/i, 'baton'], [/(?:запасн|полн|пуст|снаряж|заряженн)[а-яё]* магазин|магазин[а-яё]* (?:к|от|для|с патрон)|(?:spare|loaded|extra|pistol|rifle|gun) (?:magazine|mag)s?(?![a-z])/i, 'ammo'], [/кольт|беретт|colt(?![a-z])|beretta|sig sauer/i, 'pistol'], [/стилет|мачете|stiletto(?! heel)|machete/i, 'dagger'],
+  [/(?:стальн[а-яё]* )?лом(?:ик)?(?:-монтировк|а|ом)?(?![а-яё])|гвозд[оа]д[её]р|монтировк|фомк|crow ?bar|pry bar/i, 'crowbar'], [/кувалд|кусачк|пассатиж|клещ(?:и|ами)(?![а-яё])|стальн[а-яё]* щипц|pliers/i, 'tool'],
+
+  [/чертеж|чертёж|схем[аыу](?![а-яё])|план(?:ы|а|ом)? (?:здани|этаж|дома|дворц|поместь|вентиляц|побег|эвакуац|подзем|особняк)|blueprint|floor ?plan|schematic/i, 'blueprint'],
+  [/(?:вахтенн|судов|бортов|классн|корабельн|полев)[а-яё]* журнал|журнал[а-яё]* (?:[а-яё]+ )?(?:уч[её]та|наблюден|дежурст|посещен|регистрац|запис|смен)/i, 'notebook'],
+  [/газет[аыуе](?![а-яё])|газет(?:ой|ы)?(?![а-яё])|(?:свеж|утренн|вечерн)[а-яё]* (?:[а-яё]+ )?(?:выпуск|номер)|newspaper|tabloid/i, 'newspaper'], [/журнал(?:а|ы|ом|ов|чик)?(?![а-яё])|каталог|magazine|catalog/i, 'catalog'],
+  [/стикер|наклейк|post-?it|sticky note|sticker/i, 'sticker'], [/бархатн[а-яё]* коробочк|коробочк[аиу] (?:с|для|от|из-под) (?:кольц|серь|сер[её]г|украшен|ювелир|подвеск|кулон)|шкатулк|ларец|ларц|(?:бархатн|сафьянов|ювелирн)[а-яё]* (?:[а-яё-]+ )?футляр|футляр[а-яё]* (?:(?:для|от|с|из-под) )?(?:[а-яё-]+ )?(?:кольц|колье|украшен|серь|сер[её]г|ожерел|диадем)|jewel(?:le)?ry (?:box|case)|ring box|trinket box/i, 'jewelbox'],
+
+  [/(?:барабанн|ударн)[а-яё]* палоч|палочк[аиу]? (?:для|от) (?:барабан|ударн)|палочк[аиу] (?:барабанщ|ударни)|drum ?sticks?/i, 'drumsticks'], [/палоч(?:ки|ек|ками) для (?:еды|суши|риса|лапши)|chop ?sticks/i, 'cutlery'], [/барабан(?:а|ы|ом|чик|ов)?(?![а-яё])(?! револьвер)|бубен(?![а-яё])|snare|drums?(?![a-z])|tambourine/i, 'drum'],
+  [/игральн[а-яё]* (?:кост|кубик)|кубик[а-яё]* (?:для игр|d\d|д\d)|(?:gaming )?dice(?![a-z])|d20(?!\d)/i, 'dice'], [/биль?лиард|бильярд|ки(?:й|я|ем)(?![а-яё])|billiard|pool cue|cue (?:ball|stick)|eight ball/i, 'billiard'],
+  [/(?:детск|игрушечн|деревянн)[а-яё]* (?:[а-яё-]+ ){0,2}(?:машинк|машин[аыу]|грузовик|танк|автомобил|электромобил|самосвал|поезд|паровоз|грузовичок)|танк(?:а|ом|и)?(?![а-яё])|грузовичок|(?<!(?:швейн|печатн|пишущ|стригущ)[а-яё]* )машинк[аиу](?! для)|toy (?:car|truck|train|tank)|hot wheels/i, 'toycar'],
+  [/(?:плюшев|мягк|игрушечн|вязан|тряпичн)[а-яё]* (?:[а-яё-]+ ){0,2}(?:зай|заяц|кролик|крольч)|зайк[аиу](?![а-яё])|зайч(?:ик|онок)|заяц|кролик|(?:plush|stuffed|toy) (?:[a-z]+ )?(?:bunny|rabbit|hare)|bunny(?! (?:suit|ears|costume))/i, 'bunny'], [/(?:плюшев|мягк|игрушечн)[а-яё]* (?:[а-яё-]+ ){0,2}дельфин|дельфин|dolphin/i, 'dolphin'],
+  [/(?:плюшев|мягк)[а-яё]* (?:[а-яё-]+ ){0,2}(?:миш|медве|игрушк)/i, 'toy'], [/(?:деревянн|детск)[а-яё]* (?:[а-яё-]+ )?кубик|кубик(?:и|а|ов|ами)?(?![а-яё])(?! (?:льда|рубик|сахар|бульон))|конструктор(?![а-яё]*ск)|лего(?![а-яё])|lego|(?:toy|building|wooden|alphabet) blocks?/i, 'blocks'],
+
+  [/(?:флакон|бутылочк)[а-яё]* (?:[а-яё-]+ )?(?:духов|парфюм|одеколон)/i, 'perfume'], [/(?:флакон|склянк|пузыр[её]?к|бутылочк|колб)[а-яё]* (?:[^ ,]+ ){0,2}(?:зель|эликсир|яд(?:а|ом)?(?![а-яё])|настойк|снадоб|отвар)|(?:vial|flask|bottle) of (?:[a-z]+ )?(?:potion|elixir|poison)/i, 'potion'],
+  [/(?:флакон|банк|баноч|склянк|упаковк)[а-яё]* (?:[^ ,]+ ){0,5}(?:таблет|капсул|витамин|пилюл)|таблетк|пилюл|капсул|лекарств|витамин|блистер|обезболива|антибиотик|снотворн|успокоительн|аспирин|ибупрофен|(?:sleeping|pain|calcium) tablets|pills?(?![a-z])|painkiller|medicine(?! (?:bag|chest|man))|medication|vitamins?(?![a-z])|aspirin/i, 'pill'],
+  [/флакон|ампул|пузыр[её]к|склянк|микстур|сироп(?![а-яё]*чик)|антисептик|хлоргексидин|перекис|нашатыр|йод(?:а|ом)?(?![а-яё])|(?:глазн|ушн)[а-яё]* капл|vials?(?![a-z])|ampoule|antiseptic|(?:eye|ear) drops|cough syrup/i, 'vial'],
+  [/шприц|инъекц|эпипен|syringe|epi-?pen|injection/i, 'syringe'], [/стетоскоп|фонендоскоп|stethoscope/i, 'stethoscope'], [/термометр|градусник|пульсоксиметр|датчик[а-яё]* температур|thermometer/i, 'thermometer'],
+  [/пинцет|скальпел|хирургическ[а-яё]* (?:набор|инструмент)|маникюрн[а-яё]* (?:набор|щипц)|tweezers|scalpel/i, 'tweezers'], [/ватн[а-яё]* (?:диск|палоч|шарик|тампон)|ватк[аиу](?![а-яё])|вата(?![а-яё])|cotton (?:pad|swab|ball|bud)s?/i, 'cotton'],
+  [/перевязочн[а-яё]* (?:пакет|материал|набор)|тактическ[а-яё]* аптечк|(?:медицинск|реанимационн)[а-яё]* (?:кофр|саквояж|сумк|набор|чемодан|укладк|аптечк)|жгут|турникет|med ?kit|medical (?:kit|bag)|tourniquet/i, 'aid'],
+
+  [/кист(?:ь|и|очк[аиу]) (?:для |и палетк)(?:[а-яё]+ )?(?:макияж|контур|хайл|румян|пудр|теней)?|палетк|пигмент|хайлайтер|румян[аы]?(?![а-яё])|пудр[аыу](?![а-яё])|пудрениц|консилер|косметичк|тени для|косметик[аиу](?![а-яё])|make-?up|eye ?shadow|(?:powder|blush) compact|concealer/i, 'makeup'], [/помад[аыуе](?![а-яё])|губн[а-яё]* помад|блеск(?:а|ом)? для губ|тушь(?![а-яё])|lipstick|lip ?gloss|mascara/i, 'lipstick'],
+  [/баллончик|аэрозол|спре[йяе](?![а-яё])|репеллент|(?:pepper|hair|bug) ?spray|spray (?:can|bottle)|aerosol/i, 'spray'],
+
+  [/(?:картонн|бумажн)[а-яё]* стакан|стаканчик|стакан[а-яё]* (?:[^ ,]+ ){0,2}(?:коф|латте|чая|чаю|капучино|какао|эспрессо|раф(?![а-яё]))/i, 'cup'],
+  [/(?:стакан|бокал|рюмк|стопк)[а-яё]* (?:[^ ,]+ ){0,4}(?:виски|скотч|бурбон|коньяк|бренди|ром(?:а|ом)?(?![а-яё])|джин(?:а|ом)?(?![а-яё])|текил|мескал|macallan|whisk|scotch|bourbon)|(?:хрустальн|гран[её]н|кристальн)[а-яё]* (?:[а-яё-]+ )?стакан|тумблер(?! (?:управлен|питани))|рокс(?![а-яё])|(?:whisk(?:e)?y|rocks) glass|(?:glass|shot)(?:es)? of (?:[a-z0-9]+ )?(?:whisk|scotch|bourbon|rum|brandy|cognac|tequila)|tumbler/i, 'tumbler'],
+  [/стакан|glass(?:es)? of (?:[a-z]+ )?(?:water|juice|milk|soda|cola|lemonade)|лимонад|коктейл[ьяе](?![а-яё])|cocktail(?! (?:dress|umbrella))|lemonade/i, 'water'],
+  [/графин|кувшин|декантер|carafe|decanter|(?:water )?jug(?![a-z])|pitcher/i, 'jug'], [/чайник|самовар|кофейник|kettle|tea ?pot|samovar/i, 'kettle'], [/фляжк|фляг[аиу](?![а-яё])|(?:hip )?flask|canteen/i, 'flask'], [/в[её]др[оаеы]|в[её]дер(?![а-яё])|вед[её]рк|bucket/i, 'bucket'],
+  [/термокружк|термостакан|термобутыл|travel mug/i, 'thermos'], [/термосумк|сумк[аиу]-холодильник|вещмешок|вещмешк|cooler bag|duffel/i, 'bag'],
+
+  [/пицц|pizza/i, 'pizza'], [/круассан|рогалик|croissant/i, 'croissant'], [/булоч|булк[аиу](?![а-яё])|(?:сдобн|свеж)[а-яё]* (?:[а-яё]+ )?бул(?:к|оч)|слойк|выпечк|маффин|пирож(?:ок|ки|ков)|пончик|pastry|muffin|(?:cinnamon )?buns?(?![a-z])|donut/i, 'bun'], [/с[эе]ндвич|бутерброд|бургер|гамбургер|чизбургер|sandwich|burger/i, 'sandwich'], [/хлеб(?![а-яё]*ниц)|багет|батон(?:а|ы)?(?![а-яё])|тост(?:ы|а|ов|ами)?(?![а-яё])|лепёшк|лепешк|(?:loaf of )?bread|toast(?![a-z])|baguette/i, 'bread'],
+  [/(?:корзин|лукошк)[а-яё]* (?:[^ ,]+ ){0,3}(?:клубник|земляник|ягод)|клубник|земляник|ягод[аыу]?(?![а-яё])|basket of (?:[a-z]+ )?(?:straw)?berr|strawberr|berries/i, 'basket'], [/корзин(?!чат)|лукошк|basket(?!ball)|hamper/i, 'hamper'], [/мяс[оа](?![а-яё])|стейк|вырезк|оленин|говядин|говяж|свинин|баранин|бекон|ветчин|колбас|шашлык|steak|meat(?![a-z])|jerky|bacon|venison/i, 'meat'],
+  [/поднос|блюд[оа](?![а-яё])|клош|тарталетк|канапе|serving tray|tray(?![a-z])|platter|cloche/i, 'cloche'], [/морожен|эскимо(?![а-яё])|ice ?cream|gelato|popsicle/i, 'icecream'], [/торт|пирожн|эклер|чизкейк|капкейк|профитрол|пирог(?![а-яё])|пирога(?![а-яё])|cake|[ée]clair|pie(?![a-z])/i, 'cake'],
+  [/попкорн|pop ?corn/i, 'popcorn'], [/миск[аиу](?![а-яё])|пиал[аыу](?![а-яё])|суп(?:а|ом|ы)?(?![а-яё])|бульон|каш[аиу](?![а-яё])|овсянк|рамен(?![а-яё])|лапш|пох?л[её]бк|рагу(?![а-яё])|салат(?:а|ом|ик)?(?![а-яё])|soup|porridge|ramen|noodles|stew(?![a-z])|salad|bowl(?![a-z])/i, 'bowl'],
+  [/шоколад(?:а|к[аиу]|ом|ки)?(?![а-яё])|(?:плитк|батончик|коробк)[а-яё]* (?:[а-яё]+ )?(?:шоколад|конфет)|конфет|chocolate(?! (?:cake|dress|brown))|candy|candies/i, 'chocolate'], [/сыр(?:а|ом|ы)?(?![а-яё])|cheese(?!cake)/i, 'cheese'], [/ланч-?бокс|контейнер[а-яё]* (?:[а-яё]+ )?(?:с |для )(?:[а-яё]+ )?(?:ед|обед|ужин|овсян|салат|суп|каш)|бенто|lunch ?box|bento/i, 'lunchbox'],
+  [/(?:дольк|ломтик|кусоч|половинк)[а-яё]* лайм|лайм(?:а|ы|ов|ом)?(?![а-яё])|limes?(?![a-z])/i, 'lime'], [/(?:дольк|ломтик|кусоч|половинк)[а-яё]* лимон|лимон(?:а|ы|ов|ом|чик)?(?![а-яё])|lemons?(?![a-z])/i, 'lemon'], [/(?:дольк|ломтик|половинк)[а-яё]* (?:апельсин|мандарин|грейпфрут)|апельсин(?:а|ы|ом)?(?![а-яё])|мандарин(?:а|ы|ом|ов|ка)?(?![а-яё])|грейпфрут|oranges(?![a-z])|tangerine|grapefruit/i, 'orange'],
+  [/(?:дольк|ломтик|кусоч|половинк|огрыз)[а-яё]* груш|груш(?:а|и|у|ей|ка)?(?![а-яё])|pears?(?![a-z])/i, 'pear'], [/банан(?:а|ы|ов|ом|чик)?(?![а-яё])|bananas?(?![a-z])/i, 'banana'], [/(?:гроздь|кисть|ветк[аи]) винограда?|виноград(?:а|ом|ин[аык]*)?(?![а-яё])|изюм|grapes?(?![a-z])/i, 'grapes'], [/(?:дольк|половинк)[а-яё]* персик|персик(?:а|и|ов|ом)?(?![а-яё])|абрикос|нектарин|peach(?:es)?(?![a-z])|apricot/i, 'peach'],
+  [/яблок|яблоч|фрукт|(?:дольк|огрыз|ломтик|кусоч)[а-яё]* (?:[а-яё]+ )?яблок|apples?(?![a-z])|fruits?(?![a-z])/i, 'food'],
+
+  [/(?:детск|молочн)[а-яё]* (?:бутылочк|смес)|бутылочк[аиу] (?:[а-яё]+ )?(?:с )?(?:соск|молок|смес|для корм)|baby bottle|(?:baby|infant) formula/i, 'babybottle'], [/пустышк|детск[а-яё]* соск|соска-|(?<![а-яё])(?<!(?:из|вокруг|около|возле|у|от|для) )соск[ау](?![а-яё])|pacifier|soother/i, 'pacifier'],
+  [/мотошлем|(?:мотоциклетн|гоночн|велосипедн|карбонов)[а-яё]* (?:[а-яё]+ )?шлем|(?:motorcycle|bike|racing) helmet/i, 'helmet'], [/повод(?:ок|к[аиу]|ком)(?![а-яё])|(?:собач|кошач)[а-яё]* ошейник|ошейник (?:для |с адрес|рыси|собак|пса|кошк|кота)|leash|(?:dog|cat|pet) collar/i, 'leash'],
+  [/кухонн[а-яё]* лопатк|деревянн[а-яё]* лопатк|лопатк[аиу](?![а-яё])|spatula/i, 'cutlery'], [/авторучк|fountain pen/i, 'pen'], [/авиабилет|посадочн[а-яё]* талон|номерок|номерк[аи](?![а-яё])|boarding pass|(?:coat|cloak) ?check/i, 'ticket'],
+  [/(?:трудов|зач[её]тн|военн|пенсионн|водительск)[а-яё]* (?:книжк|билет|прав|удостовер)|водительски[а-яё]* прав|driver'?s? licen[sc]e|id card/i, 'doc'], [/к[ао]ртхолдер|кардхолдер|визитниц|card ?holder/i, 'wallet'],
+  [/письм(?:о|а|ом|ец)(?![а-яё])|писем(?![а-яё])|конверт(?:а|ы|ом|ик|ов)?(?![а-яё])|открытк|envelope|post ?card|letters?(?![a-z])(?! opener)/i, 'letter'], [/дневник|книг[аиу](?![а-яё])|(?<!(?:записн|чеков|трудов|зач[её]тн)[а-яё]* )книжк[аиу](?![а-яё])|учебник|томик|библи[яюи](?![а-яё])|молитвенник|справочник|комикс|books?(?![a-z])|textbook|novel(?![a-z])|diary|journal(?![a-z])/i, 'book'],
+  [/черновик|меморандум|манифест|бланк|сертификат|свидетельств|прошени|ходатайств|список|списк[аи](?![а-яё])|лист(?:а|ы|ок|ка|ки|к[аои]м)?(?![а-яё])(?! (?:мят|салат|лавр|клён|клен|папорот))|копи[яию](?![а-яё])|скан(?![а-яё])|отч[её]т|донесени|расписани|заключени|(?:shopping |guest )?lists?(?![a-z])|memo(?![a-z])|certificate|sheet of paper|notes?(?![a-z])/i, 'paper'],
+
   [/(?:английск|портновск)[а-яё]* булавк|булавк|(?:safety|sewing|straight|hat)[- ]?pins?(?![a-z])/i, 'pin'], [/папк(?:а|и|у|е|ой|ами|ах)(?![а-яё])|папок(?![а-яё])|пакет[а-яё]* (?:документ|бумаг)|досье|портфолио|folder|dossier|binder(?![a-z])/i, 'folder'],
   [/бокал|фужер|рюмк|goblet|wineglass|(?:wine|champagne) glass/i, 'goblet'], [/зажигал|(?:cigarette )?lighter(?![a-z])|zippo/i, 'lighter'],
   [/раци(?:я|и|ю|ей|й)(?![а-яё])|радиостанц|радиопередатч|коммуникатор|walkie|radio(?![a-z])/i, 'radio'], [/салфет|napkin|(?:paper |wet )?tissues?(?![a-z])|wet wipes/i, 'napkin'],
-  [/тарелк|тарелок|блюдц|миск[аиу](?![а-яё])|(?:dinner )?(?<!licen[sc]e |number )plates?(?![a-z])(?! (?:armou?r|mail))|saucer/i, 'plate'], [/мыл(?:о|а|ом|у)(?![а-яё])|мыльниц|soap/i, 'soap'],
-  [/блокнот|ежедневник|конспект|скетчбук|тетрад|альбом|записн[а-яё]* книж|sketch ?book|note(?:book|pad)|bullet journal/i, 'notebook'], [/саквояж|чемодан|дипломат(?:а|ы|ом|е)?(?![а-яё])|портфел[ьяию]|кейс(?:а|ы|ом|е|ов)?(?![а-яё])|suitcase|briefcase/i, 'case'],
+  [/тарелк|тарелок|блюдц|(?:dinner )?(?<!licen[sc]e |number )plates?(?![a-z])(?! (?:armou?r|mail))|saucer/i, 'plate'], [/мыл(?:о|а|ом|у)(?![а-яё])|мыльниц|soap/i, 'soap'],
+  [/блокнот|ежедневник|конспект|скетчбук|тетрад|альбом|записн[а-яё]* книж|sketch ?book|note(?:book|pad)|bullet journal/i, 'notebook'], [/саквояж|чемодан|дипломат(?:а|ы|ом|е)?(?![а-яё])|портфел[ьяию]|кейс(?:а|ы|ом|е|ов)?(?![а-яё])|кофр|футляр(?!(?:а|ом)? (?:для |от )очк)|транспортировочн[а-яё]* (?:бокс|ящик)|suitcase|briefcase/i, 'case'],
   [/key ?(?:ring|chain)s?(?![a-z])/i, 'key'], [/рюкзак|backpack|rucksack/i, 'backpack'], [/зеркал(?:о|а|у|ом|е)(?![а-яё])|зеркальц|mirror/i, 'mirror'],
   [/(?:чайн|кофейн)[а-яё]* лож|ложк[аиу]|ложек|вилк[аиу](?![а-яё])|вилок(?![а-яё])|столов[а-яё]* прибор|(?:tea)?spoons?(?![a-z])|forks?(?![a-z])|cutlery/i, 'cutlery'],
-  [/палитр|краск[иау](?![а-яё])|красок(?![а-яё])|красками|акварел|гуаш|этюдник|(?:paints?|watercolou?rs?)(?![a-z])(?! (?:painting|portrait))|acrylic (?:paint|set)|palette/i, 'palette'], [/запон(?:к|ок)|cuff ?links?/i, 'cufflinks'],
+  [/палитр|кист(?:ь|и|очк[аиу])(?![а-яё])|мастихин|краск[иау](?![а-яё])|красок(?![а-яё])|красками|акварел|гуаш|этюдник|(?:paints?|watercolou?rs?)(?![a-z])(?! (?:painting|portrait))|acrylic (?:paint|set)|palette/i, 'palette'], [/запон(?:к|ок)|cuff ?links?/i, 'cufflinks'],
   [/(?:жестян|алюминиев)[а-яё]* банк|банк[аиу] (?:энергет|газиров|пива|колы|консерв|тушён|тушен|паштет|минерал|содовой)|газировк|энергетик(?![а-яё])|консерв(?!н[а-яё]* нож)|(?:soda|beer|tin) can|energy drink/i, 'can'],
   [/зубн[а-яё]* (?:щ[её]т|паст)|щ[её]тк[аиу] зубн|tooth ?(?:brush|paste)/i, 'toothbrush'], [/печень(?:е|я|ем|ю)(?![а-яё])|печеньк|пряник|cookies?(?![a-z])|biscuit/i, 'cookie'],
   [/патрон(?:ы|ов|а|ами)?(?![а-яё])|гильз|обойм|патронташ|ammo(?![a-z])|ammunition|bullets?(?![a-z])(?! journal)|cartridge/i, 'ammo'], [/нитк[аиу](?! (?:[а-яё]+ )?(?:жемч|бус|бис|корал|янтар))|ниток(?![а-яё])|нитками|игл(?:а|ы|ой)(?![а-яё])|иголк|иголок|швейн[а-яё]* набор|(?:needle|sewing kit|thread)s?(?![a-z])/i, 'thread'],
   [/(?:зел[её]н|репчат|жарен|красн)[а-яё]* лук(?![а-яё])|лук(?:а|ом)? (?:репчат|порей|шалот)|лукови[цч]|арбуз|watermelon/i, 'food'],
-  [/(?:медицинск|амбулаторн)[а-яё]* карт/i, 'paper'], [/(?:сим|sim)[- ]?(?:карт|card)|карт[аыу] (?:памят|visa|виза|мир(?![а-яё])|лояльн)|(?:скид[а-яё]*|бонусн|дисконтн|проездн|транспортн|социальн|подарочн|клубн)[а-яё]* карт|memory card/i, 'card'],
-  [/банковск|кредитк|дебетов|карт[аыу]? банк|ключ-карт|ключев[а-яё]* карт|визитк|пластиков[а-яё]* карт|(?:credit|debit|key) ?card/i, 'card'], [/игральн|колод[аыу]|карт[аы]? таро|playing cards|deck of cards|tarot/i, 'cards'],
+  [/(?:медицинск|амбулаторн)[а-яё]* карт|карт[аыу] (?:наблюден|пациент|больн|вызов|роста)/i, 'paper'], [/(?:сим|sim)[- ]?(?:карт|card)|карт[аыу] (?:памят|visa|виза|мир(?![а-яё])|лояльн)|(?:скид[а-яё]*|бонусн|дисконтн|проездн|транспортн|социальн|подарочн|клубн)[а-яё]* карт|memory card/i, 'card'],
+  [/банковск[а-яё]* карт|кредитк|дебетов|карт[аыу]? банк|визитк|(?:пластиков|корпоративн|безлимитн|зарплатн|ч[её]рн|платинов|золот)[а-яё]* (?:[а-яё-]+ )?карт[аыу](?![а-яё])(?! (?:мир|город|местн|остров|звёзд))|карт[аыу] (?:centurion|amex|visa|mastercard|american)|(?:[а-яё-]+ )?клубн[а-яё]* карт|карт[аыу] (?:[а-яё-]+ )?клуба|(?:credit|debit|business|bank) ?card/i, 'card'], [/игральн|колод[аыу]|карт[аы]? таро|playing cards|deck of cards|tarot/i, 'cards'],
   [/карт[аыу](?![а-яё])|навигац|maps?(?![a-z])/i, 'map'], [/свит[ок]|пергамент|scroll|parchment/i, 'scroll'],
   [/цвет(?:ы|ов|ок|оч)|букет|роз[аыу](?![а-яё])|тюльпан|ромашк|пион(?:ы|ов|а|ами)?(?![а-яё])|лили[яюи](?![а-яё])|flower|bouquet|roses?(?![a-z])/i, 'flowers'], [/свеч|подсвечник|candle/i, 'candle'],
   [/зель[еяю]|эликсир|настойк|снадоб|яд(?:ом|а|у)?(?![а-яё])|potion|elixir|poison/i, 'potion'], [/плед|одеял|покрывал|полотенц|простын|пел[её]нк|подушк|blanket|towel|pillow|quilt/i, 'blanket'],
   [/гитар|укулел|скрипк|лютн|guitar|violin|lute|ukulele/i, 'guitar'], [/пластинк|винил|кассет|диск|vinyl|cassette/i, 'disc'],
-  [/ручк[аиу]|карандаш|фломастер|маркер|кист[ьи](?![а-яё])|перо(?![а-яё])|pencil(?! skirt)|pens?(?![a-z])|quill/i, 'pen'], [/компас|compass/i, 'compass'],
+  [/ручк[аиу]|карандаш|фломастер|маркер|перо(?![а-яё])|pencil(?! skirt)|pens?(?![a-z])|quill/i, 'pen'], [/компас|compass/i, 'compass'],
   [/кристалл|рун[аыу]|самоцвет|драгоценн[а-яё]* кам|crystal|runes?(?![a-z])/i, 'crystal'], [/щит(?![а-яё])|shield/i, 'shield'],
   [/лук(?:ом|а)?(?![а-яё])|арбалет|стрел[аыу](?![а-яё])|колчан|crossbow|(?:bow(?![- ]?tie)|arrows?)(?![a-z])/i, 'bow'], [/посох|жезл|волшебн[а-яё]* палочк|(?:staff|wand)(?![a-z])/i, 'staff'],
   [/наручник|кандал|handcuff|shackle/i, 'chain'], [/аптечк|бинт|пластыр|first.?aid|bandage/i, 'aid'], [/медаль(?!он)|орден(?![а-яё]*ск)|жетон|значок|medal(?!lion)|badge/i, 'medal'], [/медальон|кулон|подвеск|locket|pendant|medallion/i, 'gem'],
-  [/ножниц|scissors/i, 'scissors'], [/кастрюл|сковород|котел(?:ок|ка)|котёл|saucepan|cauldron/i, 'pot'], [/вер[её]вк|канат|шнур(?![а-яё]*ок для)|трос(?![а-яё]*т)|rope(?![a-z])/i, 'rope'], [/топор|секир|лопат|кирк[аиу]|(?:axe|shovel)(?![a-z])/i, 'axe'],
-  [/гаечн[а-яё]* ключ|консервн[а-яё]* нож|открывашк|штопор|мультитул|отв[её]ртк|молот(?:ок|к)|плоскогуб|пассатиж|wrench|spanner|screwdriver|multi-?tool|hammer(?![a-z])/i, 'tool'], [/glock|глок(?![а-яё])|дробовик/i, 'pistol'], [/расч[её]ск|гребен|гребёнк|щ[её]тк[аиу] для волос|hairbrush|comb(?![a-z])/i, 'comb'], [/записк|договор|контракт|справк|рецепт|документ|листов|бумаг[аиу]|contract|document|receipt/i, 'paper'], [/картин[аыу](?![а-яё])|портрет|painting|portrait/i, 'photo'],
-  [/провод(?:а|ов|ок|ку|ки)?(?![а-яё])|батарейк|пульт|кабел|адаптер|battery|cable|remote control/i, 'powerbank'], [/чашк|стакан|кружк|(?:cup|mug)(?![a-z])/i, 'cup'], [/мяч|погремушк|кукл|кубик|doll/i, 'toy'],
+  [/ножниц|scissors/i, 'scissors'], [/кастрюл|сковород|котел(?:ок|ка)|котёл|saucepan|cauldron/i, 'pot'], [/вер[её]вк|канат|шнур(?![а-яё]*ок для)|трос(?![а-яё]*т)|rope(?![a-z])/i, 'rope'], [/топор|секир|лопат(?!к)|кирк[аиу]|(?:axe|shovel)(?![a-z])/i, 'axe'],
+  [/гаечн[а-яё]* ключ|консервн[а-яё]* нож|открывашк|штопор|мультитул|отв[её]ртк|молот(?:ок|к)|плоскогуб|пассатиж|wrench|spanner|screwdriver|multi-?tool|hammer(?![a-z])/i, 'tool'], [/glock|глок(?![а-яё])/i, 'pistol'], [/расч[её]ск|гребен|гребёнк|щ[её]тк[аиу] для волос|hairbrush|comb(?![a-z])/i, 'comb'], [/записк|договор|контракт|справк|рецепт|документ|листов|бумаг[аиу]|contract|document|receipt/i, 'paper'], [/картин[аыуе](?![а-яё])|портрет|холст|мольберт|полотн[оа](?![а-яё])|painting|portrait|canvas|easel/i, 'painting'],
+  [/провод(?:а|ов|ок|ку|ки)?(?![а-яё])|батарейк|кабел|адаптер|battery|cable/i, 'powerbank'], [/чашк|стакан|кружк|(?:cup|mug)(?![a-z])/i, 'cup'], [/мяч|погремушк|кукл|doll(?!ar)/i, 'toy'],
   [/серьг|серёж|сереж|earring/i, 'earring'], [/кольц|перст(?:ень|н)|rings?(?![a-z])/i, 'ring'],
-  [/ноутбук|планшет|laptop|tablet(?!s)/i, 'laptop'], [/наушник|headphone|earbud/i, 'headphones'], [/часы|часов(?![а-яё])|(?:wrist)?watch/i, 'watch'], [/фотоаппарат|полароидн[а-яё]* (?:камер|фотоап)|(?:видео|веб-?)?камер[аыу]|camera/i, 'camera'], [/пауэр|заряд|флешк|power ?bank|charger/i, 'powerbank'],
-  [/пистолет|револьвер|ружь|винтовк|(?:hand|shot)?guns?(?![a-z])|pistol|revolver/i, 'pistol'], [/монет|coin/i, 'coins'],
-  [/паспорт|удостовер|пропуск|загран|passport/i, 'doc'], [/фото|снимок|снимк|полароид|photo|picture/i, 'photo'], [/билет|талон|ticket/i, 'ticket'],
-  [/термос|thermos/i, 'thermos'], [/бутыл|вин[оа](?![а-яё])|вод[аыу](?![а-яё])|фляг|пиво|виски|bottle|wine(?![a-z])|water(?![a-z])|flask/i, 'bottle'], [/коф[еи]|чай(?!к[аиу])|кружк|кружек|какао|coffee|tea(?![a-z])/i, 'cup'],
+  [/планшет(?:а|ом|ы|ик)?(?![а-яё]) (?:[а-яё-]+ )?(?:с (?:бумаг|зажим|листами|бланк|анкет)|для (?:бумаг|документов|записей от руки))|планшет-клипборд|клипборд|планшетк[аиу](?![а-яё])|clip ?boards?(?![a-z])/i, 'clipboard'],
+  [/(?:тактическ|защищ[её]нн|полев|военн|армейск|офицерск|бронированн|ударопрочн|пол[её]тн)[а-яё]* (?:[а-яёa-z]+ ){0,2}планшет(?![а-яё]* (?:с (?:бумаг|зажим|листами|бланк|анкет)|для бумаг))|планшет(?:а|ом|ы)?(?![а-яё]) (?:для )?(?:тактическ|безопасност|охран|защищ[её]нн)|(?:tactical|rugged|military|field|armou?red|toughbook) (?:[a-z]+ )?tablet(?!s)|toughbook/i, 'tabletrug'],
+  [/планшет|айпад|ipads?(?![a-z])(?! (?:bag|charger))|(?<!(?:stone|clay|marble|wax|bronze|ancient|chocolate) )tablet(?!s| (?:bag|charger))/i, 'tablet'], [/(?<!(?:stone|clay|marble|wax|bronze|ancient) )tablets(?![a-z])/i, 'pill'],
+  [/ноутбук|ноут(?:а|ом|у|ик)?(?![а-яё])|макбук|macbook(?! (?:bag|charger))|laptop(?! (?:bag|backpack|charger))/i, 'laptop'], [/монитор(?!инг| (?:серд|давлен|пульс|дыхан))|компьютер(?!н|щи)|(?<!(?:baby|heart|pressure|glucose|ankle) )monitors?(?![a-z])|computer(?! (?:mouse|chair|desk|game|bag|backpack|glasses|cable|charger|parts?|keyboard|speakers?|chip|room|lab))/i, 'monitor'], [/наушник|headphone|earbud/i, 'headphones'], [/часы|часов(?![а-яё])|(?:wrist)?watch/i, 'watch'], [/фотоаппарат|полароидн[а-яё]* (?:камер|фотоап)|(?:видео|веб-?)?камер[аыу]|camera/i, 'camera'], [/пауэр|заряд|power ?bank|charger/i, 'powerbank'],
+  [/пистолет|револьвер|(?:hand)?guns?(?![a-z])|pistol|revolver/i, 'pistol'], [/монет|coin/i, 'coins'],
+  [/паспорт|удостовер|загран|passport/i, 'doc'], [/фото|снимок|снимк|полароид|photo|picture/i, 'photo'], [/билет|талон|ticket/i, 'ticket'],
+  [/термос|thermos/i, 'thermos'], [/бутыл|вин[оа](?![а-яё])|вод[аыу](?![а-яё])|пиво|виски|bottle|wine(?![a-z])|water(?![a-z])/i, 'bottle'], [/коф[еи]|чай(?!к[аиу])|кружк|кружек|какао|coffee|tea(?![a-z])/i, 'cup'],
   [/духи|парфюм|одеколон|perfume/i, 'perfume'], [/очк(?:и|ов|ам|ами|ах)(?![а-яё])|(?:sun|eye)?glasses/i, 'glasses'], [/зонт|umbrella/i, 'umbrella'],
-  [/сумк|сумоч|клатч|пакет(?:а|ы|ик|ом)?(?![а-яё])|авоськ|(?:hand|shopping |tote |paper )?bags?(?![a-z])/i, 'bag'], [/бумажник|кошел[её]?к|портмоне|купюр|банкнот|чеков[а-яё]* книж|налич(?!ник|и[еяю])|деньг|денег|wallet|purse|cash(?![a-z])/i, 'wallet'],
+  [/сумк|сумоч|клатч|пакет(?:а|ы|ик|ом)?(?![а-яё])|авоськ|(?:hand|shopping |tote |paper )?bags?(?![a-z])/i, 'bag'], [/бумажник|кошел[её]?к|портмоне|чеков[а-яё]* книж|wallet|purse/i, 'wallet'], [/(?:стодолларов|мят)[а-яё]* (?:[а-яё]+ )?купюр|купюр|банкнот|налич(?!ник|и[еяю])|деньг|денег|зажим[а-яё]* (?:с|для) (?:деньг|денег|налич|купюр)|(?:банковск[а-яё]* )?пачк[аиу] (?:[а-яё]+ )?(?:денег|доллар|песо|евро|рубл|купюр|по \$)|доллар|рубл[ьяи]|песо(?![а-яё])|евро(?![а-яё])|(?:[а-яё]+ )?чаевы|\$ ?\d|cash(?![a-z])|money(?! clip)|banknote|dollar/i, 'cash'],
   [/телефон|смартфон|айфон|iphone|(?:smart)?phone(?![a-z])/i, 'phone'], [/терминал|лэптоп/i, 'laptop'], [/гарнитур[аыу](?![а-яё])|headset/i, 'headphones'], [/хронограф/i, 'watch'], [/чек(?:а|и|ом)?(?![а-яё])|распечатк|протокол|приглашени|смет[аыу](?![а-яё])|анкет|заявлени|квитанц|буклет|брошюр|выписк|диплом(?![а-яё]*ат)/i, 'paper'],
   [/ключ(?:и|а|ей|ик|ом|ами)?(?![а-яё-])|keys?(?![a-z])/i, 'key'], [/сигарет|сигар(?:а|ы|илл)|портсигар|табак|cigar/i, 'smoke'],
   [/фонар|flashlight|torch/i, 'torch'], [/игрушк|плюш|мишк|медвеж|toy|teddy|plush/i, 'toy'], [/нож(?!ниц|н)|ножны|кинжал|клинок|меч(?![а-яё])|knife|dagger|sword/i, 'dagger'],
 ].map(([rx, имя]) => [new RegExp(`(?<![а-яёa-z])(?:${rx.source})`, 'i'), имя]);
 
-const ИЗ_ГАРДЕРОБА = new Set(['bag', 'backpack', 'cufflinks', 'case', 'pin', 'key']);
+const ИЗ_ГАРДЕРОБА = new Set(['bag', 'backpack', 'cufflinks', 'case', 'pin', 'key', 'carkey']);
 const ПО_ЗНАЧКУ = { coins: 'wallet', cup: 'food' };
 
+
+
+const НАЙДЕНО = new Map();
 function поСлову(имя) {
-  if (!/[а-яё]/i.test(имя)) return ПО_СЛОВУ.find(([rx]) => rx.test(имя));
+  if (НАЙДЕНО.has(имя)) return НАЙДЕНО.get(имя);
+  if (НАЙДЕНО.size > 800) НАЙДЕНО.clear();
+  const п = найтиПоСлову(имя); НАЙДЕНО.set(имя, п); return п;
+}
+function найтиПоСлову(имя) {
+  if (!/[а-яё]/i.test(имя)) {
+    const до = имя.search(/[,;:(]|(?:^| )(?:with|for|and|in|on|from|under) /i);
+    return до > 0 && ПО_СЛОВУ.find(([rx]) => { const где = имя.search(rx); return где >= 0 && где < до; }) || ПО_СЛОВУ.find(([rx]) => rx.test(имя));
+  }
   let лучшее = null, место = Infinity;
   for (const п of ПО_СЛОВУ) { const где = имя.search(п[0]); if (где >= 0 && где < место) { место = где; лучшее = п; } }
   return лучшее;
@@ -100738,20 +103187,22 @@ const БИНТ = /(?<![а-яёa-z])(?:бинт(?!овк)|повязк|перев
 
 function видВещи(название) {
   const текст = String(название ?? ''), по = поСлову(текст);
-  const о = (0,_clothes_art_js__WEBPACK_IMPORTED_MODULE_0__  .Cq)(текст, 'hud-ob-v'), одежда = !/^(?:cover|empty)$/.test(о.вид);
+  const о = (0,clothes_art .Cq)(текст, 'hud-ob-v'), одежда = !/^(?:cover|empty)$/.test(о.вид);
   if (!по) return одежда ? 'shirt' : '';
-  return одежда && !ИЗ_ГАРДЕРОБА.has(по[1]) && одеждаГлавнее(текст, по[0], о.имя) ? 'shirt' : по[1];
+
+  const раньше = одежда && ИЗ_ГАРДЕРОБА.has(по[1]) && /[а-яё]/i.test(текст) && !!о.имя && о.имя[0] < текст.search(по[0]);
+  return раньше || одежда && !ИЗ_ГАРДЕРОБА.has(по[1]) && одеждаГлавнее(текст, по[0], о.имя) ? 'shirt' : по[1];
 }
 
-function рисунокВещи(название, значок) {
+function рисунокВещи(название, значок, описание = '') {
   const текст = String(название ?? ''), по = поСлову(текст);
 
   const бинт = !/аптечк|first.?aid/i.test(текст) && БИНТ.test(текст);
   if (значок === 'shirt' || значок === 'box' || бинт) {
-    const о = (0,_clothes_art_js__WEBPACK_IMPORTED_MODULE_0__  .Cq)(текст, `hud-ob-w${(++счёт).toString(36)}`);
+    const о = (0,clothes_art .Cq)(`${текст} ${словоЦвета(описание)}`, `hud-ob-w${(++счёт).toString(36)}`);
     if (!/^(?:cover|empty)$/.test(о.вид) && (!по || бинт && о.вид === 'bandage' || ИЗ_ГАРДЕРОБА.has(по[1]) || одеждаГлавнее(текст, по[0], о.имя))) return о.svg.replace('class="art', `class="hud-ob-thing hud-ob-wear`).replace('style="', `style="${о.цвет ? `--c:${о.цвет};` : ''}`);
   }
-  return предмет(по ? по[1] : ПО_ЗНАЧКУ[значок] || значок);
+  return по ? вЦвете(по[1], предмет, текст, по[0], описание) : предмет(ПО_ЗНАЧКУ[значок] || значок);
 }
 
 
@@ -100760,6 +103211,8 @@ function одеждаГлавнее(текст, rx, имя) {
   const где = текст.search(rx);
   if (/[а-яё]/i.test(текст)) {
 
+
+    if (/[ -]/.test(rx.exec(текст)?.[0] || '')) return имя[0] < где;
     const слово = (/^[а-яё]+/i.exec(текст.slice(где)) || [''])[0];
     return имя[0] < где || /(?:[ыио]й|[ая]я|[ое]е|[ыи]е|ого|его|ую|юю|[ыи]х|[ыи]м)$/i.test(слово);
   }
@@ -100768,7 +103221,9 @@ function одеждаГлавнее(текст, rx, имя) {
   return где < имя[0] || (конец >= 0 && где >= конец);
 }
 const ИМЕНА_ПРЕДМЕТОВ = Object.keys(ПРЕДМЕТЫ);
-const предмет = (имя) => холст('0 0 64 64', 'hud-ob-thing', ПРЕДМЕТЫ[имя] || ПРЕДМЕТЫ.box);
+
+const ЛЕЖАЧИЕ = new Set(['card', 'keycard', 'keycardlight', 'cash', 'ticket', 'letter', 'flash', 'glasses']);
+const предмет = (имя) => холст('0 0 64 64', ЛЕЖАЧИЕ.has(имя) ? 'hud-ob-thing is-flat' : 'hud-ob-thing', ПРЕДМЕТЫ[имя] || ПРЕДМЕТЫ.box);
 
 
 
@@ -103589,12 +106044,12 @@ function видКармашков(группы) {
   const полки = [[]]; let сумма = 0;
   for (const г of группы) { const w = вес(г), п = полки.at(-1), тут = п.reduce((a, x) => a + вес(x), 0); if (п.length && (тут + w > 5 || (сумма >= цель * полки.length - .01 && полки.length < полок))) полки.push([]); полки.at(-1).push(г); сумма += w; }
   return `<div class="hud-v hud-v-inv hud-ob-pockets"><div class="cloth"><i class="loop" aria-hidden="true"></i><i class="loop" aria-hidden="true"></i>${полки.map(п => `<div class="tier${п.length > 3 ? ' is-tight' : ''}">${п.map(([имя, , вещи]) =>
-    `<details class="group" open style="--w:${вес([0, 0, вещи])}"><summary><span class="tag">${(0,utils .ZD)(имя)}${вещи.length > 1 ? `<em>${вещи.length}</em>` : ''}</span><span class="brief">${вещи.map(в => (0,utils .ZD)(в.имя)).join(', ')}</span></summary>`
-    + `<ul>${вещи.map((в, i) => `<li style="--i:${i}" title="${подсказка(в)}"><i class="pic" aria-hidden="true">${(0,view_props .CA)(в.имя, в.значок)}</i><span class="pill"><span class="nm">${имяВещи(в)}</span>${в.текст ? `<small>${(0,utils .ZD)(в.текст)}</small>` : ''}</span></li>`).join('')}</ul></details>`).join('')}</div>`).join('')}</div></div>`;
+    `<details class="group" open style="--w:${вес([0, 0, вещи])}"><summary><span class="tag">${(0,utils .ZD)(имя)}${вещи.length > 1 ? `<wbr><em>${вещи.length}</em>` : ''}</span><span class="brief">${вещи.map(в => (0,utils .ZD)(в.имя)).join(', ')}</span></summary>`
+    + `<ul>${вещи.map((в, i) => `<li style="--i:${i}" title="${подсказка(в)}"><i class="pic" aria-hidden="true">${(0,view_props .CA)(в.имя, в.значок, в.текст)}</i><span class="pill"><span class="nm">${имяВещи(в)}</span>${в.текст ? `<small>${(0,utils .ZD)(в.текст)}</small>` : ''}</span></li>`).join('')}</ul></details>`).join('')}</div>`).join('')}</div></div>`;
 }
 
 function видВажности(по) {
-  const вещь = (в, место, класс) => `<div class="${класс}" title="${подсказка(в)}"><span class="show">${место ? `<i class="rank">${место}</i>` : ''}${(0,view_props .CA)(в.имя, в.значок)}</span><span class="label"><span class="nm">${имяВещи(в)}</span>${в.текст ? `<small>${(0,utils .ZD)(в.текст)}</small>` : ''}</span></div>`;
+  const вещь = (в, место, класс) => `<div class="${класс}" title="${подсказка(в)}"><span class="show">${место ? `<i class="rank">${место}</i>` : ''}${(0,view_props .CA)(в.имя, в.значок, в.текст)}</span><span class="label"><span class="nm">${имяВещи(в)}</span>${в.текст ? `<small>${(0,utils .ZD)(в.текст)}</small>` : ''}</span></div>`;
   const [первая, ...ещё] = по, полка = ещё.slice(0, 2), лоток = ещё.slice(2);
   return `<div class="hud-v hud-v-inv hud-ob-case${ещё.length ? '' : ' is-solo'}${лоток.length ? '' : ' is-few'}${лоток.length > 3 ? ' is-many' : ''}"><div class="hud-ob-in">${вещь(первая, 1, 'star')}${полка.length ? `<div class="shelf">${полка.map((в, i) => вещь(в, i + 2, 'item')).join('')}</div>` : ''}${лоток.length ? `<div class="tray">${лоток.map(в => вещь(в, 0, 'bit')).join('')}</div>` : ''}</div></div>`;
 }
@@ -103613,7 +106068,7 @@ function видБарабана(все) {
 
 function видШкалСекретов(секреты) {
   const волны = (n) => `<svg class="waves" viewBox="0 0 96 60" aria-hidden="true">${[0, 1, 2, 3].map(i => { const r = 14 + i * 20; return `<path class="${i < n ? 'is-on' : ''}" style="--i:${i}" d="M${views_things_(2 + r * .8)} ${views_things_(30 - r * .42)}Q${views_things_(8 + r * 1.06)} 30 ${views_things_(2 + r * .8)} ${views_things_(30 + r * .42)}"/>`; }).join('')}</svg>`;
-  return `<div class="hud-v hud-ob-secrets">${секреты.map(с => `<article class="hud-ob-secret l${с.уровень} o${с.огласка}"><div class="fact">${с.тайна}</div>`
+  return `<div class="hud-v hud-ob-secrets">${секреты.map(с => `<article class="hud-ob-secret l${с.уровень} o${с.огласка}"${с.где || ''}><div class="fact">${с.тайна}</div>`
     + `<div class="gauges"><div class="gauge is-lock"><h6>гриф</h6><div class="locks" aria-hidden="true">${[1, 2, 3].map(i => замок(i <= с.уровень)).join('')}</div><strong>${(0,utils .ZD)(с.гриф)}</strong></div>`
     + `<div class="gauge is-voice"><h6>огласка</h6><div class="sound" aria-hidden="true">${голос(с.огласка)}${волны(с.огласка === 3 ? 4 : с.огласка)}</div><strong>${(0,utils .ZD)(с.статус)}${с.счёт ? `<span class="count">${(0,view_icons .Z9)('eye')}${(0,utils .ZD)(с.счёт)}</span>` : ''}</strong></div></div>${с.кто}</article>`).join('')}</div>`;
 }
@@ -103694,6 +106149,8 @@ __webpack_require__.d(__webpack_exports__, {
 
 
 var utils = __webpack_require__("./utils.js");
+
+var edit_mark = __webpack_require__("./edit-mark.js");
 
 var avatars = __webpack_require__("./avatars.js");
 
@@ -103915,6 +106372,7 @@ var vid_mind = __webpack_require__("./render/vid-mind.js");
 
 var vid_ties = __webpack_require__("./render/vid-ties.js");
 ;
+
 
 
 
@@ -104838,10 +107296,10 @@ const ВЕЩИ = [
   ['Интимное', 'heart', /презерватив|кондом|смазк|лубрикант|вибратор|секс-игрушк|condom|lube/i],
   ['Оружие', 'dagger', /пистолет|револьвер|ружь|меч(?![а-яё])|кинжал|клинок|нож(?!ниц)|бит[аы](?![а-яё])|кастет|патрон(?!ус|аж)|обойм|электрошок|перцов|оружи|топор|секир|арбалет|стрел[аыу](?![а-яё])|(?:лук|щит)(?![а-яё])|посох|(?:hand|shot)?guns?(?![a-z])|knife|sword|shield|crossbow/i],
   ['Связь и техника', 'phone', /телефон|смартфон|ноутбук|планшет|рация|наушник|headphone|earbud|(?:смарт|умн[а-яё]*)[ -]?час|smart ?watch|(?:видео|веб-?)?камер|заряд|пауэрбанк|флешк|плеер|гаджет|phone|laptop/i],
-  ['Деньги и ценности', 'coins', /деньг|кошел|бумажник|банковск|кредитк|карт[аы]? банк|монет|золот|купюр|наличн(?!ик)|чек(?![а-яё])|money|wallet|cash(?![a-z])/i],
+  ['Деньги и ценности', 'coins', /деньг|кошел|бумажник|банковск|кредитк|карт[аы]? банк|(?:корпоративн|безлимитн|зарплатн|платинов|ч[её]рн|золот|пластиков)[а-яё]* (?:[а-яё-]+ )?карт[аыу](?![а-яё])|карт[аыу] (?:centurion|amex|visa)|(?:credit|debit|bank) card|монет|золот|купюр|наличн(?!ик)|чек(?![а-яё])|money|wallet|cash(?![a-z])/i],
   ['Документы и письма', 'letter', /письм|записк|документ|паспорт|договор|удостовер|пропуск|справк|карт(?:[ауы]|ой|оч)|фото|снимок|билет|конверт|letter|note(?!book)|ticket/i],
   ['Книги и записи', 'book', /книг|блокнот|дневник|тетрад|журнал|ручк|карандаш|(?:note)?book/i],
-  ['Украшения', 'gem', /кольц|серьг|серёж|цепоч|кулон|браслет|ожерел|жемч|хронограф|брош(?!ен|ур)|украш|запонк|час(?:ы|ики)(?![а-яё])|(?:wrist)?watch|ring|necklace/i],
+  ['Украшения', 'gem', /кольц|серьг|серёж|цепоч|кулон|браслет|ожерел|жемч|хронограф|брош(?!ен|ур)|украш|запонк|час(?:ы|ики)(?![а-яё])|breitling|rolex|richard mille|(?:wrist)?watch|ring|necklace/i],
   ['Ключи и доступ', 'key', /ключ|брелок|отмычк|key(?!board|pad|note)/i],
   ['Лекарства', 'pill', /таблет|лекарств|бинт|марл|(?:марлев|стерильн|давящ|тугая|тугую|окровавлен)[а-яё]* повязк|повязк[а-яё]* на (?:[а-яё]+ )?(?:ладон|рук(?!ав)|ног|плеч|запяст|предплеч|ран|палец|пальц|колен|груд|живот|ше[ея]|бедр|лодыжк|кист|локт)|gauze|bandag|аптечк|шприц|пластыр|антисептик|ингалятор|обезбол|витамин|pill|meds/i],
   ['Еда и напитки', 'cup', /вод[аыу](?![а-яё])|ед[аыу](?![а-яё])|бутер|сэндвич|шоколад|конфет|печень|яблок|вин[оа](?![а-яё])|бутылк|фляг|кофе|чай|термос|жвачк|перекус|food|drink/i],
@@ -104850,15 +107308,17 @@ const ВЕЩИ = [
   ['Одежда', 'shirt', /шарф|перчат|очки|куртк|пальто|шляп|платок|галстук|плащ|кофт|пиджак|бель[её](?![а-яё])|чулк|свитер|толстовк|зонт|шапк|кепк|маск[аиу](?![а-яё])|туфл|ботин|ботиль|босонож|сандал|лофер|тапоч|тапк|кед(?:ы|ов|ах)(?![а-яё])|кроссовк|колгот|носочк|блуз|сарафан|жилет|кардиган|водолазк|шорт|пижам|сапог|сапож|носк[иа](?![а-яё])|плать[еяю]|рубаш|футболк|юбк|брюк|джинс|ремень|ремн|фартук|халат|jacket|coat|scarf|shoes|boots|shirt|dress(?![a-z])|gloves|hat(?![a-z])/i],
   ['Сумки', 'bag', /сумк|рюкзак|пакет|портфел|чемодан|клатч|bag/i],
   ['Инструменты', 'tool', /инструмент|отвёртк|отвертк|фонар|верёвк|веревк|скотч|изолент|молот|плоскогуб|мультитул|tool|flashlight/i],
-  ['Памятное', 'star', /амулет|талисман|оберег|медальон|игрушк|сувенир|памят|подарок|плюшев|открытк|засушен|реликви|медаль|keepsake/i],
+  ['Музыка и игры', 'dice', /гитар|скрипк|барабан|флейт|бубен(?![а-яё])|игральн|игрушк|плюшев|мяч(?![а-яё])|кукл[аыу](?![а-яё])|пазл|guitar|violin|toy(?![a-z])|doll(?!ar)/i],
+  ['Памятное', 'star', /амулет|талисман|оберег|медальон|сувенир|памят|подарок|открытк|засушен|реликви|медаль|keepsake/i],
 ].map(([имя, значок, rx]) => [имя, значок, new RegExp(`(?<![а-яёa-z])(?:${rx.source})`, 'i')]);
 
 
 const ГРУППА_ВЕЩИ = Object.fromEntries(Object.entries({
-  'Связь и техника': 'phone radio laptop headphones camera powerbank', 'Сумки': 'bag case backpack', 'Ключи и доступ': 'key', 'Курение': 'lighter smoke',
-  'Документы и письма': 'folder paper doc ticket', 'Книги и записи': 'notebook pen', 'Деньги и ценности': 'wallet coins', 'Украшения': 'cufflinks ring earring',
-  'Еда и напитки': 'goblet can cookie cutlery plate cup bottle thermos', 'Косметика и уход': 'mirror napkin toothbrush soap comb perfume',
-  'Оружие': 'ammo pistol', 'Инструменты': 'pin thread scissors tool torch', 'Прочее': 'palette',
+  'Связь и техника': 'phone flip pager radio laptop tablet tabletrug monitor headphones camera powerbank flash remote mic binoculars', 'Сумки': 'bag case backpack', 'Ключи и доступ': 'key keycard keycardlight carkey badge lock', 'Одежда': 'glasses', 'Курение': 'lighter smoke',
+  'Документы и письма': 'folder clipboard paper doc ticket letter sticker blueprint map', 'Книги и записи': 'notebook pen book newspaper catalog pencase ruler', 'Деньги и ценности': 'wallet coins cash', 'Украшения': 'cufflinks ring signet earring jewelbox pearls',
+  'Еда и напитки': 'goblet can cookie cutlery plate cup bottle thermos tumbler water jug kettle flask food lime lemon orange pear banana grapes peach pizza croissant bun sandwich bread basket meat cloche icecream cake popcorn bowl chocolate cheese lunchbox babybottle cezve chips ice', 'Косметика и уход': 'mirror napkin toothbrush soap comb perfume makeup lipstick cotton tweezers pacifier',
+  'Лекарства': 'pill vial syringe stethoscope thermometer aid tube drip ptest', 'Оружие': 'ammo pistol rifle baton dagger knuckles', 'Инструменты': 'pin thread scissors tool torch crowbar bucket hose',
+  'Музыка и игры': 'drumsticks drum guitar disc dice cards billiard toy bunny dolphin toycar blocks blaster racket', 'Прочее': 'palette shard car',
 }).flatMap(([г, имена]) => имена.split(' ').map(и => [и, ВЕЩИ.find(([имя]) => имя === г) || [г, 'box']])));
 
 const ЗОЛОТОЙ = /(?<![а-яё])золот(?:о[йе]|ая|ую|ые|ого|ому|ым|ых|ыми)(?![а-яё])/gi;
@@ -104995,7 +107455,7 @@ function видСекретов(secrets, вид, кнопки = []) {
   if (вид === 'vault') {
 
 
-    return `<div class="hud-v hud-v-vaults">${все.map(с => `<div class="hud-v-vault l${с.уровень} o${с.огласка}">${сейф(с)}`
+    return `<div class="hud-v hud-v-vaults">${все.map(с => `<div class="hud-v-vault l${с.уровень} o${с.огласка}"${(0,edit_mark .g0)('me/sec', с.факт)}>${сейф(с)}`
       + `<div class="hud-v-vault-body"><span class="hud-v-vault-top"><span class="hud-v-vault-grade">${'◆'.repeat(с.уровень)} ${ГРИФ[с.уровень].toLowerCase()}</span><span class="hud-v-lamp o${с.огласка}"><i aria-hidden="true"></i>${ОГЛАСКА[с.огласка]}</span></span>`
       + `<b>${тайна(с.факт)}</b>${кто(с)}</div></div>`).join('')}</div>`;
   }
@@ -105006,7 +107466,7 @@ function видСекретов(secrets, вид, кнопки = []) {
     return `<div class="hud-v hud-v-envs">${все.map(с => {
       const id = новыйId('en');
       const печать = с.огласка === 3 ? '' : печатьСургуча(с.огласка, id);
-      return `<div class="hud-v-env l${с.уровень} o${с.огласка}"><svg class="hud-v-envelope" viewBox="0 -10 104 74" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="p0"/><stop offset="1" class="p1"/></linearGradient></defs>`
+      return `<div class="hud-v-env l${с.уровень} o${с.огласка}"${(0,edit_mark .g0)('me/sec', с.факт)}><svg class="hud-v-envelope" viewBox="0 -10 104 74" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="p0"/><stop offset="1" class="p1"/></linearGradient></defs>`
         + (с.огласка === 3 ? `<path class="letter" d="M14 22V4h76v18"/><path class="letter-lines" d="M22 10h52M22 15h40"/>` : '')
         + `<rect class="body" x="4" y="14" width="96" height="48" rx="4" fill="url(#${id})"/><path class="fold" d="M4 62 44 34M100 62 60 34"/>`
         + (с.огласка === 3 ? `<path class="flap is-open" d="M4 14 52 -8 100 14"/>` : `<path class="flap" d="M4 14 52 40 100 14Z"/>`)
@@ -105016,7 +107476,7 @@ function видСекретов(secrets, вид, кнопки = []) {
     }).join('')}</div>`;
   }
   if (вид === 'files') {
-    return `<div class="hud-v hud-v-files">${все.map((с, i) => `<div class="hud-v-file l${с.уровень}" style="--r:${(((0,utils .p7)(с.факт) % 5) - 2) * 0.5}deg"><span class="hud-v-file-tab">ДЕЛО №${String(i + 1).padStart(3, '0')}</span><i class="clip" aria-hidden="true"></i><span class="hud-v-stamp">${ГРИФ[с.уровень]}</span>`
+    return `<div class="hud-v hud-v-files">${все.map((с, i) => `<div class="hud-v-file l${с.уровень}" style="--r:${(((0,utils .p7)(с.факт) % 5) - 2) * 0.5}deg"${(0,edit_mark .g0)('me/sec', с.факт)}><span class="hud-v-file-tab">ДЕЛО №${String(i + 1).padStart(3, '0')}</span><i class="clip" aria-hidden="true"></i><span class="hud-v-stamp">${ГРИФ[с.уровень]}</span>`
       + `<b>${тайна(с.факт)}</b><span class="hud-v-file-status">статус: ${ОГЛАСКА[с.огласка]}</span><div class="hud-v-file-lines"><div><i class="hud-kp k-green">в курсе</i>${с.знают.length ? пилюлиИмён(с.знают, с.источники) : '<small>никто</small>'}</div>${с.неЗнают.length ? `<div><i class="hud-kp k-red">в неведении</i>${пилюлиИмён(с.неЗнают)}</div>` : ''}</div>${с.кнопка ? `<div class="hud-v-lore">${с.кнопка}</div>` : ''}</div>`).join('')}</div>`;
   }
   if (вид === 'web') {
@@ -105027,7 +107487,7 @@ function видСекретов(secrets, вид, кнопки = []) {
       const все2 = [...с.знают.map(n => [n, true]), ...с.неЗнают.map(n => [n, false])].slice(0, 8);
       const C = [70, 46], Rx = 52, Ry = 32, id = новыйId('wb');
       const узлы = все2.map(([n, знает], i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / Math.max(1, все2.length); return { n, знает, x: C[0] + Rx * Math.cos(a), y: C[1] + Ry * Math.sin(a) }; });
-      return `<div class="hud-v-card hud-v-web l${с.уровень}"><svg viewBox="0 0 140 92" role="img" aria-label="Кто знает секрет">`
+      return `<div class="hud-v-card hud-v-web l${с.уровень}"${(0,edit_mark .g0)('me/sec', с.факт)}><svg viewBox="0 0 140 92" role="img" aria-label="Кто знает секрет">`
         + узлы.map(у => `<path class="${у.знает ? 'k' : 'u'}" d="M${C[0]} ${C[1]}Q${((C[0] + у.x) / 2 + (у.y - C[1]) * .15).toFixed(1)} ${((C[1] + у.y) / 2 - (у.x - C[0]) * .15).toFixed(1)} ${у.x.toFixed(1)} ${у.y.toFixed(1)}"/>`).join('')
         + `<circle class="core-glow" cx="${C[0]}" cy="${C[1]}" r="14"/><circle class="core" cx="${C[0]}" cy="${C[1]}" r="9"/><path class="core-t" transform="translate(${C[0] - 5.4} ${C[1] - 5.6}) scale(.45)" d="M6 11h12v9H6Z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>`
         + узлы.map((у, k) => { const url = аватарка(у.n), cid = `${id}n${k}`; return `<g class="node ${у.знает ? 'k' : 'u'}${url ? ' has-img' : ''}" style="${тон(у.n)}"><circle cx="${у.x.toFixed(1)}" cy="${у.y.toFixed(1)}" r="8"/><text x="${у.x.toFixed(1)}" y="${(у.y + 2.6).toFixed(1)}">${(0,utils .ZD)(инициалы(у.n))}</text>`
@@ -105040,7 +107500,7 @@ function видСекретов(secrets, вид, кнопки = []) {
 
     return (0,views_things .lq)(все.map(с => {
       const всего = с.знают.length + с.неЗнают.length;
-      return { уровень: с.уровень, огласка: с.огласка, тайна: тайна(с.факт), кто: кто(с), гриф: ГРИФ[с.уровень].toLowerCase(), статус: ОГЛАСКА[с.огласка], счёт: всего ? `${с.знают.length}/${всего}` : '' };
+      return { уровень: с.уровень, огласка: с.огласка, тайна: тайна(с.факт), где: (0,edit_mark .g0)('me/sec', с.факт), кто: кто(с), гриф: ГРИФ[с.уровень].toLowerCase(), статус: ОГЛАСКА[с.огласка], счёт: всего ? `${с.знают.length}/${всего}` : '' };
     }));
   }
   return '';
@@ -105735,7 +108195,7 @@ function историяОпераций(ходы, индекс = ходы.length
     for (const оп of (х && х.wl && Array.isArray(х.wl.trx)) ? х.wl.trx : []) {
       const n = сумма(оп && оп.am);
       if (n === null || !текст(оп.ti)) continue;
-      все.push({ ti: текст(оп.ti), n, am: текст(оп.am), nte: текст(оп.nte), t: деньОперации(оп.tm, t, х.hm), tm: текст(оп.tm) || текст(х.tm), j, ...(оп.phst ? { phst: true } : {}) });
+      все.push({ ti: текст(оп.ti), n, am: текст(оп.am), nte: текст(оп.nte), t: деньОперации(оп.tm, t, х.hm), tm: текст(оп.tm) || текст(х.tm), j, ...(оп.phst ? { phst: true } : {}), ...(оп.см ? { см: оп.см } : {}), ...(оп.зак ? { зак: true } : {}) });
     }
   });
   const итог = безПовторов(все, (о) => о.ti.toLowerCase() + '|' + о.n);
@@ -106128,7 +108588,7 @@ function переводыТелефона(chatsMap, владелец) {
   const хозяин = текст(владелец);
   if (!хозяин || ПУСТО.test(хозяин) || !chatsMap || typeof chatsMap !== 'object') return [];
   const итог = [], были = new Set();
-  for (const чат of Object.values(chatsMap)) {
+  for (const [имяЧата, чат] of Object.entries(chatsMap)) {
     const свой = текст(чат && чат.owner);
 
     if (свой && !ПУСТО.test(свой) && !(0,_names_js__WEBPACK_IMPORTED_MODULE_1__  .xu)(свой, хозяин)) continue;
@@ -106144,7 +108604,7 @@ function переводыТелефона(chatsMap, владелец) {
       if (были.has((платит ? '-' : '+') + ключ)) continue;
       были.add((платит ? '-' : '+') + ключ);
       const время = (String(строка).split('|')[1] || '').trim();
-      итог.push({ ключ, знак: платит ? -1 : 1, сумма: п.сумма, валюта: п.валюта, заметка: п.заметка, кто: (платит ? адрес[2] : адрес[1]).trim(), время });
+      итог.push({ ключ, знак: платит ? -1 : 1, сумма: п.сумма, валюта: п.валюта, заметка: п.заметка, кто: (платит ? адрес[2] : адрес[1]).trim(), чат: имяЧата, сообщение: String(строка).split('|')[0].trim(), время });
     }
   }
   return итог;
@@ -106168,7 +108628,8 @@ function кошелёкСПереводами(кошелёк, переводы, 
     amount: (п.знак > 0 ? '+' : '-') + п.сумма,
     time: п.время,
     note: п.заметка,
-    __изПереписки: true,
+
+    __изПереписки: { чат: п.чат, сообщение: п.сообщение },
   }));
   const баланс = суммаОперации(к.balance);
   const сдвиг = ждут.reduce((s, п) => s + п.знак * п.сумма, 0);
@@ -109698,7 +112159,8 @@ function normalizeJSONData(parsed) {
 
   let memoryParsed = { timeline: [], mood: { user: { current: '', history: [] }, char: { current: '', history: [] } }, route: { user: [], char: [] }, important: [], secrets: [], guns: [] };
   if (parsed.memory && typeof parsed.memory === 'object') {
-      memoryParsed.timeline = cleanArray(parsed.memory.timeline).slice(-5);
+
+      memoryParsed.timeline = cleanArray(parsed.memory.timeline);
       memoryParsed.important = typeof parsed.memory.important === 'string' ? parsed.memory.important.split(';').map(s=>s.trim()).filter(Boolean) : cleanArray(parsed.memory.important);
 
       memoryParsed.guns = cleanArray(parsed.memory.guns).filter(valid);
@@ -109950,6 +112412,145 @@ function normalizeJSONData(parsed) {
              ads: cleanArray(world.ads), comments: cleanArray(world.comments),
              economy: cleanArray(world.economy), events: cleanArray(world.events), city: cleanArray(world.city), reputation: cleanArray(world.reputation) }
   };
+}
+
+
+
+
+  },
+
+  "./secret-jump.js"
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+  __webpack_require__.d(__webpack_exports__, {
+    Gv: () => (  вернутьПереход),
+    Qc: () => (  состояниеПерехода),
+    hI: () => (  кликСекрета),
+    tA: () => (  кнопкаПерехода)
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+const СТРЕЛКА = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5"/></svg>';
+
+const ТЕКСТ = '.hud-secret-head-row, .hud-sgrid-full > p, .fact, b:has(> .hud-v-spoil)';
+const ПЛАШКИ = { спор: '.hud-sgrid-raise', сцена: '.hud-sgrid-warn' };
+
+
+const кнопкаПерехода = (факт, название, escapeHtml) => `<button type="button" class="hud-sgrid-go" data-sec-go="${escapeHtml(String(факт).trim())}" title="Показать секрет целиком"><b>«${escapeHtml(название)}»</b><span class="hud-sgrid-go-ico">${СТРЕЛКА}</span></button>`;
+
+const тотЖе = (узел, слова) => String(узел.dataset.editFind || '').trim() === слова;
+
+
+const вопросПлашки = (п) => п?.querySelector('[data-sec-edit]')?.dataset.secEdit || '';
+
+
+function записьСекрета(вкладка, слова) {
+  const все = [...вкладка.querySelectorAll('[data-edit-find]')].filter(у => тотЖе(у, слова));
+  const видно = (у, окно) => { const о = у.closest(окно); return !о || о.getClientRects().length > 0; };
+  return все.find(у => !у.closest('.hud-sgrid-wrap') && видно(у, '.hud-row'))
+    || все.find(у => у.matches('.hud-sgrid-row') && видно(у, '.hud-sgrid')) || null;
+}
+
+
+function прибрать(карта) {
+  for (const к of карта.querySelectorAll('[data-sec-back]')) к.remove();
+  for (const у of карта.querySelectorAll('[data-sec-opened]')) {
+    delete у.dataset.secOpened;
+    if (у.matches('details')) у.open = false; else у.classList.remove('is-open');
+  }
+}
+
+function вперёд(кнопка, показать, сКлавиш) {
+  const вкладка = кнопка.closest('.hud-tab-content'), карта = кнопка.closest('.hud-os-card');
+  if (!вкладка || !карта) return;
+  const слова = кнопка.dataset.secGo, запись = записьСекрета(вкладка, слова);
+
+  if (!запись) { const имя = кнопка.querySelector('b'); if (имя) имя.textContent = `«${слова}»`; return; }
+  прибрать(карта);
+  const откуда = кнопка.closest(ПЛАШКИ.сцена) ? 'сцена' : 'спор';
+  const назад = открыть(запись, { слова, откуда, вопрос: вопросПлашки(кнопка.closest(ПЛАШКИ[откуда])) }, кнопка);
+  показать(запись, вкладка, карта);
+  if (сКлавиш) назад.focus({ preventScroll: true });
+}
+
+
+function открыть(запись, { слова, откуда, вопрос }, плашка) {
+  if (запись.matches('details:not([open])')) { запись.open = true; запись.dataset.secOpened = ''; }
+  const тайна = запись.querySelector('.hud-v-spoil:not(.is-open)');
+  if (тайна) { тайна.classList.add('is-open'); тайна.dataset.secOpened = ''; }
+  const назад = document.createElement('button');
+  назад.type = 'button'; назад.className = 'hud-sec-back';
+  назад.dataset.secBack = откуда; назад.dataset.fact = слова; назад.dataset.ask = вопрос || '';
+  назад.title = 'Вернуться туда, откуда пришли';
+
+  if (плашка && запись.compareDocumentPosition(плашка) & 4) назад.classList.add('is-down');
+  назад.innerHTML = `${СТРЕЛКА}<span>${откуда === 'сцена' ? 'К предупреждению' : 'К спору'}</span>`;
+  const текст = запись.querySelector(ТЕКСТ);
+  if (текст) текст.before(назад); else запись.append(назад);
+  return назад;
+}
+
+const записи = (карта) => [...карта.querySelectorAll('[data-bp="me/sec:шифр"] [data-edit-find]')];
+const факты = (карта) => записи(карта).map(у => у.dataset.editFind.trim());
+
+
+function состояниеПерехода(карта) {
+  const назад = карта.querySelector('[data-sec-back]'), запись = назад?.closest('[data-edit-find]');
+  if (!запись) return null;
+  return { слова: назад.dataset.fact, откуда: назад.dataset.secBack, вопрос: назад.dataset.ask, номер: записи(карта).indexOf(запись), факты: факты(карта), открыл: запись.dataset.secOpened !== undefined };
+}
+
+
+function вернутьПереход(карта, было) {
+  if (!было || карта.querySelector('[data-sec-back]')) return;
+  const вкладка = карта.querySelector('.hud-tab-content.active');
+  let запись = вкладка && записьСекрета(вкладка, было.слова);
+
+  if (вкладка && !запись && было.номер >= 0) {
+    const сейчас = факты(карта);
+    if (сейчас.length === было.факты.length && сейчас.every((ф, i) => i === было.номер || ф === было.факты[i])) запись = записи(карта)[было.номер];
+  }
+  if (!запись) return;
+  const слова = запись.dataset.editFind.trim();
+  открыть(запись, { ...было, слова }, [...вкладка.querySelectorAll('[data-sec-go]')].find(к => к.dataset.secGo === слова));
+  if (было.открыл) запись.dataset.secOpened = '';
+}
+
+function обратно(кнопка, показать, сКлавиш) {
+  const вкладка = кнопка.closest('.hud-tab-content'), карта = кнопка.closest('.hud-os-card');
+  const слова = кнопка.dataset.fact, плашки = ПЛАШКИ[кнопка.dataset.secBack] || ПЛАШКИ.спор;
+  if (!вкладка || !карта) return;
+  прибрать(карта);
+  const все = [...вкладка.querySelectorAll(плашки)], своя = (п) => п.querySelector('[data-sec-go]')?.dataset.secGo === слова;
+
+  const цель = все.find(п => своя(п) && вопросПлашки(п) === (кнопка.dataset.ask || '')) || все.find(своя) || все[0] || вкладка.querySelector('.hud-sgrid-title');
+  if (!цель) return;
+  показать(цель, вкладка, карта);
+  if (сКлавиш) цель.querySelector('[data-sec-go]')?.focus({ preventScroll: true });
+}
+
+
+
+
+
+function кликСекрета(e, показать) {
+  const кнопка = e.target?.closest?.('.hud-os-card :is([data-sec-go], [data-sec-back])');
+  if (!кнопка) return false;
+
+  e.preventDefault();
+  (кнопка.hasAttribute('data-sec-go') ? вперёд : обратно)(кнопка, показать, e.detail === 0);
+  return true;
 }
 
 
@@ -110303,11 +112904,11 @@ const ЗАВИСИМЫЕ = [
   ['hud-life-to-model', 'hud-enable-life', 1], ['hud-sleep-norm', 'hud-enable-life', 1], ['hud-consistency-check', 'hud-enable-life', 0],
   ['hud-combat-prompt', 'hud-enable-combat', 1],
 
-  ...['hud-phone-owner', 'hud-phone-away', 'hud-phone-st-link', 'hud-phone-float', 'hud-phone-chat-avatars', 'hud-user-chat', 'hud-home-cutoffs', 'hud-photo-drawer', 'hud-photo-outfit'].map(id => [id, 'hud-enable-phone', 0]),
+  ...['hud-phone-owner', 'hud-phone-away', 'hud-phone-turns', 'hud-phone-st-link', 'hud-phone-float', 'hud-phone-chat-avatars', 'hud-user-chat', 'hud-home-cutoffs', 'hud-photo-drawer', 'hud-photo-outfit'].map(id => [id, 'hud-enable-phone', 0]),
   ['hud-enable-economy', 'hud-enable-world', 1], ['hud-enable-events', 'hud-enable-world', 1], ['hud-factions', 'hud-enable-world', 1],
   ['hud-enable-city', 'hud-enable-world', 1], ['hud-enable-horoscope', 'hud-enable-world', 1],
   ['hud-holiday-reminder', 'hud-holiday-gen', 1],
-  ['hud-carry-turns', 'hud-carry-over', 1],
+  ['hud-casket-turns', 'hud-enable-casket', 0], ['hud-carry-turns', 'hud-carry-over', 1],
 
   ['hud-away-fill', 'hud-away-short', 0], ['hud-knowledge-line', 'hud-enable-memory', 1],
   ['hud-enable-fairs', 'hud-med-almanac', 0], ['hud-med-fast-note', 'hud-med-almanac', 1], ['hud-place-lore-note', 'hud-place-lore', 1],
@@ -110914,6 +113515,15 @@ const ФАКТЫ = {
     ['2️⃣', 'Подробнее', 'Ещё один целиком. Это плюс тысячи за ход.'],
     ['0️⃣', 'Дешевле всего', 'Все старые HUD — только пересказом.'],
     ['💬', 'Ваш чат', 'Не меняется: в сообщениях HUD остаётся полным.']] },
+  'hud-first-time': { строка: "Кто девственник или девственница — видно по «Количеству партнёров»: 0.", факты: [
+    ["👁", "Что изменится", "В первый раз живые детали подскажут модели, что чувствует человек, — по роли, а не по полу, и только тому, кто сам девственник. Тому, в кого входят, — боль в начале или её нет, после — ноющая боль или только переживания. Тому, кто входит, — что оказалось новым, по его характеру; парню ещё и трудно сдержаться."],
+    ["💋", "Ласки", "Девственность уходит только с членом. Первые ласки ртом и руками — тоже первый раз, но без боли и крови, а следующий раз с проникновением — снова первый. Парень уже кончил от ласк — сдержаться чуть легче, но всё равно быстро."],
+    ["🎲", "Кубик", "Боль и кровь решает кубик, шансы — в строках ниже. Что прямо сказано в тексте сцены, важнее кубика."]] },
+  'hud-first-blood': { строка: "Шанс немного крови из лона у девственницы, когда в неё входят впервые.", факты: [
+    ["🎲", "Число", "Шанс, если в первый раз сразу член, без подготовки. 0 — крови не будет, пока её нет в тексте; 100 — будет всегда."],
+    ["💋", "После ласк", "Были ласки лона языком или пальцами снаружи — шанс вдвое меньше."],
+    ["✋", "После пальцев", "Пальцы или игрушка уже были внутри — вчетверо меньше. От самих пальцев кровь бывает реже: от нежных — вчетверо, от грубых и быстрых — вдвое. Кровь уже была от пальцев — второй раз её не будет."],
+    ["📖", "Текст важнее", "Кровь в тексте игрока или модели будет, даже если кубик сказал «нет». Написано «крови не было» — не будет, даже если кубик сказал «да»."]] },
 };
 
 
@@ -112182,6 +114792,7 @@ const defaultSettings = {
   firstTimeCues: true,
   firstTimePainDuring: 70,
   firstTimePainAfter: 50,
+  firstTimeBlood: 40,
   enableNeglect: true,
   enableWeight: true,
   enableEraHolidays: true,
@@ -112541,6 +115152,9 @@ const defaultSettings = {
   carryTurns: 20,
   carryMaxItems: 30,
   carryMaxMessages: 60,
+
+
+  phoneTurns: null,
 
 
   hudsToKeep: 1,
@@ -119828,12 +122442,30 @@ function запомнитьЯкорь(х, чат, цель) {
 }
 
 
+
+
+
+
+const ХОДЫ_ПЕРВОГО = ['вошла', 'член', 'вошёл', 'лоно', 'лоноЧ', 'ушла', 'сама', 'кончил', 'кровьТекстом', 'текстом'];
+function сдвинутьХодыПервого(з, куда) {
+  let было = false;
+  for (const поле of ХОДЫ_ПЕРВОГО) {
+    const в = з[поле];
+    if (!Number.isInteger(в) || в <= 0) continue;
+    const н = куда(в);
+    if (н === в) continue;
+    з[поле] = н === null ? Number.MAX_SAFE_INTEGER : н;
+    было = true;
+  }
+  return было;
+}
 function пройтиЦели(х, куда) {
   let было = false;
   for (const раздел of ['разовые', 'детали', 'повторы']) {
     const с = х[раздел];
     for (const [к, з] of Object.entries(с)) {
-      const ц = Number.isInteger(з) ? з : з && typeof з === 'object' && Number.isInteger(з.цель) ? з.цель : null;
+      if (раздел === 'детали' && з && typeof з === 'object' && к.endsWith('|@первый') && сдвинутьХодыПервого(з, куда)) было = true;
+      const ц =Number.isInteger(з) ? з : з && typeof з === 'object' && Number.isInteger(з.цель) ? з.цель : null;
       if (ц === null) continue;
       const н = куда(ц);
       if (н === ц) continue;
@@ -120439,31 +123071,154 @@ function сЧертамиИзПрошлого(люди, цель, чат) {
 
 const шансПервого = (ключ, д) => Math.max(0, Math.min(100, Number.isFinite(Number(settings .W0[ключ])) ? Number(settings .W0[ключ]) : д));
 const кубик = (шанс) => Math.random() * 100 < шанс;
-function первыйРаз(х, з, игрок, имя, фаза, была, цель, дата) {
 
 
-  const кд = `${имя}|@дев`, кп = `${имя}|@первый`, кб = `${имя}|@первыйБыл`, ко = `${имя}|@опыт`;
-  for (const к of [кд, кп, кб, ко]) if (х.детали[к] && х.детали[к].цель > цель) delete х.детали[к];
+
+
+
+
+
+function шансКрови(п, до, пальцами, грубо) {
+  const база = шансПервого('firstTimeBlood', 40);
+  if (база >= 100 || база <= 0) return база;
+  if (до?.кровь) return 0;
+  if (пальцами) return база * (грубо ? 0.5 : 0.25);
+  return база * (п.пальцы || до?.пальцы ? 0.25 : п.ласки?.лоно || до?.лоно ? 0.5 : 1);
+}
+
+
+const ЛАСКИ_ПУСТО = () => ({ получает: [], даёт: [], лоно: false, пальцы: false, кровь: false, кончил: false });
+function слитьЛаски(а, б) {
+  const в = { ...ЛАСКИ_ПУСТО(), ...(а || {}) };
+  for (const к of ['получает', 'даёт']) в[к] = [...new Set([...(в[к] || []), ...((б && б[к]) || [])])].sort();
+  for (const к of ['лоно', 'пальцы', 'кровь', 'кончил']) в[к] = !!(в[к] || (б && б[к]));
+  return в;
+}
+
+
+
+
+
+
+
+function первыйРаз(х, з, игрок, имя, фаза, была, цель, дата, роль = null, проза = null) {
+
+
+  const кд = `${имя}|@дев`, кп = `${имя}|@первый`, кб = `${имя}|@первыйБыл`, ко = `${имя}|@опыт`, кл = `${имя}|@ласки`;
+  for (const к of [кд, кп, кб, ко, кл]) if (х.детали[к] && х.детали[к].цель > цель) delete х.детали[к];
   if (settings .W0.firstTimeCues === false) return;
   const дев = (0,body_cues .Px)(з, игрок);
   const былаДев = !!х.детали[кд] && !!была && была.цель < цель && х.детали[кд].цель >= была.цель && была.фаза !== 2;
+
+
+  const ласкиБыли = !!х.детали[кл] && !х.детали[ко];
+  const вход = роль && (роль.принимает === 'vaginal' || роль.принимает === 'anal') ? роль.принимает : '';
+  const членом = !!вход && роль.чем !== 'fingers';
+  const вошёлЧленом = !!роль && роль.входит && роль.членом && роль.куда !== 'oral';
+  const текстКрови = () => (0,body_cues .O4)(з.W, з.UW, з.Pos, з.Vit, з.Snd, з.SxL, з.ND, з.AC, typeof проза === 'function' ? проза() : '');
   if (фаза === 2) {
-    const п = х.детали[кп];
-    if (!п && !х.детали[ко] && (дев === true || былаДев)) {
+    let п = х.детали[кп];
+    if (!п && !х.детали[ко] && (дев === true || былаДев || ласкиБыли)) {
+      const до = ласкиБыли ? х.детали[кл] : null;
       const текстом = (0,body_cues .q2)(з.Vit, з.Snd, з.Pos, з.SxL);
-      const шанс = шансПервого('firstTimePainDuring', 70);
-      х.детали[кп] = { цель, дата, боль: текстом ?? кубик(шанс), кровь: кубик(40), текстом: текстом !== null, ...(текстом === null ? { шанс } : {}) };
+
+      const шанс = шансПервого('firstTimePainDuring', 70) * (до?.пальцы ? 0.5 : 1);
+
+
+
+
+      const рб = Math.random() * 100, рк = Math.random() * 100, рк2 = Math.random() * 100, рб2 = Math.random() * 100;
+
+
+      п = х.детали[кп] = { цель, дата, боль: текстом ?? рб < шанс, больК: рб < шанс, кровь: false, кровьК: false, текстом: текстом !== null ? цель : 0, шанс, рб, рб2, рк, рк2, ...(роль ? { принимала: '', роли: true } : {}), ...(до ? { до: слитьЛаски(до) } : {}) };
       delete х.детали[кб];
-    } else if (п && !п.текстом) {
-      const текстом = (0,body_cues .q2)(з.Vit, з.Snd, з.Pos, з.SxL);
-      if (текстом !== null) { п.боль = текстом; п.текстом = true; delete п.шанс; }
-    } else if (!п) delete х.детали[кб];
+    } else if (!п) { delete х.детали[кб]; }
+    if (п) {
+      if (роль) п.роли = true;
+
+
+
+
+      if (п.вошла > цель) delete п.вошла;
+      if (п.член > цель) delete п.член;
+      if (п.вошёл > цель) delete п.вошёл;
+      if (п.лоно > цель) { delete п.лоно; delete п.лоноЧ; п.кровьК = false; п.пальцы = false; delete п.кровьП; }
+      if (п.лоноЧ > цель) { delete п.лоноЧ; п.кровьК = !!п.кровьП; }
+      if (п.ушла > цель) delete п.ушла;
+      if (п.сама > цель) delete п.сама;
+      if (п.кончил > цель) delete п.кончил;
+      if (п.кровьТекстом > цель) { delete п.кровьТекстом; delete п.кровьТ; }
+      if (п.текстом > цель) { п.текстом = 0; if (typeof п.больК === 'boolean') п.боль = п.больК; }
+      const впервые = !!вход && !п.вошла, впервыеЧленом = членом && !п.член;
+
+      const вЛоно = вход === 'vaginal', кровьСейчас = вЛоно && (!п.лоно || (членом && !п.лоноЧ));
+
+      if (вход && п.принимала !== 'vaginal') п.принимала = вход;
+
+      if (роль && !п.член && !впервыеЧленом) {
+        const л = роль.ласки || { получает: [], даёт: [] };
+
+        п.ласки = слитьЛаски(п.ласки, { получает: л.получает, даёт: л.даёт, лоно: роль.пол !== 'm' && л.получает.length > 0, пальцы: вход === 'vaginal' && роль.чем === 'fingers' });
+      }
+      if (роль?.кончил && !п.член && !п.вошёл && !п.кончил) п.кончил = цель;
+      if (впервые) п.вошла = цель;
+      if (впервыеЧленом) п.член = цель;
+      if (вошёлЧленом && !п.вошёл) п.вошёл = цель;
+
+
+      п.сейчас = (!!п.вошла && п.вошла === цель) || (!!п.член && п.член === цель) || (!!п.вошёл && п.вошёл === цель);
+
+
+      if ((впервые || впервыеЧленом) && Number.isFinite(п.рб)) {
+        const шанс = шансПервого('firstTimePainDuring', 70) * (!(впервые && !членом) && (п.пальцы || п.до?.пальцы) ? 0.5 : 1);
+
+
+        const р = !впервые ? (п.рб2 ?? п.рб) : п.рб;
+        п.больК = р < шанс; п.шанс = шанс;
+        if (!п.текстом) п.боль = п.больК;
+      }
+      if (кровьСейчас && Number.isFinite(п.рк)) {
+        const пальцами = !членом, второй = !!п.лоно;
+        п.кровьК = !!п.кровьК || (второй ? (п.рк2 ?? п.рк) : п.рк) < шансКрови(п, п.до, пальцами, !!роль.грубо);
+        if (пальцами) { п.пальцы = true; п.кровьП = п.кровьК; }
+      }
+      if (вЛоно && !п.лоно) п.лоно = цель;
+      if (вЛоно && членом && !п.лоноЧ) п.лоноЧ = цель;
+
+
+
+
+      if (роль && роль.входит && !роль.членом && !вход && !п.сама) п.сама = цель;
+      if (!п.ушла && !(п.сама && !п.вошла) && (0,body_cues .eD)(з.SxL, з.W, з.UW, з.ND, typeof проза === 'function' ? проза() : '')) п.ушла = цель;
+      if (!п.текстом) {
+        const текстом = (0,body_cues .q2)(з.Vit, з.Snd, з.Pos, з.SxL);
+        if (текстом !== null) { п.боль = текстом; п.текстом = цель; }
+      }
+
+      if (п.вошла) { const т = текстКрови(); if (т !== null) { п.кровьТ = т; п.кровьТекстом = цель; } }
+      if (typeof п.кровьК === 'boolean') п.кровь = п.кровьТекстом ? !!п.кровьТ : п.кровьК;
+      else if (п.кровьТекстом) п.кровь = !!п.кровьТ;
+    }
   } else if (х.детали[кп] && х.детали[кп].цель < цель) {
     const п = х.детали[кп];
     const текстом = (0,body_cues .q2)(з.ND, з.AC);
     const шанс = шансПервого('firstTimePainAfter', 50);
-    х.детали[кб] = { цель, дата, боль: текстом ?? кубик(п.боль ? шанс : шанс / 2), кровь: !!п.кровь, ...(текстом === null ? { шанс: п.боль ? шанс : шанс / 2 } : {}) };
-    х.детали[ко] = { цель };
+
+    const никто = п.принимала === '';
+
+    const т = п.вошла ? текстКрови() : null;
+    const кровьТекстом = т !== null || !!п.кровьТекстом;
+    const кровь = т !== null ? т : !!п.кровь && (кровьТекстом || п.принимала === undefined || п.принимала === 'vaginal');
+
+    const опыт = !п.роли || !!п.член || !!п.вошёл || !!п.ушла || (!(п.сама && !п.вошла) && (0,body_cues .eD)(з.SxL, з.ND, з.AC));
+    х.детали[кб] = { цель, дата, боль: текстом ?? (никто ? false : кубик(п.боль ? шанс : шанс / 2)), кровь,
+      ...(кровьТекстом ? { кровьТекстом: true } : {}), ...(опыт ? {} : { ласки: true }),
+      ...(п.принимала !== undefined ? { принимала: п.принимала } : {}), ...(текстом === null && !никто ? { шанс: п.боль ? шанс : шанс / 2 } : {}) };
+    if (опыт) { х.детали[ко] = { цель }; delete х.детали[кл]; }
+    else {
+      const был = х.детали[кл];
+      х.детали[кл] = { ...слитьЛаски(был, { ...(п.ласки || {}), лоно: !!п.ласки?.лоно, пальцы: !!п.пальцы, кровь: !!кровь && п.принимала === 'vaginal', кончил: !!п.кончил || (0,body_cues .LY)(з.ND, з.AC) }), цель: был ? был.цель : цель };
+    }
     delete х.детали[кп];
   }
   if (дев === true) х.детали[кд] = { цель };
@@ -120527,7 +123282,9 @@ function размерыПар(х, люди, цель, чат) {
 function девственностьВЗаметках(имя) {
   const х = хранилище();
   if (!х || !имя) return false;
-  return !!х.детали[`${имя}|@дев`] && !х.детали[`${имя}|@опыт`] && !х.детали[`${имя}|@первыйБыл`];
+
+  const б = х.детали[`${имя}|@первыйБыл`];
+  return !!(х.детали[`${имя}|@дев`] || х.детали[`${имя}|@ласки`]) && !х.детали[`${имя}|@опыт`] && (!б || !!б.ласки);
 }
 
 const ОТВЕТОВ_ОТКАТА = 16, ОТВЕТОВ_СИЛЬНОГО_ОТКАТА = 4;
@@ -120682,6 +123439,11 @@ function заметкаДеталей(х, снимок, цель, имяИгро
   const ходПравок = ходСнимкаЗаметок(чатПравок, цель);
 
 
+
+  const роли = (0,body_cues .OX)(люди);
+
+  let прозаП = null;
+  const прозаПервого = () => (прозаП ??= (Array.isArray(чатПравок) ? чатПравок.slice(Math.max(0, цель - 2), цель) : []).filter(м => м && !м.is_system).map(м => (0,hud_block .pS)(String(м.mes ?? ''))).join('\n'));
   for (const { имя, з, игрок } of люди) {
     const к = `${имя}|@после`, кф = `${имя}|@фаза`, фаза = (0,body_cues .A5)(з), была = х.детали[кф];
     if (х.детали[к] && х.детали[к].цель > цель) delete х.детали[к];
@@ -120699,10 +123461,11 @@ function заметкаДеталей(х, снимок, цель, имяИгро
       const опытРаньше = после !== null && после !== до && (после >= 2 || (после >= 1 && фаза !== 2 && фаза !== 3));
       if (опытРаньше) {
         delete х.детали[`${имя}|@дев`];
+        delete х.детали[`${имя}|@ласки`];
         if ((0,body_cues .Px)(з, !!игрок) !== true) delete х.детали[`${имя}|@первый`];
       }
     }
-    первыйРаз(х, з, !!игрок, имя, фаза, была, цель, дата);
+    первыйРаз(х, з, !!игрок, имя, фаза, была, цель, дата, роли.get(имя) || null, прозаПервого);
     if (!была || была.цель <= цель) х.детали[кф] = { фаза, цель, дата };
 
 
@@ -120844,6 +123607,10 @@ function заметкаДеталей(х, снимок, цель, имяИгро
       if (п.дом && п.свежий) return true;
 
 
+
+      if (п.гр === 'cx' && п.к === 'first' && х.детали[`${имя}|@первый`]?.сейчас) { п.свежий = true; return true; }
+
+
       const был = х.детали[`${имя}|${п.гр}.${п.к}`];
       const недавно = !!был && был.цель < цель && ответовМежду(чат, был.цель, цель) < пауза(п);
       const нарастает = недавно && п.сила > (был.сила ?? 3);
@@ -120887,7 +123654,7 @@ function заметкаДеталей(х, снимок, цель, имяИгро
     if (п.дом) { домХода = п.ключи; х.детали['@дом'] = { цель, виды: [...new Set([...показаноДома, ...п.ключи])].slice(-12), до: показаноДома }; }
 
 
-    строки.push(безПриставок(п.строка ? `${имя} — ${п.строка.split('{like}').join(String(п.примеры[показов % п.примеры.length] ?? ''))}` :`${имя} — ${п.что}${п.деталь ? ` (${п.деталь})` : ''}, ${СИЛА[п.сила]} (like: ${п.примеры[показов % п.примеры.length]})`));
+    строки.push(безПриставок(п.строка ? `${имя} — ${п.строка.split('{like}').join(String(п.примеры[показов % п.примеры.length] ?? ''))}` :`${имя} — ${п.что}${п.деталь ? ` (${п.деталь})` : ''}, ${п.слово || СИЛА[п.сила]} (like: ${п.примеры[показов % п.примеры.length]})`));
     после ||= п.после;
   }
 
@@ -122176,6 +124943,8 @@ function времяВХранение(т) {
   var _names_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("./names.js");
   var _utils_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("./utils.js");
   var _render_msg_parts_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("./render/msg-parts.js");
+  var _group_look_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("./group-look.js");
+
 
 
 
@@ -123215,7 +125984,7 @@ function зеркалоГрупп(чаты1, чаты2, { игрок, персо
     if ((!б && объект(чаты2[ключ2])) || (!а && объект(чаты1[ключ1]))) continue;
     if (ms2.length) н1 = свести(н1, ключ1, ms2, настоящее1, персонаж, ч2 && ч2.participants, настоящее2, ключ2);
     if (ms1.length) н2 = свести(н2, ключ2, ms1, настоящее2, игрок, ч1 && ч1.participants, настоящее1, ключ1);
-    связатьСнимки(н1[ключ1], н2[ключ2], ['группа', игрок, персонаж, ключ1], ключГруппы(настоящее1), ключГруппы(настоящее2));
+    связатьСнимки(н1[ключ1], н2[ключ2], ['группа', игрок, персонаж, (0,_group_look_js__WEBPACK_IMPORTED_MODULE_4__  .TC)(ключ1)], ключГруппы(настоящее1), ключГруппы(настоящее2));
   }
   return { чаты1: н1, чаты2: н2 };
 }
@@ -124550,7 +127319,7 @@ const вКолонке = (узел) => { const б = узел.closest('.hud-wide 
 
   	__webpack_require__.u = (chunkId) => {
 
-  		return "" + chunkId + ".js?v=23.91.42-species.1";
+  		return "" + chunkId + ".js?v=23.91.43-species.1";
   	};
   })();
 
@@ -124674,6 +127443,12 @@ var codes = __webpack_require__("./codes.js");
 var schema = __webpack_require__("./schema.js");
 
 var user_chat = __webpack_require__("./user-chat.js");
+
+var phone_contacts = __webpack_require__("./phone-contacts.js");
+
+var group_look = __webpack_require__("./group-look.js");
+
+var phone_group = __webpack_require__("./phone-group.js");
 ;
 
 
@@ -125271,6 +128046,8 @@ function подключитьМенюКарточки() {
 
 var phone_width = __webpack_require__("./phone-width.js");
 
+var phone_depth = __webpack_require__("./render/phone-depth.js");
+
 var carryover = __webpack_require__("./render/carryover.js");
 
 var cleared_fields = __webpack_require__("./cleared-fields.js");
@@ -125630,6 +128407,18 @@ const полями = (v) => (Array.isArray(v) ? v.flatMap(полями) : edit_t
 
 
 
+function дословно(лист, текст) {
+  const а = ровно(строкой(лист)), б = ровно(String(текст ?? ''));
+  if (!а || !б) return false;
+  if (а === б) return true;
+
+  const i = а.length >= 6 ? б.indexOf(а) : -1;
+  return i >= 0 && !/[\p{L}\p{N}]/u.test((б[i - 1] || '') + (б[i + а.length] || ''));
+}
+
+
+
+
 
 function найтиПункт(список, найти) {
   const части = String(найти || '').split('|').map(ровно).filter(Boolean);
@@ -125762,7 +128551,10 @@ block_edit_ui .YV.set('Ms', (значение) => формаВех(значен�
 
 
 var wallet_plan_logic = __webpack_require__("./render/wallet-plan-logic.js");
+
+var wallet_transfers = __webpack_require__("./render/wallet-transfers.js");
 ;
+
 
 
 
@@ -125835,6 +128627,94 @@ function правкиОпераций({ id, путь, до, после, всег
     for (const i of [...убрать].sort((а, б) => б - а)) trx.splice(i, 1);
     return ок;
   } }));
+}
+
+
+const КОПЕЙКИ = (n) => Math.round(n * 100) / 100;
+
+const КРАТНО = /\d[\s\u00a0\u202f]*(?:[kmк](?=[^\p{L}]*(?:$|руб|rub|usd|eur))|(?:mln|mio|bn|тыс|млн|млрд|т\.\s*р)(?!\p{L}))/iu;
+
+const число = (v) => { const s = String(v ?? '').trim(); return КРАТНО.test(s) ? null : (0,wallet_transfers .zs)(s.replace(/^([+−–—-]?)[^\d+−–—-]{0,6}(?=[+−–—-]?\d)/, '$1')); };
+const ВАЛЮТЫ = [['usd', /\$|usd|доллар|бакс/i], ['eur', /€|eur|евро/i], ['rub', /₽|rub|руб/i], ['gbp', /£|gbp|фунт/i], ['uah', /₴|uah|грн|гривн/i], ['kzt', /₸|kzt|тенге/i], ['jpy', /¥|jpy|иен/i], ['cny', /cny|юан/i], ['krw', /₩|krw/i], ['try', /₺|лир/i]];
+const валюты = (s) => ВАЛЮТЫ.filter(([, р]) => р.test(String(s ?? ''))).map(([к]) => к);
+
+const чужаяВалюта = (am, к) => { const своя = валюты((к?.cu ?? '') + ' ' + (к?.bl ?? '')), там = валюты(am); return !!(своя.length && там.length && !там.some(в => своя.includes(в))); };
+const деньги = (x, к = null) => (edit_copies_(x) && !чужаяВалюта(x.am, к) ? число(x.am) ?? 0 : 0);
+
+function сдвинутьБаланс(bl, сдвиг) {
+  const s = String(bl ?? '').trim(), м = КРАТНО.test(s) ? null : s.match(/^([+−–-]?)([^\d+−–-]{0,6})([+−–-]?)(\d[\d\s\u00a0\u202f.,]*)([^\d]*)$/), n = м && (0,wallet_transfers .zs)((м[1] || м[3]) + м[4]);
+  if (!м || n === null) return null;
+  const цифры = м[4].trimEnd(), стало = КОПЕЙКИ(n + сдвиг), дробь = /[.,]\d{1,2}$/.exec(цифры);
+
+  let [целое, доля = ''] = String(Math.abs(стало)).split('.');
+  const разряд = дробь ? цифры.slice(0, дробь.index) : цифры, знак = (разряд.match(/\d([\s\u00a0\u202f.,])\d{3}(?!\d)/) || [])[1];
+  if (знак) целое = целое.replace(/\B(?=(\d{3})+(?!\d))/g, знак);
+  if (дробь && дробь[0].length === 3) доля = доля.padEnd(2, '0');
+
+  const минус = стало < 0 ? '-' : '', впереди = !!м[1] || !м[2];
+  return (впереди ? минус : '') + м[2] + (впереди ? '' : минус) + целое + (доля ? (дробь ? дробь[0][0] : знак === '.' ? ',' : '.') + доля : '') + м[4].slice(цифры.length) + м[5];
+}
+
+
+
+
+
+function правкиБаланса({ id, путь, до, после, всего, ход, слотВ, учтено = () => false }) {
+  const слот = путь[0] === 'phx' || путь[0] === 'phu' ? путь[0] : null, свой = слот ? путь.slice(1) : путь;
+  if (свой[0] !== 'phn' || (свой[1] !== 'wl' && свой.length > 1) || (свой.length > 2 && свой[2] !== 'trx')) return [];
+  const кошелёк = (h, с) => (0,block_edit .dc)(h, путьОпераций(с).slice(0, -1));
+  const к0 = кошелёк(до, слот), к1 = кошелёк(после, слот);
+  if (!edit_copies_(к0) || !edit_copies_(к1) || String(к0.bl ?? '') !== String(к1.bl ?? '') || !Array.isArray(к1.trx)) return [];
+  const было = Array.isArray(к0.trx) ? к0.trx : [], убыло = изменённые(было, к1.trx);
+
+  const замены = убыло.map(п => п.стало).filter(Boolean), прибыло = изменённые(к1.trx, было).map(п => п.было).filter(x => !замены.includes(x));
+  const изХода = (j) => {
+    if (j === id) return { j, dt: (0,block_edit .dc)(до, ['sc', 'Dt']), hm: (0,block_edit .dc)(до, ['sc', 'T']), trx: было, слот };
+    const h = ход(j), с = h && (слотВ ? слотВ(h) : слот), к = h && кошелёк(h, с);
+    return edit_copies_(к) ? { j, dt: (0,block_edit .dc)(h, ['sc', 'Dt']), hm: (0,block_edit .dc)(h, ['sc', 'T']), trx: Array.isArray(к.trx) ? к.trx : [], слот: с } : null;
+  };
+  const шаги = прибыло.map(x => ({ j: id, на: деньги(x, к1) }));
+  for (const п of убыло) {
+    const на = деньги(п.стало, к1) - деньги(п.было, к0);
+    if (на) шаги.push({ j: Math.min(id, ...(0,wallet_plan_logic .BP)(п.было, п.n, id, всего, изХода).map(х => х.j)), на });
+  }
+  const первый = Math.min(...шаги.map(ш => ш.j));
+  const итог = [];
+  for (let j = первый; j < всего; j++) {
+    const сдвиг = КОПЕЙКИ(шаги.reduce((а, ш) => а + (ш.j <= j ? ш.на : 0), 0));
+    if (!сдвиг) continue;
+    const h = j === id ? после : ход(j), с = h && (j === id || !слотВ ? слот : слотВ(h)), к = h && кошелёк(h, с);
+
+    if (edit_copies_(к) && сдвинутьБаланс(к.bl, сдвиг) !== null && !учтено(j, с, сдвиг, к.bl)) итог.push({ j, сдвиг, слот: с });
+  }
+  return итог;
+}
+
+function балансНеПосчитан({ путь, до, после }) {
+  const слот = путь[0] === 'phx' || путь[0] === 'phu' ? путь[0] : null, где = путьОпераций(слот).slice(0, -1), к0 = (0,block_edit .dc)(до, где), к1 = (0,block_edit .dc)(после, где);
+  if (!edit_copies_(к0) || !edit_copies_(к1) || !String(к1.bl ?? '').trim() || String(к0.bl ?? '') !== String(к1.bl ?? '') || !Array.isArray(к1.trx)) return false;
+  const было = Array.isArray(к0.trx) ? к0.trx : [], суммы = [...изменённые(было, к1.trx).map(п => [п.было?.am, п.стало?.am]), ...изменённые(к1.trx, было).map(п => [п.было?.am, п.стало?.am])]
+    .filter(([а, б]) => String(а ?? '') !== String(б ?? '')).flat().filter(x => /\d/.test(String(x ?? '')));
+  return !!суммы.length && (сдвинутьБаланс(к1.bl, 1) === null || суммы.some(x => число(x) === null || чужаяВалюта(x, к1)));
+}
+
+function сдвигВозврата({ слот, до, после }) {
+  const где = путьОпераций(слот).slice(0, -1), к0 = (0,block_edit .dc)(до, где), к1 = (0,block_edit .dc)(после, где);
+  if (!edit_copies_(к0) || !edit_copies_(к1) || !Array.isArray(к1.trx)) return 0;
+  const сумма = (к) => (Array.isArray(к.trx) ? к.trx : []).reduce((а, x) => а + деньги(x, к), 0), на = КОПЕЙКИ(сумма(к1) - сумма(к0)), б0 = сдвинутьБаланс(к0.bl, на);
+  return на && б0 !== null && число(б0) === число(к1.bl) ? на : 0;
+}
+
+function сдвинутьВХоде(hud, слот, сдвиг) {
+  const к = (0,block_edit .dc)(hud, путьОпераций(слот).slice(0, -1)), стало = edit_copies_(к) ? сдвинутьБаланс(к.bl, сдвиг) : null;
+  if (стало === null) return false;
+  к.bl = стало;
+  return true;
+}
+
+function убранныеОперации({ путь, до, после }) {
+  const слот = путь[0] === 'phx' || путь[0] === 'phu' ? путь[0] : null, было = (0,block_edit .dc)(до, путьОпераций(слот)), стало = (0,block_edit .dc)(после, путьОпераций(слот));
+  return изменённые(было, Array.isArray(стало) ? стало : []).filter(п => деньги(п.было) && деньги(п.стало) !== деньги(п.было)).map(п => ({ было: п.было, слот }));
 }
 
 
@@ -126573,6 +129453,8 @@ function общиеМеста(точкиА = [], точкиБ = []) {
 
 
 
+var secret_jump = __webpack_require__("./secret-jump.js");
+
 var decor_memory = __webpack_require__("./render/decor-memory.js");
 
 var snapshot_edits = __webpack_require__("./snapshot-edits.js");
@@ -126581,6 +129463,7 @@ var duel = __webpack_require__("./render/duel.js");
 
 var views_plus = __webpack_require__("./render/views-plus.js");
 ;
+
 
 
 
@@ -126843,10 +129726,10 @@ function сеткаСекретов(секретыВсе, hudData) {
     return `<details class="hud-sgrid-person"><summary>${secrets_grid_(п.имя, п.игрок, долиЗнания[j])}<b>${(0,utils .ZD)(имяКоротко(п.имя))}</b><small>знает ${счёт('knows')} · не знает ${счёт('not')}${счёт('wrong') ? ' · ошибается ' + счёт('wrong') : ''}</small>${полоска}</summary><ul>${пункты}</ul></details>`;
   }).join('');
 
-  const предупр = предупреждения.length && `<div class="hud-sgrid-warns">${предупреждения.map(п => `<div class="hud-sgrid-warn"${(0,edit_mark .g0)('me/sec', п.секрет.fact)}>${(0,view_icons .fH)('alert')}<span><small>в сцене — нельзя</small><b>«${(0,utils .ZD)(заголовок(п.секрет.fact))}»</b><span class="hud-sgrid-nots"><i class="hud-kp k-red">${п.кто.length === 1 ? 'не знает' : 'не знают'}</i><span class="hud-sgrid-names">${п.кто.map((имя, i) => `<span class="hud-sgrid-name">${secrets_grid_(п.полные[i], false)}<span>${(0,utils .ZD)(имя)}</span></span>`).join('')}</span></span></span></div>`).join('')}</div>` || '';
+  const предупр = предупреждения.length && `<div class="hud-sgrid-warns">${предупреждения.map(п => `<div class="hud-sgrid-warn"${(0,edit_mark .g0)('me/sec', п.секрет.fact)}>${(0,view_icons .fH)('alert')}<span><small>в сцене — нельзя</small>${(0,secret_jump .tA)(п.секрет.fact, заголовок(п.секрет.fact), utils .ZD)}<span class="hud-sgrid-nots"><i class="hud-kp k-red">${п.кто.length === 1 ? 'не знает' : 'не знают'}</i><span class="hud-sgrid-names">${п.кто.map((имя, i) => `<span class="hud-sgrid-name">${secrets_grid_(п.полные[i], false)}<span>${(0,utils .ZD)(имя)}</span></span>`).join('')}</span></span></span></div>`).join('')}</div>` || '';
   const свойВид = (0,views .tt)('secretsGridView') !== 'classic';
   const легенда = `<div class="hud-sgrid-legend">${Object.entries(ЗНАКИ).map(([к, [, с]]) => `<span class="is-${к}"><i class="hud-sgrid-cell is-${к}">${свойВид ? значокСостояния(к) : рисунокСостояния(к)}</i>${с}</span>`).join('')}</div>`;
-  const подъём = предложения.slice(0, ВОПРОСОВ_СРАЗУ).map(п => `<div class="hud-sgrid-raise"${(0,edit_mark .g0)('me/sec', п.факт)}>${РИСУНОК_СПОРА}<span><small>всплыло в споре</small><b>«${(0,utils .ZD)(заголовок(п.факт))}»</b><em>при ${(0,utils .ZD)(имяКоротко(п.кто))} — отметить «${п.значение === 'known' ? 'знает' : 'подозревает'}»?</em></span>`
+  const подъём = предложения.slice(0, ВОПРОСОВ_СРАЗУ).map(п => `<div class="hud-sgrid-raise"${(0,edit_mark .g0)('me/sec', п.факт)}>${РИСУНОК_СПОРА}<span><small>всплыло в споре</small>${(0,secret_jump .tA)(п.факт, заголовок(п.факт), utils .ZD)}<em>при ${(0,utils .ZD)(имяКоротко(п.кто))} — отметить «${п.значение === 'known' ? 'знает' : 'подозревает'}»?</em></span>`
     + `<span class="hud-sgrid-raise-btns"><button type="button" data-sec-edit="${(0,utils .ZD)(п.путь)}" data-value="${п.значение}">отметить</button><button type="button" data-sec-edit="${(0,utils .ZD)(п.путь)}" data-value="dismissed" title="Не спрашивать про это снова">нет</button></span></div>`).join('');
   const свой = (0,views_plus .mh)((0,views .tt)('secretsGridView'), { секреты, люди, клетка, лицоСетки: (имя, игрок) => secrets_grid_(имя, игрок), заголовок, уровень });
   const id = запомнитьСетку(секретыВсе, hudData);
@@ -132869,6 +135752,11 @@ var settings_easy = __webpack_require__("./settings-easy.js");
 
 
 
+
+
+
+
+
 (0,player_edits .$Z)((message) => {
   const свайп = Array.isArray(message.swipes) ? message.swipes[message.swipe_id] : undefined;
   const текст = typeof свайп === 'string' ? свайп : String(message.mes || '');
@@ -137469,6 +140357,8 @@ function applyThemeColors() {
 
     const ключРаздела = el.parentElement && el.parentElement.dataset && el.parentElement.dataset.hudFold;
     if (ключРаздела) return 'fold|' + ключРаздела;
+
+    if (el.matches?.('.hud-secret-details > summary')) return 'sec|' + (el.parentElement.dataset.editFind || '');
     const чей = el.closest && el.closest('details[data-kto]');
 
     const значок = el.querySelector && el.querySelector('.hud-tab-attn');
@@ -137537,7 +140427,7 @@ function applyThemeColors() {
         const тело = все.find(т => т.offsetParent) || все[0];
         if (!тело) return null;
         const лента = тело.querySelector('.hud-phone-chat-area');
-        return { ключ: тело.dataset.chatKey || '', тел: телефонЧатаУзла(тело), сНиза: лента ? лента.scrollHeight - лента.scrollTop - лента.clientHeight : 0 };
+        return { ключ: тело.dataset.chatKey || '', тел: телефонЧатаУзла(тело), сНиза: лента ? лента.scrollHeight - лента.scrollTop - лента.clientHeight : 0, группа: (0,phone_group .CP)(тело) };
       })(),
 
 
@@ -137547,6 +140437,8 @@ function applyThemeColors() {
       фракции: Array.from(card.querySelectorAll(РАСКРЫТИЯ_ФРАКЦИЙ)).map(у => у.classList.contains('is-open') || у.getAttribute('aria-expanded') === 'true'),
 
       правка: card.classList.contains('hud-edit-mode'),
+
+      кСекрету: (0,secret_jump .Qc)(card),
     };
   }
 
@@ -137628,6 +140520,7 @@ function applyThemeColors() {
         });
       }
       (0,events .D6)(card, (состояние.списки || []).map(ключ => областьПоКлючу(card, ключ)));
+      (0,secret_jump .Gv)(card, состояние.кСекрету);
 
 
       if (состояние.шкатулка && состояние.шкатулка.length) {
@@ -137665,13 +140558,14 @@ function applyThemeColors() {
       }
 
       if (состояние.чатТелефона && состояние.чатТелефона.ключ) {
-        const { ключ, тел, сНиза } = состояние.чатТелефона;
+        const { ключ, тел, сНиза, группа } = состояние.чатТелефона;
         const тело = Array.from(card.querySelectorAll('.hud-phone-app-view.active .hud-phone-subbody[data-chat-key]'))
           .find(т => т.dataset.chatKey === ключ && телефонЧатаУзла(т) === тел);
         const ряд = тело && card.querySelector(`.hud-phone-chat-row[data-chat-target="${cssEscapeValue(тело.id)}"]`);
         if (ряд && !тело.classList.contains('active')) ряд.click();
         const лента = тело && тело.querySelector('.hud-phone-chat-area');
         if (лента) requestAnimationFrame(() => { лента.scrollTop = Math.max(0, лента.scrollHeight - лента.clientHeight - (сНиза > 40 ? сНиза : 0)); });
+        if (тело && группа) (0,phone_group .HJ)(тело, { ...группа, фокус: false });
       }
     } catch (err) {
       console.debug('[TavernOS HUD] состояние карточки вернуть не удалось:', err);
@@ -138074,7 +140968,7 @@ function applyThemeColors() {
         звонок.dataset.next = String(до + номерВопроса);
         звонок.dataset.total = String(всего);
       }
-      if (клавиатурой) следующий?.querySelector('button')?.focus({ preventScroll: true });
+      if (клавиатурой) (следующий?.querySelector('[data-sec-edit]') || следующий?.querySelector('button'))?.focus({ preventScroll: true });
       return;
     }
     if (mes) mes.__hudUiState = readCardUiState(mes);
@@ -138206,6 +141100,8 @@ function applyThemeColors() {
 
 
     if (t.closest('[data-phone-view="settings"]')) return;
+
+    if (t.closest('.hud-pgi, .hud-pc-pen, .hud-pc-form')) return;
     if (t.closest('.hud-dlv, .hud-home') && t.closest('button, input, textarea, select, label, a, [role="button"]')) return;
     if (t.closest('.hud-dlv') && !t.closest(УЗЕЛ_ПОДСКАЗКИ)) return;
 
@@ -138216,7 +141112,8 @@ function applyThemeColors() {
       if (t.closest('input, select, textarea, label, [role="tab"], .hud-phone-back, .hud-intercept-back, [data-chat-target], [data-phone-app], [data-phone-home], .hud-phone-lockscreen, .hud-kid-tab, .hud-kid-chip, [data-hud-scar], [data-hud-scar-forgive], [data-hud-trust], [data-hud-rep], [data-hud-notice]')) return;
 
 
-      const переход = t.closest('summary:not(.hud-nick-name), button, a, [role="button"], [data-wv]');
+
+      const переход = t.closest('summary:not(.hud-nick-name), button:not([data-sec-go]), a, [role="button"], [data-wv]');
       if (переход && String(переход.textContent || '').trim().length <= 40) return;
     }
 
@@ -139309,7 +142206,7 @@ function applyThemeColors() {
       сообщение: j => { const м = getStContextSafe()?.chat?.[j]; return м && !м.is_user ? String(м.mes || '') : ''; },
       блок: j => { const м = getStContextSafe()?.chat?.[j]; return м && !м.is_user ? блокСообщения(м) : ''; },
       сырой: j => { try { return (0,schema .Kb)((0,hud_parser .Pw)(блокСообщения(getStContextSafe()?.chat?.[j]))); } catch (_) { return null; } },
-      разбор: j => { try { return (0,carryover .mA)((0,schema .Kb)((0,hud_parser .Pw)(блокСообщения(getStContextSafe()?.chat?.[j]))), { getAttribute: (к) => (к === 'mesid' ? String(j) : null) }); } catch (_) { return null; } },
+      разбор: j => { try { return (0,carryover .mA)((0,schema .Kb)((0,hud_parser .Pw)(блокСообщения(getStContextSafe()?.chat?.[j]))), { getAttribute: (к) => (к === 'mesid' ? String(j) : null) }, { мелко: true }); } catch (_) { return null; } },
       подгрузить: () => (0,offload .UJ)(),
     } });
 
@@ -139692,7 +142589,7 @@ function applyThemeColors() {
     контекст: () => getStContextSafe(),
     hudНомера: (j, опции) => hudНомера(j, опции),
     состояниеHUD: (j) => состояниеHUD(j),
-    разборНомера: (j) => разборНомера(j),
+    разборНомера: (j, опции) => разборНомера(j, опции),
     дополненный: (id, hud) => дополненный(id, hud),
     прогреть: (id, сигнал) => прогретьХоды(id, сигнал),
     текст: (м) => текстСообщенияЧата(м),
@@ -139982,7 +142879,7 @@ function applyThemeColors() {
     }
     const выбранная = список[индекс];
     if (!выбранная) return;
-    const текст = текстСообщенияЧата(message);
+    const текст = текстСообщенияЧата(message), hДо = hudНомера(id);
     const текущие = [(0,hud_block .kx)(текст)].filter(Boolean);
 
     if (!текущие.length) текущие.push(...(0,hud_block .uX)((0,hud_block .Hp)(текст).куски));
@@ -140002,6 +142899,7 @@ function applyThemeColors() {
     }));
     (0,chat_save .HD)(ctx).catch(e => showHudToast('error', 'Не сохранено', 'HUD возвращён, но не записан: ' + e.message));
     showHudToast('success', 'HUD возвращён', 'Прежний HUD снова в сообщении. Текущий — в списке «↶», его тоже можно вернуть.');
+    if (getStContextSafe()?.chat?.[id] === message) await балансПослеВозврата(id, hДо, hudНомера(id)).catch(e => console.warn('[TavernOS HUD] баланс после возврата', e));
   }
 
 
@@ -140396,9 +143294,12 @@ function applyThemeColors() {
   let пачка = null;
   async function пачкой(дело) {
     if (пачка) return дело();
-    const п = пачка = { чат: getStContextSafe()?.chatId, тексты: new Set(), рисовать: false };
+    const п = пачка = { чат: getStContextSafe()?.chatId, тексты: new Set(), рисовать: false, писать: false };
     try { return await дело(); } finally {
       пачка = null;
+
+      if (getStContextSafe()?.chatId !== п.чат || !getStContextSafe()?.chat?.length) п.писать = п.рисовать = false, п.тексты.clear();
+      if (п.писать && !п.рисовать && !п.тексты.size) void сохранитьЧатСейчас();
       if (п.рисовать || п.тексты.size) {
 
         void сохранитьЧатСейчас();
@@ -140409,8 +143310,18 @@ function applyThemeColors() {
   }
 
   async function передышка() {
-    if (пачка && (пачка.рисовать || пачка.тексты.size)) void сохранитьЧатСейчас();
+    if (пачка && (пачка.рисовать || пачка.писать || пачка.тексты.size)) void сохранитьЧатСейчас();
     await new Promise(готово => setTimeout(готово));
+  }
+
+  function шагПачки(сообщение) {
+    let кадр = performance.now(), записано = -Infinity;
+    return async () => {
+      if (performance.now() - кадр <= 60) return true;
+      if (performance.now() - записано > 3000) { await передышка(); записано = performance.now(); } else await new Promise(готово => setTimeout(готово));
+      кадр = performance.now();
+      return getStContextSafe()?.chat?.includes(сообщение) === true;
+    };
   }
   async function показатьПачку(п) {
     const ctx = getStContextSafe();
@@ -140455,7 +143366,8 @@ function applyThemeColors() {
 
     if (пачка && (ассистент || безСохранения)) { пачка.рисовать = true; return; }
     const обновить = getMessageUpdateFunction(ctx);
-    if (обновить) await Promise.resolve(обновить(id, message, { rerenderMessage: true }));
+
+    if (обновить && document.querySelector(`#chat .mes[mesid="${id}"]`)) await Promise.resolve(обновить(id, message, { rerenderMessage: true }));
 
 
     const сразу = document.querySelector(`.mes[mesid="${id}"]`);
@@ -140471,7 +143383,8 @@ function applyThemeColors() {
       void вернутьМесто(место);
     }));
 
-    if (!безСохранения) void сохранитьЧатСейчас();
+
+    if (!безСохранения) { if (пачка) пачка.писать = true; else void сохранитьЧатСейчас(); }
   }
 
 
@@ -140604,7 +143517,7 @@ function applyThemeColors() {
       for (let j = Math.min(цель, чат.length) - 1; j >= 0 && !данные; j--) {
         const м = чат[j];
         if (!м || м.is_user || м.is_system || !блокСообщения(м)) continue;
-        данные = разборНомера(j) || {};
+        данные = разборНомера(j, { мелко: true }) || {};
       }
       const ctx = getStContextSafe();
       const исключить = [ctx?.name1, ctx?.name2, данные?.phone?.owner, данные?.phone2?.phone?.owner].filter(Boolean);
@@ -140622,12 +143535,13 @@ function applyThemeColors() {
     return -1;
   }
 
-  function разборНомера(j) {
+
+  function разборНомера(j, { мелко = false } = {}) {
     const м = getStContextSafe()?.chat?.[j];
     if (!м) return null;
     const блок = блокСообщения(м);
     if (!блок) return null;
-    try { return (0,carryover .mA)((0,schema .Kb)((0,hud_parser .Pw)(блок)), { getAttribute: (к) => (к === 'mesid' ? String(j) : null) }); } catch (_) { return null; }
+    try { return (0,carryover .mA)((0,schema .Kb)((0,hud_parser .Pw)(блок)), { getAttribute: (к) => (к === 'mesid' ? String(j) : null) }, { мелко }); } catch (_) { return null; }
   }
   const связьПереписки = {
     get showHudToast() { return showHudToast; },
@@ -140848,6 +143762,10 @@ function applyThemeColors() {
     || (Array.isArray(v) && (!v.length || (v.length === 1 && typeof v[0] === 'string' && hud_expand.NC.test(v[0]))));
   const ГЛУБИНА_ПЕРЕНОСА = 60;
 
+
+  const глубинаПравки = (телефон, обычно = ГЛУБИНА_ПЕРЕНОСА) => Math.max(обычно, (0,phone_depth .XY)(), телефон ? (0,phone_depth .ul)() : 0);
+  const РАЗДЕЛ_ТЕЛЕФОНА = /^(?:ph[nxu]|cm|wd\/(?:rm|com))(?:\/|$)/;
+
   function записьЧеловека(h, корень, имя) {
     if (!h) return null;
     if (корень === 'us') return h.us && typeof h.us === 'object' ? h.us : null;
@@ -140983,8 +143901,8 @@ function applyThemeColors() {
 
   const глубинаЦели = (ц) => (ц.поле === 'Mrk' ? ГЛУБИНА_СЛЕДОВ : ц.кто !== undefined && !ц.поле && Array.isArray(ц.убрать) ? carryover .yu : 0);
   function целиПереноса(до, после, путь) {
-    if (settings .W0.carryOver === false) return [];
-    const цели = (0,block_edit .GP)(до, после, путь, { тотЖеСлед });
+    if (settings .W0.carryOver === false && !(0,phone_depth .ul)()) return [];
+    const цели = (0,block_edit .GP)(до, после, путь, { тотЖеСлед }).filter(ц => settings .W0.carryOver !== false || (0,phone_depth .rh)(ц));
     const целиком = settings .W0.enableMemory !== false && settings .W0.hudMemoryDelta !== false;
     return целиком ? цели.filter(ц => !ц.список || !ПАМЯТЬ_ЦЕЛИКОМ.includes(ц.список.join('.'))) : цели;
   }
@@ -141004,23 +143922,116 @@ function applyThemeColors() {
 
 
   async function поправитьПовторы(id, путь, до, после, { ассистент = false } = {}) {
-    const итог = { ходов: 0, выгружено: 0 };
+    const итог = { ходов: 0, выгружено: 0, баланс: null };
     const чат = getStContextSafe()?.chat || [];
-    for (const { j, изменить } of найтиПовторы(id, путь, до, после)) {
-      const h = hudНомера(j);
-      if (!h) continue;
-      if (h.__выгружен) { итог.выгружено++; continue; }
-      try {
-        await записатьВHUD(mesПоНомеру(j), (hud) => { if (!изменить(hud)) throw new Error('нечего править'); }, 'вслед за правкой в ответе №' + id, null, чат[j], null, { безСохранения: true, ассистент });
-        итог.ходов++;
-      } catch (e) { console.warn('[TavernOS HUD] повторы: ход', j, e); }
-    }
-    if (итог.ходов && !(пачка && ассистент)) {
-      await сохранитьЧатСейчас();
-      перерисоватьПосле();
-    }
+
+    const поХоду = new Map(найтиПовторы(id, путь, до, после).map(п => [п.j, [п.изменить]]));
+    const остатки = new Map(найтиОстатки(id, путь, до, после).map(о => [о.j, о]));
+    const убранные = убранныеОперации({ путь, до, после }), где = найтиСлот(путь, до);
+    итог.неПосчитан = !остатки.has(id) && балансНеПосчитан({ путь, до, после });
+    const ходы = [...new Set([...поХоду.keys(), ...остатки.keys()])].sort((а, б) => а - б);
+    await пачкой(async () => {
+
+      if (убранные.length && !ходы.includes(id) && пометитьУбранныеОперации(чат[id], убранные, где(после), после)) { пачка.писать = пачка.рисовать = true; }
+      await сдвинутьХоды(id, { ходы, поХоду, остатки, убранные, где, ассистент, итог });
+      поправитьВарианты(id, { путь, до, после, остатки, где });
+    });
     return итог;
   }
+
+  async function сдвинутьХоды(id, { ходы, поХоду = new Map(), остатки, убранные = [], где, ассистент = false, итог }) {
+    const чат = getStContextSafe()?.chat || [], шаг = шагПачки(чат[id]);
+    for (const j of ходы) {
+      if (!await шаг()) return;
+      const h = hudНомера(j), повторы = поХоду.get(j) || [], о = остатки.get(j);
+      if (!h) continue;
+      if (h.__выгружен) { итог.выгружено++; continue; }
+      let баланс = null;
+      try {
+        await записатьВHUD(mesПоНомеру(j), (hud) => {
+          const повтор = повторы.map(изменить => изменить(hud)).some(Boolean), счёт = о && путьБаланса(о.слот), было = счёт && (0,block_edit .dc)(hud, счёт);
+          const сдвинут = !!о && сдвинутьВХоде(hud, о.слот, о.сдвиг);
+          if (!повтор && !сдвинут) throw new Error('нечего править');
+          if (сдвинут) баланс = { было, стало: (0,block_edit .dc)(hud, счёт) };
+        }, 'вслед за правкой в ответе №' + id, null, чат[j], null, { безСохранения: true, ассистент, вслед: !повторы.length,
+
+          послеПроверки: (msg) => { if (j === id || повторы.length) пометитьУбранныеОперации(msg, убранные, где(h), h); } });
+        if (баланс) итог.баланс = баланс;
+        if (повторы.length) итог.ходов++;
+      } catch (e) { console.warn('[TavernOS HUD] повторы: ход', j, e); }
+    }
+  }
+
+  function поправитьВарианты(id, { путь, до, после, остатки, где }) {
+    const чат = getStContextSafe()?.chat || [], j = чат.length - 1, м = чат[j], о = остатки.get(j);
+    if (!о || j <= id || м.is_user || !Array.isArray(м.swipes) || м.swipes.length < 2) return;
+    м.swipes.forEach((текст, k) => {
+      if (k === м.swipe_id || typeof текст !== 'string' || !текст.includes('"wl"')) return;
+      try {
+        const блок = (0,hud_block .mD)(текст).at(-1), h = блок ? (0,hud_snapshot .Bt)(блок.inner, { сПоворотом: true }) : null;
+        if (!h) return;
+        const п = путь && правкиПовторов({ id, путь, до, после, всего: чат.length, ход: (n) => (n === j ? h : hudНомера(n)), сВехами, слотВ: где }).find(х => х.j === j);
+        const повтор = !!п && п.изменить(h);
+        if (!сдвинутьВХоде(h, где(h), о.сдвиг) && !повтор) return;
+        const новый = (0,hud_block .Ap)(h, (0,hud_block .kx)(текст));
+        if (!(0,hud_snapshot .Bt)((0,hud_block .mD)(новый)[0]?.inner ?? новый, { сПоворотом: true })) return;
+        м.swipes[k] = replaceHudBlockInText(текст, новый);
+        if (пачка) пачка.писать = true;
+      } catch (e) { console.warn('[TavernOS HUD] баланс: вариант ответа', k, e); }
+    });
+  }
+
+  async function балансПослеВозврата(id, до, после) {
+    const чат = getStContextSafe()?.chat || [], итог = { ходов: 0, выгружено: 0, баланс: null };
+    if (!до || !после || !чат[id]) return;
+    await пачкой(async () => { for (const слот of [null, 'phx', 'phu']) {
+      const сдвиг = сдвигВозврата({ слот, до, после });
+      if (!сдвиг) continue;
+      const где = найтиСлот([слот || 'phn'], до), остатки = new Map();
+      for (let j = id + 1; j < чат.length; j++) { const h = ходСКошельком(j), с = h && где(h), bl = h && (0,block_edit .dc)(h, путьБаланса(с)); if (h && сдвинутьБаланс(bl, сдвиг) !== null) остатки.set(j, { j, сдвиг, слот: с }); }
+      await сдвинутьХоды(id, { ходы: [...остатки.keys()], остатки, где, итог });
+      поправитьВарианты(id, { остатки, где });
+    } });
+    сообщитьБаланс(итог);
+  }
+
+  function найтиСлот(путь, до) {
+    const слот = путь[0] === 'phx' || путь[0] === 'phu' ? путь[0] : null, второй = [false, true].find(в => слотТелефона(до, в) === слот);
+    return (h) => (второй === undefined ? слот : слотТелефона(h, второй));
+  }
+
+  const ходСКошельком = (j) => { const м = getStContextSafe()?.chat?.[j], с = String(м?.mes || ''); return м && !м.is_user && (с.includes('"wl"') || (0,hud_block .Wv)(с)) ? hudНомера(j) : null; };
+  const путьБаланса = (слот) => [...(слот ? [слот] : []), 'phn', 'wl', 'bl'];
+  function найтиОстатки(id, путь, до, после) {
+    if (!Number.isInteger(id) || !до || !после || !['phn', 'phx', 'phu'].includes(путь[0])) return [];
+    try {
+      const чат = getStContextSafe()?.chat || [], строка = (v) => String(v ?? '').trim();
+
+      const учтено = (j, слот, сдвиг, bl) => (0,player_edits .JZ)(j, '', [...(слот ? [слот] : []), 'phn', 'wl'].join('.'), чат).some(з => {
+        try {
+          const целиком = /(?:^|\.)wl$/.test(з.код), из = (v) => { const х = JSON.parse(v); return строка(целиком ? х?.bl : х); };
+          return (целиком || /\.bl$/.test(з.код)) && из(з.стало) === строка(bl) && из(з.было) !== из(з.стало) && сдвинутьБаланс(из(з.было), сдвиг) === из(з.стало);
+        } catch (_) { return false; }
+      });
+      return правкиБаланса({ id, путь, до, после, всего: чат.length, ход: ходСКошельком, слотВ: найтиСлот(путь, до), учтено });
+    } catch (e) { console.warn('[TavernOS HUD] баланс после правки', e); return []; }
+  }
+  function пометитьУбранныеОперации(msg, убранные, слот, h) {
+    if (!убранные.length || !msg) return false;
+    const чат = getStContextSafe()?.chat || [], номер = чат.indexOf(msg), когда = Date.now();
+    const свои = убранные.map(у => ({ ...у, переводы: (0,carryover .dW)(чат, номер, у.было?.am) })).filter(у => у.переводы.length);
+    if (!свои.length) return false;
+    const правки = правкиСообщения(msg, true);
+    свои.forEach((у, n) => {
+      const путь = [...путьБаланса(слот).slice(0, -1), 'trx', 'убрано ' + когда + '-' + n];
+      правки[(0,block_edit .V2)(путь)] = { было: JSON.stringify(у.было), стало: 'null', когда, кто: '', код: путь.join('.'), переводы: у.переводы };
+    });
+    return true;
+  }
+  const сообщитьБаланс = (п) => {
+    if (п.баланс) showHudToast('info', 'Баланс пересчитан', `На счету было ${п.баланс.было}, стало ${п.баланс.стало}.`);
+    else if (п.неПосчитан) showHudToast('info', 'Баланс прежний', 'Сумма или остаток записаны так, что HUD не посчитает их сам. Поправьте баланс карандашом.');
+  };
 
 
 
@@ -141097,31 +144108,31 @@ function applyThemeColors() {
   }
   async function убратьИзПереноса(id, цели, { позже = false, ассистент = false } = {}) {
     const итог = { ходов: 0, выгружено: 0 };
-    if (!цели || !цели.length || settings .W0.carryOver === false) return итог;
+    if (!цели || !цели.length || (settings .W0.carryOver === false && !(0,phone_depth .ul)())) return итог;
     const чат = getStContextSafe()?.chat || [];
-    const назад = Math.max(0, Math.min(200, Number(settings .W0.carryTurns ?? 20) || 0), ...цели.map(глубинаЦели));
+
+    const близко = Math.max((0,phone_depth .XY)(), ...цели.map(глубинаЦели)), дальние = цели.filter(phone_depth .rh);
+    const назад = Math.max(близко, дальние.length ? (0,phone_depth .ul)() : 0);
 
 
     const позжеЦели = цели.filter(ц => !ц.целиком && !ц.переименовать);
-    for (let j = Math.max(0, id - назад); j < (позже ? чат.length : id); j++) {
+
+    await пачкой(async () => { const шаг = шагПачки(чат[id]); for (let j = Math.max(0, id - назад); j < (позже ? чат.length : id); j++) {
       if (j === id) continue;
-      const свои = j > id ? позжеЦели : цели;
+      const свои = j > id ? позжеЦели : j < id - близко ? дальние : цели;
       if (!свои.length) continue;
+
+      if (!await шаг()) return;
       const h = hudНомера(j);
       if (!h || !(0,block_edit .vM)(JSON.parse(JSON.stringify(h)), свои, { тотЖеСлед })) continue;
 
       if (h.__выгружен) { итог.выгружено++; continue; }
       const сообщение = getStContextSafe()?.chat?.[j];
       try {
-        await записатьВHUD(mesПоНомеру(j), (hud) => { if (!(0,block_edit .vM)(hud, свои, { тотЖеСлед })) throw new Error('нечего убирать'); }, 'убрано вслед за правкой в ответе №' + id, null, сообщение, null, { безСохранения: true, ассистент });
+        await записатьВHUD(mesПоНомеру(j), (hud) => { if (!(0,block_edit .vM)(hud, свои, { тотЖеСлед })) throw new Error('нечего убирать'); }, 'убрано вслед за правкой в ответе №' + id, null, сообщение, null, { безСохранения: true, ассистент, вслед: итог.ходов >= edit_past .VM });
         итог.ходов++;
       } catch (e) { console.warn('[TavernOS HUD] перенос: ход', j, e); }
-    }
-    if (итог.ходов && !(пачка && ассистент)) {
-
-      await сохранитьЧатСейчас();
-      перерисоватьПосле();
-    }
+    } });
     return итог;
   }
 
@@ -141178,7 +144189,7 @@ function applyThemeColors() {
     const цели = Number.isInteger(id) ? целиПереноса(доУдаления, проба, путь) : [];
 
     const прошлые = прошлыеОтветы(id, hud, путь), планУдаления = прошлые ? прошлые.план(исходный[ключ], 'empty') : [];
-    const удалить = async () => {
+    const удалить = () => пачкой(async () => {
       let ожидаемый;
       await записатьВHUD(mes, h => {
         if (message.swipe_id !== свайп || какСтрока(h) !== исходное) throw new Error((0,i18n .hC)('Блок успел измениться — откройте его заново.'));
@@ -141221,10 +144232,13 @@ function applyThemeColors() {
         },
       });
       сообщитьПеренос(await убратьИзПереноса(id, цели, { позже: true, ассистент }));
-      сообщитьПеренос(await поправитьПовторы(id, путь, JSON.parse(исходное), проба, { ассистент }));
+      if (!getStContextSafe()?.chat?.includes(message)) return;
+      const повторы = await поправитьПовторы(id, путь, JSON.parse(исходное), проба, { ассистент });
+      сообщитьПеренос(повторы);
+      if (!ассистент) сообщитьБаланс(повторы);
       сообщитьПрошлые(await поправитьПрошлые(message, id, прошлые, планУдаления, { ассистент }));
       послеЗаписи?.();
-    };
+    });
     if (цели.length) удалить.вопрос = ВОПРОС_ПЕРЕНОСА;
     else if (планУдаления.length || найтиПовторы(id, путь, JSON.parse(исходное), проба).length) удалить.вопрос = ВОПРОС_ПОВТОРА;
     return удалить;
@@ -141498,7 +144512,8 @@ function applyThemeColors() {
         const карта = Number(mesКарточки?.getAttribute('mesid') ?? NaN);
         открытьАссистента({ mesId: Number.isInteger(карта) ? карта : id, о: { at: id, путь, заголовок: подпись, значение } });
       },
-      сохранить: async (сырое2, доп = {}) => {
+
+      сохранить: (сырое2, доп = {}) => пачкой(async () => {
         const новое = поправить(сырое2);
         if (путь[0] === 'sc' && путь[1] === 'T') for (const [, ч, м] of String(новое).matchAll(/(?<![\d:])(\d{1,2}):(\d{2})(?!\d)/g)) if (+ч > 23 || +м > 59) throw new Error((0,i18n .hC)('Такого времени не бывает. Впишите от 00:00 до 23:59.'));
 
@@ -141569,13 +144584,16 @@ function applyThemeColors() {
         if (!getStContextSafe()?.chat?.includes(message)) return;
 
         const перенос = await убратьИзПереноса(id, цели, { ассистент: безОкна });
-        перенос.выгружено += (await поправитьПовторы(id, путь, hДо, hПосле, { ассистент: безОкна })).выгружено;
+        if (!getStContextSafe()?.chat?.includes(message)) return;
+        const повторы = await поправитьПовторы(id, путь, hДо, hПосле, { ассистент: безОкна });
+        перенос.выгружено += повторы.выгружено;
         послеЗаписи?.();
         if (!безОкна) showHudToast('success', 'Исправлено', 'Модель в следующем ходу увидит исправленное. Прежний HUD остаётся в «↶».');
+        if (!безОкна) сообщитьБаланс(повторы);
         сообщитьПеренос(перенос);
         сообщитьПрошлые(вПрошлых);
-      },
-      вернуть: async () => {
+      }),
+      вернуть: () => пачкой(async () => {
         let вернулось, hДо = null, hПосле = null, планВозврата = [];
         await записатьВHUD(mes, (h, msg) => {
           hДо = JSON.parse(JSON.stringify(h)); hПосле = h;
@@ -141602,11 +144620,12 @@ function applyThemeColors() {
         сверитьЗамкиФракций({ назад: true });
 
         if (адресЗакрепа && закрепБыл) await записатьЗакреп(адресЗакрепа, !(0,cleared_fields .bF)(вернулось), вернулось, { тихо: true });
-        await поправитьПовторы(id, путь, hДо, hПосле, { ассистент: безОкна });
+        const повторы = await поправитьПовторы(id, путь, hДо, hПосле, { ассистент: безОкна });
+        if (!безОкна) сообщитьБаланс(повторы);
         await поправитьПрошлые(message, id, прошлые, планВозврата, { ассистент: безОкна });
         послеЗаписи?.();
         showHudToast('success', 'Возвращено', 'Блок снова такой, каким его написала модель.');
-      },
+      }),
     };
     if (безОкна) return окно;
     (0,block_edit_ui .Yq)(окно);
@@ -141774,11 +144793,12 @@ function applyThemeColors() {
 
       const весьЧат = (строка.match(/^phn\/(?:hm|wl\/trx)/) || [''])[0].split('/').pop();
       const ключРаздела = весьЧат && new RegExp(весьЧат === 'hm' ? '"(?:hm|home)"' : '"(?:trx|tx|transactions)"');
+      const глубина = глубинаПравки(РАЗДЕЛ_ТЕЛЕФОНА.test(строка) || где.вкладка === 'phone');
       const ходы = function* () {
         const первый = Number(у.dataset.editFrom ?? NaN);
         if (Number.isInteger(первый) && первый < id) { const h = hudНомера(первый); if (h) yield [первый, h]; }
         yield [id, данные.hud];
-        for (let j = id - 1; j >= Math.max(0, id - (весьЧат ? id : ГЛУБИНА_ПЕРЕНОСА)); j--) {
+        for (let j = id - 1; j >= Math.max(0, id - (весьЧат ? id : глубина)); j--) {
           if (ключРаздела && j < id - ГЛУБИНА_ПЕРЕНОСА) {
             const сырой = String(getStContextSafe()?.chat?.[j]?.mes || '');
             if (!ключРаздела.test(сырой) && !(0,hud_block .Wv)(сырой)) continue;
@@ -141801,13 +144821,19 @@ function applyThemeColors() {
         }
         if (похожий) return выгружен(похожий[1], похожий[0]) || открыть(похожий[0], похожий[2]);
       } else if (!(заголовок && у.contains(заголовок))) {
+
+        let похожее = null;
         for (const [j, h] of ходы()) {
           const опция = { слот: слотВ(h), игрок };
           const корни = [строка, ...ещё].filter(с => с !== 'life').map(с => путьМетки(с, h, опция)).filter(п => естьПоПути(h, п));
           const там = корни.length ? найтиНажатое(t, у.parentElement, h, корни) : null;
           const путь = там && (корни.find(к => к.every((ч, i) => там.блок[i] === ч)) || корни[0]);
-          if (там && (путь.length > 1 || там.блок.length > 1)) return выгружен(h, j) || открыть(j, глубже(путь, там.блок), там.узел);
+          if (!там || !(путь.length > 1 || там.блок.length > 1)) continue;
+          const точно = дословно((0,block_edit .dc)(h, там.лист), там.узел.textContent);
+          if (точно || !похожее) похожее = [j, h, путь, там];
+          if (точно) break;
         }
+        if (похожее) { const [j, h, путь, там] = похожее; return выгружен(h, j) || открыть(j, глубже(путь, там.блок), там.узел); }
       }
       if (строка === 'life') { открытьОсновыБыта(mes, данные); return true; }
       for (const [j, h] of ходы()) {
@@ -141843,7 +144869,7 @@ function applyThemeColors() {
 
 
     if (!['character', 'user', 'babies'].includes(где.вкладка)) {
-      for (let j = данные.id - 1; j >= Math.max(0, данные.id - ГЛУБИНА_ПЕРЕНОСА); j--) {
+      for (let j = данные.id - 1; j >= Math.max(0, данные.id - глубинаПравки(где.вкладка === 'phone')); j--) {
         const h = hudНомера(j);
         if (!h) continue;
 
@@ -142245,6 +145271,14 @@ function applyThemeColors() {
     const данные = hudСообщения(mes);
     if (!данные) return;
     const где = корниНажатия(пузырь, данные.hud);
+    const начало = Math.max(0, данные.id - глубинаПравки(true, 80));
+
+    const слово = (String(пузырь.querySelector('.hud-msg-text')?.textContent || '').match(/[\p{L}\p{N}]{3,}/gu) || []).sort((а, б) => б.length - а.length)[0] || '';
+    const пустой = (k) => {
+      if (!слово || k >= данные.id - 80) return false;
+      const сырой = String(getStContextSafe()?.chat?.[k]?.mes || '');
+      return !сырой.includes(слово) && !(0,hud_block .Wv)(сырой);
+    };
 
 
 
@@ -142260,7 +145294,7 @@ function applyThemeColors() {
         return с.length === 1 ? удалениеИзХода(mesK, д, с[0], 'сообщение', k === данные.id ? пузырь : null) : null;
       };
       const ходы = [];
-      for (let k = Math.max(0, данные.id - 80); k < всего; k++) if (найти(k)) ходы.push(k);
+      for (let k = начало; k < всего; k++) if (!пустой(k) && найти(k)) ходы.push(k);
       if (!ходы.length) throw new Error((0,i18n .hC)('Не нашла, в каком ходу модель написала это сообщение.'));
       for (const k of ходы) { const удалить = найти(k); if (удалить) await удалить(); }
       перерисоватьПосле();
@@ -142268,7 +145302,8 @@ function applyThemeColors() {
     };
     const вопросУдаления = 'Удалить это сообщение из переписки совсем?';
 
-    for (let j = данные.id; j >= Math.max(0, данные.id - 80); j--) {
+    for (let j = данные.id; j >= начало; j--) {
+      if (пустой(j)) continue;
       const hud = j === данные.id ? данные.hud : hudНомера(j);
       if (!hud) continue;
       const совпадения = путьСообщения(hud, пузырь, где && где.вкладка);
@@ -142290,6 +145325,83 @@ function applyThemeColors() {
   }
 
 
+
+
+
+
+  async function переименоватьГруппу({ mes, было, наЭкране, стало, отметить = true }) {
+    const ctx = getStContextSafe();
+    const id = Number(mes?.getAttribute('mesid')), чат = ctx?.chat;
+    if (!Number.isInteger(id) || !Array.isArray(чат) || !было) throw new Error((0,i18n .hC)('Откройте карточку в чате Таверны.'));
+    if (идётОтвет()) throw new Error((0,i18n .hC)('Дождитесь конца ответа модели.'));
+    if (!стало) throw new Error((0,i18n .hC)('Название не может быть пустым.'));
+    const свой = (о, к) => !!о && typeof о === 'object' && Object.prototype.hasOwnProperty.call(о, к);
+    const телефоны = (h) => [h, h.phx, h.phu].filter(т2 => т2 && typeof т2 === 'object' && свой(т2.cm, было));
+
+    const вСвайпах = (m) => (Array.isArray(m?.swipes) && !m.is_user ? m.swipes : []).forEach((текст, k) => {
+      if (k === m.swipe_id || typeof текст !== 'string' || !вероятно(текст)) return;
+      const блок = (0,hud_block .mD)(текст).at(-1), h = блок ? (0,hud_snapshot .Bt)(блок.inner, { сПоворотом: true }) : null;
+      if (!h || !телефоны(h).length || !телефоны(h).every(т2 => (0,block_edit .sy)(т2, было, стало))) return;
+      const новый = (0,hud_block .Ap)(h, (0,hud_block .kx)(текст)), разбор = (0,hud_snapshot .Bt)(новый, { сПоворотом: true });
+      if (!разбор || ![разбор, разбор.phx, разбор.phu].some(т2 => т2 && свой(т2.cm, стало))) return;
+      m.swipes[k] = replaceHudBlockInText(текст, новый);
+      (0,block_edit .ap)(m.swipe_info?.[k], было, стало);
+    });
+    const назад = (0,phone_depth .ul)();
+
+    const слово = (String(было).match(/[\p{L}\p{N}]+/u) || [''])[0];
+    const вероятно = (s) => !слово || String(s || '').includes(слово) || (0,hud_block .Wv)(String(s || ''));
+    const ходы = [];
+    let выгружено = 0;
+    for (let j = Math.max(0, id - назад); j < чат.length; j++) {
+      if (!вероятно(текстСообщенияЧата(чат[j]))) continue;
+      const h = hudНомера(j);
+      if (!h || !телефоны(h).length) continue;
+      if (h.__выгружен) выгружено++; else ходы.push(j);
+    }
+    if (!ходы.length) throw new Error((0,i18n .hC)(выгружено ? 'HUD этого хода выгружен из чата («Разгрузить чат»). Верните его, чтобы менять название.' : 'Не нашлось, в каком ходу модель записала эту группу.'));
+
+    const главный = ходы.filter(j => j <= id).at(-1) ?? ходы[0];
+    if (ходы.some(j => телефоны(hudНомера(j)).some(т2 => свой(т2.cm, стало)))) throw new Error((0,i18n .hC)('Чат с таким названием уже есть.'));
+    await пачкой(async () => {
+      for (const j of [главный, ...ходы.filter(j => j !== главный)]) {
+        const запись = записатьВHUD(mesПоНомеру(j), (h, msg) => {
+          for (const т2 of телефоны(h)) if (!(0,block_edit .sy)(т2, было, стало)) throw new Error((0,i18n .hC)('Такое название уже есть или оно пустое.'));
+          (0,block_edit .ap)(msg, было, стало);
+          if (j !== главный || !свой(h.cm, стало)) return;
+          const правки = правкиСообщения(msg, true), прежняя = правки['cm-name:' + было];
+          delete правки['cm-name:' + было];
+          if (отметить) правки['cm-name:' + стало] = { было: прежняя ? прежняя.было : было, стало, когда: Date.now() };
+        }, 'название группы', (р) => [р, р.phx, р.phu].some(т2 => т2 && свой(т2.cm, стало)), null, null, { безСохранения: true, вслед: j !== главный });
+
+        await (j === главный ? запись : запись.catch(e => console.warn('[TavernOS HUD] название группы: ход', j, e)));
+      }
+      for (let j = Math.max(0, id - назад); j < чат.length; j++) вСвайпах(чат[j]);
+      (0,group_look .yb)(ctx.chatMetadata, { ключ: было, название: наЭкране }, стало);
+      сохранитьМетуЧата(ctx);
+    });
+    for (const где of ['cm', 'phx']) {
+      const черновик = (0,user_chat .XN)((0,user_chat .Cg)(где, было));
+      if (черновик) { (0,user_chat .PQ)((0,user_chat .Cg)(где, стало), черновик); (0,user_chat .PQ)((0,user_chat .Cg)(где, было), ''); }
+    }
+
+    for (const б of document.querySelectorAll('.hud-phone-subbody[data-group-win]')) if (б.dataset.chatKey === было) { б.dataset.chatKey = стало; б.dataset.groupWin = стало; }
+    if (выгружено) showHudToast('info', 'Остались выгруженные ходы', `В выгруженных ходах («Разгрузить чат») группа осталась под прежним названием: ${выгружено}.`);
+  }
+  (0,phone_contacts .W)({
+    get showHudToast() { return showHudToast; },
+    сохранитьМету: () => сохранитьМетуЧата(getStContextSafe()),
+    перерисовать: () => перерисоватьПосле(),
+  });
+  (0,phone_group .RC)({
+    get showHudToast() { return showHudToast; },
+    чат: () => getStContextSafe()?.chatId,
+    сохранитьМету: () => сохранитьМетуЧата(getStContextSafe()),
+    перерисовать: () => перерисоватьПосле(),
+    переименовать: (тело, стало) => переименоватьГруппу({ mes: тело.closest('.mes, .hud-side-mes'), было: тело.dataset.chatKey || '', наЭкране: тело.dataset.groupWin, стало }),
+  });
+
+
   async function открытьПравкуГруппы(шапка) {
     const mes = шапка.closest('.mes, .hud-side-mes');
     const старое = шапка.closest('.hud-phone-subbody')?.dataset.chatKey || '';
@@ -142307,28 +145419,18 @@ function applyThemeColors() {
       подпись.append(надпись, поле);
       return { узел: подпись, взять: () => поле.value };
     };
-    const переименовать = async (откуда, куда, отметить) => {
-      await записатьВHUD(mes, (h, msg) => {
-        if (!(0,block_edit .sy)(h, откуда, куда)) throw new Error((0,i18n .hC)('Такое название уже есть или оно пустое.'));
-        const правки = правкиСообщения(msg, true);
-        const было = правки['cm-name:' + откуда];
-        delete правки['cm-name:' + откуда];
-        if (отметить) правки['cm-name:' + куда.trim()] = { было: было ? было.было : откуда, стало: куда.trim(), когда: Date.now() };
-      }, 'название группы', (р) => р.cm && Object.prototype.hasOwnProperty.call(р.cm, куда.trim()));
-
-
-      await убратьИзПереноса(данные.id, целиПереноса({ cm: { [откуда]: {} } }, { cm: { [куда.trim()]: {} } }, ['cm', откуда]));
-    };
+    const наЭкране = шапка.closest('.hud-phone-subbody')?.dataset.groupWin || старое;
+    const переименовать = (куда, отметить) => переименоватьГруппу({ mes, было: старое, наЭкране, стало: (0,group_look .K7)(куда), отметить });
     (0,block_edit_ui .Yq)({
       номерХода: данные.id, удалить: удалениеИзХода(mes, данные, ['cm', старое], старое, шапка),
       заголовок: (0,i18n .hC)('Группа') + ' · ' + старое, путь: ['cm', старое], значение: старое, создатьФорму: создать, можноВернуть: !!запись,
       сохранить: async (новое) => {
         if (!новое.trim() || новое.trim() === старое) return;
-        await переименовать(старое, новое, true);
+        await переименовать(новое, true);
         showHudToast('success', 'Переименовано', 'Модель в следующем ходу увидит новое название группы.');
       },
       вернуть: async () => {
-        await переименовать(старое, запись.было, false);
+        await переименовать(запись.было, false);
         showHudToast('success', 'Возвращено', 'У группы снова прежнее название.');
       },
     });
@@ -143933,6 +147035,19 @@ function applyThemeColors() {
 
 
     {
+
+
+      let ждётДальних = 0;
+      document.addEventListener('hud:phone-warm', () => {
+        clearTimeout(ждётДальних);
+        const показать = () => {
+
+          const поле = document.activeElement;
+          if (поле && поле.closest?.('.hud-os-card') && поле.matches('input, textarea, [contenteditable="true"]')) { ждётДальних = setTimeout(показать, 1500); return; }
+          перерисоватьКарточкиЧата({ сохранитьВид: true });
+        };
+        ждётДальних = setTimeout(показать, 60);
+      });
       let отпечаток = '', таймерPhoneST = 0;
       const сверитьPhoneST = () => {
         if (!(0,phone_st_link .En)()) return;
@@ -144209,4 +147324,4 @@ function applyThemeColors() {
 
 
 
-globalThis.__hudLines = {"assistant-actions_js-assistant-lore_js.js":[[36,"assistant-actions.js"],[525,""],[553,"assistant-design-css.js"],[672,""],[675,"assistant-design.js"],[857,""],[875,"assistant-fill.js"],[1044,""],[1078,"assistant-lore-fine.js"],[1211,""],[1247,"assistant-lore.js"],[1711,""],[1739,"assistant-memory.js"],[1863,""],[1896,"assistant-messages.js"],[2702,""],[2733,"assistant-request.js"],[2919,""],[2943,"lore-dialog.js"],[3308,""],[3380,"assistant-core.js"],[3939,""],[3942,"assistant-keep.js"],[4040,""],[4043,"render/assistant-place.js"],[4087,""],[4104,"assistant-files.js"],[4267,""],[4276,"assistant-photo.js"],[4508,""],[4513,"assistant-stream.js"],[4682,""],[4689,"assistant-guide.js"],[4874,""],[4881,"render/assistant-menu.js"],[5322,""],[5325,"assistant-modes.js"],[5462,""],[5465,"render/assistant-sessions.js"],[5756,""],[5761,"render/assistant-show.js"],[5995,""],[5998,"render/assistant-cards.js"],[6629,""],[6636,"render/assistant-code.js"],[7012,""],[7015,"render/assistant.js"],[9986,""],[10023,"render/holiday-gen.js"],[10490,""]],"assistant-backup_js.js":[[20,"assistant-backup.js"],[160,""],[176,"chat-copy.js"],[326,""]],"assistant-float_js.js":[[18,"assistant-float.js"],[172,""],[200,"render/assistant-parts.js"],[364,""]],"assistant-settings_js.js":[[35,"assistant-settings.js"],[433,""]],"assistant-warm_js.js":[[12,"assistant-warm.js"],[54,""]],"chronicle-cleanup_js.js":[[14,"chronicle-cleanup.js"],[123,""]],"customize-detail_js.js":[[23,"customize-detail.js"],[157,""]],"customize-links_js.js":[[35,"customize-links.js"],[575,""]],"customize_js.js":[[23,"customize-detail.js"],[157,""],[207,"customize-off.js"],[256,""],[261,"customize-tabs.js"],[393,""],[408,"render/sample-translate.js"],[491,""],[514,"customize-easy.js"],[631,""],[634,"customize.js"],[1976,""]],"guide_js.js":[[17,"guide.js"],[336,""]],"hud-backup_js.js":[[17,"chat-copy.js"],[167,""],[193,"hud-backup.js"],[385,""]],"hud.js":[[16,"age-check.js"],[105,""],[121,"archive-names.js"],[483,""],[534,"assistant-log.js"],[972,""],[992,"assistant-trace.js"],[1143,""],[1160,"avatar-storage.js"],[1407,""],[1442,"avatars.js"],[2199,""],[2228,"block-edit-ui.js"],[3283,""],[3340,"species-edit.js"],[3393,""],[3398,"block-edit.js"],[4273,""],[4291,"block-pins-ui.js"],[4620,""],[4645,"block-pins.js"],[4849,""],[4887,"body-cues.js"],[6028,""],[6040,"card-heights.js"],[6089,""],[6114,"cast.js"],[6512,""],[6542,"chat-looks.js"],[6976,""],[6989,"chat-save.js"],[7076,""],[7107,"chat-shift.js"],[7448,""],[7465,"chat-stats.js"],[7913,""],[7957,"chronicle-store.js"],[8650,""],[8668,"chronicle.js"],[8842,""],[8865,"cleared-fields.js"],[9074,""],[9104,"codes.js"],[9643,""],[9664,"compact-fields.js"],[9819,""],[9831,"confirm-erase.js"],[9865,""],[9886,"contrast.js"],[10149,""],[10165,"css-loader.js"],[10327,""],[10359,"custom-stats.js"],[10621,""],[10645,"deep-fields.js"],[11020,""],[11038,"detail-boost.js"],[11102,""],[11130,"disputes.js"],[11370,""],[11389,"edit-choices.js"],[11715,""],[11730,"edit-mark.js"],[11757,""],[11778,"edit-past.js"],[12052,""],[12096,"era.js"],[12249,""],[12294,"render/xray-full.js"],[12760,""],[12811,"render/lift.js"],[12941,""],[12950,"color-picker.js"],[13150,""],[13153,"emoji-fallback.js"],[13242,""],[13245,"scroll-chain.js"],[13333,""],[13336,"skip-highlight.js"],[13367,""],[13376,"events.js"],[17374,""],[17392,"faction-groups.js"],[17553,""],[17567,"fonts.js"],[17623,""],[17636,"group-cards.js"],[17693,""],[17730,"heights.js"],[18095,""],[18115,"help.js"],[18661,""],[18706,"history-analyzer.js"],[19719,""],[19732,"history-context.js"],[19756,""],[19777,"history-maps.js"],[20195,""],[20229,"hud-block.js"],[20826,""],[20849,"hud-check.js"],[21084,""],[21121,"failed-reply.js"],[21399,""],[21411,"hud-diagnostics.js"],[21676,""],[21706,"hud-erase.js"],[22467,""],[22479,"hud-errors.js"],[22611,""],[22643,"hud-expand.js"],[23603,""],[23622,"hud-parser.js"],[24662,""],[24715,"hud-snapshot.js"],[25651,""],[25687,"translations/languages.js"],[25690,""],[25693,"i18n.js"],[26331,""],[26342,"key-names.js"],[26426,""],[26443,"korean-names.js"],[26537,""],[26548,"last-hud.js"],[26576,""],[26599,"lore.js"],[26998,""],[27018,"manual-gender.js"],[27156,""],[27180,"date-moves.js"],[27222,""],[27229,"memory-age.js"],[27447,""],[27466,"memory-restore.js"],[27579,""],[27596,"memorybooks-link.js"],[27749,""],[27776,"misunderstandings.js"],[28034,""],[28067,"names.js"],[28915,""],[28930,"no-fx.js"],[29131,""],[29170,"offload.js"],[29895,""],[29909,"phone-draft-chat.js"],[29929,""],[29946,"phone-foreign.js"],[30112,""],[30135,"phone-hand.js"],[30306,""],[30350,"photo-cast.js"],[30652,""],[30657,"photo-options.js"],[30804,""],[30815,"phone-image-gen.js"],[31617,""],[31643,"phone-owner.js"],[31813,""],[31827,"phone-read.js"],[31892,""],[31912,"phone-st-apps.js"],[32201,""],[32236,"phone-st-link.js"],[32711,""],[32726,"phone-width.js"],[32911,""],[32944,"photo-album.js"],[33121,""],[33142,"photo-edits.js"],[33305,""],[33357,"photo-context.js"],[33446,""],[33453,"photo-drawers.js"],[34172,""],[34175,"photo-engine.js"],[34438,""],[34465,"photo-moment.js"],[34571,""],[34578,"photo-origin.js"],[34786,""],[34820,"photo-prompt.js"],[35282,""],[35296,"photo-view.js"],[35439,""],[35454,"photo-window.js"],[35572,""],[35594,"pinned-fields.js"],[35700,""],[35723,"player-edits.js"],[35971,""],[35987,"profile-guard.js"],[36088,""],[36101,"prompt-cache.js"],[36266,""],[36280,"raw-guard.js"],[36350,""],[36369,"records-merge.js"],[36503,""],[36522,"render/almanac.js"],[36636,""],[36668,"render/babies.js"],[37198,""],[37214,"render/bank-feed.js"],[37351,""],[37362,"render/bank-icons.js"],[37401,""],[37424,"render/bank.js"],[38052,""],[38068,"render/bets.js"],[38142,""],[38167,"render/body-art.js"],[38511,""],[38527,"render/body-layers.js"],[38660,""],[38685,"render/calendar.js"],[39174,""],[39194,"render/canon.js"],[39490,""],[39562,"render/old-friends.js"],[39638,""],[39663,"render/carryover.js"],[41498,""],[41518,"render/char-limit.js"],[41606,""],[41657,"render/underwear.js"],[41799,""],[41812,"render/ill-icons.js"],[41908,""],[41913,"render/vid-body.js"],[42260,""],[42279,"render/rest-hint.js"],[42306,""],[42313,"render/pregnancy-loss.js"],[42459,""],[42466,"render/pregnancy-folds.js"],[42527,""],[42536,"render/pregnancy.js"],[42951,""],[42958,"render/postpartum.js"],[43054,""],[43059,"render/sti-views.js"],[43536,""],[43575,"render/key-art.js"],[43763,""],[43766,"render/vid-places-kit.js"],[43858,""],[43861,"render/vid-places-nature.js"],[44081,""],[44084,"render/vid-places-new-a.js"],[44321,""],[44324,"render/vid-places-new-b.js"],[44533,""],[44536,"render/vid-places-new-c.js"],[44773,""],[44776,"render/vid-places-spare-a.js"],[45031,""],[45034,"render/vid-places-spare-b.js"],[45362,""],[45365,"render/vid-places-magic-a.js"],[45723,""],[45726,"render/vid-places-magic-b.js"],[46048,""],[46051,"render/vid-places.js"],[46424,""],[46427,"render/vid-things.js"],[46623,""],[46634,"render/views-fields.js"],[47738,""],[47763,"render/character.js"],[50020,""],[50039,"render/clothes-art-sp.js"],[50398,""],[50401,"render/clothes-art.js"],[50775,""],[50796,"render/combat.js"],[51126,""],[51233,"render/conception.js"],[53626,""],[53649,"render/consequences.js"],[53880,""],[53904,"render/day-order.js"],[54315,""],[54334,"render/decor-body.js"],[54439,""],[54474,"render/decor-card.js"],[54793,""],[54832,"render/decor-era.js"],[55118,""],[55161,"render/decor-life.js"],[55489,""],[55515,"render/decor-memory.js"],[55796,""],[55811,"render/decor-sky.js"],[55894,""],[55906,"render/decor-weapons.js"],[55981,""],[56036,"render/decor-news.js"],[56129,""],[56134,"render/decor-world.js"],[56544,""],[56584,"render/delivery.js"],[59445,""],[59472,"render/diary.js"],[60112,""],[60131,"render/duel.js"],[60472,""],[60497,"render/era-scenes.js"],[60767,""],[60770,"render/era-dress.js"],[60949,""],[60965,"render/erase-button.js"],[61010,""],[61054,"render/pet-real.js"],[61617,""],[61624,"render/extras.js"],[62437,""],[62462,"render/faction-locks.js"],[62695,""],[62717,"render/factions.js"],[63046,""],[63065,"render/family-asks.js"],[63164,""],[63184,"render/family-tree.js"],[64161,""],[64188,"render/family-views.js"],[64598,""],[64617,"render/fertility.js"],[64835,""],[64854,"render/fetus.js"],[64992,""],[65003,"render/fold.js"],[65034,""],[65046,"render/fx.js"],[65148,""],[65177,"render/heraldry.js"],[65369,""],[65416,"render/holiday-lore.js"],[66082,""],[66100,"render/holidays.js"],[66277,""],[66304,"render/home-debt.js"],[66692,""],[66727,"render/home-feed.js"],[67570,""],[67588,"render/home-logic.js"],[68043,""],[68062,"render/home-panel.js"],[68159,""],[68180,"render/home.js"],[68527,""],[68552,"render/icon-paths.js"],[68707,""],[68710,"render/hud-icons.js"],[68922,""],[68933,"render/icons.js"],[68983,""],[69054,"render/morning-pill.js"],[69520,""],[69543,"render/cycle-libido.js"],[69681,""],[69696,"render/intimacy.js"],[72306,""],[72320,"render/know-lines.js"],[72395,""],[72408,"render/lazy-svg.js"],[72507,""],[72526,"render/life-combat.js"],[72817,""],[72879,"render/life-prose.js"],[73024,""],[73043,"render/life.js"],[75317,""],[75330,"render/long-list.js"],[75375,""],[75402,"render/look.js"],[76129,""],[76141,"render/lore-share.js"],[76164,""],[76205,"render/medieval-life.js"],[76573,""],[76601,"render/medieval-workshop.js"],[76795,""],[76802,"render/medieval-views.js"],[77299,""],[77326,"render/messenger.js"],[77621,""],[77645,"render/milestones.js"],[77924,""],[77957,"render/msg-feed.js"],[78488,""],[78517,"render/msg-parts.js"],[78929,""],[78943,"render/music-data.js"],[79003,""],[79033,"render/music-lib.js"],[79206,""],[79264,"render/music-stations.js"],[79395,""],[79398,"render/music-radio.js"],[79541,""],[79546,"render/music-free.js"],[79733,""],[79738,"render/music.js"],[82190,""],[82221,"render/notice-dice.js"],[82713,""],[82730,"render/pet-wounds.js"],[82891,""],[82917,"render/phone-common.js"],[83064,""],[83103,"render/phone-extra.js"],[83895,""],[83910,"render/phone-home-edit.js"],[84438,""],[84456,"render/phone-icons.js"],[84728,""],[84785,"render/phone-settings.js"],[86364,""],[86379,"render/phone-shade.js"],[86655,""],[86679,"render/phone-widget-list.js"],[86738,""],[86792,"render/phone-widgets.js"],[87125,""],[87156,"render/phone-apps.js"],[87437,""],[87450,"render/phone.js"],[88158,""],[88183,"render/place-lore.js"],[88492,""],[88530,"render/power-atlas.js"],[88580,""],[88583,"render/powers.js"],[89141,""],[89168,"render/pregnancy-plus.js"],[89473,""],[89505,"render/relations-graph.js"],[90842,""],[90858,"render/rumor-times.js"],[90982,""],[91031,"render/xray.js"],[92464,""],[92467,"render/scene-body.js"],[94403,""],[94421,"render/scene-clock.js"],[94657,""],[94673,"render/species-block.js"],[95009,""],[95036,"render/species-calendar.js"],[95639,""],[95656,"render/species-facts.js"],[95748,""],[95780,"render/sti.js"],[96567,""],[96593,"render/summary-card.js"],[97150,""],[97175,"render/thread-due.js"],[97710,""],[97726,"render/token-note.js"],[97756,""],[97769,"render/tones.js"],[97809,""],[97826,"render/topbar-icons.js"],[97917,""],[97974,"render/trust-stages.js"],[99302,""],[99324,"render/vid-keeps.js"],[99617,""],[99646,"render/vid-look.js"],[99939,""],[99961,"render/vid-mind.js"],[100118,""],[100146,"render/vid-ties.js"],[100373,""],[100386,"render/view-icons.js"],[100526,""],[100542,"render/view-props.js"],[100773,""],[100796,"render/views-diary.js"],[101195,""],[101220,"render/views-plus.js"],[101799,""],[101825,"render/views-scenes.js"],[102129,""],[102156,"render/views-story.js"],[103256,""],[103288,"render/view-props-art.js"],[103463,""],[103466,"render/views-things.js"],[103658,""],[103704,"render/route-map.js"],[103883,""],[103918,"render/views.js"],[105357,""],[105386,"render/wallet-plan-logic.js"],[105809,""],[105830,"render/wallet-plan.js"],[106062,""],[106080,"render/wallet-transfers.js"],[106184,""],[106204,"render/world-life-art.js"],[106557,""],[106562,"render/world-life-views.js"],[106773,""],[106802,"render/world-views.js"],[107538,""],[107571,"render/world-city.js"],[107704,""],[107719,"render/world.js"],[108094,""],[108112,"reply-knowledge.js"],[108185,""],[108199,"reply-target.js"],[108230,""],[108248,"report-window.js"],[108561,""],[108585,"request-memory.js"],[108827,""],[108839,"sample-meta.js"],[108856,""],[108879,"scene-focus.js"],[109046,""],[109064,"scene-pieces.js"],[109229,""],[109255,"scene-ru.js"],[109363,""],[109368,"schema.js"],[109955,""],[109980,"settings-easy.js"],[110817,""],[110846,"settings-friendly.js"],[111587,""],[111606,"settings-sync.js"],[111846,""],[111882,"settings.js"],[113213,""],[113233,"snapshot-edits.js"],[113377,""],[113389,"species-chat.js"],[113411,""],[113448,"species.js"],[113811,""],[113824,"st-css-fix.js"],[114008,""],[114033,"stats-chat.js"],[114224,""],[114243,"store.js"],[114538,""],[114566,"story-time.js"],[115027,""],[115060,"summary-fields.js"],[115597,""],[115609,"swipe-away.js"],[115680,""],[115696,"tabs-order.js"],[115786,""],[115808,"tavern-theme.js"],[116169,""],[116197,"theme-file.js"],[116403,""],[116416,"theme-shield.js"],[116655,""],[116689,"themes.js"],[117806,""],[117830,"token-budget.js"],[118057,""],[118077,"translate-guard.js"],[118602,""],[118623,"trouble-report.js"],[118769,""],[118789,"trust-curves.js"],[119207,""],[119292,"cue-sources.js"],[119338,""],[119395,"render/pregnancy-notes.js"],[119511,""],[119520,"kid-notes.js"],[119680,""],[119683,"turn-notes.js"],[121909,""],[121928,"units.js"],[122123,""],[122179,"user-chat.js"],[123234,""],[123286,"utils.js"],[124001,""],[124017,"whats-new.js"],[124189,""],[124205,"wide-layout.js"],[124488,""],[124678,"gen-ticket.js"],[124746,""],[124753,"hud-every.js"],[124796,""],[124823,"render/pet-looks.js"],[125013,""],[125018,"render/companions.js"],[125111,""],[125126,"card-menu.js"],[125269,""],[125298,"disputes-ui.js"],[125411,""],[125431,"field-edit.js"],[125511,""],[125530,"edit-target.js"],[125667,""],[125672,"milestone-form.js"],[125761,""],[125766,"edit-copies.js"],[125875,""],[125908,"render/dreams.js"],[126270,""],[126279,"render/intercepts.js"],[126491,""],[126508,"render/route-places.js"],[126573,""],[126584,"render/secrets-grid.js"],[126858,""],[126873,"render/misunderstandings.js"],[127148,""],[127151,"render/memory.js"],[127635,""],[127654,"render/medieval.js"],[128091,""],[128098,"family-edit-ui.js"],[128476,""],[128479,"render/scene-art.js"],[128976,""],[128979,"render/scene-plus.js"],[129371,""],[129374,"render/scene.js"],[129616,""],[129619,"render/scene-era.js"],[130119,""],[130124,"pregnancy-ui.js"],[130238,""],[130261,"render/era-fantasy.js"],[131059,""],[131062,"render/era-medieval.js"],[131436,""],[131453,"anim-rest.js"],[131603,""],[131606,"crash-hint.js"],[131671,""],[131676,"dom-patch.js"],[131744,""],[131753,"render/light.js"],[131821,""],[131832,"adapt-prompt.js"],[131944,""],[131955,"edit-window.js"],[131997,""],[132006,"chat-load-guard.js"],[132068,""],[132087,"phone-known.js"],[132315,""],[132322,"stream-rescue.js"],[132399,""],[132402,"palette.js"],[132687,""],[132698,"index.js"],[144209,""]],"i18n-en_js.js":[[16,"i18n-en.js"],[12816,""]],"memory-restore-ui_js.js":[[15,"memory-restore-ui.js"],[141,""]],"phone-float_js.js":[[24,"phone-float.js"],[571,""]],"prompt_js.js":[[33,"prompt-en.js"],[202,""],[221,"kids-watch.js"],[292,""],[295,"auto-sections.js"],[466,""],[473,"prompt-short.js"],[645,""],[668,"prompt.js"],[1620,""]],"regen_js.js":[[67,"phone-regen.js"],[183,""],[208,"regen.js"],[1419,""]],"render_archive_js.js":[[33,"render/archive-maps.js"],[180,""],[187,"render/archive-height.js"],[487,""],[496,"render/archive-trust.js"],[735,""],[750,"render/archive.js"],[2092,""]],"render_assistant-prompt-edit_js.js":[[29,"render/assistant-parts.js"],[193,""],[211,"render/assistant-prompt-edit.js"],[360,""],[373,"render/assistant-prompt.js"],[411,""]],"render_delivery-gen_js.js":[[23,"render/delivery-gen.js"],[286,""]],"render_heraldry-edit_js.js":[[16,"render/heraldry-edit.js"],[106,""]],"render_holiday-day_js.js":[[25,"render/holiday-day.js"],[322,""]],"render_holiday-prep_js.js":[[22,"render/holiday-prep.js"],[253,""]],"render_music-incompetech_js.js":[[13,"render/music-incompetech.js"],[1470,""]],"render_place-gen_js.js":[[23,"render/place-gen.js"],[244,""]],"render_sample-hud-en_js.js":[[27,"render/sample-hud-en.js"],[799,""]],"render_sample-hud_js.js":[[27,"render/sample-hud.js"],[834,""]],"settings-deep_js.js":[[32,"settings-deep.js"],[610,""]],"settings-history_js.js":[[17,"chat-copy.js"],[167,""],[182,"settings-file.js"],[309,""],[327,"settings-history.js"],[415,""]],"settings-ui_js.js":[[27,"hud-backup.js"],[219,""],[234,"settings-file.js"],[361,""],[379,"settings-history.js"],[467,""],[499,"size-preview.js"],[1006,""],[1011,"settings-sections.js"],[1099,""],[1104,"trust-stages-settings.js"],[1212,""],[1217,"cues-settings.js"],[1357,""],[1362,"home-cutoffs-settings.js"],[1428,""],[1473,"species-ui.js"],[2578,""],[2601,"avatar-crop.js"],[2799,""],[2824,"settings-ui.js"],[5226,""]],"sidebar_js.js":[[22,"sidebar.js"],[426,""]],"translations_meta_js.js":[[13,"translations/meta.js"],[16,""]],"translations_table_js.js":[[19,"translations/table.js"],[145,""]],"user-chat-ui_js.js":[[52,"user-chat-ui.js"],[2277,""]]};
+globalThis.__hudLines = {"assistant-actions_js-assistant-lore_js.js":[[36,"assistant-actions.js"],[525,""],[553,"assistant-design-css.js"],[672,""],[675,"assistant-design.js"],[857,""],[875,"assistant-fill.js"],[1044,""],[1078,"assistant-lore-fine.js"],[1211,""],[1247,"assistant-lore.js"],[1711,""],[1739,"assistant-memory.js"],[1863,""],[1896,"assistant-messages.js"],[2702,""],[2733,"assistant-request.js"],[2919,""],[2943,"lore-dialog.js"],[3308,""],[3380,"assistant-core.js"],[3939,""],[3942,"assistant-keep.js"],[4040,""],[4043,"render/assistant-place.js"],[4087,""],[4104,"assistant-files.js"],[4267,""],[4276,"assistant-photo.js"],[4508,""],[4513,"assistant-stream.js"],[4682,""],[4689,"assistant-guide.js"],[4874,""],[4881,"render/assistant-menu.js"],[5322,""],[5325,"assistant-modes.js"],[5462,""],[5465,"render/assistant-sessions.js"],[5756,""],[5761,"render/assistant-full.js"],[6000,""],[6003,"render/assistant-show.js"],[6292,""],[6295,"render/assistant-cards.js"],[6926,""],[6933,"render/assistant-code.js"],[7309,""],[7312,"render/assistant.js"],[10283,""],[10320,"render/holiday-gen.js"],[10787,""]],"assistant-backup_js.js":[[20,"assistant-backup.js"],[160,""],[176,"chat-copy.js"],[326,""]],"assistant-float_js.js":[[18,"assistant-float.js"],[172,""],[200,"render/assistant-parts.js"],[367,""]],"assistant-settings_js.js":[[35,"assistant-settings.js"],[433,""]],"assistant-warm_js.js":[[12,"assistant-warm.js"],[54,""]],"chronicle-cleanup_js.js":[[14,"chronicle-cleanup.js"],[123,""]],"customize-detail_js.js":[[23,"customize-detail.js"],[157,""]],"customize-links_js.js":[[35,"customize-links.js"],[575,""]],"customize_js.js":[[23,"customize-detail.js"],[157,""],[207,"customize-off.js"],[256,""],[261,"customize-tabs.js"],[393,""],[408,"render/sample-translate.js"],[491,""],[514,"customize-easy.js"],[631,""],[634,"customize.js"],[1976,""]],"guide_js.js":[[17,"guide.js"],[336,""]],"hud-backup_js.js":[[17,"chat-copy.js"],[167,""],[193,"hud-backup.js"],[385,""]],"hud.js":[[16,"age-check.js"],[105,""],[121,"archive-names.js"],[483,""],[534,"assistant-log.js"],[972,""],[992,"assistant-trace.js"],[1143,""],[1160,"avatar-storage.js"],[1407,""],[1443,"avatars.js"],[2204,""],[2233,"block-edit-ui.js"],[3288,""],[3346,"species-edit.js"],[3399,""],[3404,"block-edit.js"],[4310,""],[4328,"block-pins-ui.js"],[4657,""],[4682,"block-pins.js"],[4886,""],[4928,"body-cues.js"],[6469,""],[6481,"card-heights.js"],[6530,""],[6555,"cast.js"],[6953,""],[6983,"chat-looks.js"],[7417,""],[7430,"chat-save.js"],[7517,""],[7548,"chat-shift.js"],[7889,""],[7906,"chat-stats.js"],[8354,""],[8398,"chronicle-store.js"],[9091,""],[9109,"chronicle.js"],[9283,""],[9306,"cleared-fields.js"],[9515,""],[9545,"codes.js"],[10084,""],[10105,"compact-fields.js"],[10260,""],[10272,"confirm-erase.js"],[10306,""],[10325,"contact-names.js"],[10448,""],[10469,"contrast.js"],[10732,""],[10748,"css-loader.js"],[10910,""],[10942,"custom-stats.js"],[11204,""],[11228,"deep-fields.js"],[11603,""],[11621,"detail-boost.js"],[11685,""],[11713,"disputes.js"],[11953,""],[11972,"edit-choices.js"],[12298,""],[12313,"edit-mark.js"],[12340,""],[12361,"edit-past.js"],[12635,""],[12679,"era.js"],[12832,""],[12881,"render/xray-full.js"],[13347,""],[13398,"render/lift.js"],[13528,""],[13537,"color-picker.js"],[13737,""],[13740,"emoji-fallback.js"],[13829,""],[13832,"scroll-chain.js"],[13920,""],[13923,"skip-highlight.js"],[13954,""],[13965,"events.js"],[18013,""],[18031,"faction-groups.js"],[18192,""],[18206,"fonts.js"],[18262,""],[18275,"group-cards.js"],[18332,""],[18349,"group-look.js"],[18405,""],[18442,"heights.js"],[18807,""],[18827,"help.js"],[19373,""],[19418,"history-analyzer.js"],[20431,""],[20444,"history-context.js"],[20468,""],[20489,"history-maps.js"],[20907,""],[20941,"hud-block.js"],[21538,""],[21561,"hud-check.js"],[21796,""],[21833,"failed-reply.js"],[22111,""],[22123,"hud-diagnostics.js"],[22388,""],[22418,"hud-erase.js"],[23179,""],[23191,"hud-errors.js"],[23323,""],[23355,"hud-expand.js"],[24315,""],[24334,"hud-parser.js"],[25374,""],[25428,"hud-snapshot.js"],[26366,""],[26402,"translations/languages.js"],[26405,""],[26408,"i18n.js"],[27046,""],[27057,"key-names.js"],[27141,""],[27158,"korean-names.js"],[27252,""],[27263,"last-hud.js"],[27291,""],[27314,"lore.js"],[27713,""],[27733,"manual-gender.js"],[27871,""],[27895,"date-moves.js"],[27937,""],[27944,"memory-age.js"],[28162,""],[28181,"memory-restore.js"],[28294,""],[28311,"memorybooks-link.js"],[28464,""],[28491,"misunderstandings.js"],[28749,""],[28783,"names.js"],[29631,""],[29646,"no-fx.js"],[29847,""],[29886,"offload.js"],[30611,""],[30626,"phone-contacts.js"],[30726,""],[30740,"phone-draft-chat.js"],[30760,""],[30777,"phone-foreign.js"],[30943,""],[30966,"phone-group.js"],[31195,""],[31218,"phone-hand.js"],[31389,""],[31433,"photo-cast.js"],[31735,""],[31740,"photo-options.js"],[31887,""],[31898,"phone-image-gen.js"],[32700,""],[32726,"phone-owner.js"],[32896,""],[32910,"phone-read.js"],[32975,""],[32995,"phone-st-apps.js"],[33284,""],[33319,"phone-st-link.js"],[33794,""],[33809,"phone-width.js"],[33994,""],[34027,"photo-album.js"],[34204,""],[34225,"photo-edits.js"],[34388,""],[34440,"photo-context.js"],[34529,""],[34536,"photo-drawers.js"],[35255,""],[35258,"photo-engine.js"],[35521,""],[35548,"photo-moment.js"],[35654,""],[35661,"photo-origin.js"],[35869,""],[35903,"photo-prompt.js"],[36365,""],[36379,"photo-view.js"],[36522,""],[36537,"photo-window.js"],[36655,""],[36677,"pinned-fields.js"],[36783,""],[36806,"player-edits.js"],[37054,""],[37070,"profile-guard.js"],[37171,""],[37184,"prompt-cache.js"],[37349,""],[37363,"raw-guard.js"],[37433,""],[37452,"records-merge.js"],[37586,""],[37605,"render/almanac.js"],[37719,""],[37751,"render/babies.js"],[38281,""],[38298,"render/bank-feed.js"],[38437,""],[38448,"render/bank-icons.js"],[38487,""],[38512,"render/bank.js"],[39149,""],[39165,"render/bets.js"],[39239,""],[39264,"render/body-art.js"],[39608,""],[39624,"render/body-layers.js"],[39757,""],[39782,"render/calendar.js"],[40271,""],[40291,"render/canon.js"],[40587,""],[40664,"render/old-friends.js"],[40740,""],[40767,"render/carryover.js"],[42825,""],[42845,"render/char-limit.js"],[42933,""],[42984,"render/underwear.js"],[43126,""],[43139,"render/ill-icons.js"],[43235,""],[43240,"render/vid-body.js"],[43587,""],[43606,"render/rest-hint.js"],[43633,""],[43640,"render/pregnancy-loss.js"],[43786,""],[43793,"render/pregnancy-folds.js"],[43854,""],[43863,"render/pregnancy.js"],[44278,""],[44285,"render/postpartum.js"],[44381,""],[44386,"render/sti-views.js"],[44863,""],[44902,"render/key-art.js"],[45090,""],[45093,"render/vid-places-kit.js"],[45185,""],[45188,"render/vid-places-nature.js"],[45408,""],[45411,"render/vid-places-new-a.js"],[45648,""],[45651,"render/vid-places-new-b.js"],[45860,""],[45863,"render/vid-places-new-c.js"],[46100,""],[46103,"render/vid-places-spare-a.js"],[46358,""],[46361,"render/vid-places-spare-b.js"],[46689,""],[46692,"render/vid-places-magic-a.js"],[47050,""],[47053,"render/vid-places-magic-b.js"],[47375,""],[47378,"render/vid-places.js"],[47751,""],[47754,"render/vid-things.js"],[47950,""],[47961,"render/views-fields.js"],[49065,""],[49090,"render/character.js"],[51347,""],[51366,"render/clothes-art-sp.js"],[51725,""],[51728,"render/clothes-art.js"],[52102,""],[52123,"render/combat.js"],[52453,""],[52560,"render/conception.js"],[54953,""],[54976,"render/consequences.js"],[55207,""],[55231,"render/day-order.js"],[55642,""],[55661,"render/decor-body.js"],[55766,""],[55801,"render/decor-card.js"],[56120,""],[56159,"render/decor-era.js"],[56445,""],[56488,"render/decor-life.js"],[56816,""],[56842,"render/decor-memory.js"],[57123,""],[57138,"render/decor-sky.js"],[57221,""],[57233,"render/decor-weapons.js"],[57308,""],[57363,"render/decor-news.js"],[57456,""],[57461,"render/decor-world.js"],[57872,""],[57913,"render/delivery.js"],[60776,""],[60803,"render/diary.js"],[61443,""],[61462,"render/duel.js"],[61803,""],[61828,"render/era-scenes.js"],[62098,""],[62101,"render/era-dress.js"],[62280,""],[62296,"render/erase-button.js"],[62341,""],[62385,"render/pet-real.js"],[62948,""],[62955,"render/extras.js"],[63768,""],[63793,"render/faction-locks.js"],[64026,""],[64048,"render/factions.js"],[64377,""],[64396,"render/family-asks.js"],[64495,""],[64516,"render/family-tree.js"],[65499,""],[65526,"render/family-views.js"],[65936,""],[65955,"render/fertility.js"],[66173,""],[66192,"render/fetus.js"],[66330,""],[66341,"render/fold.js"],[66372,""],[66384,"render/fx.js"],[66486,""],[66515,"render/heraldry.js"],[66707,""],[66754,"render/holiday-lore.js"],[67420,""],[67438,"render/holidays.js"],[67615,""],[67642,"render/home-debt.js"],[68030,""],[68066,"render/home-feed.js"],[68912,""],[68930,"render/home-logic.js"],[69385,""],[69404,"render/home-panel.js"],[69501,""],[69522,"render/home.js"],[69869,""],[69894,"render/icon-paths.js"],[70049,""],[70052,"render/hud-icons.js"],[70264,""],[70275,"render/icons.js"],[70325,""],[70396,"render/morning-pill.js"],[70862,""],[70885,"render/cycle-libido.js"],[71023,""],[71038,"render/intimacy.js"],[73652,""],[73666,"render/know-lines.js"],[73741,""],[73754,"render/lazy-svg.js"],[73853,""],[73872,"render/life-combat.js"],[74163,""],[74225,"render/life-prose.js"],[74370,""],[74389,"render/life.js"],[76694,""],[76710,"render/long-list.js"],[76800,""],[76827,"render/look.js"],[77554,""],[77566,"render/lore-share.js"],[77589,""],[77630,"render/medieval-life.js"],[77998,""],[78026,"render/medieval-workshop.js"],[78220,""],[78227,"render/medieval-views.js"],[78724,""],[78753,"render/messenger.js"],[79120,""],[79144,"render/milestones.js"],[79423,""],[79456,"render/msg-feed.js"],[79989,""],[80018,"render/msg-parts.js"],[80430,""],[80444,"render/music-data.js"],[80504,""],[80534,"render/music-lib.js"],[80707,""],[80765,"render/music-stations.js"],[80896,""],[80899,"render/music-radio.js"],[81042,""],[81047,"render/music-free.js"],[81234,""],[81239,"render/music.js"],[83708,""],[83739,"render/notice-dice.js"],[84231,""],[84248,"render/pet-wounds.js"],[84409,""],[84435,"render/phone-common.js"],[84590,""],[84606,"render/phone-depth.js"],[84641,""],[84682,"render/phone-extra.js"],[85481,""],[85496,"render/phone-home-edit.js"],[86024,""],[86042,"render/phone-icons.js"],[86314,""],[86372,"render/phone-settings.js"],[87951,""],[87966,"render/phone-shade.js"],[88242,""],[88266,"render/phone-widget-list.js"],[88325,""],[88381,"render/phone-widgets.js"],[88714,""],[88749,"render/phone-apps.js"],[89037,""],[89050,"render/phone.js"],[89763,""],[89788,"render/place-lore.js"],[90097,""],[90135,"render/power-atlas.js"],[90185,""],[90188,"render/powers.js"],[90746,""],[90773,"render/pregnancy-plus.js"],[91078,""],[91110,"render/relations-graph.js"],[92448,""],[92464,"render/rumor-times.js"],[92588,""],[92637,"render/xray.js"],[94496,""],[94499,"render/scene-body.js"],[96440,""],[96458,"render/scene-clock.js"],[96694,""],[96710,"render/species-block.js"],[97046,""],[97073,"render/species-calendar.js"],[97676,""],[97693,"render/species-facts.js"],[97785,""],[97817,"render/sti.js"],[98604,""],[98630,"render/summary-card.js"],[99187,""],[99212,"render/thread-due.js"],[99747,""],[99763,"render/token-note.js"],[99793,""],[99806,"render/tones.js"],[99846,""],[99863,"render/topbar-icons.js"],[99954,""],[100011,"render/trust-stages.js"],[101339,""],[101361,"render/vid-keeps.js"],[101654,""],[101683,"render/vid-look.js"],[101976,""],[101998,"render/vid-mind.js"],[102155,""],[102183,"render/vid-ties.js"],[102410,""],[102423,"render/view-icons.js"],[102563,""],[102585,"render/view-props-new.js"],[102736,""],[102739,"render/view-props-color.js"],[102898,""],[102901,"render/view-props.js"],[103228,""],[103251,"render/views-diary.js"],[103650,""],[103675,"render/views-plus.js"],[104254,""],[104280,"render/views-scenes.js"],[104584,""],[104611,"render/views-story.js"],[105711,""],[105743,"render/view-props-art.js"],[105918,""],[105921,"render/views-things.js"],[106113,""],[106161,"render/route-map.js"],[106340,""],[106375,"render/views.js"],[107817,""],[107846,"render/wallet-plan-logic.js"],[108269,""],[108290,"render/wallet-plan.js"],[108522,""],[108540,"render/wallet-transfers.js"],[108645,""],[108665,"render/world-life-art.js"],[109018,""],[109023,"render/world-life-views.js"],[109234,""],[109263,"render/world-views.js"],[109999,""],[110032,"render/world-city.js"],[110165,""],[110180,"render/world.js"],[110555,""],[110573,"reply-knowledge.js"],[110646,""],[110660,"reply-target.js"],[110691,""],[110709,"report-window.js"],[111022,""],[111046,"request-memory.js"],[111288,""],[111300,"sample-meta.js"],[111317,""],[111340,"scene-focus.js"],[111507,""],[111525,"scene-pieces.js"],[111690,""],[111716,"scene-ru.js"],[111824,""],[111829,"schema.js"],[112417,""],[112432,"secret-jump.js"],[112556,""],[112581,"settings-easy.js"],[113418,""],[113447,"settings-friendly.js"],[114197,""],[114216,"settings-sync.js"],[114456,""],[114492,"settings.js"],[115827,""],[115847,"snapshot-edits.js"],[115991,""],[116003,"species-chat.js"],[116025,""],[116062,"species.js"],[116425,""],[116438,"st-css-fix.js"],[116622,""],[116647,"stats-chat.js"],[116838,""],[116857,"store.js"],[117152,""],[117180,"story-time.js"],[117641,""],[117674,"summary-fields.js"],[118211,""],[118223,"swipe-away.js"],[118294,""],[118310,"tabs-order.js"],[118400,""],[118422,"tavern-theme.js"],[118783,""],[118811,"theme-file.js"],[119017,""],[119030,"theme-shield.js"],[119269,""],[119303,"themes.js"],[120420,""],[120444,"token-budget.js"],[120671,""],[120691,"translate-guard.js"],[121216,""],[121237,"trouble-report.js"],[121383,""],[121403,"trust-curves.js"],[121821,""],[121906,"cue-sources.js"],[121952,""],[122009,"render/pregnancy-notes.js"],[122125,""],[122134,"kid-notes.js"],[122294,""],[122297,"turn-notes.js"],[124676,""],[124695,"units.js"],[124890,""],[124947,"user-chat.js"],[126003,""],[126055,"utils.js"],[126770,""],[126786,"whats-new.js"],[126958,""],[126974,"wide-layout.js"],[127257,""],[127453,"gen-ticket.js"],[127521,""],[127528,"hud-every.js"],[127571,""],[127598,"render/pet-looks.js"],[127788,""],[127793,"render/companions.js"],[127886,""],[127901,"card-menu.js"],[128044,""],[128075,"disputes-ui.js"],[128188,""],[128208,"field-edit.js"],[128288,""],[128307,"edit-target.js"],[128456,""],[128461,"milestone-form.js"],[128550,""],[128557,"edit-copies.js"],[128755,""],[128788,"render/dreams.js"],[129150,""],[129159,"render/intercepts.js"],[129371,""],[129388,"render/route-places.js"],[129453,""],[129466,"render/secrets-grid.js"],[129741,""],[129756,"render/misunderstandings.js"],[130031,""],[130034,"render/memory.js"],[130518,""],[130537,"render/medieval.js"],[130974,""],[130981,"family-edit-ui.js"],[131359,""],[131362,"render/scene-art.js"],[131859,""],[131862,"render/scene-plus.js"],[132254,""],[132257,"render/scene.js"],[132499,""],[132502,"render/scene-era.js"],[133002,""],[133007,"pregnancy-ui.js"],[133121,""],[133144,"render/era-fantasy.js"],[133942,""],[133945,"render/era-medieval.js"],[134319,""],[134336,"anim-rest.js"],[134486,""],[134489,"crash-hint.js"],[134554,""],[134559,"dom-patch.js"],[134627,""],[134636,"render/light.js"],[134704,""],[134715,"adapt-prompt.js"],[134827,""],[134838,"edit-window.js"],[134880,""],[134889,"chat-load-guard.js"],[134951,""],[134970,"phone-known.js"],[135198,""],[135205,"stream-rescue.js"],[135282,""],[135285,"palette.js"],[135570,""],[135581,"index.js"],[147324,""]],"i18n-en_js.js":[[16,"i18n-en.js"],[12895,""]],"memory-restore-ui_js.js":[[15,"memory-restore-ui.js"],[141,""]],"phone-float_js.js":[[24,"phone-float.js"],[571,""]],"prompt_js.js":[[33,"prompt-en.js"],[202,""],[221,"kids-watch.js"],[292,""],[295,"auto-sections.js"],[466,""],[473,"prompt-short.js"],[645,""],[668,"prompt.js"],[1620,""]],"regen_js.js":[[67,"phone-regen.js"],[183,""],[208,"regen.js"],[1419,""]],"render_archive_js.js":[[33,"render/archive-maps.js"],[180,""],[187,"render/archive-height.js"],[487,""],[496,"render/archive-trust.js"],[735,""],[750,"render/archive.js"],[2092,""]],"render_assistant-prompt-edit_js.js":[[29,"render/assistant-parts.js"],[196,""],[214,"render/assistant-prompt-edit.js"],[363,""],[376,"render/assistant-prompt.js"],[414,""]],"render_delivery-gen_js.js":[[23,"render/delivery-gen.js"],[286,""]],"render_heraldry-edit_js.js":[[16,"render/heraldry-edit.js"],[106,""]],"render_holiday-day_js.js":[[25,"render/holiday-day.js"],[322,""]],"render_holiday-prep_js.js":[[22,"render/holiday-prep.js"],[253,""]],"render_music-incompetech_js.js":[[13,"render/music-incompetech.js"],[1470,""]],"render_place-gen_js.js":[[23,"render/place-gen.js"],[244,""]],"render_sample-hud-en_js.js":[[27,"render/sample-hud-en.js"],[799,""]],"render_sample-hud_js.js":[[27,"render/sample-hud.js"],[834,""]],"settings-deep_js.js":[[32,"settings-deep.js"],[610,""]],"settings-history_js.js":[[17,"chat-copy.js"],[167,""],[182,"settings-file.js"],[309,""],[327,"settings-history.js"],[415,""]],"settings-ui_js.js":[[27,"hud-backup.js"],[219,""],[234,"settings-file.js"],[361,""],[379,"settings-history.js"],[467,""],[499,"size-preview.js"],[1006,""],[1011,"settings-sections.js"],[1099,""],[1104,"trust-stages-settings.js"],[1212,""],[1217,"cues-settings.js"],[1357,""],[1362,"home-cutoffs-settings.js"],[1428,""],[1473,"species-ui.js"],[2578,""],[2601,"avatar-crop.js"],[2799,""],[2828,"settings-ui.js"],[5270,""]],"sidebar_js.js":[[22,"sidebar.js"],[426,""]],"translations_meta_js.js":[[13,"translations/meta.js"],[16,""]],"translations_table_js.js":[[19,"translations/table.js"],[145,""]],"user-chat-ui_js.js":[[53,"user-chat-ui.js"],[2287,""]]};

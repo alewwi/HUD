@@ -2820,6 +2820,10 @@ var settings_easy = __webpack_require__("./settings-easy.js");
 var history_context = __webpack_require__("./history-context.js");
 
 var chat_save = __webpack_require__("./chat-save.js");
+
+var phone_depth = __webpack_require__("./render/phone-depth.js");
+
+var carryover = __webpack_require__("./render/carryover.js");
 ;
 
 
@@ -2883,6 +2887,8 @@ const optionЯзыков = () => (0,i18n .Uq)().map(я => `<option value="${(0,u
 
 
 
+
+
 const ПОЛЯ_КОНТЕКСТА_ИСТОРИИ = [
   ['sc.Dt', 'Дата'], ['sc.T', 'Время'], ['sc.Wt', 'Погода'], ['sc.At', 'Атмосфера'], ['sc.Md', 'Настроение сцены'],
   ['cs.L', 'Где персонажи'], ['cs.B', 'Состояние персонажей'], ['cs.H', 'Здоровье персонажей'], ['cs.G', 'Цели персонажей'], ['cs.Rl', 'Отношения персонажей'], ['cs.Th', 'Мысли персонажей'], ['cs.Ex', 'Ожидание и реальность'],
@@ -2906,6 +2912,14 @@ function сейчасБезЭффектов() {
 function отразитьБезЭффектов() { const у = document.getElementById('hud-no-fx-now'); if (у) у.textContent = сейчасБезЭффектов(); }
 if (typeof document !== 'undefined') document.addEventListener?.('hud-no-fx', отразитьБезЭффектов);
 
+
+function подсказкаГлубины() {
+  if (!(0,phone_depth .hk)()) return (0,phone_depth .XY)() ? `Как обычно: за последние ${(0,phone_depth .XY)()} сообщений, длинные списки укорочены.` : 'Как обычно: только из последнего HUD.';
+  const n = (0,phone_depth .ul)(), всего = (window.SillyTavern?.getContext?.()?.chat || []).length;
+  if (!n) return 'Только из последнего HUD.';
+  return всего && n >= всего - 1 ? `Весь чат: в нём ${всего} сообщений.` : всего ? `Последние ${n} сообщений из ${всего}.` : `Последние ${n} сообщений.`;
+}
+
 function addSettingsUI() {
   if (document.getElementById('hud-settings-wrapper')) return;
   const container = document.getElementById('extensions_settings') || document.getElementById('rm_extensions_block') || document.body;
@@ -2924,6 +2938,9 @@ function addSettingsUI() {
   const подгруппа = (заголовок, тело, доп = '', класс = '', атрибуты = '') => '<details class="hud-set-group hud-set-sub' + (доп.includes('data-adv') || ТОНКИЕ_ПОДГРУППЫ.has(заголовок) ? ' hud-set-adv' : '') + (класс ? ' ' + класс : '') + '"' + (атрибуты ? ' ' + атрибуты : '') + '><summary>' + заголовок + '</summary><div class="hud-set-body">' + тело + '</div></details>';
   const выборПрава = (id, право) => `<select id="${id}" class="hud-set-select">${[['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']].map(([з, п]) => `<option value="${з}"${(['allow', 'deny'].includes(право) ? право : 'ask') === з ? ' selected' : ''}>${п}</option>`).join('')}</select>`;
   const заметка = (текст) => '<div class="hud-set-note">' + текст + '</div>';
+
+  const полеИстории = (id, подпись, пояснение) => `<label class="hud-set-check" title="${пояснение}">${подпись}: ${число(id, 0, '', (0,phone_depth .hk)() ? (0,phone_depth .ul)() : '', 72)}</label>
+          <div class="hud-set-hint hud-phone-turns-now" role="status">${подсказкаГлубины()}</div>`;
 
   const ТОНКИЕ_ПОДГРУППЫ = new Set(['🩺 Проверка ответа', '📥 Что видит ассистент', '📝 Инструкция для ИИ-ассистента','🎧 Вкус, язык, радио', '📝 Промпт и контекст', '🧷 Списки из прошлых ходов']);
 
@@ -3005,6 +3022,9 @@ function addSettingsUI() {
           ${галка('hud-enable-casket', settings .W0.enableCasket !== false, '🗝️ Шкатулка персонажа', 'Средневековая замена телефона: письма с печатями, святцы, кошель, записи, карта, грамоты и памятки')}
           ${галка('hud-enable-overheard', settings .W0.enableOverheard !== false, '👂 Подслушанное (чужие разговоры и письма)', 'Средневековая замена перехватов: чужие разговоры, услышанные сквозь стену или от слуги, и чужие письма, вскрытые тайком')}
           ${галка('hud-med-care', settings .W0.medievalCare !== false, '🌾 Беременность и уход без современных вещей', 'Повитуха вместо врача и теста, кормилица вместо смеси, сорочка вместо белья, размер малыша в животе — по старинным меркам (луковица, айва, каравай), советы и тревожные признаки — как в те времена. Без токенов. Выключено — эти блоки как в современности.')}
+          ${раздел('🕰 История шкатулки', 'За сколько сообщений чата собирать письма и записи', `
+          ${полеИстории('hud-casket-turns', '🕰 Сообщений чата для шкатулки', 'Сколько прошлых сообщений чата собирать в шкатулку: письма, записи, карта, календарь, документы. То же число, что у телефона. Впишите столько, сколько сообщений в чате, — шкатулка заполнится от первого до последнего. Пусто — как обычно. В запрос к модели ничего не добавляется')}
+          `)}
           ${раздел('✉️ Что в шкатулке', 'Письма, записи, карта и другие части', `
           <div class="hud-set-apps">
             ${[['castAppLetters','✉️ Письма','Письма с печатями: от кого, о чём и как доставлено'],['castAppCalendar','📅 Святцы','Святцы: дата, праздники и фаза луны'],['castAppPurse','💰 Кошель','Кошель: монеты и приходная книга'],
@@ -3060,6 +3080,9 @@ function addSettingsUI() {
           <div class="hud-set-apps hud-phone-float-opts" ${(settings .W0.phoneFloat || 'off') === 'off' ? 'hidden' : ''}>
             <button type="button" class="menu_button" id="hud-phone-float-reset" title="Поставить плавающую кнопку телефона обратно к правому краю окна">Вернуть кнопку к краю</button>
           </div>
+          ${раздел('🕰 История телефона', 'За сколько сообщений чата собирать телефон', `
+          ${полеИстории('hud-phone-turns', '🕰 Сообщений чата для телефона', 'Сколько прошлых сообщений чата собирать в телефон. Одно число на телефон персонажа и на ваш, на все приложения: переписки, звонки, контакты, заметки, галерея, карты, календарь, поиск, здоровье, слухи, кошелёк. Впишите столько, сколько сообщений в чате, — телефон заполнится от первого до последнего. Пусто — как обычно. В запрос к модели ничего не добавляется')}
+          `)}
           ${раздел('📲 Экраны', 'Какие приложения есть в телефоне', `
           ${заметка('Экраны телефона можно включать по одному. Выключенный не просится у модели и не занимает места в запросе — весь телефон целиком стоит около 800 токенов на каждый ход, и половина из них уходит на экраны, которыми вы, возможно, не пользуетесь.')}
           <div class="hud-set-apps">
@@ -3226,8 +3249,9 @@ function addSettingsUI() {
           ${галка('hud-enable-intimacy-cues', settings .W0.enableIntimacyCues !== false, '🌶️ Живые детали близости', 'Желание и влага до сцены, фетиш и кинк в сцене, размер и тугость, тело у самого оргазма (от 60), долгая сцена, месячные, живот, молоко, «после» — мелкими приметами в манере персонажа. Только когда часть про близость уходит модели (Всегда или Авто во время сцены); «после» ещё несколько ответов, пока не «Никогда». Каждую можно выключить — отдельно про персонажей и про игрока — в «Глубокой настройке», раздел «Живые детали».')}
           ${галка('hud-enable-underwear', settings .W0.enableUnderwear === true, '🩲 Бельё','В близости: какой комплект, кто выбирал и для кого, на месте ли. Просится у модели только в сцене; в карточке — под покрывалом, открывается нажатием.')}
           ${раздел('🌸 Первый раз', 'Как это видно и бывает ли больно', `
-          ${галка('hud-first-time', settings .W0.firstTimeCues !== false, '🌸 Первый раз', 'Кто девственник или девственница — видно по «Количеству партнёров»: 0. В первый раз живые детали подскажут модели: у него — трудно сдержаться, край ближе; у неё — боль в начале или её нет, иногда немного крови, а после — ноющая боль или только переживания. Боль решает кубик в начале сцены; что прямо сказано в тексте сцены, важнее кубика.')}
-          <label class="hud-set-check" title="Шанс, что у девственницы в первый раз будет больно в начале и что будет ныть после. Без боли в начале шанс боли после — вдвое меньше. 0 — никогда, 100 — всегда">🎲 Боль в первый раз: в начале ${число('hud-first-pain', 0, 100, settings .W0.firstTimePainDuring ?? 70, 52)} %, после ${число('hud-first-pain-after', 0, 100, settings .W0.firstTimePainAfter ?? 50, 52)} %</label>
+          ${галка('hud-first-time', settings .W0.firstTimeCues !== false, '🌸 Первый раз', 'Кто девственник или девственница — видно по «Количеству партнёров»: 0.')}
+          <label class="hud-set-check" title="Шанс, что у девственницы в первый раз будет больно в начале и что будет ныть после. Без боли в начале шанс боли после — вдвое меньше. Если пальцы уже были внутри, боль при первом члене — вдвое реже. 0 — никогда, 100 — всегда">🎲 Боль в первый раз: в начале ${число('hud-first-pain', 0, 100, settings .W0.firstTimePainDuring ?? 70, 52)} %, после ${число('hud-first-pain-after', 0, 100, settings .W0.firstTimePainAfter ?? 50, 52)} %</label>
+          <label class="hud-set-check" title="Шанс немного крови из лона у девственницы, когда в неё входят впервые.">🩸 Кровь в первый раз: ${число('hud-first-blood', 0, 100, settings .W0.firstTimeBlood ?? 40, 52)} %</label>
           `, 'hud-first-time')}
           ${раздел('💓 Темп и часы сцены', 'Ритм, X-ray и сколько длится сцена', `
           ${галка('hud-enable-tempo', settings .W0.enableTempo !== false, '💓 Темп и X-ray', 'Под полосой сцены: темп толчков, ритм и X-ray в разрезе. Выключите — блока не будет совсем, ни в одном виде. Модель ничего для него не пишет, промт (инструкция модели) не меняется.')}
@@ -3411,7 +3435,7 @@ function addSettingsUI() {
           </div>
           ${галка('hud-carry-over', settings .W0.carryOver !== false, '🧷 Держать списки из прошлых ходов', 'Переписки, секреты, важное, заметки, календарь и новости из прошлых ходов остаются на экране, даже если модель перестала их повторять. Работает только на отрисовке: в запрос к модели не уходит ни одного лишнего символа.')}
           <div class="hud-set-apps">
-            <label title="Сколько предыдущих ходов просматривать. За столько же ходов фракции показывают «Как менялось»; вся история репутации — в архиве. Больше — дольше собирается карточка.">Ходов назад: ${число('hud-carry-turns', 0, 200, settings .W0.carryTurns)}</label>
+            <label title="Сколько предыдущих ходов просматривать. За столько же ходов фракции показывают «Как менялось»; вся история репутации — в архиве. У телефона может быть своё число: «📱 Телефон» → «История телефона». Больше — дольше собирается карточка.">Ходов назад: ${число('hud-carry-turns', 0, 200, settings .W0.carryTurns)}</label>
             <label title="Предел длины каждого списка: секретов, заметок, событий календаря и прочего.">Записей в списке: ${число('hud-carry-items', 1, 200, settings .W0.carryMaxItems)}</label>
             <label title="Предел длины одной переписки в телефоне и в перехватах.">Сообщений в чате: ${число('hud-carry-msgs', 1, 500, settings .W0.carryMaxMessages)}</label>
         </div>
@@ -4881,11 +4905,11 @@ function addSettingsUI() {
     });
   };
 
-  for (const [id, ключ] of [['hud-first-pain', 'firstTimePainDuring'], ['hud-first-pain-after', 'firstTimePainAfter']]) {
+  for (const [id, ключ] of [['hud-first-pain', 'firstTimePainDuring'], ['hud-first-pain-after', 'firstTimePainAfter'], ['hud-first-blood', 'firstTimeBlood']]) {
     const поле = document.getElementById(id);
     if (поле) поле.addEventListener('change', (e) => {
       let v = parseInt(e.target.value, 10);
-      if (isNaN(v)) v = ключ === 'firstTimePainDuring' ? 70 : 50;
+      if (isNaN(v)) v = ключ === 'firstTimePainDuring' ? 70 : ключ === 'firstTimeBlood' ? 40 : 50;
       v = Math.max(0, Math.min(100, v));
       settings .W0[ключ] = v; e.target.value = v; settings_ui_.saveSettings();
     });
@@ -4893,6 +4917,26 @@ function addSettingsUI() {
   числоваяНастройка('hud-carry-turns', 'carryTurns', 0, 200);
   числоваяНастройка('hud-carry-items', 'carryMaxItems', 1, 200);
   числоваяНастройка('hud-carry-msgs', 'carryMaxMessages', 1, 500);
+
+  {
+    const поля = ['hud-phone-turns', 'hud-casket-turns'].map(id => document.getElementById(id)).filter(Boolean);
+    const показать = () => {
+      for (const п of поля) { п.placeholder = String((0,phone_depth .XY)()); п.value = (0,phone_depth .hk)() ? String((0,phone_depth .ul)()) : ''; }
+      for (const с of wrapper.querySelectorAll('.hud-phone-turns-now')) { const т = подсказкаГлубины(); if (с.textContent !== т) с.textContent = т; }
+    };
+    показать();
+    for (const поле of поля) поле.addEventListener('change', () => {
+      const v = parseInt(поле.value, 10);
+      settings .W0.phoneTurns = Number.isFinite(v) ? Math.max(0, v) : null;
+      показать();
+      settings_ui_.saveSettings();
+      settings_ui_.перерисоватьКарточкиЧата({ сохранитьВид: true });
+      void (0,carryover .Y2)(window.SillyTavern?.getContext?.()?.chat);
+    });
+    for (const id of ['hud-carry-turns', 'hud-carry-over']) document.getElementById(id)?.addEventListener('change', показать);
+
+    wrapper.addEventListener('toggle', показать, true);
+  }
   document.getElementById('hud-virtualize').addEventListener('change', (e) => {
     settings .W0.virtualizeCards = e.target.checked;
     settings_ui_.saveSettings();

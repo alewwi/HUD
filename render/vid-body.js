@@ -3,9 +3,9 @@
 // Рисунки видов: Физиология, здоровье (и когда всё хорошо), следы на теле.
 // Данные и порядок строк — в файле самого вида, цвета и движение — в css/vid-body.css.
 
-import { applyTooltips, escapeHtml } from '../utils.js?v=23.91.42-species.1';
-import { значокСледаРисунком } from './ill-icons.js?v=23.91.42-species.1';
-import { выборЗапасных, запасныеЗнаки } from './decor-body.js?v=23.91.42-species.1';
+import { applyTooltips, escapeHtml } from '../utils.js?v=23.91.43-species.1';
+import { значокСледаРисунком } from './ill-icons.js?v=23.91.43-species.1';
+import { выборЗапасных, запасныеЗнаки } from './decor-body.js?v=23.91.43-species.1';
 
 const о1 = (n) => (Math.round(n * 10) / 10).toString();
 let счёт = 0;

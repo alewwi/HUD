@@ -3465,7 +3465,7 @@ const главныйТекст = (v) => [...строкиЛистьев(v)].flatM
 
 
 function перенесённые(id, свой) {
-  const на = с.разборНомера(id);
+  const на = с.разборНомера(id, { мелко: true });
   if (!на) return [];
 
   const экран = [...строкиЛистьев(на)].map(assistant_actions .a9).join(' ¦ ');
@@ -5772,6 +5772,250 @@ var assistant_design = __webpack_require__("./assistant-design.js");
 
 
 
+const между = (v, от, до) => Math.max(от, Math.min(до, v));
+
+
+
+const ШАГ = 1.25, КРАЯ = 8;
+
+function ширинаЛиста(экран, { шире = 0, занято = 0, поля = 0 } = {}) {
+  if (шире > экран + 1) return Math.ceil(шире + поля);
+  return занято > 40 && занято < экран * .94 ? Math.min(экран, Math.ceil(занято) + 1 + 2 * Math.max(КРАЯ, поля)) : экран;
+}
+
+function масштабы(экран, лист) {
+  const поШирине = экран.w / лист.w, целиком = экран.h / Math.max(1, лист.h);
+  const начало = Math.min(поШирине, экран.w < 1000 ? 2.4 : между(целиком, 1.5, 2.4));
+  return { начало, меньше: Math.max(.2, Math.min(начало, целиком)), больше: Math.max(3, начало * 4) };
+}
+
+
+
+
+function высотаСтраницы(д) {
+  const тело = д.body, дети = [...тело.children].map(у => у.getBoundingClientRect());
+  return Math.ceil(Math.max(д.documentElement.scrollHeight, тело.getBoundingClientRect().height, ...дети.map(б => б.bottom - Math.min(0, б.top))));
+}
+
+
+const ВЫСОТА = /\/\*[\s\S]*?\*\/|"[^"\n]*"|'[^'\n]*'|@(?:media|container|supports)[^{]*\{|(^|[^\w#.-])(-?(?:\d+\.?\d*|\.\d+))([dsl]?vh|[dsl]?vmin|[dsl]?vmax)\b/gi;
+const поЭкрану = (css) => css.replace(ВЫСОТА, (всё, до, число, мера) => {
+  if (!мера) return всё;
+  const м = мера.toLowerCase(), один = м.endsWith('vmin') ? 'min(1vw, var(--hud-vh, 1vh))' : м.endsWith('vmax') ? 'max(1vw, var(--hud-vh, 1vh))' : 'var(--hud-vh, 1vh)';
+  return `${до}calc(${один} * ${число})`;
+});
+
+function сЭкраном(html) {
+  return String(html || '').replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style|$)/gi, (_, а, css, я) => а + поЭкрану(css) + я)
+    .replace(/(\sstyle\s*=\s*)(?:"([^"]*)"|'([^']*)')/gi, (_, а, д, о) => (д === undefined ? `${а}'${поЭкрану(о)}'` : `${а}"${поЭкрану(д)}"`));
+}
+
+const ширинаСтраницы = (д) => (/^(?:auto|scroll)$/.test(д.defaultView.getComputedStyle(д.body).overflowX) ? Math.max(д.documentElement.scrollWidth, Math.ceil(д.body.getBoundingClientRect().left) + д.body.scrollWidth) : д.documentElement.scrollWidth);
+const цветной = (ц) => !!ц && ц !== 'transparent' && !/(?:^rgba\([^)]*,|\/)\s*0(?:\.0+)?%?\s*\)$/.test(ц);
+const assistant_full_ = /^(?:img|svg|video|audio|canvas|hr|input|button|select|textarea|progress|meter|object)$/i;
+
+function занято(д, экран) {
+  let слева = Infinity, справа = -Infinity;
+  const вид = д.defaultView, учесть = (б) => { if (б.width < 1 || б.height < 1) return; слева = Math.min(слева, Math.max(0, б.left)); справа = Math.max(справа, Math.min(экран, б.right)); };
+  const кусок = д.createRange();
+  for (const у of д.body.querySelectorAll('*')) {
+    if (/^(?:script|style|template|link|meta|title|br)$/i.test(у.localName) || у.ownerSVGElement) continue;
+    const с = вид.getComputedStyle(у);
+    if (с.visibility === 'hidden' || с.opacity === '0') continue;
+    const рамка = ['Top', 'Right', 'Bottom', 'Left'].some(к => parseFloat(с['border' + к + 'Width']) > 0 && цветной(с['border' + к + 'Color']));
+    if (assistant_full_.test(у.localName) || рамка || цветной(с.backgroundColor) || с.backgroundImage !== 'none' || с.boxShadow !== 'none') учесть(у.getBoundingClientRect());
+    for (const x of у.childNodes) if (x.nodeType === 3 && x.data.trim()) { кусок.selectNodeContents(x); учесть(кусок.getBoundingClientRect()); }
+  }
+  for (const x of д.body.childNodes) if (x.nodeType === 3 && x.data.trim()) { кусок.selectNodeContents(x); учесть(кусок.getBoundingClientRect()); }
+  return справа > слева ? справа - слева : 0;
+}
+
+function перенести(из, в) {
+  const пары = (что) => { const а = [...из.querySelectorAll(что)], б = [...в.querySelectorAll(что)]; return а.length === б.length ? а.map((x, n) => [x, б[n]]) : []; };
+  for (const [а, б] of пары('details')) б.open = а.open;
+  for (const [а, б] of пары('input, textarea, select')) { if (б.type === 'file') continue; if ('checked' in а) б.checked = а.checked; if (!/^(?:radio|checkbox)$/.test(а.type)) б.value = а.value; }
+}
+
+
+
+
+function наВесьЭкран({ html, из = null, откуда = null }) {
+  if (document.querySelector('dialog.hud-as-full')) return null;
+  const д = (0,assistant_parts .vH)('dialog', 'hud-as hud-as-full'), верх = (0,assistant_parts .vH)('header'), тело = (0,assistant_parts .vH)('div', 'hud-as-full-in'), лист = (0,assistant_parts .vH)('div', 'hud-as-full-sheet'), рама = (0,assistant_parts .vH)('iframe');
+  const мельче = (0,assistant_parts .Oq)('hud-as-icon', 'минус', 'Отдалить', () => сменить(к / ШАГ)), крупнее = (0,assistant_parts .Oq)('hud-as-icon', 'плюс', 'Приблизить', () => сменить(к * ШАГ));
+  const сколько = (0,assistant_parts .Th)('hud-as-full-k', '', () => сменить(предел.начало));
+  сколько.title = (0,i18n .hC)('Вернуть обычный размер'); сколько.setAttribute('data-i18n-skip', '');
+  const руль = (0,assistant_parts .vH)('span', 'hud-as-full-zoom');
+  руль.append(мельче, сколько, крупнее);
+  верх.append((0,assistant_parts .vH)('b', '', (0,i18n .hC)('Оформление')), руль, (0,assistant_parts .Oq)('hud-as-icon is-close', 'закрыть', 'Закрыть', () => д.close()));
+  д.setAttribute('aria-label', (0,i18n .hC)('Оформление на весь экран'));
+  тело.tabIndex = 0; тело.autofocus = true;
+  рама.setAttribute('sandbox', 'allow-same-origin');
+  рама.setAttribute('referrerpolicy', 'no-referrer');
+  рама.title = (0,i18n .hC)('Оформление из ответа');
+  рама.srcdoc = сЭкраном(html);
+  лист.append(рама); тело.append(лист); д.append(верх, тело);
+
+  let к = 1, ш = 0, в = 0, предел = масштабы({ w: 1, h: 1 }, { w: 1, h: 1 }), экран = { w: 0, h: 0 }, снаружиБыло = '', поля = 0, вёрстка = 0, ждём = 0, сНуля = false, готово = false;
+  const окно = () => тело.offsetWidth + 'x' + тело.offsetHeight;
+  const страница = () => (рама.isConnected && рама.contentDocument?.body ? рама.contentDocument : null);
+  const поставить = () => {
+    лист.style.width = ш * к + 'px'; лист.style.height = в * к + 'px';
+    рама.style.width = ш + 'px'; рама.style.height = в + 'px';
+    рама.style.transform = Math.abs(к - 1) < .001 ? '' : `scale(${к})`;
+    сколько.textContent = Math.round(к / предел.начало * 100) + '%';
+    сколько.setAttribute('aria-label', `${(0,i18n .hC)('Размер')}: ${сколько.textContent}. ${(0,i18n .hC)('Вернуть обычный размер')}`);
+    мельче.disabled = к <= предел.меньше * 1.001; крупнее.disabled = к >= предел.больше * .999;
+  };
+
+  const сменить = (новый, где = null, с = null) => {
+    const о = тело.getBoundingClientRect(), точка = где || { x: о.left + о.width / 2, y: о.top + о.height / 2 };
+    const б = лист.getBoundingClientRect(), место = с || { x: (точка.x - б.left) / к, y: (точка.y - б.top) / к };
+    к = между(новый, предел.меньше, предел.больше);
+    поставить();
+    const стало = лист.getBoundingClientRect();
+    тело.scrollLeft += стало.left + место.x * к - точка.x;
+    тело.scrollTop += стало.top + место.y * к - точка.y;
+  };
+  const мерить = (заново = false) => {
+    const стр = страница();
+    if (!стр) return;
+    const корень = стр.documentElement, былНачало = предел.начало, было = готово ? к / былНачало : 1;
+    let сначала = заново || !готово;
+    экран = { w: тело.clientWidth, h: тело.clientHeight };
+    if (!экран.w || !экран.h) return;
+    снаружиБыло = окно();
+    const рост = (масштаб) => корень.style.setProperty('--hud-vh', экран.h / масштаб / 100 + 'px');
+    рама.style.transform = ''; корень.style.overflow = 'hidden';
+    if (сначала) {
+
+      рост(1);
+      вёрстка = 0; корень.style.width = '';
+      рама.style.width = экран.w + 'px'; рама.style.height = экран.h + 'px';
+      const с = стр.defaultView.getComputedStyle(стр.body);
+      поля = Math.min(24, Math.max(0, ...['paddingLeft', 'marginLeft'].map(п => parseFloat(с[п]) || 0)));
+      ш = ширинаЛиста(экран.w, { шире: ширинаСтраницы(стр), занято: занято(стр, экран.w), поля });
+    }
+    рама.style.width = ш + 'px'; рама.style.height = '0px';
+
+    if (ширинаСтраницы(стр) > ш + 1) {
+      const было = ш, вышло = ширинаСтраницы(стр);
+      if (!вёрстка) ш = ширинаЛиста(ш, { шире: вышло, поля: сначала ? 0 : поля });
+      рама.style.width = ш + 'px';
+
+      if (вёрстка || ширинаСтраницы(стр) > ш + 1) {
+        вёрстка ||= было; ш = Math.ceil(вышло + (сначала ? 0 : поля));
+        корень.style.width = вёрстка + 'px'; рама.style.width = ш + 'px';
+      }
+      сначала = true;
+    }
+
+    if (сначала) корень.style.setProperty('--hud-vh', '0px');
+    в = высотаСтраницы(стр);
+    предел = масштабы(экран, { w: ш, h: в });
+    if (сначала) {
+
+      рост(предел.начало);
+      в = высотаСтраницы(стр);
+      предел = { ...предел, меньше: Math.min(предел.начало, масштабы(экран, { w: ш, h: в }).меньше) };
+    }
+
+    if (!сначала) предел = { ...предел, начало: былНачало, меньше: Math.min(предел.меньше, былНачало), больше: Math.max(3, былНачало * 4) };
+
+    const фон = [корень, стр.body].some(у => { const с = стр.defaultView.getComputedStyle(у); return цветной(с.backgroundColor) || с.backgroundImage !== 'none'; });
+    if (фон || в < 40) в = Math.max(в, Math.floor(экран.h / предел.начало));
+    рама.style.height = в + 'px';
+
+    if (корень.scrollHeight > в + 1) в = корень.scrollHeight;
+
+    const лишнее = в * предел.начало - экран.h;
+    if (лишнее > 0 && лишнее < предел.начало + 1) { в = экран.h / предел.начало; рама.style.height = в + 'px'; }
+    корень.style.overflow = ширинаСтраницы(стр) > ш + 1 ? 'auto' : 'hidden';
+    к = между(предел.начало * было, предел.меньше, предел.больше);
+    готово = true;
+    поставить();
+  };
+
+  const потом = (заново) => { сНуля ||= заново; ждём ||= setTimeout(() => { const з = сНуля; ждём = 0; сНуля = false; мерить(з); }, 80); };
+  const следим = typeof ResizeObserver === 'function' ? new ResizeObserver(() => потом(false)) : null;
+  const снаружи = следим && new ResizeObserver(() => {   if (готово && окно() !== снаружиБыло) потом(true); });
+
+
+  let щипок = null;
+  const наЭкране = (e, внутри) => { const б = рама.getBoundingClientRect(); return внутри ? { x: б.left + e.clientX * к, y: б.top + e.clientY * к } : { x: e.clientX, y: e.clientY }; };
+  const слушать = (где, внутри) => {
+    const пара = (e) => { const [а, б] = e.touches; return { даль: Math.max(1, Math.hypot(а.screenX - б.screenX, а.screenY - б.screenY)), x: (а.screenX + б.screenX) / 2, y: (а.screenY + б.screenY) / 2 }; };
+    где.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 2) { щипок = null; return; }
+      const [а, б] = [...e.touches].map(п => наЭкране(п, внутри)), л = лист.getBoundingClientRect(), точка = { x: (а.x + б.x) / 2, y: (а.y + б.y) / 2 };
+      щипок = { ...пара(e), к, точка, место: { x: (точка.x - л.left) / к, y: (точка.y - л.top) / к } };
+    }, { passive: true });
+    где.addEventListener('touchmove', (e) => {
+      if (!щипок || e.touches.length !== 2) return;
+      if (e.cancelable) e.preventDefault();
+      const п = пара(e);
+      сменить(щипок.к * п.даль / щипок.даль, { x: щипок.точка.x + п.x - щипок.x, y: щипок.точка.y + п.y - щипок.y }, щипок.место);
+    }, { passive: false });
+    for (const тип of ['touchend', 'touchcancel']) где.addEventListener(тип, () => { щипок = null; }, { passive: true });
+    где.addEventListener('gesturestart', (e) => e.preventDefault());
+    где.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      сменить(к * Math.exp(-между(e.deltaY * (e.deltaMode ? 32 : 1), -60, 60) * .01), наЭкране(e, внутри));
+    }, { passive: false });
+  };
+  слушать(тело, false);
+  рама.addEventListener('load', () => {
+    const стр = рама.contentDocument;
+    if (!стр?.body) return;
+    for (const у of стр.querySelectorAll('a, area')) { у.removeAttribute('href'); у.removeAttribute('xlink:href'); }
+    стр.documentElement.style.touchAction = 'pan-x pan-y';
+    if (из) { try { перенести(из, стр); } catch (_) {   } }
+    слушать(стр, true);
+    стр.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); д.close(); } });
+    готово = false;
+    мерить(true);
+    д.classList.add('is-ready');
+    следим?.disconnect(); следим?.observe(стр.body);
+  });
+
+  const открыли = Date.now();
+  д.addEventListener('close', () => { clearTimeout(ждём); следим?.disconnect(); снаружи?.disconnect(); д.remove(); });
+
+  д.addEventListener('click', (e) => { e.stopPropagation(); if (e.target === тело && Date.now() - открыли > 350) д.close(); });
+
+  for (const тип of ['mousedown', 'pointerdown', 'keydown']) д.addEventListener(тип, (e) => e.stopPropagation());
+  (0,utils .Rs)(д);
+  const от = откуда?.getBoundingClientRect?.();
+  document.body.append(д);
+  д.showModal();
+  снаружи?.observe(тело);
+  if (!(0,settings .rW)() && д.animate) {
+    if (от) д.style.transformOrigin = `${Math.round(между(от.left + от.width / 2, 0, window.innerWidth))}px ${Math.round(между(от.top + от.height / 2, 0, window.innerHeight))}px`;
+    д.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2, 0, 0, 1)' });
+  }
+  return д;
+}
+
+
+
+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const РАЗМЕТКА = 'html|head|body|style|div|section|article|main|header|footer|nav|aside|table|svg|details|fieldset|figure|center|form|script';
 const ВИДНОЕ = /<(?:div|section|article|main|header|footer|nav|aside|table|svg|details|fieldset|figure|center|form|body|h[1-6]|p|span|ul|ol|blockquote|pre|button|input|label|img|hr|b|i|em|strong|a)(?=[\s>/])/i;
@@ -5909,16 +6153,34 @@ function миниатюра(код) {
   return у;
 }
 
+
+const ЖИВОЕ = 'a, area, button, input, label, select, textarea, summary, audio, video, [tabindex], [contenteditable]';
+const живое = (у) => (у?.closest ? у.closest(ЖИВОЕ) : null);
+
+function слышно(д) {
+  let да = false;
+  const ответ = () => { да = true; };
+  д.body.addEventListener('hud-as-проба', ответ);
+  д.body.dispatchEvent(new д.defaultView.Event('hud-as-проба'));
+  д.body.removeEventListener('hud-as-проба', ответ);
+  return да;
+}
+
 function сценой(лист, код, стили, корень, тихо = false) {
   const сцена = document.createElement('div');
   сцена.className = 'hud-as-show';
-  сцена.innerHTML = `<div class="hud-as-show-in"></div>${чегоНет(стили + '\n' + код).map(с => `<small class="hud-as-show-note">${(0,utils .ZD)((0,i18n .hC)(с))}</small>`).join('')}`;
+  сцена.innerHTML = `<div class="hud-as-show-in"></div><button type="button" class="hud-as-show-full" hidden>${assistant_parts .Cf.развернуть}<b>${(0,utils .ZD)((0,i18n .hC)('На весь экран'))}</b></button>${чегоНет(стили + '\n' + код).map(с => `<small class="hud-as-show-note">${(0,utils .ZD)((0,i18n .hC)(с))}</small>`).join('')}`;
   лист.append(сцена);
   const место = сцена.firstChild, вид = getComputedStyle(сцена), рама = document.createElement('iframe');
   рама.setAttribute('sandbox', 'allow-same-origin');
   рама.setAttribute('referrerpolicy', 'no-referrer');
   рама.title = (0,i18n .hC)('Оформление из ответа');
-  рама.srcdoc = страница(код, стили, { цвет: вид.color, шрифт: вид.fontFamily, размер: вид.fontSize });
+  const html = страница(код, стили, { цвет: вид.color, шрифт: вид.fontFamily, размер: вид.fontSize });
+  рама.srcdoc = html;
+  const воВесь = сцена.querySelector('.hud-as-show-full');
+  const развернуть = () => { наВесьЭкран({ html, из: рама.contentDocument, откуда: сцена }); };
+  воВесь.addEventListener('click', (e) => { e.stopPropagation(); развернуть(); });
+  let щит = null;
   let первый = true, ждём = 0, ширина = 0, безПолей = false;
 
 
@@ -5939,8 +6201,7 @@ function сценой(лист, код, стили, корень, тихо = fal
     if (доля < 1) к.style.zoom = String(доля);
     const коробки = [...тело.querySelectorAll('*')].filter(у => !/^(?:script|style|template|link|meta|title)$/i.test(у.localName)).map(у => у.getBoundingClientRect()).filter(б => б.width > 1 && б.height > 1);
     const есть = коробки.length > 0 || !!тело.innerText.trim();
-    const дети = [...тело.children].map(у => у.getBoundingClientRect());
-    let высота = Math.ceil(Math.max(к.scrollHeight, тело.getBoundingClientRect().height, ...дети.map(б => б.bottom - Math.min(0, б.top))));
+    let высота = высотаСтраницы(д);
 
     if (есть && высота < 40 && !тело.innerText.trim()) высота = 240;
     const видно = Math.max(220, Math.round((корень.clientHeight || window.innerHeight) * .8));
@@ -5955,10 +6216,14 @@ function сценой(лист, код, стили, корень, тихо = fal
     к.style.overflow = высота > предел || к.scrollHeight > итог + 1 || широко * доля > ширина + 1 ? 'auto' : 'hidden';
     if (!есть) {
       место.style.height = '';
+      воВесь.hidden = true;
       место.innerHTML = `<p class="hud-as-show-empty">${(0,utils .ZD)((0,i18n .hC)(/<script\b/i.test(код) ? 'Рисовать нечего: это оформление собирают скрипты.' : 'Рисовать нечего: видимых частей в коде нет.'))}</p>`;
       подвинуть();
       return;
     }
+    воВесь.hidden = false;
+
+    if (щит) { const весь = Math.max(итог, высота, к.scrollHeight); рама.style.height = щит.style.height = весь + 'px'; к.style.overflow = 'hidden'; место.classList.toggle('is-long', весь > итог + 1); }
     const было = место.offsetHeight;
     место.style.height = итог + 'px';
     if (!первый) return;
@@ -5974,9 +6239,41 @@ function сценой(лист, код, стили, корень, тихо = fal
     if (!д?.body) return;
 
     for (const у of д.querySelectorAll('a, area')) { у.removeAttribute('href'); у.removeAttribute('xlink:href'); }
+    щит?.remove(); щит = null;
+    if (слышно(д)) {
+      д.documentElement.style.cursor = matchMedia('(hover: hover) and (pointer: fine)').matches ? 'zoom-in' : 'pointer';
+      д.documentElement.style.setProperty('-webkit-tap-highlight-color', 'transparent');
+
+      const можно = (e) => !живое(e.target) && !String(д.getSelection?.() || '');
+      д.addEventListener('click', (e) => { if (можно(e)) развернуть(); });
+
+      let палец = null;
+      д.addEventListener('touchstart', (e) => { const п = e.touches[0]; палец = e.touches.length === 1 ? { x: п.screenX, y: п.screenY, когда: Date.now() } : null; }, { passive: true });
+      д.addEventListener('touchmove', (e) => { const п = e.touches[0]; if (палец && Math.hypot(п.screenX - палец.x, п.screenY - палец.y) > 9) палец = null; }, { passive: true });
+      д.addEventListener('touchcancel', () => { палец = null; }, { passive: true });
+      д.addEventListener('touchend', (e) => {
+        const был = палец;
+        палец = null;
+        if (!был || Date.now() - был.когда > 450 || !можно(e)) return;
+        if (e.cancelable) e.preventDefault();
+        развернуть();
+      }, { passive: false });
+    } else {
+      щит = document.createElement('div');
+      щит.className = 'hud-as-show-veil';
+      щит.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const б = рама.getBoundingClientRect(), у = живое(д.elementFromPoint(e.clientX - б.left, e.clientY - б.top));
+        if (!у) развернуть();
+        else if (у.matches('input:not([type="radio"], [type="checkbox"]), textarea, select')) у.focus();
+        else у.click();
+      });
+      место.append(щит);
+    }
+    следим?.disconnect();
     мерить();
     следим?.observe(д.body); снаружи?.observe(место);
-  }, { once: true });
+  });
   место.append(рама);
   сцена.__убрать = () => { clearTimeout(ждём); следим?.disconnect(); снаружи?.disconnect(); сцена.remove(); };
 }
@@ -9852,17 +10149,17 @@ function расти() {
 
 const узко = () => window.innerWidth <= 600 || (Math.min(window.innerWidth, window.innerHeight) <= 600 && !!window.matchMedia?.('(pointer: coarse)').matches);
 const память = () => (settings .W0.assistantWin && typeof settings .W0.assistantWin === 'object' ? settings .W0.assistantWin : {});
-const между = (v, мин, макс) => Math.max(мин, Math.min(Math.max(мин, макс), v));
+const render_assistant_4 = (v, мин, макс) => Math.max(мин, Math.min(Math.max(мин, макс), v));
 const НИЗ = { мин: 0.3, обычно: 0.7, макс: 1 };
 const МЕНЬШЕ_НЕЛЬЗЯ = { w: 260, h: 240 };
 
 const ТЕСНО = 340;
 
 const ключМеста = () => (узко() ? 'окошко' : 'широкое');
-const render_assistant_4 = () => { const м = память()[ключМеста()]; return м && typeof м === 'object' ? м : {}; };
+const render_assistant_5 = () => { const м = память()[ключМеста()]; return м && typeof м === 'object' ? м : {}; };
 function запомнитьМесто(правка) { settings .W0.assistantWin = { ...память(), ...правка }; запомнить(); }
 const листом = () => узко() && память().телефон === 'лист';
-const прозрачность = () => между(Math.round(Number(render_assistant_4().прозрачно)) || 0, 0, 100);
+const прозрачность = () => render_assistant_4(Math.round(Number(render_assistant_5().прозрачно)) || 0, 0, 100);
 
 
 function границы() {
@@ -9896,30 +10193,30 @@ function поместить() {
   просветить(прозрачность());
   if (лист) {
     const клавиатура = г.высота < window.innerHeight * 0.75;
-    const доля = клавиатура ? 1 : между(Number(память().низ) || НИЗ.обычно, НИЗ.мин, НИЗ.макс);
+    const доля = клавиатура ? 1 : render_assistant_4(Number(память().низ) || НИЗ.обычно, НИЗ.мин, НИЗ.макс);
     const h = Math.max(Math.min(260, г.высота), г.высота * доля);
     о.classList.toggle('is-full', доля >= 0.99);
     поставить(0, г.верх + г.высота - h, window.innerWidth, h);
     return;
   }
   о.classList.remove('is-full');
-  const м = render_assistant_4(), ширина = г.п - г.л, высота = г.н - г.в;
-  const w = между(Number(м.w) || (телефон ? window.innerWidth * 0.94 : 430), Math.min(МЕНЬШЕ_НЕЛЬЗЯ.w, ширина), ширина);
-  const h = между(Number(м.h) || (телефон ? window.innerHeight * 0.62 : 660), Math.min(МЕНЬШЕ_НЕЛЬЗЯ.h, высота), высота);
+  const м = render_assistant_5(), ширина = г.п - г.л, высота = г.н - г.в;
+  const w = render_assistant_4(Number(м.w) || (телефон ? window.innerWidth * 0.94 : 430), Math.min(МЕНЬШЕ_НЕЛЬЗЯ.w, ширина), ширина);
+  const h = render_assistant_4(Number(м.h) || (телефон ? window.innerHeight * 0.62 : 660), Math.min(МЕНЬШЕ_НЕЛЬЗЯ.h, высота), высота);
   const x = Number.isFinite(м.x) ? м.x * window.innerWidth : телефон ? (window.innerWidth - w) / 2 : window.innerWidth - w - 20;
   const y = Number.isFinite(м.y) ? м.y * window.innerHeight : телефон ? window.innerHeight - h - 76 : Math.max(50, (window.innerHeight - h) / 2);
-  поставить(между(x, г.л, г.п - w), между(y, г.в, г.н - h), w, h);
+  поставить(render_assistant_4(x, г.л, г.п - w), render_assistant_4(y, г.в, г.н - h), w, h);
 }
 function запомнитьОкно() {
   const r = W.окно.getBoundingClientRect();
-  запомнитьМесто({ [ключМеста()]: { ...render_assistant_4(), x: +(r.left / window.innerWidth).toFixed(4), y: +(r.top / window.innerHeight).toFixed(4), w: Math.round(r.width), h: Math.round(r.height) } });
+  запомнитьМесто({ [ключМеста()]: { ...render_assistant_5(), x: +(r.left / window.innerWidth).toFixed(4), y: +(r.top / window.innerHeight).toFixed(4), w: Math.round(r.width), h: Math.round(r.height) } });
 }
 
 
 function сделатьПрозрачнее(v, сохранить) {
-  const п = между(Math.round(Number(v)) || 0, 0, 100);
+  const п = render_assistant_4(Math.round(Number(v)) || 0, 0, 100);
   просветить(п);
-  if (сохранить) запомнитьМесто({ [ключМеста()]: { ...render_assistant_4(), прозрачно: п } });
+  if (сохранить) запомнитьМесто({ [ключМеста()]: { ...render_assistant_5(), прозрачно: п } });
 }
 function листомИлиОкном(как) { запомнитьМесто({ телефон: как === 'лист' ? 'лист' : 'окно' }); разместить(); }
 function местоЗаново() {
@@ -9958,14 +10255,14 @@ function двигать() {
   тянуть(W.шапка, (e) => !e.target.closest('.hud-as-icon'), (dx, dy, r) => {
     W.тянули = true;
     const г = границы();
-    if (листом()) { const h = между(r.height - dy, 120, г.высота); поставить(0, r.bottom - h, window.innerWidth, h); } else поставить(между(r.left + dx, г.л, г.п - r.width), между(r.top + dy, г.в, г.н - r.height), r.width, r.height);
+    if (листом()) { const h = render_assistant_4(r.height - dy, 120, г.высота); поставить(0, r.bottom - h, window.innerWidth, h); } else поставить(render_assistant_4(r.left + dx, г.л, г.п - r.width), render_assistant_4(r.top + dy, г.в, г.н - r.height), r.width, r.height);
   }, () => {
 
     setTimeout(() => { W.тянули = false; }, 50);
     if (!листом()) { запомнитьОкно(); потеснить(); return; }
     const доля = W.окно.getBoundingClientRect().height / границы().высота;
 
-    if (доля < 0.22) спрятать(); else запомнитьМесто({ низ: +между(доля > 0.93 ? 1 : доля, НИЗ.мин, 1).toFixed(3) });
+    if (доля < 0.22) спрятать(); else запомнитьМесто({ низ: +render_assistant_4(доля > 0.93 ? 1 : доля, НИЗ.мин, 1).toFixed(3) });
     разместить();
   });
 
@@ -9974,9 +10271,9 @@ function двигать() {
     тянуть(к, (e) => { e.preventDefault(); return !листом(); }, (dx, dy, r) => {
       const г = границы();
       let { left, top, right, bottom } = r;
-      if (куда.includes('e')) right = между(right + dx, left + МЕНЬШЕ_НЕЛЬЗЯ.w, г.п);
+      if (куда.includes('e')) right = render_assistant_4(right + dx, left + МЕНЬШЕ_НЕЛЬЗЯ.w, г.п);
       if (куда.includes('w')) left = Math.min(Math.max(г.л, left + dx), right - МЕНЬШЕ_НЕЛЬЗЯ.w);
-      if (куда.includes('s')) bottom = между(bottom + dy, top + МЕНЬШЕ_НЕЛЬЗЯ.h, г.н);
+      if (куда.includes('s')) bottom = render_assistant_4(bottom + dy, top + МЕНЬШЕ_НЕЛЬЗЯ.h, г.н);
       if (куда.includes('n')) top = Math.min(Math.max(г.в, top + dy), bottom - МЕНЬШЕ_НЕЛЬЗЯ.h);
       поставить(left, top, right - left, bottom - top);
     }, () => { запомнитьОкно(); разместить(); });

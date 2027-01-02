@@ -12,24 +12,24 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss, снятьКавычки } from '../utils.js?v=23.91.42-species.1';
-import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.42-species.1';
-import { ИКОНКИ, ико } from './view-icons.js?v=23.91.42-species.1';
-import { монитор } from './vid-body.js?v=23.91.42-species.1';
-import { запаснойЗнак } from './decor-memory.js?v=23.91.42-species.1';
-import { вещьРисунком } from './clothes-art.js?v=23.91.42-species.1';
-import { вещьНеНаСебе } from './body-layers.js?v=23.91.42-species.1';
-import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.42-species.1';
-import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.42-species.1';
-import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.42-species.1';
-import { родМеста, знакМеста, видНаОткрытке, эпохаКласс } from './vid-places.js?v=23.91.42-species.1';
-import { ключНаКольце, ЦЕПОЧКА, штемпель, участокПути, дальДороги, предметыСтупеней, ФЛАГ, делаБилетов, штрихкод, ближайшееДело } from './vid-things.js?v=23.91.42-species.1';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.42-species.1';
-import { settings } from '../settings.js?v=23.91.42-species.1';
-import { БУМАГИ, сдвигУлики, наклонУлики, нитьУлик, ШАПКА_ГАЗЕТЫ, МЕТКА_МАРКЕРОМ, ЛУПА, ЗАКЛАДКИ, КИСТОЧКА, СЦЕНЫ, чужаяСцена } from './vid-ties.js?v=23.91.42-species.1';
-import { вывескаСтатуса, оттискСтатуса } from './vid-keeps.js?v=23.91.42-species.1';
-import { спилДерева, счётКолец, летИзСлов, биркиОдежды, силуэт, ОТПЕЧАТОК, ростИзПримет, ростомер, знакиПримет } from './vid-look.js?v=23.91.42-species.1';
-import { фонарь, МОТЫЛЁК, свеча } from './vid-mind.js?v=23.91.42-species.1';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss, снятьКавычки } from '../utils.js?v=23.91.43-species.1';
+import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.43-species.1';
+import { ИКОНКИ, ико } from './view-icons.js?v=23.91.43-species.1';
+import { монитор } from './vid-body.js?v=23.91.43-species.1';
+import { запаснойЗнак } from './decor-memory.js?v=23.91.43-species.1';
+import { вещьРисунком } from './clothes-art.js?v=23.91.43-species.1';
+import { вещьНеНаСебе } from './body-layers.js?v=23.91.43-species.1';
+import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.43-species.1';
+import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.43-species.1';
+import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.43-species.1';
+import { родМеста, знакМеста, видНаОткрытке, эпохаКласс } from './vid-places.js?v=23.91.43-species.1';
+import { ключНаКольце, ЦЕПОЧКА, штемпель, участокПути, дальДороги, предметыСтупеней, ФЛАГ, делаБилетов, штрихкод, ближайшееДело } from './vid-things.js?v=23.91.43-species.1';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.43-species.1';
+import { settings } from '../settings.js?v=23.91.43-species.1';
+import { БУМАГИ, сдвигУлики, наклонУлики, нитьУлик, ШАПКА_ГАЗЕТЫ, МЕТКА_МАРКЕРОМ, ЛУПА, ЗАКЛАДКИ, КИСТОЧКА, СЦЕНЫ, чужаяСцена } from './vid-ties.js?v=23.91.43-species.1';
+import { вывескаСтатуса, оттискСтатуса } from './vid-keeps.js?v=23.91.43-species.1';
+import { спилДерева, счётКолец, летИзСлов, биркиОдежды, силуэт, ОТПЕЧАТОК, ростИзПримет, ростомер, знакиПримет } from './vid-look.js?v=23.91.43-species.1';
+import { фонарь, МОТЫЛЁК, свеча } from './vid-mind.js?v=23.91.43-species.1';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());

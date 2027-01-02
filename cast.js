@@ -22,14 +22,14 @@
 //    Не понять — ничего не трогаем. Омегаверс, mpreg, трансгендерность и
 //    интерсекс-тела — исключение: там решает модель.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.42-species.1';
-import { ручнойПол, очиститьКарточку, задатьНосителей, носитУВида } from './manual-gender.js?v=23.91.42-species.1';
-import { settings } from './settings.js?v=23.91.42-species.1';
-import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.91.42-species.1';
-import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.91.42-species.1';
-import { естьВиды, видИзПоля, видыИзНастроек, прошлыйВид } from './species.js?v=23.91.42-species.1';
-import { текущаяГруппа } from './group-cards.js?v=23.91.42-species.1';
-import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.42-species.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.43-species.1';
+import { ручнойПол, очиститьКарточку, задатьНосителей, носитУВида } from './manual-gender.js?v=23.91.43-species.1';
+import { settings } from './settings.js?v=23.91.43-species.1';
+import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.91.43-species.1';
+import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.91.43-species.1';
+import { естьВиды, видИзПоля, видыИзНастроек, прошлыйВид } from './species.js?v=23.91.43-species.1';
+import { текущаяГруппа } from './group-cards.js?v=23.91.43-species.1';
+import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.43-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const строка = (v) => {

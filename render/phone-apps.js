@@ -16,13 +16,15 @@
 // Схема города выводится из названий мест: одно и то же место всегда на
 // одной и той же точке. Это набросок, а не навигатор.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.42-species.1';
-import { английский } from '../i18n.js?v=23.91.42-species.1';
-import { namesLikelySame, настоящееИмяКонтакта } from '../names.js?v=23.91.42-species.1';
-import { G_ICONS } from './icons.js?v=23.91.42-species.1';
-import { контактСНастоящимИменем, ложноеИмяHTML, меткаЛожногоИмени, имяКонтактаHTML, имяСЯрлыкомHTML, имяДляФото } from './phone-common.js?v=23.91.42-species.1';
-import { лицо } from './phone-extra.js?v=23.91.42-species.1';
-import { гдеПункт } from '../edit-mark.js?v=23.91.42-species.1';
+import { порциями } from './long-list.js?v=23.91.43-species.1';
+import { телефонСвоимЧислом } from './phone-depth.js?v=23.91.43-species.1';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.43-species.1';
+import { английский } from '../i18n.js?v=23.91.43-species.1';
+import { namesLikelySame, настоящееИмяКонтакта } from '../names.js?v=23.91.43-species.1';
+import { G_ICONS } from './icons.js?v=23.91.43-species.1';
+import { контактСНастоящимИменем, ложноеИмяHTML, меткаЛожногоИмени, имяКонтактаHTML, имяСЯрлыкомHTML, имяДляФото } from './phone-common.js?v=23.91.43-species.1';
+import { лицо } from './phone-extra.js?v=23.91.43-species.1';
+import { гдеПункт } from '../edit-mark.js?v=23.91.43-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -63,19 +65,19 @@ const буква = (имя) => {
  * @param contacts — phone.contacts: [{ name, note, realName }]
  * @param доп — { владелец, чаты: [{ имя, цель }] }
  */
-export function buildContactsApp(contacts, { владелец = '', чаты = [], написать = false } = {}) {
+export function buildContactsApp(contacts, { владелец = '', чаты = [], написать = false, свой = false } = {}) {
   const список = (Array.isArray(contacts) ? contacts : []).filter(c => c && !пусто(c.name));
   if (!список.length) return пустойЭкран(G_ICONS.person, 'Список контактов пуст');
 
   // Переписка с контактом: по имени в телефоне или по настоящему имени.
   const чатС = (c) => {
-    const имена = [c.name, настоящееИмяКонтакта(c)].map(текст).filter(Boolean);
+    const имена = [c.name, c.раньше, настоящееИмяКонтакта(c)].map(текст).filter(Boolean);
     return (чаты.find(ч => имена.some(и => namesLikelySame(и, ч.имя))) || {}).цель || '';
   };
   const люди = список.map(c => {
     const имя = текст(c.name);
     const личность = контактСНастоящимИменем(список, имя);
-    return { имя, заметка: пусто(c.note) ? '' : текст(c.note), личность, чат: чатС(c) };
+    return { имя, вHUD: текст(c.вHUD) || текст(c.раньше) || имя, ключ: текст(c.раньше) || имя, заметка: пусто(c.note) ? '' : текст(c.note), личность, чат: чатС(c) };
   });
 
   const своя = текст(владелец) ? `<div class="hud-pc-me">${лицо(текст(владелец), 'hud-pc-me-ava')}<span class="hud-pc-me-txt"><b data-i18n-skip>${defeatWI(escapeHtml(текст(владелец)))}</b><span>Моя карточка</span></span></div>` : '';
@@ -99,11 +101,13 @@ export function buildContactsApp(contacts, { владелец = '', чаты = [
     const ложное = л.личность && л.личность.ложное;
     // «Озерова» у «Веры Озеровой» — полное имя второй строкой; ласковое
     // («Любимая») — чёрточками и пузырём; ложное — маской.
-    const полное = л.личность && !ложное && !л.личность.ярлык ? `<span class="hud-pc-sub hud-contact-full" data-i18n-skip>${defeatWI(escapeHtml(л.личность.настоящее))}</span>` : '';
+    const полное = л.личность && !ложное && !л.личность.ярлык && л.личность.настоящее !== л.имя ? `<span class="hud-pc-sub hud-contact-full" data-i18n-skip>${defeatWI(escapeHtml(л.личность.настоящее))}</span>` : '';
     const заметка = л.заметка ? `<span class="hud-pc-sub hud-pc-note">${escapeHtml(л.заметка)}</span>` : '';
     const чат = л.чат ? `<button type="button" class="hud-pc-go hud-pc-msg" data-chat-target="${escapeHtml(л.чат)}" title="Написать">${И.chat}</button>`
-      : написать ? `<button type="button" class="hud-pc-go" data-uc="contact-new" data-name="${escapeHtml(л.имя)}" title="Написать" aria-label="Написать">${И.chat}</button>` : '';
-    return `<div class="hud-pc-row${б ? ' is-first' : ''}"${гдеПункт('phn/ct', л.имя)}><span class="hud-pc-l" data-i18n-skip>${escapeHtml(б)}</span>${лицо(имяДляФото(л.имя, л.личность), 'hud-pc-ava', л.имя)}<span class="hud-pc-txt"><b data-i18n-skip>${ложное ? меткаЛожногоИмени() : ''}${имяКонтактаHTML(л.имя, л.личность)}</b>${полное}${заметка}${ложное ? ложноеИмяHTML(л.личность) : ''}</span>${чат}</div>`;
+      : написать ? `<button type="button" class="hud-pc-go" data-uc="contact-new" data-name="${escapeHtml(л.ключ)}" title="Написать" aria-label="Написать">${И.chat}</button>` : '';
+    // Свой телефон: игрок записывает людей как хочет (phone-contacts.js).
+    const ручка = свой ? `<button type="button" class="hud-pc-pen" title="Переименовать" aria-label="Переименовать">${G_ICONS.pen}</button>` : '';
+    return `<div class="hud-pc-row${б ? ' is-first' : ''}"${свой ? ` data-name="${escapeHtml(л.имя)}"` : ''}${гдеПункт('phn/ct', л.вHUD)}><span class="hud-pc-l" data-i18n-skip>${escapeHtml(б)}</span>${лицо(имяДляФото(л.имя, л.личность), 'hud-pc-ava', л.имя)}<span class="hud-pc-txt"><b data-i18n-skip>${ложное ? меткаЛожногоИмени() : ''}${имяКонтактаHTML(л.имя, л.личность)}</b>${полное}${заметка}${ложное ? ложноеИмяHTML(л.личность) : ''}</span>${ручка}${чат}</div>`;
   };
 
   // По алфавиту, как в любой адресной книге; «#» — в конце.
@@ -138,9 +142,10 @@ export function buildSearchApp(search) {
   const ярлык = (ико, подпись, тон) => `<span class="hud-ps-tile" style="--t:${тон}"><span class="hud-ps-tile-i">${ико}</span><span class="hud-ps-tile-l">${подпись}</span></span>`;
   const ярлыки = `<div class="hud-ps-tiles" aria-hidden="true">${ярлык(И.image, 'Картинки', '#5b9cf5')}${ярлык(И.translate, 'Перевод', '#4fc28a')}${ярлык(И.music, 'Музыка', '#e46aa8')}${ярлык(И.pin, 'Места', '#f0a03c')}</div>`;
   if (!запросы.length) return `<div class="hud-ps">${строка}${ярлыки}</div>` + пустойЭкран(G_ICONS.clock, 'История поиска пуста');
+  const недавние = порциями(запросы.map((q, i) => `<div class="hud-ps-row${i ? '' : ' is-last'}"><span class="hud-ps-clock">${И.clock}</span><span class="hud-ps-q" data-i18n-skip>${escapeHtml(q)}</span><span class="hud-ps-fill">${И.fill}</span></div>`));
   return `<div class="hud-ps">${строка}${ярлыки}
     <div class="hud-ps-head"><span>Недавние</span><span>${запросы.length}</span></div>
-    <div class="hud-ps-list">${запросы.map((q, i) => `<div class="hud-ps-row${i ? '' : ' is-last'}"><span class="hud-ps-clock">${И.clock}</span><span class="hud-ps-q" data-i18n-skip>${escapeHtml(q)}</span><span class="hud-ps-fill">${И.fill}</span></div>`).join('')}</div>
+    <div class="hud-ps-list${недавние.класс}">${недавние.тело}</div>
   </div>`;
 }
 
@@ -224,11 +229,13 @@ export function buildMapsApp(maps, место, uid = '') {
   };
   const совпадает = (m) => здесь && (namesLikelySame(m.place || m.title, здесь) || здесь.toLowerCase().includes(текст(m.place || m.title).toLowerCase().split(/[«»",]/).filter(Boolean)[0] || '\u0000'));
   let тутУже = false;
-  const места = точки.slice(0, 12).map((m, i) => {
+  // На карте — двенадцать свежих мест: больше булавок в неё не влезает. Своё число
+  // у телефона (phone-depth.js) — остальные места ниже строками, без булавок.
+  const места = точки.slice(0, телефонСвоимЧислом() ? Infinity : 12).map((m, i) => {
     const имя = текст(m.place || m.title), заметка = пусто(m.note) ? '' : текст(m.note);
     const тут = !тутУже && совпадает(m);
     if (тут) тутУже = true;
-    return { n: i + 1, имя, заметка, тут, тип: типМеста(имя, заметка), xy: поставить(имя) };
+    return { n: i + 1, имя, заметка, тут, тип: типМеста(имя, заметка), xy: i < 12 || тут ? поставить(имя) : null };
   });
   const я = здесь ? (места.find(м => м.тут) || { xy: поставить('здесь:' + здесь) }).xy : null;
 
@@ -241,7 +248,7 @@ export function buildMapsApp(maps, место, uid = '') {
     const ул1 = ближайшая(ys, y1), ул2 = ближайшая(xs, x2);
     return `M${ф(x1)} ${ф(y1)} V${ф(ул1)} H${ф(ул2)} V${ф(y2)} H${ф(x2)}`;
   };
-  const пути = я ? места.filter(м => !м.тут).map(м => `<path class="hud-pm-route" data-pin="${м.n}" pathLength="1" d="${путь(я, м.xy)}"/>`).join('') : '';
+  const пути = я ? места.filter(м => !м.тут && м.xy).map(м => `<path class="hud-pm-route" data-pin="${м.n}" pathLength="1" d="${путь(я, м.xy)}"/>`).join('') : '';
 
   const булавка = (м) => `<g class="hud-pm-pin${м.тут ? ' is-here' : ''}" data-pin="${м.n}" data-t="${м.тип.id}" transform="translate(${ф(м.xy[0])} ${ф(м.xy[1])})"${м.тип.цвет ? ` style="--pc:${м.тип.цвет}"` : ''}>
       <ellipse class="hud-pm-shadow" rx="5" ry="1.8"/><g class="hud-pm-drop"><path d="M0 0 C-2 -5 -9 -9 -9 -16.5 A9 9 0 0 1 9 -16.5 C9 -9 2 -5 0 0 Z"/><text y="-16.2">${м.n}</text></g></g>`;
@@ -254,12 +261,12 @@ export function buildMapsApp(maps, место, uid = '') {
       <g class="hud-pm-traffic"><path class="g" d="${проспекты}"/><path class="o" d="${проспекты}"/><path class="r" d="${проспекты}"/></g>
       ${пути}
     </g>
-    ${места.map(булавка).join('')}
+    ${места.filter(м => м.xy).map(булавка).join('')}
     ${я ? `<g class="hud-pm-me" transform="translate(${ф(я[0])} ${ф(я[1])})"><path class="hud-pm-beam" d="M0 0 L-9 -20 A22 22 0 0 1 9 -20 Z"/><circle class="hud-pm-pulse" r="12"/><circle class="hud-pm-dot" r="5"/></g>` : ''}
   </svg>`;
 
   const значок = (м) => `<span class="hud-pm-badge"${м.тип.цвет ? ` style="--pc:${м.тип.цвет}"` : ''}><svg class="hud-pa-ico" viewBox="0 0 24 24" aria-hidden="true">${м.тип.путь}</svg><span>${м.n}</span></span>`;
-  const список = места.map(м => `<div class="hud-pm-row${м.тут ? ' is-here' : ''}" data-pin="${м.n}" data-t="${м.тип.id}" tabindex="0">${значок(м)}<span class="hud-pm-txt"><b data-i18n-skip>${defeatWI(escapeHtml(м.имя))}</b>${м.тут ? '<span class="hud-pm-tag">Вы здесь</span>' : ''}${м.заметка ? `<span>${defeatWI(escapeHtml(м.заметка))}</span>` : ''}</span>${м.тут ? '' : `<button type="button" class="hud-pm-go" title="Маршрут">${И.route}</button>`}</div>`).join('');
+  const список = порциями(места.map(м => `<div class="hud-pm-row${м.тут ? ' is-here' : ''}" data-pin="${м.n}" data-t="${м.тип.id}" tabindex="0">${значок(м)}<span class="hud-pm-txt"><b data-i18n-skip>${defeatWI(escapeHtml(м.имя))}</b>${м.тут ? '<span class="hud-pm-tag">Вы здесь</span>' : ''}${м.заметка ? `<span>${defeatWI(escapeHtml(м.заметка))}</span>` : ''}</span>${м.тут ? '' : `<button type="button" class="hud-pm-go" title="Маршрут">${И.route}</button>`}</div>`));
   // Фильтр по типу мест — чипы под строкой поиска (radio, без скриптов):
   // выбранный тип оставляет яркими свои булавки и строки.
   const г = 'hud-pm-' + (uid || hudHashSeed(места.map(м => м.имя).join('|')).toString(36));
@@ -274,7 +281,7 @@ export function buildMapsApp(maps, место, uid = '') {
     </div>
     <div class="hud-pm-sheet"><span class="hud-pm-grip"></span>
       ${здесь ? `<div class="hud-pm-here"><span class="hud-pm-here-ico">${И.locate}</span><span class="hud-pm-txt"><span>Вы здесь</span><b data-i18n-skip>${defeatWI(escapeHtml(здесь))}</b></span></div>` : ''}
-      ${места.length ? `<div class="hud-pm-head"><span>Сохранённые</span><span>${места.length}</span></div><div class="hud-pm-list">${список}</div>` : ''}
+      ${места.length ? `<div class="hud-pm-head"><span>Сохранённые</span><span>${места.length}</span></div><div class="hud-pm-list${список.класс}">${список.тело}</div>` : ''}
     </div>
   </div>`;
 }

@@ -6,13 +6,15 @@
 // Сначала коротко, подробности по нажатию. Анимации — только при наведении
 // мышью или после касания (.fx-run), остановленные замирают на месте.
 
-import { сверка, доЗарплаты, весТраты, сумма, датаСцены, датыПункта, историяОпераций, тратыМесяца, уведомления, КАРТЫ, УРОВНИ } from './wallet-plan-logic.js?v=23.91.42-species.1';
-import { лентаМесяца, планМесяца, когдаСловами, деньги } from './wallet-plan.js?v=23.91.42-species.1';
-import { ико } from './bank-icons.js?v=23.91.42-species.1';
-import { escapeHtml } from '../utils.js?v=23.91.42-species.1';
-import { кружокФото } from '../avatars.js?v=23.91.42-species.1';
-import { гдеПункт } from '../edit-mark.js?v=23.91.42-species.1';
-import { записатьКарту, картинкаКарты } from './phone-settings.js?v=23.91.42-species.1';
+import { сверка, доЗарплаты, весТраты, сумма, датаСцены, датыПункта, историяОпераций, тратыМесяца, уведомления, КАРТЫ, УРОВНИ } from './wallet-plan-logic.js?v=23.91.43-species.1';
+import { лентаМесяца, планМесяца, когдаСловами, деньги } from './wallet-plan.js?v=23.91.43-species.1';
+import { ико } from './bank-icons.js?v=23.91.43-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.43-species.1';
+import { порциями } from './long-list.js?v=23.91.43-species.1';
+import { телефонСвоимЧислом } from './phone-depth.js?v=23.91.43-species.1';
+import { кружокФото } from '../avatars.js?v=23.91.43-species.1';
+import { гдеПункт, гдеПравка } from '../edit-mark.js?v=23.91.43-species.1';
+import { записатьКарту, картинкаКарты } from './phone-settings.js?v=23.91.43-species.1';
 
 const ДЕНЬ = 864e5;
 const МЕС_Р = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -138,7 +140,11 @@ const плитка = (к, имя) => `<span class="hud-bank-tileico is-${к}" ar
 function строкаОперации(о, план, баланс) {
   const вес = о.n < 0 ? весТраты(о.n, план, баланс) : '';
   const доля = /состояни/.test(вес);
-  return `<li class="hud-bank-op"${о.phst ? ' data-edit-no="phonest"' : гдеПункт('phn/wl/trx', [о.ti, о.am, о.nte].filter(Boolean).join('|'), о.ход)}>
+  // Перевод из переписки правится сообщением, оплата заказа — в самом заказе: в кошельке HUD их строк ещё нет.
+  const правка = о.phst ? ' data-edit-no="phonest"' : о.зак ? ' data-edit-no="order"'
+    : о.см ? гдеПравка('cm', о.см.чат, 'ms') + ` data-edit-find="${escapeHtml(о.см.сообщение)}"`
+      : гдеПункт('phn/wl/trx', [о.ti, о.am, о.nte].filter(Boolean).join('|'), о.ход);
+  return `<li class="hud-bank-op"${правка}>
     ${плитка(о.кат.к, о.кат.к === 'in' ? (ПАССИВНЫЙ.test(о.ti) ? 'coin' : 'in') : о.кат.к)}
     <span class="hud-bank-op-what"><b>${escapeHtml(о.ti)}</b><small>${escapeHtml(о.кат.имя)}${о.nte ? ' · ' + escapeHtml(о.nte) : ''}</small>${вес ? `<span class="hud-bank-weight">${ико(доля ? 'pie' : 'clock')}${escapeHtml(вес)}</span>` : ''}</span>
     <span class="hud-bank-op-sum ${о.n > 0 ? 'is-in' : ''}">${о.n > 0 ? '+' : ''}${деньги(о.n)}</span>
@@ -146,17 +152,20 @@ function строкаОперации(о, план, баланс) {
 }
 function историяПоДням(история, сейчас, план, баланс, предел = 8) {
   const дни = new Map();
-  for (const о of история.slice(0, предел)) {
+  const своим = телефонСвоимЧислом(); // своё число телефона — вся история, порциями по дням
+  for (const о of история.slice(0, своим ? Infinity : предел)) {
     const к = Number.isFinite(о.t) ? о.t : -1;
     if (!дни.has(к)) дни.set(к, []);
     дни.get(к).push(о);
   }
-  return [...дни.entries()].map(([t, ops]) => {
+  const блоки = [...дни.entries()].map(([t, ops]) => {
     const подпись = t === сейчас ? 'Сегодня' : t === сейчас - ДЕНЬ ? 'Вчера' : Number.isFinite(t) ? дата(t, сейчас) : 'Раньше';
     const итог = ops.reduce((s, о) => s + о.n, 0);
     return `<section class="hud-bank-day"><p class="hud-bank-day-cap"><span>${подпись}</span><span class="${итог > 0 ? 'is-in' : ''}">${итог > 0 ? '+' : ''}${деньги(итог)}</span></p>
       <ul class="hud-bank-ops">${ops.map(о => строкаОперации(о, план, баланс)).join('')}</ul></section>`;
-  }).join('');
+  });
+  const п = порциями(блоки);
+  return п.класс ? `<div class="hud-bank-all${п.класс}">${п.тело}</div>` : п.тело;
 }
 
 // --- Траты: круг по категориям, месяцы листаются -----------------------------------
@@ -216,7 +225,7 @@ function экранТрат(история, сейчас, план, валюта
   // Дата сцены не разобралась — месяцев нет: честно, без «undefined NaN».
   if (!Number.isFinite(сейчас)) return '<p class="hud-bank-empty">Без даты сцены траты по месяцам не посчитать</p>';
   const текущий = ключМесяца(сейчас);
-  const ключи = [...new Set(история.filter(о => Number.isFinite(о.t)).map(о => ключМесяца(о.t)).concat(текущий))].filter(к => к <= текущий).sort((a, b) => a - b).slice(-12);
+  const ключи = [...new Set(история.filter(о => Number.isFinite(о.t)).map(о => ключМесяца(о.t)).concat(текущий))].filter(к => к <= текущий).sort((a, b) => a - b).slice(телефонСвоимЧислом() ? 0 : -12);
   const панели = ключи.map((к, i) => панельМесяца(к, история, план, валюта, i ? { ...тратыМесяца(история, началоМесяца(ключи[i - 1])), к: ключи[i - 1] } : null, к === текущий)).join('');
   const i = ключи.indexOf(текущий);
   return `<div class="hud-bank-months" data-i="${i}">
@@ -337,8 +346,8 @@ export function приложениеБанка(ходы, индекс, влад�
   const мат = КАРТЫ[lv].мат;
   // Вся история один раз: и траты месяца на главной, и экран «Траты» считают по
   // ней (последних 60 операций на месяц может не хватить), список — первые 60.
-  const всяИстория = историяОпераций(ходы, индекс, 2000).map(о => ({ ...о, ход: ходы[о.j] && ходы[о.j].j })); // ход — номер ответа, для карандаша
-  const история = всяИстория.slice(0, 60);
+  const всяИстория = историяОпераций(ходы, индекс, телефонСвоимЧислом() ? Infinity : 2000).map(о => ({ ...о, ход: ходы[о.j] && ходы[о.j].j })); // ход — номер ответа, для карандаша
+  const история = телефонСвоимЧислом() ? всяИстория : всяИстория.slice(0, 60);
   const увед = уведомления(св, валюта);
   const след = доЗарплаты(св);
   const месяц = тратыМесяца(всяИстория, св.сейчас);

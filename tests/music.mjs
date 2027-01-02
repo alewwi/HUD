@@ -88,6 +88,19 @@ const полный = M.промптМузыки({ сцена, части: ['soun
 проверить('запрос: язык и вкус', /LANGUAGE \(top priority/.test(полный.system) && /- The player liked these tracks/.test(полный.system) && /- Never suggest these/.test(полный.system));
 const простой = M.промптМузыки({ сцена: { ...сцена, эра: 'medieval' }, части: ['soundtrack', 'scene'] });
 проверить('запрос: без радио и мемов — как раньше', !/"radio"/.test(простой.system) && !/MEME/.test(простой.system) && !/LANGUAGE/.test(простой.system));
+{
+  const целый = M.разобратьОтвет('{"soundtrack":[{"artist":"А","title":"Б"}],"scene":null}');
+  проверить('тихо в сцене — не обрыв', целый.scene === null && !целый.cut);
+  const оборван = M.разобратьОтвет('{"soundtrack":[{"artist":"А","title":"Б"}],"scene":{"source":"радио","tracks":[{"artist":"В","ti');
+  проверить('ответ оборвался до музыки в сцене — помечено', оборван.soundtrack.length === 1 && !оборван.scene && оборван.cut === true);
+  const позже = M.разобратьОтвет('{"soundtrack":[{"artist":"А","title":"Б"}],"scene":{"source":"радио","tracks":[{"artist":"В","title":"Г"}]},"phone":{"tracks":[{"art');
+  проверить('оборвался после сцены — музыка в сцене цела', позже.scene.tracks.length === 1 && !позже.cut);
+}
+проверить('запрос сам по себе: в сцене может быть тихо', /otherwise "scene": null/.test(простой.system));
+{
+  const поКнопке = M.промптМузыки({ сцена, части: ['soundtrack', 'scene'], сценаНужна: true }).system;
+  проверить('«подобрать всё»: музыка в сцене нужна обязательно', /- scene: .*always return 1-3 tracks/.test(поКнопке) && !/otherwise "scene": null/.test(поКнопке) && /- soundtrack: /.test(поКнопке));
+}
 const сТелефоном = M.промптМузыки({ сцена, части: ['soundtrack', 'scene', 'phone'], телефон: { владелец: 'Damian', о: '', прежние: [], вкус: вкусТелефона } });
 {
   const сЛором = M.промптМузыки({ сцена, части: ['soundtrack', 'scene'], контекст: { лор: [{ name: 'Мир', entries: [{ uid: 1, content: 'В баре играет\nджаз-бэнд.' }, { uid: 2, content: '' }] }] } });

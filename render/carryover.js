@@ -14,44 +14,57 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.91.42-species.1';
-import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.91.42-species.1';
-import { отСтарых, одинДень, новоеВпереди, привязать, точкаСцены, безЗнака, разъять, сДнёмОт, датаЧислом, пометка } from './day-order.js?v=23.91.42-species.1';
-import { normalizeJSONData } from '../schema.js?v=23.91.42-species.1';
-import { наборАватарок, settings } from '../settings.js?v=23.91.42-species.1';
-import { статусРужья } from '../codes.js?v=23.91.42-species.1';
-import { extractHudBlock } from '../hud-block.js?v=23.91.42-species.1';
-import { развернутьHUD, ждётБлоков } from '../offload.js?v=23.91.42-species.1';
-import { естьЗаглушкаHUD } from '../hud-block.js?v=23.91.42-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.42-species.1';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.91.42-species.1';
-import { readParsed, writeParsed } from '../store.js?v=23.91.42-species.1';
-import { разобратьПричину, сдвигиЧата, снятьШрамыНаугад, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.91.42-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.42-species.1';
-import { ключСлуха } from './rumor-times.js?v=23.91.42-species.1';
-import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки, сведенияДля, разобратьСтроку, забытьЧужиеШаги, починитьДоверие } from './trust-stages.js?v=23.91.42-species.1';
-import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.91.42-species.1';
-import { родствоИз } from './family-tree.js?v=23.91.42-species.1';
-import { другДоЧата } from './old-friends.js?v=23.91.42-species.1';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.91.42-species.1';
-import { сPhoneST } from '../phone-st-link.js?v=23.91.42-species.1';
-import { телефоныБезЧужого } from '../phone-foreign.js?v=23.91.42-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.42-species.1';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.91.42-species.1';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.91.42-species.1';
-import { платежиДоставки } from './delivery.js?v=23.91.42-species.1';
-import { подписьПеревода } from './msg-parts.js?v=23.91.42-species.1';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.91.42-species.1';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.42-species.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.91.43-species.1';
+import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.91.43-species.1';
+import { отСтарых, одинДень, новоеВпереди, привязать, точкаСцены, безЗнака, разъять, сДнёмОт, датаЧислом, пометка } from './day-order.js?v=23.91.43-species.1';
+import { normalizeJSONData } from '../schema.js?v=23.91.43-species.1';
+import { наборАватарок, settings } from '../settings.js?v=23.91.43-species.1';
+import { статусРужья } from '../codes.js?v=23.91.43-species.1';
+import { extractHudBlock } from '../hud-block.js?v=23.91.43-species.1';
+import { развернутьHUD, ждётБлоков } from '../offload.js?v=23.91.43-species.1';
+import { естьЗаглушкаHUD } from '../hud-block.js?v=23.91.43-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.43-species.1';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.91.43-species.1';
+import { readParsed, writeParsed, readSummaries, writeSummaries } from '../store.js?v=23.91.43-species.1';
+import { глубинаСписков, глубинаТелефона, телефонСвоимЧислом } from './phone-depth.js?v=23.91.43-species.1';
+import { разобратьПричину, сдвигиЧата, снятьШрамыНаугад, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.91.43-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.43-species.1';
+import { ключСлуха } from './rumor-times.js?v=23.91.43-species.1';
+import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки, сведенияДля, разобратьСтроку, забытьЧужиеШаги, починитьДоверие } from './trust-stages.js?v=23.91.43-species.1';
+import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.91.43-species.1';
+import { родствоИз } from './family-tree.js?v=23.91.43-species.1';
+import { другДоЧата } from './old-friends.js?v=23.91.43-species.1';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонИгрокаЗдесь, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.91.43-species.1';
+import { сPhoneST } from '../phone-st-link.js?v=23.91.43-species.1';
+import { своиКонтакты, своиЧаты } from '../contact-names.js?v=23.91.43-species.1';
+import { телефоныБезЧужого } from '../phone-foreign.js?v=23.91.43-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.43-species.1';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.91.43-species.1';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.91.43-species.1';
+import { платежиДоставки } from './delivery.js?v=23.91.43-species.1';
+import { подписьПеревода } from './msg-parts.js?v=23.91.43-species.1';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.91.43-species.1';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.43-species.1';
 // Правка игрока в ✎ главнее склейки ходов (player-edits.js).
-import { правкиПрефикса } from '../player-edits.js?v=23.91.42-species.1';
-import { убранноеИзЗаживления } from '../turn-notes.js?v=23.91.42-species.1';
+import { правкиПрефикса } from '../player-edits.js?v=23.91.43-species.1';
+import { убранноеИзЗаживления } from '../turn-notes.js?v=23.91.43-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 // Поле, которое модель записала объектом («"Mns": {"phs": "paused"}»), — строкой
 // с метками. String() давал «[object Object]» — и на карточке, и в снимке для модели.
 const плоско = (v) => текст(v && typeof v === 'object' ? flattenFieldValue(v) : v);
-const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
+// Ответ чистой функции от строки — запоминаем: при склейке одни и те же строки
+// прошлых ходов проходят через неё сотни раз. Полную память очищаем целиком.
+const сПамятью = (ф, предел) => {
+  const память = new Map();
+  return (v) => {
+    if (typeof v !== 'string') return ф(v);
+    let о = память.get(v);
+    if (о === undefined) { о = ф(v); if (память.size >= предел) память.clear(); память.set(v, о); }
+    return о;
+  };
+};
+const ключ = сПамятью((v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' '), 40000);
 
 
 // Кэш разборов по хэшу текста: самый давно не нужный уходит первым (LRU), а
@@ -197,6 +210,103 @@ function разобратьХод(mes) {
 // Тот же разбор с кэшем — срокам ружей (thread-due.js): первое появление нити.
 export { разобратьХод as разборХода, отпечаток as отпечатокРазбора };
 
+// --- Телефон из дальних ходов -----------------------------------------------------
+// Своё число у телефона (phone-depth.js) бывает и в тысячу сообщений: держать их
+// разобранными целиком — сотни мегабайт. Телефону от хода нужна малая часть,
+// она и хранится: в памяти и, строкой, в базе сводок. Читают её только отсюда.
+const выжимки = new Map();
+const мини = (о) => (о && typeof о === 'object' ? { 'Имя': о['Имя'], 'Место': о['Место'], 'Состояние тела': о['Состояние тела'], 'Жизненные показатели': о['Жизненные показатели'] } : о);
+function выжатьТелефон(d) {
+  if (!d || typeof d !== 'object') return null;
+  const сц = d.scene || {}, второй = (т) => (т && typeof т === 'object' ? { chatsMap: т.chatsMap, phone: т.phone } : undefined);
+  return {
+    scene: { 'Дата': сц['Дата'], Dt: сц.Dt, 'Время': сц['Время'], T: сц.T, 'Погода': сц['Погода'] },
+    user: мини(d.user), characters: Array.isArray(d.characters) ? d.characters.map(мини) : undefined,
+    chatsMap: d.chatsMap, phone: d.phone, phone2: второй(d.phone2), playerPhone: второй(d.playerPhone),
+    world: d.world ? { rumors: d.world.rumors, comments: d.world.comments } : undefined,
+    letters: d.letters, satchel: d.satchel,
+  };
+}
+function запомнитьВыжимку(k, в) {
+  выжимки.delete(k);
+  выжимки.set(k, в);
+  const предел = Math.max(1500, глубинаТелефона() * 2);
+  while (выжимки.size > предел) выжимки.delete(выжимки.keys().next().value);
+}
+// undefined — ход ещё не разобран (догрузит прогретьТелефон), null — телефона в нём нет.
+function телефонХода(mes, { сразу = false } = {}) {
+  const raw = развернутьHUD(текст(mes && mes.mes));
+  // Без «HUD» в тексте блока нет.
+  if (!raw || !/hud/i.test(raw)) return null;
+  const k = ключСообщения(mes, raw), было = выжимки.get(k);
+  if (было !== undefined) return было;
+  const целиком = кэш.взять(k);
+  if (целиком === undefined && !сразу) return undefined;
+  const в = выжатьТелефон(целиком !== undefined ? целиком : разобратьХод(mes));
+  запомнитьВыжимку(k, в);
+  return в;
+}
+/** Телефон, кошелёк и дата хода без полного разбора — банку (bank-feed.js) и другим, кто листает весь чат. */
+export const ходТелефона = (mes) => {
+  const было = телефонХода(mes);
+  return было !== undefined ? было : телефонХода(mes, { сразу: true });
+};
+// Столько дальних ходов карточка разберёт сама, не дожидаясь прогрева.
+const РАЗОБРАТЬ_СРАЗУ = 12;
+let прогревТелефона = null, ещёРаз = false;
+/**
+ * Дальние ходы для телефона — заранее: из базы, недостающие — в отдельном
+ * потоке. Возвращает, сколько ходов добавлено. Карточки, собранные раньше,
+ * перерисует index.js по событию hud:phone-warm.
+ */
+export function прогретьТелефон(chat) {
+  if (прогревТелефона) { ещёРаз = true; return прогревТелефона; }
+  прогревТелефона = (async () => {
+    let всего = 0;
+    do { ещёРаз = false; всего += await греть(chat); chat = чатТаверны() || chat; } while (ещёРаз);
+    return всего;
+  })().catch((e) => { console.debug('[TavernOS HUD] прогрев телефона:', e); return 0; }).finally(() => { прогревТелефона = null; });
+  return прогревТелефона;
+}
+const чатТаверны = () => { try { const ч = window.SillyTavern?.getContext?.()?.chat; return Array.isArray(ч) ? ч : null; } catch (_) { return null; } };
+async function греть(chat) {
+  const глубина = глубинаТелефона();
+  if (!Array.isArray(chat) || глубина <= глубинаСписков()) return 0;
+  const нужно = new Map();
+  // Запас — карточкам чуть выше последней.
+  for (const mes of chat.slice(-(глубина + 40)).reverse()) {
+    if (телефонХода(mes) !== undefined) continue;
+    const raw = развернутьHUD(текст(mes && mes.mes));
+    нужно.set(ключСообщения(mes, raw), raw);
+  }
+  if (!нужно.size) return 0;
+  const всего = нужно.size;
+  const готово = await readSummaries([...нужно.keys()].map(k => 'т:' + k));
+  готово.forEach((с, к) => { const k = к.slice(2); try { запомнитьВыжимку(k, JSON.parse(с)); нужно.delete(k); } catch (_) { /* разберём заново */ } });
+  const остались = [...нужно];
+  for (let i = 0; i < остались.length; i += ПАЧКА_ПОТОКА) {
+    const пачка = остались.slice(i, i + ПАЧКА_ПОТОКА).filter(([k]) => !выжимки.has(k));
+    if (!пачка.length) continue;
+    const ответ = await разобратьВПотоке(пачка);
+    let пары = ответ && !ответ.ошибка && Array.isArray(ответ.ответ) ? ответ.ответ : null;
+    if (!пары) {
+      // Потока нет — по одному, с передышками: страница не замирает.
+      пары = [];
+      for (const [k, raw] of пачка) {
+        let d = null;
+        try { const блок = extractHudBlock(raw); d = блок ? normalizeJSONData(parseHUDComplex(блок)) : null; } catch (_) { d = null; }
+        пары.push([k, d]);
+        await new Promise(r => setTimeout(r, 0));
+      }
+    }
+    const наЗапись = [];
+    for (const [k, d] of пары) { const в = выжатьТелефон(d); запомнитьВыжимку(k, в); наЗапись.push(['т:' + k, JSON.stringify(в)]); }
+    void writeSummaries(наЗапись);
+  }
+  try { document.dispatchEvent(new CustomEvent('hud:phone-warm', { detail: { добавлено: всего } })); } catch (_) { /* не в браузере */ }
+  return всего;
+}
+
 // --- Фоновый прогрев истории --------------------------------------------------
 // При открытии чата прошлые ходы разбираем заранее: сперва берём сохранённое
 // в IndexedDB, недостающее отдаём в отдельный поток (parse-worker.js). Когда
@@ -278,6 +388,7 @@ let очередьПрогрева = Promise.resolve();
 /** Разобрать прошлые ходы чата заранее. Возвращает, сколько ходов добавлено в кэш. */
 export function прогретьИсторию(chat) {
   очередьПрогрева = очередьПрогрева.then(() => прогреть(chat)).catch((e) => { console.debug('[TavernOS HUD] прогрев истории:', e); return 0; });
+  void очередьПрогрева.then(() => прогретьТелефон(chat));
   return очередьПрогрева;
 }
 
@@ -345,21 +456,40 @@ const значимые = (s) => new Set(ключ(s).replace(/[^\p{L}\p{N} ]/gu, 
 const ДОЛЯ_ТОЙ_ЖЕ_МИНУТЫ = .4;
 const минуты = (метка) => { const m = String(метка || '').match(/(\d{1,2}):(\d{2})$/); return m ? +m[1] * 60 + +m[2] : null; };
 const СЛУХОВ_В_ТЕЛЕФОНЕ = 10;
+const ЗДОРОВЬЯ = 150;
+// Своё число у телефона — всё, что нашлось, без пределов.
+const пределыТелефона = (предел, пределСообщений) => (телефонСвоимЧислом()
+  ? { записей: Infinity, сообщений: Infinity, слухов: Infinity, здоровья: Infinity }
+  : { записей: предел, сообщений: пределСообщений, слухов: СЛУХОВ_В_ТЕЛЕФОНЕ, здоровья: ЗДОРОВЬЯ });
+// Непрочитанное из хода глубже «Ходов назад» — уже не новость: иначе телефон
+// звенел бы уведомлениями трёхсотого хода. Вернётся свежий ход с этой строкой —
+// пометку возьмём из него (свежийСтатус).
+const давноПрочитано = (msgs) => (Array.isArray(msgs) ? msgs.map(m => {
+  const ч = String(m ?? '').split('|');
+  if (ч.length < 2 || !/unread|не\s*прочитан/i.test(m)) return m;
+  return [ч[0], ...ч.slice(1).map(x => (/^\s*(?:unread|не\s*прочитан\p{L}*)\s*$/iu.test(x) ? ' Read' : x))].join('|');
+}) : msgs);
 // Списки, собранные из нескольких ходов: «вчера» без даты сцены в них у каждого хода своё.
 const склеенные = new WeakSet();
+// Списки без времени, где повторов точно нет: склейка следующего хода проверяет
+// только новые строки. Слухов за весь чат — сотни, и сверка каждой с каждой на
+// каждом ходе была самой долгой частью телефона.
+const безПовторов = new WeakSet();
 // игрок — ключи строк, которые игрок вписал в ✎ на ходу «новое» (строкиПравок):
 // такая строка побеждает совпавшую старую, даже если та длиннее.
 // сцена — дата и часы сцены хода «новое» (точкаСцены): от них дни его строк.
 // прошлый — ключи строк предыдущего хода: «08:00 - завтрак» на другой день, если
 // модель не списала его из прошлого HUD, — новый завтрак, а не тот же.
 function склеитьСтроки(старое, новое, предел, { поВремени = false, игрок = null, сцена = null, прошлый = null } = {}) {
-  const out = [];
   const изСтарого = (старое || []).length, сырые = [...(старое || []), ...(новое || [])];
   const все = (поВремени ? [...(старое || []), ...(сцена ? привязать(новое || [], сцена) : новое || [])] : сырые).map((v, n) => {
     const s = текст(v);
     if (!s) return null;
     return поВремени ? разобратьПометку(s, n >= изСтарого ? текст(сырые[n]) : null) : { s, k: ключ(s), полная: ключ(s), день: '', час: '', числом: false, суть: ключ(s) };
   });
+  const проверено = !поВремени && !!старое && безПовторов.has(старое);
+  const out = проверено ? все.slice(0, изСтарого) : [];
+  let чисто = true;
   const найти = (н) => out.findIndex(o => {
     if (прошлый && н.сегодня && одинДень(o.день, н.день) === false && !прошлый.has(н.k) && o.суть === н.суть) return false;
     if (o.k === н.k || o.полная === н.полная) return true;
@@ -389,7 +519,7 @@ function склеитьСтроки(старое, новое, предел, { п
     return out.length;
   };
   for (const [n, н] of все.entries()) {
-    if (!н) continue;
+    if (!н || (проверено && n < изСтарого)) continue;
     const своё = !!игрок && n >= изСтарого && игрок.has(н.k);
     const i = найти(н);
     if (i === -1) { out.splice(n >= изСтарого && н.час ? место(n, н) : out.length, 0, н); continue; }
@@ -399,6 +529,7 @@ function склеитьСтроки(старое, новое, предел, { п
     // «21:40» прошлого хода — «вчера, 21:40» в новом: слово модели вернее дня, найденного нами.
     const деньНовой = н.числом || !o.день || (н.день && !разъять(н.s) && !!разъять(o.s));
     const s = новая ? (деньНовой ? н.s : сДнёмОт(o.s, н.s)) : (деньНовой && н.день ? сДнёмОт(н.s, o.s) : o.s);
+    if (новая && (н.k !== o.k || н.суть !== o.суть)) чисто = false;
     if (новая || s !== o.s) out[i] = поВремени ? { ...разобратьПометку(s), k: новая ? н.k : o.k } : н;
   }
   // Событие, дописанное задним числом («00:48» после «01:07»), встаёт на своё
@@ -413,7 +544,7 @@ function склеитьСтроки(старое, новое, предел, { п
   }
   // Строки с датой — по датам: в хвосте нового хода лежат и прошлые дни.
   const строки = out.map(o => o.s);
-  if (!поВремени) return строки.slice(-предел);
+  if (!поВремени) { const итог = строки.slice(-предел); if (чисто) безПовторов.add(итог); return итог; }
   const итог = отСтарых(строки, false).slice(-предел);
   склеенные.add(итог);
   return итог;
@@ -423,7 +554,7 @@ function склеитьСтроки(старое, новое, предел, { п
 // «Кто -> Кому: текст | время | статус», и всё, кроме текста и времени,
 // модель пишет от хода к ходу по-разному.
 const ДЛИННОЕ = 40;
-function разобратьСообщение(строка) {
+const разобратьСообщение = сПамятью((строка) => {
   const части = String(строка).split('|');
   let главная = части[0].replace(/^(?:M|Msg|Сообщение|Chat|Чат):\s*/i, '').trim();
   // Только часы: у одного и того же сообщения в разных ходах дата
@@ -434,7 +565,7 @@ function разобратьСообщение(строка) {
   if (вКонце) { главная = главная.slice(0, вКонце.index); if (!время) время = вКонце[1]; }
   const m = главная.match(/^([^:]+?)(?:\s*(?:->|→)\s*([^:]+))?:\s*([\s\S]*)$/);
   return { тело: ключ(m ? (m[3] || '') : главная), время };
-}
+}, 20000);
 
 // Пометка о прочтении — из свежего хода. Сообщение, бывшее «Unread», модель
 // в следующих ходах пишет «Read», а склейка держала первую строку целиком:
@@ -448,17 +579,26 @@ export function свежийСтатус(старая, новая) {
   return [...с.slice(0, 2), ...н.slice(2)].join('|');
 }
 
+// Склеенная переписка → её разобранные сообщения. Ходов бывает на весь чат
+// (phone-depth.js), и на каждом сверять все прежние сообщения между собой —
+// полсекунды на карточку. Список поменяли снаружи — разбираем заново.
+const разобранныеПереписки = new WeakMap();
+const готовая = (список) => { const р = разобранныеПереписки.get(список); return р && р.length === список.length && р.every((п, i) => п.строка === список[i]) ? р : null; };
 // Сообщения переписки: повторы и дописанные варианты сводим в один.
 // игрок — «тело|часы» сообщений, которые игрок поправил в ✎ на ходу «новое»
 // (сообщенияПравок): его строка заменяет старую целиком — со временем и текстом.
 function склеитьСообщения(старое, новое, предел, игрок = null) {
-  const принятые = [];
+  // Уже склеенное заново не сверяем: повторов в нём нет (разобранныеПереписки).
+  if (!(старое && старое.length) && !игрок && новое && новое.length <= предел && готовая(новое)) return новое;
   const изСтарого = (старое || []).length;
-  for (const [n, v] of [...(старое || []), ...(новое || [])].entries()) {
+  const было = изСтарого ? готовая(старое) : null;
+  const принятые = было ? было.slice() : [];
+  let чисто = true;
+  for (const [n, v] of (было ? новое || [] : [...(старое || []), ...(новое || [])]).entries()) {
     const s = текст(v);
     if (!s) continue;
     const { тело, время } = разобратьСообщение(s);
-    const своё = !!игрок && n >= изСтарого && игрок.has(тело + '|' + время);
+    const своё = !!игрок && (было || n >= изСтарого) && игрок.has(тело + '|' + время);
     // Текста не разобрали — сравниваем по всей строке, как раньше.
     if (!тело) {
       if (!принятые.some(p => p.полная === ключ(s))) принятые.push({ строка: s, тело: '', время: '', полная: ключ(s) });
@@ -470,18 +610,20 @@ function склеитьСообщения(старое, новое, предел
       if (!п.тело) continue;
       const тоЖеВремя = п.время === время;
       if (п.тело === тело && (тоЖеВремя || тело.length >= ДЛИННОЕ)) {
-        if (своё) принятые[i] = { строка: s, тело, время, полная: ключ(s) }; else п.строка = свежийСтатус(п.строка, s);
+        if (своё) { принятые[i] = { строка: s, тело, время, полная: ключ(s) }; чисто = false; } else принятые[i] = { ...п, строка: свежийСтатус(п.строка, s) };
         решено = true; break;
       }
       if (!тоЖеВремя) continue;
       // Один текст начинает другой — это тот же дописанный кусок. Укороченный
       // игроком — его: прежний длинный не возвращается.
-      if (тело.startsWith(п.тело) || своё && п.тело.startsWith(тело)) { принятые[i] = { строка: s, тело, время, полная: ключ(s) }; решено = true; break; }
-      if (п.тело.startsWith(тело)) { п.строка = свежийСтатус(п.строка, s); решено = true; break; }
+      if (тело.startsWith(п.тело) || своё && п.тело.startsWith(тело)) { принятые[i] = { строка: s, тело, время, полная: ключ(s) }; чисто = false; решено = true; break; }
+      if (п.тело.startsWith(тело)) { принятые[i] = { ...п, строка: свежийСтатус(п.строка, s) }; решено = true; break; }
     }
     if (!решено) принятые.push({ строка: s, тело, время, полная: ключ(s) });
   }
-  return принятые.slice(-предел).map(п => п.строка);
+  const остались = принятые.slice(-предел), итог = остались.map(п => п.строка);
+  if (чисто) разобранныеПереписки.set(итог, остались);
+  return итог;
 }
 
 // Список объектов с опознавательным полем. Свежая запись побеждает: модель
@@ -744,18 +886,24 @@ function очищенноеВЧатах(правки) {
 // (другой владелец, настройка «того, за кем сюжет»): его переписки,
 // контакты, заметки и журналы в этот телефон не идут. правки — правки ✎
 // этого хода (см. выше), null — нет.
-function наложить(накоплено, ход, предел, пределСообщений, { безТелефона = false, правки = null, контакты = null } = {}) {
+// части: 'телефон' — только телефон и шкатулка (ход глубже «Ходов назад»),
+// 'память' — всё, кроме них (ход глубже телефона). тп — пределы телефона.
+function наложить(накоплено, ход, предел, пределСообщений, { безТелефона = false, правки = null, контакты = null, части = '', тп = null } = {}) {
   const out = накоплено;
+  const п = тп || { записей: предел, сообщений: пределСообщений, слухов: СЛУХОВ_В_ТЕЛЕФОНЕ, здоровья: ЗДОРОВЬЯ };
+  const сТелефоном = части !== 'память', сПамятью_ = части !== 'телефон';
+  if (!сТелефоном) безТелефона = true;
   // Сообщения прошлого хода датируются его собственным днём: «08:30» там
   // значило тот день, а «вчера» отсчитывалось от него. Ход не трогаем —
   // он лежит в кэше разбора, — а работаем с копиями.
   const дата = (ход.scene && (ход.scene['Дата'] || ход.scene.Dt)) || '';
   const сДатой = (msgs) => Array.isArray(msgs) ? msgs.map(m => проставитьДень(m, дата)) : msgs;
   const чаты = {};
-  if (!безТелефона) for (const [имя, чат] of Object.entries(ход.chatsMap || {})) чаты[имя] = { ...чат, messages: сДатой(чат && чат.messages) };
+  if (!безТелефона) for (const [имя, чат] of Object.entries(ход.chatsMap || {})) чаты[имя] = { ...чат, messages: сДатой(части === 'телефон' ? давноПрочитано(чат && чат.messages) : чат && чат.messages) };
   const перехваты = (ход.intercepts || []).map(п => ({ ...п, messages: сДатой(п && п.messages) }));
   const чатыИгрока = правки ? { сообщения: сообщенияПравок(правки, 'cm'), ...(очищенноеВЧатах(правки) || {}) } : null;
-  out.chatsMap = склеитьЧаты(out.chatsMap, чаты, предел, пределСообщений, чатыИгрока);
+  out.chatsMap = склеитьЧаты(out.chatsMap, чаты, п.записей, п.сообщений, чатыИгрока);
+  if (сПамятью_) {
   out.intercepts = склеитьПерехваты(out.intercepts, перехваты, предел, пределСообщений, правки ? сообщенияПравок(правки, 'tp') : null);
 
   const пам = ход.memory || {};
@@ -764,37 +912,40 @@ function наложить(накоплено, ход, предел, предел
   out.memory.important = склеитьСтроки(out.memory.important, пам.important, предел, { игрок: строкиПравок(правки, 'me.fct') });
   out.memory.secrets = склеитьОбъекты(out.memory.secrets, пам.secrets, s => s.fact, предел);
   out.memory.guns = склеитьРужья(out.memory.guns, пам.guns, предел);
+  }
 
   const тел = безТелефона ? {} : ход.phone || {};
   const телИгрока = правки && !безТелефона ? правки : null;
   // Контакты второго телефона и телефона игрока правятся по своему пути
   // (phx.phn.ct, phu.phn.ct): контакты — { правки, префикс } того хода.
   const пк = контакты && !безТелефона ? контакты : { правки: телИгрока, префикс: 'phn' };
-  out.phone.contacts = склеитьОбъекты(out.phone.contacts, тел.contacts, c => c.name || c['Имя'], предел, ['realName', 'whoIs'],
+  out.phone.contacts = склеитьОбъекты(out.phone.contacts, тел.contacts, c => c.name || c['Имя'], п.записей, ['realName', 'whoIs'],
     очищенноеИгроком(пк.правки, пк.префикс + '.ct', { realName: 'rn', whoIs: 'wh' }, x => x.n || x.name, x => x.name || x['Имя']));
-  out.phone.notes = склеитьОбъекты(out.phone.notes, тел.notes, x => x.title || x.text, предел);
-  out.phone.gallery = склеитьОбъекты(out.phone.gallery, тел.gallery, x => x.title || x.desc, предел);
-  out.phone.maps = склеитьОбъекты(out.phone.maps, тел.maps, x => x.place || x.title, предел);
-  out.phone.calendar = склеитьКалендарь(out.phone.calendar, тел.calendar, предел,
+  out.phone.notes = склеитьОбъекты(out.phone.notes, тел.notes, x => x.title || x.text, п.записей);
+  out.phone.gallery = склеитьОбъекты(out.phone.gallery, тел.gallery, x => x.title || x.desc, п.записей);
+  out.phone.maps = склеитьОбъекты(out.phone.maps, тел.maps, x => x.place || x.title, п.записей);
+  out.phone.calendar = склеитьКалендарь(out.phone.calendar, тел.calendar, п.записей,
     очищенноеИгроком(телИгрока, 'phn.cl', { status: 'st', movedFrom: 'wa' }, x => `${текст(x.dt)}|${текст(x.ti)}`, x => `${текст(x.date)}|${текст(x.title)}`));
-  out.phone.search = склеитьСтроки(out.phone.search, тел.search, предел, { игрок: телИгрока && строкиПравок(телИгрока, 'phn.sq') });
+  out.phone.search = склеитьСтроки(out.phone.search, тел.search, п.записей, { игрок: телИгрока && строкиПравок(телИгрока, 'phn.sq') });
+  if (сТелефоном) {
   // Мир пишется раз в сюжетный день: за прошлые дни слухи копим здесь.
-  out.phone.rumors = склеитьСтроки(out.phone.rumors, ход.world && ход.world.rumors, СЛУХОВ_В_ТЕЛЕФОНЕ, { игрок: строкиПравок(правки, 'wd.rm') });
-  out.phone.cityTalk = склеитьСтроки(out.phone.cityTalk, ход.world && ход.world.comments, СЛУХОВ_В_ТЕЛЕФОНЕ, { игрок: строкиПравок(правки, 'wd.com') });
+  out.phone.rumors = склеитьСтроки(out.phone.rumors, ход.world && ход.world.rumors, п.слухов, { игрок: строкиПравок(правки, 'wd.rm') });
+  out.phone.cityTalk = склеитьСтроки(out.phone.cityTalk, ход.world && ход.world.comments, п.слухов, { игрок: строкиПравок(правки, 'wd.com') });
+  }
   // Журнал звонков: [CALL: …] из переписок каждого хода. Переписка держит
   // последние N сообщений, и старые звонки из неё уходят, — журнал хранит
   // их отдельно. Первое появление главнее: оно знает день точнее.
-  out.phone.callLog = склеитьЗвонки(out.phone.callLog, звонкиИзЧатов(чаты), Math.max(предел, 100));
+  out.phone.callLog = склеитьЗвонки(out.phone.callLog, звонкиИзЧатов(чаты), Math.max(п.записей, 100));
   // Часы: сон, шаги и пульс каждого хода — из них «Здоровье» рисует день и неделю.
-  if (!безТелефона) out.phone.healthLog = склеитьЗдоровье(out.phone.healthLog, записьЗдоровья(ход));
+  if (!безТелефона) out.phone.healthLog = склеитьЗдоровье(out.phone.healthLog, записьЗдоровья(ход), п.здоровья);
 
   // Средневековье: письма опознаём по отправителю, адресату и началу текста;
   // свежий ход обновляет статус (было запечатано — стало прочитано).
-  out.letters = склеитьОбъекты(out.letters, ход.letters, x => текст(x.from) + '|' + текст(x.to) + '|' + текст(x.text).slice(0, 40), предел);
-  out.overheard = склеитьОбъекты(out.overheard, ход.overheard, x => текст(x.where) + '|' + текст((x.lines || [])[0]).slice(0, 40), предел);
+  if (сТелефоном) out.letters = склеитьОбъекты(out.letters, ход.letters, x => текст(x.from) + '|' + текст(x.to) + '|' + текст(x.text).slice(0, 40), п.записей);
+  if (сПамятью_) out.overheard = склеитьОбъекты(out.overheard, ход.overheard, x => текст(x.where) + '|' + текст((x.lines || [])[0]).slice(0, 40), предел);
   const шк = ход.satchel || {};
-  for (const [поле, кл] of [['notes', x => x.title || x.text], ['maps', x => x.place], ['calendar', x => текст(x.date) + '|' + текст(x.title)], ['documents', x => x.title || x.text], ['keepsakes', x => x.title]]) {
-    out.satchel[поле] = поле === 'calendar' ? склеитьКалендарь(out.satchel[поле], шк[поле], предел) : склеитьОбъекты(out.satchel[поле], шк[поле], кл, предел);
+  if (сТелефоном) for (const [поле, кл] of [['notes', x => x.title || x.text], ['maps', x => x.place], ['calendar', x => текст(x.date) + '|' + текст(x.title)], ['documents', x => x.title || x.text], ['keepsakes', x => x.title]]) {
+    out.satchel[поле] = поле === 'calendar' ? склеитьКалендарь(out.satchel[поле], шк[поле], п.записей) : склеитьОбъекты(out.satchel[поле], шк[поле], кл, п.записей);
   }
 
   // Мир сюда не попадает намеренно: новости, слухи, объявления и
@@ -810,13 +961,26 @@ function наложить(накоплено, ход, предел, предел
  * объект: исходный не меняется, чтобы никакие другие потребители данных
  * (сохранение, регенерация) ничего не заметили.
  */
-export function mergeCarryOver(data, messageElement) {
+/* мелко — без своего числа телефона: там, где данные идут в запрос к модели, её ответ не дорожает. */
+export function mergeCarryOver(data, messageElement, опции = {}) {
   // Чей телефон (phone-owner.js): телефон не того владельца в ходе не показываем.
   // Телефон {{user}} при связи с Phone-ST (phone-st-link.js) — его переписки и
   // кошелёк к этому ходу, поверх всего перенесённого.
   // Из телефона персонажа уходят чужие СМС {{user}} (phone-foreign.js).
   const номер = Number(messageElement && messageElement.getAttribute && messageElement.getAttribute('mesid'));
-  return новыеСверху(сДоставкой(сПереводами(сЗеркалом(сPhoneST(телефоныБезЧужого(переносХодов(телефонПоНастройке(data), messageElement)), Number.isInteger(номер) ? номер : Infinity)), Number.isInteger(номер) ? номер : Infinity), номер));
+  return сИменами(новыеСверху(сДоставкой(сПереводами(сЗеркалом(сPhoneST(телефоныБезЧужого(переносХодов(телефонПоНастройке(data), messageElement, опции)), Number.isInteger(номер) ? номер : Infinity)), Number.isInteger(номер) ? номер : Infinity), номер)));
+}
+// Контакты телефона игрока — под именами, которые он им дал (contact-names.js). Последним: всё выше ищет людей по именам из HUD.
+function сИменами(data) {
+  if (!data || typeof data !== 'object') return data;
+  const слить = (старое, новое) => склеитьЧаты(старое, новое, Infinity, Infinity);
+  const свой = (д, где) => {
+    if (!д || typeof д !== 'object' || !(телефонИгрокаЗдесь(где) || владелецИгрок(владелецТелефонаХода(д)))) return д;
+    const contacts = своиКонтакты(д.phone && д.phone.contacts), chatsMap = своиЧаты(д.chatsMap, слить);
+    return contacts === (д.phone && д.phone.contacts) && chatsMap === д.chatsMap ? д : { ...д, chatsMap, phone: { ...д.phone, contacts } };
+  };
+  const итог = свой(data, 'cm'), второй = свой(data.phone2, 'phx');
+  return второй === data.phone2 ? итог : { ...итог, phone2: второй };
 }
 // Оплаты в «В пути», «Еде» и «Товарах» (render/delivery.js) на этом HUD — в
 // кошелёк телефона игрока, до следующего ответа: модель их узнаёт заметкой и
@@ -837,7 +1001,7 @@ function сДоставкой(data, номер) {
   // Как пишет модель: «-3500», без пробелов внутри числа — кошелёк делит по ним.
   const знак = (n) => (n < 0 ? '-' : '+') + String(Math.abs(Math.round(n * 100) / 100));
   const время = (t) => { const м = ((t % 1440) + 1440) % 1440; return String(Math.floor(м / 60)).padStart(2, '0') + ':' + String(м % 60).padStart(2, '0'); };
-  const операции = платежи.map(з => ({ title: з.title, amount: знак(з.amt), time: время(з.t), note: '' })).reverse();
+  const операции = платежи.map(з => ({ title: з.title, amount: знак(з.amt), time: время(з.t), note: '', __доставка: true })).reverse();
   const новый = { ...кош, transactions: [...операции, ...(Array.isArray(кош.transactions) ? кош.transactions : [])], __доставкой: всего };
   if (было !== null) новый.balance = String(Math.round((было + всего) * 100) / 100) + (String(кош.balance).match(/[^\d\s.,+−–-]+\s*$/) || [''])[0].replace(/^(\S)/, ' $1');
   return где === 'phone' ? { ...data, phone: { ...тел, wallet: новый } } : { ...data, phone2: { ...data.phone2, phone: { ...тел, wallet: новый } } };
@@ -887,12 +1051,45 @@ export function новыеСверху(data) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.91.42-species.1';
+export { возрастКДате } from '../age-check.js?v=23.91.43-species.1';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:
 // идём назад, пока перевод ещё есть в переписке хода.
 const ГЛУБИНА_ПЕРЕВОДОВ = 40;
+// Переводы, которые видны только из ходов глубже «Ходов назад» (своё число у
+// телефона): модель давно записала кошелёк с ними, второй раз не прибавляем.
+const переводыХода = new WeakMap();
+function ключиПереводов(ход) {
+  if (!ход) return [];
+  let к = переводыХода.get(ход);
+  if (!к) {
+    к = [];
+    for (const чаты of [ход.chatsMap, ход.phone2 && ход.phone2.chatsMap, ход.playerPhone && ход.playerPhone.chatsMap]) for (const ч of Object.values(чаты || {}))
+      for (const с of Array.isArray(ч && ч.messages) ? ч.messages : []) { const п = подписьПеревода(с, { сВременем: true }); if (п) к.push(п); }
+    переводыХода.set(ход, к);
+  }
+  return к;
+}
+/** Ключи переводов на эту сумму, которые видны к ходу номер, — для пометки «операцию убрали» (index.js). */
+export function переводыКХоду(chat, номер, сумма) {
+  const s = Math.abs(суммаОперации(сумма) ?? NaN), итог = new Set();
+  if (!Array.isArray(chat) || !Number.isFinite(s)) return [];
+  for (let i = Math.max(0, номер - Math.max(глубинаТелефона(), глубинаСписков())); i <= номер && i < chat.length; i++) {
+    // Без перевода в тексте разбирать нечего.
+    if (!/TRANSFER/i.test(String(chat[i]?.mes || '') + JSON.stringify(chat[i]?.extra?.hud_user_chat ?? ''))) continue;
+    for (const к of ключиПереводов(разобратьХод(chat[i]))) if (Math.abs(Number(к.split('|')[1]) - s) < 0.005) итог.add(к);
+  }
+  return [...итог];
+}
+function давниеПереводы(chat, номер) {
+  const от = глубинаТелефона(), до = глубинаСписков(), итог = new Set();
+  if (от <= до || !Array.isArray(chat) || !Number.isFinite(номер)) return итог;
+  const край = Math.max(0, номер - до);
+  for (let i = Math.max(0, номер - от); i < край; i++) for (const к of ключиПереводов(телефонХода(chat[i]))) итог.add(к);
+  if (итог.size) for (let i = край; i <= номер && i < chat.length; i++) for (const к of ключиПереводов(разобратьХод(chat[i]))) итог.delete(к);
+  return итог;
+}
 function сПереводами(data, номер) {
   if (!data || settings.walletTransfers === false || !полеВкл(settings, 'ui.xfer.wallet')) return data;
   let chat = null;
@@ -909,31 +1106,44 @@ function сПереводами(data, номер) {
     if (!/\.wl$/.test(з.код)) return false;
     try { const до = JSON.parse(з.было), после = JSON.parse(з.стало); return текст(до && до.bl) !== текст(после && после.bl); } catch (_) { return false; }
   });
+  // Операцию с этим переводом игрок из банка убрал (edit-copies.js) — сама она не возвращается.
+  // Где в том ходе лежал телефон, не важно: модель меняет их местами, а «Чей телефон» переключают.
+  const убрана = (j, п) => ['', 'phx.', 'phu.'].some(где => правкиПрефикса(j, '', где + 'phn.wl.trx', chat).some(з => {
+    if (!/(?:^|\.)trx\.убрано /.test(з.код)) return false;
+    // Новый перевод на ту же сумму — другие деньги: убраны только те, что были в переписке тогда.
+    if (Array.isArray(з.переводы) && !з.переводы.includes(п.ключ)) return false;
+    try { return естьОперация({ transactions: [{ amount: JSON.parse(з.было).am }] }, п); } catch (_) { return false; }
+  }));
   const подтверждено = (сторона, сейчас) => (п) => {
     if (!Array.isArray(chat) || !Number.isFinite(номер)) return false;
+    if (номер < chat.length && убрана(номер, п)) return true;
     if (номер < chat.length && правленБаланс(номер, сторона)) return true;
     let новее = суммаОперации(сейчас && сейчас.balance);
-    for (let j = Math.min(номер, chat.length) - 1, n = 0; j >= 0 && n < ГЛУБИНА_ПЕРЕВОДОВ; j--) {
+    // Ближние ходы перевод могут уже не повторять: идём до хода, где он был, и только за ним останавливаемся.
+    let встречался = ключиХода(chat.length > номер ? разобратьХод(chat[номер]) : null).has(п.ключ);
+    for (let j = Math.min(номер, chat.length) - 1, n = 0; j >= 0 && n < Math.max(ГЛУБИНА_ПЕРЕВОДОВ, глубинаСписков()); j--) {
       const ход = разобратьХод(chat[j]);
       if (!ход) continue;
       n++;
       const кош = кошелёкХода(ход, сторона);
       const старее = суммаОперации(кош && кош.balance);
       if (новее !== null && старее !== null && Math.abs((новее - старее) - п.знак * п.сумма) < 0.005) return true;
-      if (!ключиХода(ход).has(п.ключ)) break;
-      if (естьОперация(кош, п) || правленБаланс(j, сторона)) return true;
+      if (ключиХода(ход).has(п.ключ)) встречался = true;
+      else if (встречался) break;
+      if (естьОперация(кош, п) || правленБаланс(j, сторона) || убрана(j, п)) return true;
       новее = старее;
     }
     return false;
   };
+  const давние = давниеПереводы(chat, номер), свежие = (п) => !давние.has(п.ключ);
   let итог = data;
   if (data.phone && typeof data.phone === 'object') {
-    const п = переводыТелефона(data.chatsMap, data.phone.owner);
+    const п = переводыТелефона(data.chatsMap, data.phone.owner).filter(свежие);
     if (п.length) { const к = кошелёкСПереводами(data.phone.wallet, п, подтверждено('phone', data.phone.wallet)); if (к !== data.phone.wallet) итог = { ...итог, phone: { ...data.phone, wallet: к } }; }
   }
   const т2 = data.phone2 && data.phone2.phone;
   if (т2 && typeof т2 === 'object') {
-    const п = переводыТелефона(data.phone2.chatsMap, т2.owner);
+    const п = переводыТелефона(data.phone2.chatsMap, т2.owner).filter(свежие);
     if (п.length) { const к = кошелёкСПереводами(т2.wallet, п, подтверждено('phone2', т2.wallet)); if (к !== т2.wallet) итог = { ...итог, phone2: { ...data.phone2, phone: { ...т2, wallet: к } } }; }
   }
   return итог;
@@ -947,8 +1157,9 @@ function сЗеркалом(data) {
   // «THE WARDENS  Felix Rothwell» — приставка карточки, в переписке он просто Felix Rothwell.
   return зеркалоДвухТелефонов(data, { игрок: имяИгрока(), персонаж: имяБезПриставки(персонаж) });
 }
-function переносХодов(data, messageElement) {
-  if (!data || settings.carryOver === false) return data;
+function переносХодов(data, messageElement, { мелко = false } = {}) {
+  const ходов = глубинаСписков(), ходовТелефона = мелко ? ходов : глубинаТелефона();
+  if (!data || !(ходов || ходовТелефона)) return data;
 
   const индекс = Number(messageElement && messageElement.getAttribute('mesid'));
   if (!Number.isInteger(индекс) || индекс <= 0) return data;
@@ -960,10 +1171,9 @@ function переносХодов(data, messageElement) {
   } catch (_) { chat = Array.isArray(window.chat) ? window.chat : null; }
   if (!chat || !chat.length) return data;
 
-  const ходов = Math.max(0, Math.min(200, Number(settings.carryTurns ?? 20)));
-  if (!ходов) return data;
   const предел = Math.max(1, Math.min(200, Number(settings.carryMaxItems ?? 30)));
   const пределСообщений = Math.max(1, Math.min(500, Number(settings.carryMaxMessages ?? 60)));
+  const тп = мелко ? null : пределыТелефона(предел, пределСообщений);
 
   // Накопитель начинаем пустым и катим по ходам от старых к текущему.
   const накоплено = {
@@ -980,14 +1190,24 @@ function переносХодов(data, messageElement) {
   // хода — из него самого, а если телефона в ходе нет — из последнего хода,
   // где он был: вкладка показывает тот телефон, без чужих переписок.
   const прошлые = [];
-  for (let i = начало; i < индекс && i < chat.length; i++) прошлые.push([i, разобратьХод(chat[i])]);
+  // Глубже «Ходов назад» — только телефон, из выжимки (телефонХода). Неразобранного
+  // мало — разбираем сразу, много — отдаём потоку и перерисуем карточку потом.
+  const началоТелефона = Math.max(0, индекс - ходовТелефона);
+  let неГотово = 0;
+  for (let i = началоТелефона; i < начало && i < chat.length; i++) if (телефонХода(chat[i]) === undefined) неГотово++;
+  for (let i = Math.min(начало, началоТелефона); i < индекс && i < chat.length; i++) {
+    const ход = i >= начало ? разобратьХод(chat[i]) : телефонХода(chat[i], { сразу: неГотово <= РАЗОБРАТЬ_СРАЗУ });
+    if (ход !== undefined) прошлые.push([i, ход]);
+  }
+  if (неГотово > РАЗОБРАТЬ_СРАЗУ) void прогретьТелефон(chat);
+  const телефонные = прошлые.filter(([i]) => i >= началоТелефона);
   // При телефоне {{user}} (настройка «Чей телефон») — тоже: у {{user}} и у
   // персонажа телефоны разные, и ход с чужим владельцем в этот не идёт.
   const своиТелефоны = телефонВОтсутствие() !== 'char' || чейТелефон() !== 'char';
   let владелецСейчас = своиТелефоны ? владелецТелефонаХода(data) : '';
   if (своиТелефоны && !владелецСейчас) {
     // Телефон не того владельца по настройке «Чей телефон» владельцем этого не считается.
-    for (let j = прошлые.length - 1; j >= 0 && !владелецСейчас; j--) { const в = прошлые[j][1] ? владелецТелефонаХода(прошлые[j][1]) : ''; владелецСейчас = основнойНеПоНастройке(в) ? '' : в; }
+    for (let j = телефонные.length - 1; j >= 0 && !владелецСейчас; j--) { const в = телефонные[j][1] ? владелецТелефонаХода(телефонные[j][1]) : ''; владелецСейчас = основнойНеПоНастройке(в) ? '' : в; }
   }
   const чужойТелефон = (ход) => {
     // Телефон не того владельца по настройке «Чей телефон» — всегда чужой:
@@ -1036,29 +1256,32 @@ function переносХодов(data, messageElement) {
   for (const [i, прошлый] of прошлые) {
     if (!прошлый) continue;
     былиПрошлые = true;
+    const части = i < начало ? 'телефон' : i < началоТелефона ? 'память' : '';
     // Флешбэк и настоящее (story-time.js) — разные куски времени: телефон,
     // письма, маршрут и таймлайн дня из одного в другой не переходят. Факты —
     // важное и секреты — правда в обоих: это было.
     if (!тотЖеПоток(индекс, i, chat)) {
+      if (части === 'телефон') continue;
       const пам = прошлый.memory || {};
-      наложить(накоплено, { memory: { important: пам.important, secrets: пам.secrets } }, предел, пределСообщений, { безТелефона: true });
+      наложить(накоплено, { memory: { important: пам.important, secrets: пам.secrets } }, предел, пределСообщений, { безТелефона: true, части: 'память' });
       continue;
     }
-    отметитьСлухи(прошлый, i);
+    if (части !== 'память') отметитьСлухи(прошлый, i);
     const чужой = чужойТелефон(прошлый);
     const свойОсновной = чейТелефон() === 'user';
     const ход = свойОсновной && !чужой ? { ...прошлый, phone: { ...прошлый.phone, owner: владелецСейчас } } : прошлый;
-    наложить(накоплено, ход, предел, пределСообщений, { безТелефона: чужой, правки: правкиХода(i) });
-    if (свойОсновной && чужой) {
+    наложить(накоплено, ход, предел, пределСообщений, { безТелефона: чужой, правки: правкиХода(i), части, тп });
+    if (части !== 'память' && свойОсновной && чужой) {
       const часы = прошлый.phone2 && владелецИгрок(владелецТелефонаХода(прошлый.phone2)) ? прошлый.phone2.phone : {};
       накоплено.phone.healthLog = склеитьЗдоровье(накоплено.phone.healthLog,
-        записьЗдоровья({ user: прошлый.user, scene: прошлый.scene, phone: { ...часы, owner: владелецСейчас } }));
+        записьЗдоровья({ user: прошлый.user, scene: прошлый.scene, phone: { ...часы, owner: владелецСейчас } }), (тп || { здоровья: ЗДОРОВЬЯ }).здоровья);
     }
     // Телефон нынешнего владельца мог быть в том ходе вторым (phx, «оба»).
     const второй = свойОсновной && прошлый.playerPhone ? прошлый.playerPhone : прошлый.phone2;
-    if (владелецСейчас && второй && namesLikelySame(владелецТелефонаХода(второй), владелецСейчас) && чужой)
+    if (части !== 'память' && владелецСейчас && второй && namesLikelySame(владелецТелефонаХода(второй), владелецСейчас) && чужой)
       наложить(накоплено, { scene: прошлый.scene, user: прошлый.user, characters: прошлый.characters, chatsMap: второй.chatsMap || {}, phone: второй.phone || {} }, предел, пределСообщений,
-        { контакты: { правки: правкиХода(i), префикс: второй === прошлый.playerPhone ? 'phu.phn' : 'phx.phn' } });
+        { контакты: { правки: правкиХода(i), префикс: второй === прошлый.playerPhone ? 'phu.phn' : 'phx.phn' }, части, тп });
+    if (части === 'телефон') continue;
     копитьВоспоминания(воспоминания, прошлый);
     копитьДень(прошлый, i);
   }
@@ -1068,7 +1291,7 @@ function переносХодов(data, messageElement) {
 
   // Текущий ход кладём последним: его значения главнее.
   отметитьСлухи(data, индекс);
-  наложить(накоплено, data, предел, пределСообщений, { правки: правкиХода(индекс) });
+  наложить(накоплено, data, предел, пределСообщений, { правки: правкиХода(индекс), тп });
 
   const итог = { ...data };
   // Списки подменяем только там, где после склейки что-то есть: пустой
@@ -1122,8 +1345,8 @@ function переносХодов(data, messageElement) {
     // прислала: копится из прошлых ходов, где он был вторым или основным.
     const игрок = имяИгрока() || '{{user}}';
     const свой = data.phone2 && typeof data.phone2 === 'object' ? data.phone2 : { chatsMap: {}, phone: { owner: игрок } };
-    итог.phone2 = второйТелефонСПрошлым({ ...data, phone2: свой }, прошлые, предел, пределСообщений, итог.phone, игрок, правкиХода, индекс);
-  } else if (data.phone2 && typeof data.phone2 === 'object') итог.phone2 = второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, итог.phone, '', правкиХода, индекс);
+    итог.phone2 = второйТелефонСПрошлым({ ...data, phone2: свой }, телефонные, предел, пределСообщений, итог.phone, игрок, правкиХода, индекс, тп, начало);
+  } else if (data.phone2 && typeof data.phone2 === 'object') итог.phone2 = второйТелефонСПрошлым(data, телефонные, предел, пределСообщений, итог.phone, '', правкиХода, индекс, тп, начало);
   // Мир остаётся таким, каким его прислал текущий ход.
   return итог;
 }
@@ -1131,7 +1354,7 @@ function переносХодов(data, messageElement) {
 // Телефон того, за кем идёт сюжет: копим ходы, где телефон того же владельца
 // был вторым (phx) или основным (настройка «того, за кем сюжет» раньше).
 // Телефон {{char}} сюда не попадает, его переписки — тоже.
-function второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, основной, владелец = '', правкиХода = null, индекс = null) {
+function второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, основной, владелец = '', правкиХода = null, индекс = null, тп = null, начало = 0) {
   // Правки ✎ контактов этого телефона в ходе i: путь — где он в том ходе лежал.
   const контактыХода = (i, префикс) => (правкиХода && Number.isInteger(i) ? { правки: правкиХода(i), префикс } : null);
   const кто = владелецТелефонаХода(data.phone2) || владелец;
@@ -1151,10 +1374,10 @@ function второйТелефонСПрошлым(data, прошлые, пре
     if (тел || владелецИгрок(кто)) наложить(накоплено, {
       scene: ход.scene, user: ход.user, characters: ход.characters,
       chatsMap: тел?.chatsMap || {}, phone: { ...тел?.phone, owner: кто },
-    }, предел, пределСообщений, { контакты: префикс ? контактыХода(i, префикс) : null });
+    }, предел, пределСообщений, { контакты: префикс ? контактыХода(i, префикс) : null, части: i < начало ? 'телефон' : '', тп });
   }
   наложить(накоплено, { scene: data.scene, characters: data.characters, user: data.user, chatsMap: data.phone2.chatsMap || {}, phone: { ...data.phone2.phone, owner: кто } }, предел, пределСообщений,
-    { контакты: контактыХода(индекс, 'phx.phn') });
+    { контакты: контактыХода(индекс, 'phx.phn'), тп });
   const phone = { ...(data.phone2.phone || {}) };
   for (const поле of ['contacts', 'notes', 'gallery', 'maps', 'calendar', 'search', 'callLog', 'healthLog']) {
     if (накоплено.phone[поле].length) phone[поле] = накоплено.phone[поле];
@@ -1180,7 +1403,7 @@ const ВОСПОМИНАНИЙ = 8;
 // они пропали бы с экрана.
 export const ВОСПОМИНАНИЙ_МОДЕЛИ = 3;
 export const ГЛУБИНА_ВОСПОМИНАНИЙ = 60;
-const кориВоспоминания = (s) => new Set(ключ(s).replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(w => w.length > 3).map(w => w.slice(0, 5)));
+const кориВоспоминания = сПамятью((s) => new Set(ключ(s).replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(w => w.length > 3).map(w => w.slice(0, 5))), 5000);
 function тоЖеВоспоминание(а, б) {
   const А = кориВоспоминания(а), Б = кориВоспоминания(б);
   if (!А.size || !Б.size) return ключ(а) === ключ(б);

@@ -5,8 +5,8 @@
 // Данные и порядок строк — в файле самого вида (render/views-fields.js), цвета и
 // движение — в css/vid-things.css: здесь только формы, без единого цвета.
 
-import { ИКОНКИ } from './view-icons.js?v=23.91.42-species.1';
-import { номераЗапасных, запаснойРяд } from './decor-memory.js?v=23.91.42-species.1';
+import { ИКОНКИ } from './view-icons.js?v=23.91.43-species.1';
+import { номераЗапасных, запаснойРяд } from './decor-memory.js?v=23.91.43-species.1';
 
 const ф = (n) => (Math.round(n * 10) / 10).toString();
 function зерно(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }

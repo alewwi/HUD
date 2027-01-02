@@ -6,9 +6,10 @@
 // lv, inc, bil, trx } }. Последний ход — кошелёк этого HUD как его показывает
 // телефон (с переводами и оплатами доставки).
 
-import { разборХода } from './carryover.js?v=23.91.42-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.42-species.1';
-import { сверка, напоминания, датаСцены as датаСценыЧислом } from './wallet-plan-logic.js?v=23.91.42-species.1';
+import { разборХода, ходТелефона } from './carryover.js?v=23.91.43-species.1';
+import { неМеньшеТелефона } from './phone-depth.js?v=23.91.43-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.43-species.1';
+import { сверка, напоминания, датаСцены as датаСценыЧислом } from './wallet-plan-logic.js?v=23.91.43-species.1';
 
 const ГЛУБИНА = 300;
 const список = (v) => (Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : []);
@@ -23,7 +24,7 @@ const строка = (v) => (v == null ? '' : String(v));
 export function кодыКошелька(w) {
   if (!w || typeof w !== 'object') return {};
   const wl = { bl: строка(w.balance), cu: строка(w.currency), lv: строка(w.level),
-    trx: список(w.transactions).map(т => ({ ti: строка(т.title), am: строка(т.amount), tm: строка(т.time), nte: строка(т.note), ...(т.__phoneST || Number.isInteger(т.__ход) ? { phst: true } : {}) })) };
+    trx: список(w.transactions).map(т => ({ ti: строка(т.title), am: строка(т.amount), tm: строка(т.time), nte: строка(т.note), ...(т.__изПереписки ? { см: т.__изПереписки } : {}), ...(т.__доставка ? { зак: true } : {}), ...(т.__phoneST || Number.isInteger(т.__ход) ? { phst: true } : {}) })) };
   const inc = список(w.income).map(п => ({ ti: строка(п.title), am: строка(п.amount), dd: строка(п.days) }));
   const bil = список(w.bills).map(п => ({ ti: строка(п.title), am: строка(п.amount), dd: строка(п.days), kd: строка(п.kind), ...(п.since ? { sn: строка(п.since) } : {}) }));
   if (inc.length || Array.isArray(w.income)) wl.inc = inc;
@@ -51,12 +52,13 @@ export function ходыКошелька(mesId, владелец, кошелёк
     try { чат = Number.isInteger(mesId) ? (globalThis.SillyTavern?.getContext?.()?.chat || []) : []; } catch (_) { чат = []; }
   }
   if (!Number.isInteger(mesId)) чат = [];
-  for (let j = Math.min(mesId, чат.length) - 1, n = 0; j >= 0 && n < ГЛУБИНА; j--) {
+  const глубина = неМеньшеТелефона(ГЛУБИНА);
+  for (let j = Math.min(mesId, чат.length) - 1, n = 0; j >= 0 && n < глубина; j--) {
     const m = чат[j];
     if (!m || m.is_user) continue;
     n++;
     let d = null;
-    try { d = разборХода(m); } catch (_) { d = null; }
+    try { d = ходТелефона(m); } catch (_) { d = null; }
     const w = d && кошелёкХода(d, владелец);
     const дата = d && d.scene && d.scene['Дата'];
     if (!w || !дата) continue;
@@ -80,7 +82,7 @@ export function ходыКошелька(mesId, владелец, кошелёк
         const m = чат[k];
         if (!m || m.is_user) continue;
         let d = null;
-        try { d = разборХода(m); } catch (_) { d = null; }
+        try { d = ходТелефона(m); } catch (_) { d = null; }
         const дата = d && d.scene && d.scene['Дата'];
         if (дата) return строка(дата);
       }
@@ -120,7 +122,7 @@ export function напоминанияКошельков(чат, цель) {
     if (!m || m.is_user) continue;
     n++;
     let d = null;
-    try { d = разборХода(m); } catch (_) { d = null; }
+    try { d = ходТелефона(m); } catch (_) { d = null; }
     if (!d) continue;
     const дата = d.scene && d.scene['Дата'];
     const итог = [];

@@ -8,22 +8,24 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.42-species.1';
-import { гдеПравка } from '../edit-mark.js?v=23.91.42-species.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.42-species.1';
-import { т, английский } from '../i18n.js?v=23.91.42-species.1';
-import { градусы, ДЛИТ } from '../units.js?v=23.91.42-species.1';
-import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.42-species.1';
-import { G_ICONS } from './icons.js?v=23.91.42-species.1';
-import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.42-species.1';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.42-species.1';
-import { parseMsgParties } from './phone-common.js?v=23.91.42-species.1';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.42-species.1';
-import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.42-species.1';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.42-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.42-species.1';
-import { зоныКарты } from './intimacy.js?v=23.91.42-species.1';
-import { сводкаБолезней } from './character.js?v=23.91.42-species.1';
+import { порциями } from './long-list.js?v=23.91.43-species.1';
+import { телефонСвоимЧислом } from './phone-depth.js?v=23.91.43-species.1';
+import { escapeHtml, defeatWI, hudHashSeed, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.43-species.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.43-species.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.43-species.1';
+import { т, английский } from '../i18n.js?v=23.91.43-species.1';
+import { градусы, ДЛИТ } from '../units.js?v=23.91.43-species.1';
+import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.43-species.1';
+import { G_ICONS } from './icons.js?v=23.91.43-species.1';
+import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.43-species.1';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.43-species.1';
+import { parseMsgParties } from './phone-common.js?v=23.91.43-species.1';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.43-species.1';
+import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.43-species.1';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.43-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.43-species.1';
+import { зоныКарты } from './intimacy.js?v=23.91.43-species.1';
+import { сводкаБолезней } from './character.js?v=23.91.43-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -310,7 +312,7 @@ export function buildCallsApp(chatsMap, журнал, владелец, сцен
   // Журнал как «Недавние» в телефоне: дни — подписью над скруглённой группой,
   // в строке лицо, имя (пропущенный — красным), вид и длительность со
   // стрелкой, справа время и «i». Заметка к звонку — третьей строкой.
-  const тело = дни.map(д => {
+  const тело = порциями(дни.map(д => {
     const виды = new Set(д.строки.map(видЗвонка));
     return `<section class="hud-pcl-day${[...виды].map(в => ' has-' + в).join('')}"><h5 class="hud-pcl-dh">${escapeHtml(д.подпись)}</h5><div class="hud-pcl-group">` + д.строки.map(з => {
       const значок = з.outcome === 'missed' ? G_ICONS.callMiss : з.dir === 'out' ? G_ICONS.callOut : G_ICONS.callIn;
@@ -328,11 +330,11 @@ export function buildCallsApp(chatsMap, журнал, владелец, сцен
       <span class="hud-pcl-side"><time>${escapeHtml(з.часы)}</time><span class="hud-pcl-i">${И.info}</span></span>
     </div>`;
     }).join('') + '</div></section>';
-  }).join('');
+  }));
 
   // Вкладки-фильтры — радиокнопками, без скриптов; сегменты с ползунком.
   // На узком экране у «Пропущенных», «Исходящих» и «Входящих» — только значки.
-  const id = 'hud-calls-' + (uid || hudHashSeed(тело).toString(36));
+  const id = 'hud-calls-' + (uid || hudHashSeed(тело.тело).toString(36));
   const вкладки = [['all', 'Все', 'Все звонки', ''], ['miss', 'Пропущ.', 'Пропущенные', G_ICONS.callMiss], ['out', 'Исходящ.', 'Исходящие', G_ICONS.callOut], ['in', 'Входящ.', 'Входящие', G_ICONS.callIn]];
   const есть = new Set(звонки.map(видЗвонка));
   const пустые = ['miss', 'out', 'in'].filter(в => !есть.has(в)).map(в => ' none-' + в).join('');
@@ -341,7 +343,7 @@ export function buildCallsApp(chatsMap, журнал, владелец, сцен
     <div class="hud-pcl-seg">
       ${вкладки.map(([к, коротко, полно, знак]) => `<label for="${id}-${к}" class="t-${к}" title="${полно}">${знак ? `<span class="hud-pcl-sg-i">${знак}</span>` : ''}<span class="hud-pcl-sg-t">${коротко}</span>${к === 'miss' && пропущено ? `<i>${пропущено}</i>` : ''}</label>`).join('')}
     </div>
-    <div class="hud-pcl-list">${тело}<div class="hud-pcl-none">Таких звонков нет</div></div>
+    <div class="hud-pcl-list${тело.класс}">${тело.тело}<div class="hud-pcl-none">Таких звонков нет</div></div>
   </div>`;
 }
 
@@ -563,10 +565,15 @@ export function buildHealthApp(phone, scene, characters, владелец, user 
   }
   const неделя = дни.slice(-7);
   const максШаги = Math.max(ЦЕЛЬ_ШАГОВ, ...неделя.map(д => д.шаги || 0));
+  const столбики = (неделя, максШаги) => `<div class="hud-phl-week" style="--goal:${(ЦЕЛЬ_ШАГОВ / максШаги).toFixed(3)}">${неделя.map(д => `<span class="hud-phl-day${д.день === день ? ' is-today' : ''}${д.шаги !== null && д.шаги >= ЦЕЛЬ_ШАГОВ ? ' is-goal' : ''}" title="${escapeHtml(д.день)}: ${д.шаги === null ? 'нет данных' : тысячи(д.шаги) + ' шагов'}${д.сон ? ' · сон ' + длительность(д.сон) : ''}"><span class="b"><i style="height:${д.шаги === null ? 0 : Math.max(4, д.шаги / максШаги * 100).toFixed(0)}%"></i></span><small>${escapeHtml(д.день.slice(0, 5))}</small></span>`).join('')}</div>`;
   if (неделя.length > 1 && неделя.some(д => д.шаги !== null)) {
     const среднее = (() => { const ш = неделя.map(д => д.шаги).filter(v => v !== null); return ш.length ? ш.reduce((a, b) => a + b, 0) / ш.length : null; })();
+    // Своё число у телефона (phone-depth.js): дни раньше недели — под «Раньше», по семь в ряд.
+    const раньше = телефонСвоимЧислом() ? дни.slice(0, -7) : [], ряды = [];
+    for (let к = раньше.length; к > 0; к -= 7) ряды.push(раньше.slice(Math.max(0, к - 7), к));
+    const максРаньше = Math.max(ЦЕЛЬ_ШАГОВ, ...раньше.map(д => д.шаги || 0));
     карточки.push(`<div class="hud-phl-card is-week">${шапка('steps', И.steps, 'Шаги по дням', среднее !== null ? 'в среднем ' + тысячи(среднее) : '')}
-      <div class="hud-phl-week" style="--goal:${(ЦЕЛЬ_ШАГОВ / максШаги).toFixed(3)}">${неделя.map(д => `<span class="hud-phl-day${д.день === день ? ' is-today' : ''}${д.шаги !== null && д.шаги >= ЦЕЛЬ_ШАГОВ ? ' is-goal' : ''}" title="${escapeHtml(д.день)}: ${д.шаги === null ? 'нет данных' : тысячи(д.шаги) + ' шагов'}${д.сон ? ' · сон ' + длительность(д.сон) : ''}"><span class="b"><i style="height:${д.шаги === null ? 0 : Math.max(4, д.шаги / максШаги * 100).toFixed(0)}%"></i></span><small>${escapeHtml(д.день.slice(0, 5))}</small></span>`).join('')}</div></div>`);
+      ${столбики(неделя, максШаги)}${ряды.length ? `<details class="hud-phl-older"><summary><span>Раньше</span> <b>${раньше.length}</b></summary>${ряды.map(р => столбики(р, максРаньше)).join('')}</details>` : ''}</div>`);
   }
 
   // «Тело сейчас»: жизненные показатели, карта тела и болезни — без описаний,
@@ -749,7 +756,7 @@ export function buildNotesApp(notes, сцена = '') {
   const n = список.length;
   const склон = (k) => { const к = k % 100, е = к % 10; return к > 10 && к < 20 ? 'заметок' : е === 1 ? 'заметка' : е >= 2 && е <= 4 ? 'заметки' : 'заметок'; };
   const итог = английский() ? `${n} ${n === 1 ? 'note' : 'notes'}` : `${n} ${склон(n)}`;
-  const строки = список.map(z => {
+  const строки = порциями(список.map(z => {
     const заголовок = текст(z.title) || 'Без названия';
     const тело = текст(z.text), время = текст(z.time), подпись = текст(z.footer);
     const чек = пункты(тело);
@@ -765,10 +772,10 @@ export function buildNotesApp(notes, сцена = '') {
         <div class="hud-pnt-tools" aria-hidden="true">${И.list}${И.camera}${И.pen}${И.compose}</div>
       </div>
     </details>`;
-  }).join('');
+  }));
   return `<div class="hud-pnt">
     <div class="hud-pa-find" aria-hidden="true">${И.glass}<span>Поиск</span>${И.mic}</div>
-    <div class="hud-pnt-list">${строки}</div>
+    <div class="hud-pnt-list${строки.класс}">${строки.тело}</div>
     <div class="hud-pnt-total" data-i18n-skip>${итог}</div>
   </div>`;
 }

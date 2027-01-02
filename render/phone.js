@@ -6,40 +6,41 @@
 // Переписки живут в messenger.js, разбор тегов сообщения — в
 // msg-parts.js, значки — в icons.js, общая мелочь — в phone-common.js.
 
-import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.42-species.1';
-import { форматВремени } from '../units.js?v=23.91.42-species.1';
-import { английский } from '../i18n.js?v=23.91.42-species.1';
-import { settings } from '../settings.js?v=23.91.42-species.1';
-import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.42-species.1';
-import { G_ICONS } from './icons.js?v=23.91.42-species.1';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.91.42-species.1';
-import { раскладкаГлавного, атрибутыТелефона, дизайнКарты, видВладельца } from './phone-settings.js?v=23.91.42-species.1';
-import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.91.42-species.1';
-import './phone-home-edit.js?v=23.91.42-species.1';
-import { buildMessengerHTML } from './messenger.js?v=23.91.42-species.1';
-import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.42-species.1';
-import { черновойЧат } from '../phone-draft-chat.js?v=23.91.42-species.1';
-import { естьHudБлок, естьЗаглушкаHUD } from '../hud-block.js?v=23.91.42-species.1';
-import { рукаНомера } from '../phone-hand.js?v=23.91.42-species.1';
-import { avaFace, чатОбщий, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем, имяДляФото } from './phone-common.js?v=23.91.42-species.1';
-import { безШапокСообщения } from './msg-parts.js?v=23.91.42-species.1';
-import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.91.42-species.1';
-import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.91.42-species.1';
-import { приложениеБанка, экранБанка } from './bank.js?v=23.91.42-species.1';
-import { ходыКошелька } from './bank-feed.js?v=23.91.42-species.1';
-import { домТелефона, банкДомаPhoneST, оплатаДома } from './home-feed.js?v=23.91.42-species.1';
-import { приложениеДома, шторкаДома } from './home.js?v=23.91.42-species.1';
-import { приложениеДоставки, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.91.42-species.1';
-import { шторкаТелефона } from './phone-shade.js?v=23.91.42-species.1';
-import { естьТелефоны } from '../era.js?v=23.91.42-species.1';
-import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.91.42-species.1';
-import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.91.42-species.1';
-import { buildCalendarApp } from './calendar.js?v=23.91.42-species.1';
-import { приложениеМузыки } from './music.js?v=23.91.42-species.1';
-import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.91.42-species.1';
+import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.43-species.1';
+import { форматВремени } from '../units.js?v=23.91.43-species.1';
+import { английский } from '../i18n.js?v=23.91.43-species.1';
+import { settings } from '../settings.js?v=23.91.43-species.1';
+import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.43-species.1';
+import { картинкаГруппы } from '../group-look.js?v=23.91.43-species.1';
+import { G_ICONS } from './icons.js?v=23.91.43-species.1';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.91.43-species.1';
+import { раскладкаГлавного, атрибутыТелефона, дизайнКарты, видВладельца } from './phone-settings.js?v=23.91.43-species.1';
+import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.91.43-species.1';
+import './phone-home-edit.js?v=23.91.43-species.1';
+import { buildMessengerHTML } from './messenger.js?v=23.91.43-species.1';
+import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.43-species.1';
+import { черновойЧат } from '../phone-draft-chat.js?v=23.91.43-species.1';
+import { естьHudБлок, естьЗаглушкаHUD } from '../hud-block.js?v=23.91.43-species.1';
+import { рукаНомера } from '../phone-hand.js?v=23.91.43-species.1';
+import { avaFace, чатОбщий, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем, имяДляФото } from './phone-common.js?v=23.91.43-species.1';
+import { безШапокСообщения } from './msg-parts.js?v=23.91.43-species.1';
+import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.91.43-species.1';
+import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.91.43-species.1';
+import { приложениеБанка, экранБанка } from './bank.js?v=23.91.43-species.1';
+import { ходыКошелька } from './bank-feed.js?v=23.91.43-species.1';
+import { домТелефона, банкДомаPhoneST, оплатаДома } from './home-feed.js?v=23.91.43-species.1';
+import { приложениеДома, шторкаДома } from './home.js?v=23.91.43-species.1';
+import { приложениеДоставки, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.91.43-species.1';
+import { шторкаТелефона } from './phone-shade.js?v=23.91.43-species.1';
+import { естьТелефоны } from '../era.js?v=23.91.43-species.1';
+import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.91.43-species.1';
+import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.91.43-species.1';
+import { buildCalendarApp } from './calendar.js?v=23.91.43-species.1';
+import { приложениеМузыки } from './music.js?v=23.91.43-species.1';
+import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.91.43-species.1';
 
 
-import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.91.42-species.1';
+import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.91.43-species.1';
 
 // Мессенджер как приложение телефона: возвращает только внутренности
 // (полоса чатов + тела переписок), без обёртки вкладки.
@@ -143,10 +144,12 @@ function buildWalletApp(wallet, owner, sceneDate = '', mesId = null, ключ = 
 // --- Календарь ---------------------------------------------------------------
 // Живёт в render/calendar.js; отсюда его по-прежнему берёт альманах
 // (render/medieval.js).
-export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.91.42-species.1';
-import { ближайшиеДела } from './calendar.js?v=23.91.42-species.1';
-import { папкаPhoneST } from '../phone-st-apps.js?v=23.91.42-species.1';
-import { открытьСнимок } from '../photo-view.js?v=23.91.42-species.1';
+export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.91.43-species.1';
+import { ближайшиеДела } from './calendar.js?v=23.91.43-species.1';
+import { порциями } from './long-list.js?v=23.91.43-species.1';
+import { телефонСвоимЧислом } from './phone-depth.js?v=23.91.43-species.1';
+import { папкаPhoneST } from '../phone-st-apps.js?v=23.91.43-species.1';
+import { открытьСнимок } from '../photo-view.js?v=23.91.43-species.1';
 
 // Слухи города: то, что модель и так пишет в мир, — последние десять, свежие
 // сверху. Экран — анонимная лента соцсети. Два раздела вкладками
@@ -182,8 +185,10 @@ const счёт = (n, ...ещё) => [n, ...ещё].map((v, i) => `<b class="s${i}
 // Списки идут от свежих к старым по этому времени.
 function buildRumorsApp(rumors, talk, uid = '', { впервые = null, сцена = null, запомнить = true, место = '' } = {}) {
   // Склейка ходов отдаёт ленты уже от свежих к старым (carryover.js → новыеСверху).
-  const сырыеСлухи = (Array.isArray(rumors) ? rumors : []).filter(Boolean).slice(0, 10);
-  const сырыеРечи = (Array.isArray(talk) ? talk : []).filter(Boolean).slice(0, 10);
+  // Десять свежих; своё число у телефона (phone-depth.js) — все, что в нём нашлись.
+  const сколько = телефонСвоимЧислом() ? Infinity : 10;
+  const сырыеСлухи = (Array.isArray(rumors) ? rumors : []).filter(Boolean).slice(0, сколько);
+  const сырыеРечи = (Array.isArray(talk) ? talk : []).filter(Boolean).slice(0, сколько);
   if (!сырыеСлухи.length && !сырыеРечи.length) return emptyApp(G_ICONS.chat, 'Город пока молчит');
   // Времена — для каждой ленты отдельно и от старых к новым (rumor-times.js).
   const времена = new Map([...временаСлухов([...сырыеСлухи].reverse().map(String), впервые, сцена, { запомнить }), ...временаСлухов([...сырыеРечи].reverse().map(String), впервые, сцена, { запомнить })]);
@@ -194,7 +199,7 @@ function buildRumorsApp(rumors, talk, uid = '', { впервые = null, сце�
   // В ленте секунды лишние: «12.03 · 20:58», полное время — в подсказке.
   const метка = (в) => { if (!в) return ''; const полное = [в.дата, в.время].filter(Boolean).join(' · '); return `<time class="hud-rf-time" title="${escapeHtml(полное)}">${escapeHtml(полное.replace(/(\d{1,2}:\d{2}):\d{2}$/, '$1'))}</time>`; };
 
-  const карточкиСлухов = слухи.map(({ с, в }, i) => {
+  const карточкиСлухов = порциями(слухи.map(({ с, в }, i) => {
     const т = String(с), з = hudHashSeed(т);
     const [c1, c2] = ЦВЕТА_СЛУХОВ[з % ЦВЕТА_СЛУХОВ.length];
     const голоса = 3 + (з >> 4) % 140, ответы = (з >> 9) % 31;
@@ -208,9 +213,9 @@ function buildRumorsApp(rumors, talk, uid = '', { впервые = null, сце�
       <div class="hud-rf-vote"><input type="radio" class="hud-rf-in u" name="${к}" id="${к}u"><input type="radio" class="hud-rf-in d" name="${к}" id="${к}d">
         <label for="${к}u" title="Верю">${РФ_И.up}</label><span class="hud-rf-score">${счёт(голоса, голоса + 1, голоса - 1)}</span><label for="${к}d" title="Не верю">${РФ_И.down}</label></div>
     </li>`;
-  }).join('');
+  }), 'li');
 
-  const карточкиРечей = речи.map(({ с, в }, i) => {
+  const карточкиРечей = порциями(речи.map(({ с, в }, i) => {
     const м = String(с).match(/^([^:\n]{1,40}):\s*([\s\S]+)$/);
     const текст = м ? м[2].trim() : String(с);
     const зерно = hudHashSeed(текст);
@@ -228,7 +233,7 @@ function buildRumorsApp(rumors, talk, uid = '', { впервые = null, сце�
         <div class="hud-rf-acts"><span>${РФ_И.reply}${ответы}</span><label class="hud-rf-rp" title="Репост"><input type="checkbox" class="hud-rf-in">${РФ_И.repost}<span class="hud-rf-score">${счёт(репосты, репосты + 1)}</span></label><input type="checkbox" class="hud-rf-in" id="${к}"><label for="${к}" class="hud-rf-like" title="Нравится">${РФ_И.heart}<span class="hud-rf-score">${счёт(сердца, сердца + 1)}</span></label></div>
       </div>
     </li>`;
-  }).join('');
+  }), 'li');
 
   const раздел = (к, иконка, заголовок, коротко, n) => `<label for="${id}-${к}" class="t-${к}" title="${заголовок}">${иконка}<span class="hud-rumors-l">${заголовок}</span><span class="hud-rumors-s">${коротко}</span><span class="hud-rumors-n">${n}</span></label>`;
   const оба = слухи.length && речи.length;
@@ -241,7 +246,7 @@ function buildRumorsApp(rumors, talk, uid = '', { впервые = null, сце�
   const шапка = `<div class="hud-rf-top"><span class="hud-rf-logo" aria-hidden="true">${ШЁПОТ}</span><span class="hud-rf-place">${РФ_И.pin}<span>${где ? `<span>Рядом</span> · <b data-i18n-skip>${defeatWI(escapeHtml(где))}</b>` : 'Рядом с вами'}</span></span><span class="hud-rf-live" aria-hidden="true"><span></span>онлайн</span></div>`;
   // «Горячее» — по голосам и сердцам (order в CSS), «Новое» — как пришло.
   const сорт = слухи.length > 1 || речи.length > 1 ? `<div class="hud-rf-sort"><label><input type="radio" class="hud-pa-in hud-rf-new-in" name="${id}-s" checked>${РФ_И.bolt}<span>Новое</span></label><label><input type="radio" class="hud-pa-in hud-rf-hot" name="${id}-s">${РФ_И.fire}<span>Горячее</span></label></div>` : '';
-  return `<div class="hud-rumors hud-rf${оба ? ' has-tabs' : ''}">${шапка}${вкладки}${сорт}${слухи.length ? `<ol class="hud-rumors-say">${карточкиСлухов}</ol>` : ''}${речи.length ? `<ol class="hud-rumors-net">${карточкиРечей}</ol>` : ''}</div>`;
+  return `<div class="hud-rumors hud-rf${оба ? ' has-tabs' : ''}">${шапка}${вкладки}${сорт}${слухи.length ? `<ol class="hud-rumors-say${карточкиСлухов.класс}">${карточкиСлухов.тело}</ol>` : ''}${речи.length ? `<ol class="hud-rumors-net${карточкиРечей.класс}">${карточкиРечей.тело}</ol>` : ''}</div>`;
 }
 
 // Перегенерация одного телефона (regen.js, phone-regen.js): крошечный значок
@@ -387,7 +392,7 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
     on('phoneAppHealth') && { id: 'health', icon: G_ICONS.health, label: 'Здоровье', body: buildHealthApp(phone, доп.scene, characters, phoneOwner, доп.user) },
     on('phoneAppMessages') && { id: 'messages', icon: G_ICONS.chat, label: 'Сообщения', badge: unread,
       body: messenger || (emptyApp(G_ICONS.chat, 'В текущем повествовании нет переписок') + (пишет ? `<button type="button" class="hud-uc-start" data-uc="new">${G_ICONS.pen}<span>${владелецИгрок(phoneOwner) ? 'Новое сообщение' : 'Написать · ' + escapeHtml(имяБезПриставки(phoneOwner))}</span></button>` : '')) },
-    on('phoneAppContacts') && { id: 'contacts', icon: G_ICONS.person, label: 'Контакты',  body: buildContactsApp(phone.contacts, { владелец: имяБезПриставки(phoneOwner), чаты: чатыКонтактов, написать: свойТелефон && on('phoneAppMessages') }) },
+    on('phoneAppContacts') && { id: 'contacts', icon: G_ICONS.person, label: 'Контакты',  body: buildContactsApp(phone.contacts, { владелец: имяБезПриставки(phoneOwner), чаты: чатыКонтактов, написать: свойТелефон && on('phoneAppMessages'), свой: свойТелефон }) },
     on('phoneAppWallet') && { id: 'wallet',   icon: G_ICONS.card, label: 'Кошелёк',   body: buildWalletApp(phone.wallet, phoneOwner, sceneDate, доп.mesId, ключОбоев(phoneOwner)) },
     // «Дом» (render/home.js): жильё и счета владельца. На своём телефоне — и
     // пустым, с объяснением; на телефоне персонажа тоже, как «Здоровье».
@@ -533,7 +538,7 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
     if (title && !c.participants) title = какВТелефоне(title);
     const who = c.participants && lastSender ? какВТелефоне(lastSender) : '';
     // Лицо — как в списке чатов: «Любимая» — по настоящему имени, общий чат — только по точному.
-    const общий = чатОбщий(c, title, owner);
+    const общий = чатОбщий(c, title, owner) || (!!c.participants && !!картинкаГруппы(title));
     const фото = c.participants ? title : имяДляФото(title, контактСНастоящимИменем(phone.contacts, title));
     // chatIdx связывает уведомление с конкретной перепиской: по нему открывается
     // нужный чат и снимается непрочитанное, когда в него зашли.

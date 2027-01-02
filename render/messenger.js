@@ -6,21 +6,23 @@
 // Вынесено из phone.js: тот разросся до девятисот строк и держал в себе
 // разом мессенджер, кошелёк, календарь и сборку самого аппарата.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.91.42-species.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.42-species.1';
-import { G_ICONS } from './icons.js?v=23.91.42-species.1';
-import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.91.42-species.1';
-import { avaFace, чатОбщий, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.42-species.1';
-import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.91.42-species.1';
-import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.91.42-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.42-species.1';
-import { settings } from '../settings.js?v=23.91.42-species.1';
-import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.42-species.1';
-import { фотоПоИмени } from '../avatars.js?v=23.91.42-species.1';
-import { чатСИгроком, ключЧерновика, адресФотоЗеркала, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата, ответОтложенНомера, ждётСПрошлых, строкаОтложено } from '../user-chat.js?v=23.91.42-species.1';
-import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.42-species.1';
-import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.91.42-species.1';
-import { пишемЧерезPhoneST, печатаетPhoneST } from '../phone-st-link.js?v=23.91.42-species.1';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.91.43-species.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.43-species.1';
+import { G_ICONS } from './icons.js?v=23.91.43-species.1';
+import { длиннаяЛента } from './long-list.js?v=23.91.43-species.1';
+import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.91.43-species.1';
+import { avaFace, чатОбщий, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.43-species.1';
+import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.91.43-species.1';
+import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.91.43-species.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.43-species.1';
+import { settings } from '../settings.js?v=23.91.43-species.1';
+import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.43-species.1';
+import { фотоПоИмени } from '../avatars.js?v=23.91.43-species.1';
+import { сторонаСтроки, чатСИгроком, ключЧерновика, адресФотоЗеркала, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата, ответОтложенНомера, ждётСПрошлых, строкаОтложено } from '../user-chat.js?v=23.91.43-species.1';
+import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.43-species.1';
+import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.91.43-species.1';
+import { пишемЧерезPhoneST, печатаетPhoneST } from '../phone-st-link.js?v=23.91.43-species.1';
+import { первоеИмя, первоеНазвание, картинкаГруппы } from '../group-look.js?v=23.91.43-species.1';
 
 /**
  * Строка ввода чата с игроком (user-chat-ui.js): лицо игрока, «+», поле
@@ -109,14 +111,75 @@ export function кнопкиПузыря(пузырь) {
     + '</div>';
 }
 
-// Участники группы — как они записаны в этом телефоне: «Котёнок» чёрточками
-// (кто это — в подсказке), ложное имя — записью, как в контактах.
-function участникиHTML(pp, контакты) {
-  return String(pp).split(/[;,]/).map(s => s.trim()).filter(Boolean).map(имя => {
-    const л = контактСНастоящимИменем(контакты, имя);
-    if (!л) return defeatWI(escapeHtml(имя));
-    return л.ярлык ? имяКонтактаHTML(л.сохранён, л, { пузырь: false }) : defeatWI(escapeHtml(л.сохранён));
-  }).join(', ');
+// Слово при числе: 1 участник, 2 участника, 5 участников.
+const прич = (n, один, два, пять) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? один : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? два : пять);
+const числоУчастников = (n) => прич(n, 'участник', 'участника', 'участников');
+const фонБуквы = (имя) => `linear-gradient(150deg, ${HUD_AVATAR_COLORS[hudHashSeed(имя) % HUD_AVATAR_COLORS.length]}, rgba(0,0,0,.55))`;
+
+/** Все в группе: владелец телефона первым, дальше — состав и те, кто пишет, хоть их в составе и нет. */
+export function людиГруппы(чат, владелец, собеседники) {
+  const состав = [...new Set(String(чат.participants || '').split(/[;,]/).map(s => s.trim()).filter(Boolean))];
+  // Имена в составе модель уже развела («Анна Грей» и «Анна Волк» — двое): похожесть — только
+  // чтобы узнать владельца и того, кто подписан иначе, чем записан.
+  const сам = найтиИмя(состав.map(и => [и]), владелец);
+  const люди = [владелец, ...состав.filter((_, i) => i !== сам)].filter(Boolean);
+  for (const имя of собеседники) if (найтиИмя(люди.map(л => [л]), имя) < 0) люди.push(имя);
+  return люди;
+}
+/** Чьё это имя: номер записи, где оно стоит точно, иначе — похожее. -1 — ничьё. */
+function найтиИмя(записи, имя) {
+  const точно = записи.findIndex(з => з.some(н => н && н.toLowerCase() === String(имя).toLowerCase()));
+  return точно >= 0 ? точно : записи.findIndex(з => з.some(н => н && тотЖеСтрого(имяБезПриставки(н), имяБезПриставки(имя))));
+}
+
+// Узор за картинкой группы: значки мессенджера дугами; на узком телефоне дальние уходят за край.
+const УЗОР = [['M-7-5h14v9H1l-4 4V4h-4z', 'b'], ['M0-6l1.8 4.2L6 0 1.8 1.8 0 6l-1.8-4.2L-6 0l4.2-1.8z', 's'], ['M0 5C-8 0-6-6-2.6-5.4-1-5 0-3.4 0-3.4S1-5 2.6-5.4C6-6 8 0 0 5z', 'h']];
+const дуга = (r, n, от, до) => Array.from({ length: n }, (_, i) => {
+  const a = (от + (до - от) * i / (n - 1)) * Math.PI / 180, [d, вид] = УЗОР[(i + (r > 80 ? 1 : 0)) % УЗОР.length];
+  return `<g transform="translate(${(160 + r * 1.18 * Math.cos(a)).toFixed(1)} ${(58 + r * .8 * Math.sin(a)).toFixed(1)}) rotate(${(i * 37) % 44 - 22}) scale(${r > 80 ? .8 : 1})"><path class="${вид}" d="${d}"/></g>`;
+}).join('');
+const УЗОР_ГРУППЫ = `<svg class="hud-pgi-art" viewBox="0 0 320 124" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="r1">${дуга(60, 5, 150, 262)}${дуга(60, 5, 278, 390)}</g><g class="r2">${дуга(92, 4, 158, 222)}${дуга(92, 4, 318, 382)}${дуга(122, 3, 170, 202)}${дуга(122, 3, 338, 370)}</g></svg>`;
+const КАМЕРА = '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3.4l1.5-2.6h6.2l1.5 2.6H20a1.6 1.6 0 0 1 1.6 1.6v7.6A1.6 1.6 0 0 1 20 19.3H4a1.6 1.6 0 0 1-1.6-1.6v-7.6A1.6 1.6 0 0 1 4 8.5z"/><circle cx="12" cy="13.6" r="3.3"/></svg>';
+const КИСТЬ = '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.6h16v12.8H4z"/><path d="m4 15 4.4-4 3.6 3.2 3-2.6 5 4.2"/><path d="M15.5 9.2h.01"/></svg>';
+const ГАЛОЧКА = '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.6 4.6 4.6L19 7.4"/></svg>';
+const КРЕСТИК = '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+
+/**
+ * Окошко группы (phone-group.js): картинка, название, участники, фото и видео. Лежит
+ * заготовкой: пока не открыли, браузер его не рисует. Участники — как записаны в этом
+ * телефоне: «Котёнок» чёрточками, ложное имя — записью, как в контактах.
+ */
+function окноГруппыHTML({ название, люди, владелец, сообщения, контакты, дата, общий, имена, переименовать }) {
+  // Номера сообщений каждого, кто пишет: имена сверяем по разу на человека, а не на сообщение.
+  const пишут = new Map();
+  сообщения.forEach((s, i) => { const р = разобратьСообщение(s); if (!р.черновик) пишут.set(р.кто, [...(пишут.get(р.кто) || []), i]); });
+  const всего = [...пишут.values()].reduce((n, и) => n + и.length, 0);
+  const записи = люди.map(имя => { const л = контактСНастоящимИменем(контакты, имя); return [имя, л?.настоящее, л?.сохранён]; });
+  const чьи = люди.map(() => []);
+  for (const [кто, номера] of пишут) чьи[исходящееСообщение(кто, владелец) ? 0 : найтиИмя(записи, кто)]?.push(...номера);
+  const ряды = люди.map((имя, i) => {
+    const л = контактСНастоящимИменем(контакты, имя), владеет = i === 0, вид = л ? л.сохранён : имяБезПриставки(имя);
+    const его = чьи[i];
+    const когда = его.length ? времяВСписке(сообщения, Math.max(...его), дата) : '';
+    const метка = этоИгрок(имя, имена) ? 'вы' : владеет ? 'владелец' : '';
+    return `<div class="hud-pgi-man${владеет ? ' is-owner' : ''}">${avaFace(имяДляФото(вид, л), 'hud-pgi-face', фонБуквы(вид), '', вид)}<span class="hud-pgi-who"><span class="hud-pgi-nm"><b data-i18n-skip>${л && л.ярлык ? имяКонтактаHTML(л.сохранён, л, { пузырь: false }) : defeatWI(escapeHtml(вид))}</b>${метка ? `<em>${метка}</em>` : ''}</span>
+      <small>${его.length ? `<span>${прич(его.length, 'сообщение', 'сообщения', 'сообщений')}</span>${когда ? `<span>${escapeHtml(когда)}</span>` : ''}` : '<span>пока молчит</span>'}</small></span></div>`;
+  }).join('');
+  return `<template class="hud-pgi-t"><div class="hud-pgi" role="dialog" aria-label="Сведения о группе">
+    <div class="hud-pgi-bar"><span class="hud-phone-back" role="button" tabindex="0" aria-label="Назад в чат" title="Назад в чат">⟨</span><b>Группа</b></div>
+    <div class="hud-pgi-scroll">
+      <div class="hud-pgi-hero">${УЗОР_ГРУППЫ}
+        <button type="button" class="hud-pgi-pic" data-pgi="pic" aria-label="Сменить картинку группы" title="Сменить картинку группы">${avaFace(название, 'hud-pgi-ava', фонБуквы(название), '', название, общий)}<span class="hud-pgi-cam">${КАМЕРА}</span></button>
+        ${переименовать ? `<button type="button" class="hud-pgi-name" data-pgi="name" title="Изменить название"><span data-i18n-skip>${defeatWI(escapeHtml(название))}</span>${G_ICONS.pen}</button>` : `<div class="hud-pgi-name"><span data-i18n-skip>${defeatWI(escapeHtml(название))}</span></div>`}
+        <div class="hud-pgi-form" hidden><input type="text" autocomplete="off" enterkeyhint="done" aria-label="Название группы"><button type="button" class="is-ok" data-pgi="name-ok" aria-label="Сохранить" title="Сохранить">${ГАЛОЧКА}</button><button type="button" data-pgi="name-no" aria-label="Отмена" title="Отмена">${КРЕСТИК}</button></div>
+        <div class="hud-pgi-note" role="status"></div>
+        <div class="hud-pgi-sum"><span>${числоУчастников(люди.length)}</span><span>${прич(всего, 'сообщение', 'сообщения', 'сообщений')}</span></div>
+      </div>
+      <div class="hud-pgi-acts"><button type="button" data-pgi="pic">${КАМЕРА}<span>Фото</span></button><button type="button" data-pgi="wall" title="Фон этого чата">${КИСТЬ}<span>Фон</span></button><button type="button" data-pgi="unpic" title="Убрать картинку группы" hidden>${КРЕСТИК}<span>Убрать</span></button></div>
+      <div class="hud-pgi-tabs" role="tablist"><button type="button" role="tab" data-pgi-tab="men"><span>Участники</span> <i>${люди.length}</i></button><button type="button" role="tab" data-pgi-tab="media"><span>Медиа</span> <i>0</i></button></div>
+      <div class="hud-pgi-men" data-pgi-pane="men" role="tabpanel">${ряды}</div>
+      <div data-pgi-pane="media" role="tabpanel" hidden></div>
+    </div></div></template>`;
 }
 
 // Значок «Другой ответ»: две стрелки по кругу.
@@ -249,12 +312,18 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
     }
     const avaColor = HUD_AVATAR_COLORS[hudHashSeed(displayChatName) % HUD_AVATAR_COLORS.length];
     const isGroup = свойТелефон ? isGroupChat : Boolean(chatObj.participants);
-    const общий = чатОбщий(chatObj, displayChatName, activeOwner);
+    const группа = isGroup || isGroupChat;
+    const общий = чатОбщий(chatObj, displayChatName, activeOwner) || (группа && !!картинкаГруппы(displayChatName));
+    // Адресат «в группу» — сама группа, а не человек; под прежним названием — тоже она.
+    // Чат назван именем человека, и он сам пишет в него другим — это участник, а не группа.
+    const этоЧат = (и) => String(и || '').trim().toLowerCase() === displayChatName.toLowerCase();
+    const самПишет = группа && сообщения.some(s => { const { от, кому } = сторонаСтроки(s); return этоЧат(от) && кому && !этоЧат(кому); });
+    const люди = группа ? людиГруппы(chatObj, activeOwner, [...counterparts.filter(и => и !== displayChatName && первоеИмя(и) !== первоеИмя(rawChatName)), ...(самПишет ? [displayChatName] : [])]) : [];
 
     chatList += `<button class="hud-phone-chat-row${unreadCount > 0 ? ' is-unread' : ''}" data-chat-target="subchat-${uid}-${idx}">
       ${avaFace(имяДляФото(displayChatName, личность), 'hud-phone-chat-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, isGroup ? '<i class="hud-phone-chat-group">👥</i>' : '', displayChatName, общий)}
       <span class="hud-phone-chat-meta">
-        <b>${личность && личность.ложное ? меткаЛожногоИмени() : ''}${имяКонтактаHTML(displayChatName, личность, { пузырь: false })}</b>
+        <b${группа ? ' data-i18n-skip' : ''}>${личность && личность.ложное ? меткаЛожногоИмени() : ''}${имяКонтактаHTML(displayChatName, личность, { пузырь: false })}</b>
         <small>${preview ? escapeHtml(preview) : 'Нет сообщений'}</small>
       </span>
       <span class="hud-phone-chat-side">
@@ -264,21 +333,24 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
     </button>`;
 
     // Лента нужна раньше шапки: «в сети» считается из неё.
-    const лента = собратьЛенту(chatObj.messages, { переписка: [activeOwner, rawChatName],
-      зеркало: адресФотоЗеркала(chatObj.messages), owner: activeOwner, сцена: sceneDate, черновикВПоле: true, блокВПоле: true, цветаИмён: isGroupChat, имяНаЭкране: (кто) => (контактСНастоящимИменем(контакты, кто) || { сохранён: кто }).сохранён, личность: (кто) => контактСНастоящимИменем(контакты, кто) });
+    // Хозяин телефона — не контакт: «Вера» не подписана тёзкой из книги («Вера Озерова»).
+    const хозяин = имяБезПриставки(activeOwner || '').trim().toLowerCase();
+    const ктоПишет = (кто) => (хозяин && имяБезПриставки(кто || '').trim().toLowerCase() === хозяин ? null : контактСНастоящимИменем(контакты, кто));
+    const лента = собратьЛенту(chatObj.messages, { переписка: [activeOwner, группа ? первоеИмя(rawChatName) : rawChatName],
+      зеркало: адресФотоЗеркала(chatObj.messages), owner: activeOwner, сцена: sceneDate, черновикВПоле: true, блокВПоле: true, цветаИмён: isGroupChat, имяНаЭкране: (кто) => (ктоПишет(кто) || { сохранён: кто }).сохранён, личность: ктоПишет });
     const строкаВСети = !isGroupChat && лента.вСети && !лента.блокировка ? `<span class="hud-phone-online">в сети: ${escapeHtml(лента.вСети)}</span>` : '';
-    const ключФона = ключФонаЧата(displayChatName);
+    const ключФона = ключФонаЧата(группа ? первоеНазвание(displayChatName) : displayChatName);
 
     // Для Phone-ST MMS означает именно «персонаж отправил игроку».
     const диалогИгрока = !isGroupChat && участникИгрок;
-    chatBodies += `<div class="hud-phone-subbody"${диалогИгрока ? ' data-shot-player-chat="1"' : ''} id="subchat-${uid}-${idx}" data-chat-key="${escapeHtml(rawChatName)}"${chatObj.gpKey ? ` data-gp-key="${escapeHtml(chatObj.gpKey)}"` : ''} data-read-owner="${escapeHtml(activeOwner)}"${isGroup ? ' data-chat-group="1"' : ''}${сИгроком ? ` data-user-chat="1"${пишетСам ? ' data-uc-own="1"' : ''} data-uc-names="${escapeHtml(JSON.stringify(именаИгрокаЗдесь))}"` : рукой ? ` data-user-chat="1" data-uc-hand="${escapeHtml(activeOwner)}" data-uc-names="${escapeHtml(JSON.stringify([activeOwner]))}"` : ''}>
-      <div class="hud-phone-header"><span class="hud-phone-back">⟨</span>${avaFace(имяДляФото(displayChatName, личность), 'hud-phone-head-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, '', displayChatName, общий)}<div class="hud-phone-title-group" ${chatObj.participants ? 'style="cursor:pointer;" title="Нажми, чтобы увидеть участников"' : ''}><span class="hud-phone-name">${имяКонтактаHTML(displayChatName, личность)}${chatObj.participants ? ' <span style="font-size:0.8em; color: color-mix(in srgb, currentColor 70%, #8a8690);">▾</span>' : ''}</span>${строкаВСети}${личность && личность.ложное ? ложноеИмяHTML(личность) : ''}${chatObj.participants ? `<div class="hud-phone-participants-list">${G_ICONS.people} Участники: ${участникиHTML(chatObj.participants, контакты)}</div>` : ''}</div><span class="hud-phone-options" data-chat-bg="${ключФона}" role="button" tabindex="0" aria-label="Фон этого чата" title="Фон этого чата">⋮</span></div>
+    chatBodies += `<div class="hud-phone-subbody"${диалогИгрока ? ' data-shot-player-chat="1"' : ''} id="subchat-${uid}-${idx}" data-chat-key="${escapeHtml(rawChatName)}"${chatObj.gpKey ? ` data-gp-key="${escapeHtml(chatObj.gpKey)}"` : ''} data-read-owner="${escapeHtml(activeOwner)}"${isGroup ? ' data-chat-group="1"' : ''}${группа ? ` data-group-win="${escapeHtml(displayChatName)}"` : ''}${сИгроком ? ` data-user-chat="1"${пишетСам ? ' data-uc-own="1"' : ''} data-uc-names="${escapeHtml(JSON.stringify(именаИгрокаЗдесь))}"` : рукой ? ` data-user-chat="1" data-uc-hand="${escapeHtml(activeOwner)}" data-uc-names="${escapeHtml(JSON.stringify([activeOwner]))}"` : ''}>
+      <div class="hud-phone-header"><span class="hud-phone-back">⟨</span>${avaFace(имяДляФото(displayChatName, личность), 'hud-phone-head-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, '', displayChatName, общий)}<div class="hud-phone-title-group"${группа ? ' role="button" tabindex="0" title="Открыть сведения о группе"' : ''}><span class="hud-phone-name"${группа ? ' data-i18n-skip' : ''}>${имяКонтактаHTML(displayChatName, личность)}</span>${группа ? `<span class="hud-phone-online">${числоУчастников(люди.length)}</span>` : строкаВСети}${личность && личность.ложное ? ложноеИмяHTML(личность) : ''}</div><span class="hud-phone-options" data-chat-bg="${ключФона}" role="button" tabindex="0" aria-label="Фон этого чата" title="Фон этого чата">⋮</span></div>${группа ? окноГруппыHTML({ название: displayChatName, люди, владелец: activeOwner, сообщения, контакты, дата: sceneDate, общий, имена: именаИгрокаЗдесь, переименовать: !chatObj.gpKey }) : ''}
       <div class="hud-phone-chat-area${isGroupChat ? ' is-group' : ''}" data-bgk="${ключФона}">`;
 		
     // Сообщения, разделители дней и черновик — общая лента (msg-feed.js):
     // ровно то же самое рисуют перехваты.
     const activeDraft = лента.draft;
-    chatBodies += лента.html;
+    chatBodies += длиннаяЛента(лента.html, лента.границы);
     // «Другой ответ»: чат кончается ответом, пришедшим запросом переписки (user-chat-ui.js).
     const ответ = сИгроком && перегенерация ? перегенерация[rawChatName] : null;
     const ms = Array.isArray(chatObj.messages) ? chatObj.messages : [];

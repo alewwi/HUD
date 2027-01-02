@@ -11,10 +11,10 @@
 // Старину (medieval, fantasy-medieval) эти украшения не трогают: у неё своё
 // платье (era-dress.css, era-medieval.css), поэтому и класс dw ей не ставим.
 
-import { старина } from '../era.js?v=23.91.42-species.1';
-import { hudHashSeed } from '../utils.js?v=23.91.42-species.1';
-import { ТЕМЫ_ЧАСТНЫЕ, ТЕМЫ_ОБЩИЕ, ТЕМЫ_ЗАПАСНЫЕ, гравюрыЕщё } from './decor-news.js?v=23.91.42-species.1';
-import { сценаЯвления } from './decor-sky.js?v=23.91.42-species.1';
+import { старина } from '../era.js?v=23.91.43-species.1';
+import { hudHashSeed } from '../utils.js?v=23.91.43-species.1';
+import { ТЕМЫ_ЧАСТНЫЕ, ТЕМЫ_ОБЩИЕ, ТЕМЫ_ЗАПАСНЫЕ, гравюрыЕщё } from './decor-news.js?v=23.91.43-species.1';
+import { сценаЯвления } from './decor-sky.js?v=23.91.43-species.1';
 
 /** Класс украшенного вида; в старине пусто — там всё остаётся как было. */
 export const украшен = () => (старина() ? '' : ' dw');
@@ -358,6 +358,7 @@ const НАБРОСКИ = {
   'Приглашаем': 'M18 24c-7 0-11-6-11-11S11 4 18 4s11 4 11 9-4 11-11 11Z M36 28c-7 0-10-5-10-10 1-4 4-8 10-8s11 4 11 9-4 9-11 9Z M18 24c0 6 4 10 8 17 M36 28c-2 6-8 8-10 13 M12 10c1-2 3-3 5-3',
   'Услуги': 'M10 38 30 18 M8 34l4 6 M30 18c-3-7 3-14 10-12l-5 6 5 5 6-5c2 7-5 13-12 10 M40 38 18 14 M10 6l10 4 2 6-6-2Z M34 32l10 10',
   phone: 'M19 4h18c2 0 3 1 3 3v30c0 2-1 3-3 3H19c-2 0-3-1-3-3V7c0-2 1-3 3-3Z M16 10h24 M16 33h24 M27 36.500h2 M25 7h6 M21 16h9 M21 21h14',
+  tablet: 'M14 3h26c2 0 3 1 3 3v34c0 2-1 3-3 3H14c-2 0-3-1-3-3V6c0-2 1-3 3-3Z M15 8h24v28H15Z M25.5 39.5h3 M19 13h9 M19 17h6 M19 24h5v5h-5Z M29.500 24h5v5h-5Z M48 9v25l-1.500 5-1.500-5V9Z',
   laptop: 'M12 6h32v23H12Z M16 10h24v15H16Z M6 36l6-7h32l6 7c0 2-1 3-3 3H9c-2 0-3-1-3-3Z M24 35h8',
   car: 'M11 31H5v-8l7-3 6-9h19l7 9 7 3v8h-4 M37 31H21 M16 26a5 5 0 1 0 .1 0Z M42 26a5 5 0 1 0 .1 0Z M17 20h26 M28 11v9',
   clothes: 'M20 5c2 5 14 5 16 0l4 3-3 9 8 22H11l8-22-3-9Z M19 17.500h18 M23 24l-4 14 M33 24l4 14 M28 23v16',
@@ -383,7 +384,7 @@ const НАБРОСКИ = {
 Object.assign(НАБРОСКИ, { 'Уроки': НАБРОСКИ.cap, 'Работа': НАБРОСКИ.bag, 'Попутчики': НАБРОСКИ.car, 'Знакомства': НАБРОСКИ.cups, 'Доставка': НАБРОСКИ.box });
 const ПО_СЛОВУ = [['кот кош* котят* котен* cat kitten', 'cat'], ['щен* собак* пес =псу =пса =псом dog pupp*', 'dog'], ['книг книж* учебник* book textbook', 'book'], ['гитар* пианино скрипк* музык* guitar piano violin music', 'music'], ['велосипед* самокат* bike bicycle', 'bike'], ['диван* кресл* шкаф* мебел* sofa couch furniture', 'sofa'],
   ['попуга* канарейк* птиц птич* parrot bird canary', 'bird'], ['лошад* =конь =коня =коней =кони подков* телег* седл* horse cart saddle', 'horse'], ['коляск* игрушк* кроватк* пеленк* stroller toy crib', 'pram'],
-  ['телефон смартфон* айфон* phone smartphone iphone', 'phone'], ['ноутбук* компьютер* планшет* принтер* laptop computer tablet printer', 'laptop'], ['фотограф* фотосесс* фотоаппарат* съемк* photograph* photoshoot camera', 'camera'],
+  ['телефон смартфон* айфон* phone smartphone iphone', 'phone'], ['планшет* айпад* ipad tablet', 'tablet'], ['ноутбук* ноут макбук* компьютер* монитор* принтер* laptop macbook computer monitor printer', 'laptop'], ['фотограф* фотосесс* фотоаппарат* съемк* photograph* photoshoot camera', 'camera'],
   ['стиральн* стиралк* посудомо* сушильн* швейн* холодильник* микроволновк* пылесос* washing_machine dishwasher dryer fridge refrigerator microwave vacuum', 'washer'],
   ['машин автомобил* =авто мотоцикл* гараж* car motorcycle garage', 'car'], ['плать* куртк* =пальто одежд* костюм* шуб* обув* сапог* dress coat clothes jacket suit boots', 'clothes'], ['кольц* =колец серьг* сережк* украшен* браслет* ring jewelry jewellery earring* bracelet', 'ring'],
   ['=цветы =цветов =цветок букет* растени* рассад* саженц* =семена flower bouquet plant seedling* seeds', 'plant'], ['торт тортик* пирог* пирож* выпечк* булочк* =хлеб =хлеба cake pie bakery bread pastry', 'cake'], ['травы трав зель* настойк* снадоб* отвар* варень* =мед =меда herb potion jam honey remedy', 'jar'],
