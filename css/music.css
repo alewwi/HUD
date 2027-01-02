@@ -94,7 +94,7 @@ button.hud-music-act { border: 0; padding: 0; cursor: pointer; color: var(--x-in
 .hud-music-sec { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin: 10px 0 6px; }
 .hud-music-sec b { display: inline-flex; align-items: center; gap: 5px; font-size: .72em; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--mu) 55%, var(--x-ink)) !important; }
 .hud-music-sec b svg { width: 13px; height: 13px; }
-.hud-music-sec span { font-size: .72em; color: var(--x-ink-soft); }
+.hud-music-sec span { font-size: .72em; line-height: 1.4; color: var(--x-ink-soft); }
 /* Часть подбирается отдельно: «заново» в заголовке, крупная кнопка в пустой. */
 .hud-music-sec { align-items: center; }
 .hud-music-sec .hud-music-re { margin-left: auto; width: 26px; height: 26px; }

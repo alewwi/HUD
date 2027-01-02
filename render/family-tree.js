@@ -8,10 +8,10 @@
 // Модуль не знает про граф отношений: получает готовые узлы и рёбра и отдаёт
 // SVG. Так нет круговой зависимости с relations-graph.js.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.42';
-import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.91.42';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.42';
-import { найтиПоИмени } from '../names.js?v=23.91.42';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.43';
+import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.91.43';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.43';
+import { найтиПоИмени } from '../names.js?v=23.91.43';
 
 // Кем «кому» приходится тому, у кого записано отношение. Ищем только в
 // первых словах: дальше идёт чувство, где «любит как сына» или «брат по
@@ -267,6 +267,12 @@ function помаркаЗаконности(статус, x, y) {
   const тон = /бастард|незакон|внебрач|bastard|illegit/.test(s) ? (/призна|acknowl/.test(s) ? 'is-mid' : 'is-bad') : /призна|acknowl/.test(s) ? 'is-mid' : 'is-good';
   const текст = статус.length > 26 ? статус.slice(0, 25) + '…' : статус;
   return `<text class="hud-fam-legit ${тон}" x="${x.toFixed(1)}" y="${y.toFixed(1)}"><title>${escapeHtml(статус)}</title>${escapeHtml(текст)}</text>`;
+}
+
+// «бывший муж · Роза»: слово родства переводится, имя — никогда (иначе «Rose»).
+export function рольСИменем(роль, тег = 'span') {
+  const р = String(роль), где = р.lastIndexOf(' · ');
+  return где < 0 ? escapeHtml(р) : `${escapeHtml(р.slice(0, где))}<${тег} data-i18n-skip>${escapeHtml(р.slice(где))}</${тег}>`;
 }
 
 export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
@@ -954,11 +960,11 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
       + `<title>${escapeHtml(ч.virtual ? 'Звено родства не названо' : ч.name)}</title>`
       + `<rect class="hud-fam-card" x="${f(p.x)}" y="${f(p.y)}" width="${W_УЗЛА}" height="${H_УЗЛА}" rx="14"/>`
       + `<circle class="hud-fam-ava-bg" cx="${f(ax)}" cy="${f(ay)}" r="${r}" style="fill:${цвет}"/>`
-      + `<text class="hud-fam-initials" x="${f(ax)}" y="${f(ay)}" text-anchor="middle" dominant-baseline="central">${escapeHtml(ч.virtual ? '?' : commentInitials(ч.name))}</text>`
+      + `<text class="hud-fam-initials" data-i18n-skip x="${f(ax)}" y="${f(ay)}" text-anchor="middle" dominant-baseline="central">${escapeHtml(ч.virtual ? '?' : commentInitials(ч.name))}</text>`
       + (адрес ? `<clipPath id="${клип}"><circle cx="${f(ax)}" cy="${f(ay)}" r="${r - 1}"/></clipPath>`
         + `<image href="${escapeHtml(адрес).replace(/"/g, '&quot;')}" x="${f(ax - r + 1)}" y="${f(ay - r + 1)}" width="${(r - 1) * 2}" height="${(r - 1) * 2}" clip-path="url(#${клип})" preserveAspectRatio="xMidYMid slice"/>` : '')
-      + `<text class="hud-fam-name" x="${f(tx)}" y="${f(p.y + (подпись ? 25 : 33))}">${escapeHtml(имя)}</text>`
-      + (подпись ? `<text class="hud-fam-role" x="${f(tx)}" y="${f(p.y + 41)}">${escapeHtml(подпись)}</text>` : '')
+      + `<text class="hud-fam-name"${ч.virtual ? '' : ' data-i18n-skip'} x="${f(tx)}" y="${f(p.y + (подпись ? 25 : 33))}">${escapeHtml(имя)}</text>`
+      + (подпись ? `<text class="hud-fam-role" x="${f(tx)}" y="${f(p.y + 41)}">${рольСИменем(подпись, 'tspan')}</text>` : '')
       + (помарки.has(id) ? помаркаЗаконности(помарки.get(id), p.x + 12, p.y + H_УЗЛА + 11) : '')
       + `</g>`;
   });
@@ -967,7 +973,7 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
   // Ветки — несвязанные семьи; корни — блоки сверху вниз: супруги вместе,
   // сватья рядом, дети — под ними. Скрытые звенья (неназванные) не попадают.
   const видна = (id) => позиция.has(id) && !люди.get(id).hidden;
-  данные.ветки = ветки.map(в => ({ подпись: в.подпись || '', люди: в.все.filter(видна) }));
+  данные.ветки = ветки.map((в, i) => ({ подпись: в.подпись || '', цвет: i % ЦВЕТОВ_СЕМЕЙ, люди: в.все.filter(видна) }));
   const вДанные = (б) => ({ члены: б.члены.filter(видна), сватья: б.сватья ? б.сватья.члены.filter(видна) : [], дети: б.дети.map(вДанные) });
   данные.корни = корни.map(вДанные);
   const positions = {};

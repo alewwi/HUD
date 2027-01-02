@@ -4,11 +4,11 @@
 // сообщения и сбор собеседников по строкам переписки. Лежит отдельно,
 // чтобы ни один из двух модулей не пришлось объявлять главным.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.42';
-import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.42';
-import { фотоПоИмени } from '../avatars.js?v=23.91.42';
-import { namesLikelySame, ктоЗаЗаписью, настоящееИмяКонтакта } from '../names.js?v=23.91.42';
-import { G_ICONS } from './icons.js?v=23.91.42';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.43';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.43';
+import { фотоПоИмени } from '../avatars.js?v=23.91.43';
+import { namesLikelySame, ктоЗаЗаписью, настоящееИмяКонтакта, ласковаяЗапись } from '../names.js?v=23.91.43';
+import { G_ICONS } from './icons.js?v=23.91.43';
 
 // Обращения без адресата: такие имена в собеседники не годятся.
 const GENERIC_PARTY = /^(все|всем|all|everyone|группа|group|чат|chat|вы|you|user|я|me)$/i;
@@ -66,12 +66,20 @@ const этоОнПоИмени = (настоящее, имя) => {
   if (!н.length || !и.length) return false;
   return н.join(' ') === и.join(' ') || (и.length === 1 && н.includes(и[0])) || (н.length === 1 && и.includes(н[0]));
 };
+function переименованный(запись) {
+  const сохранён = String(запись.name).trim(), кто = ктоЗаЗаписью(запись), прежнее = String(запись.раньше).trim();
+  const настоящее = (кто && кто.имя) || (ласковаяЗапись(прежнее) ? '' : прежнее) || сохранён;
+  const самЖе = настоящее.toLowerCase() === сохранён.toLowerCase(), ложное = !самЖе && !!(кто && кто.ложное) && !namesLikelySame(настоящее, сохранён);
+  return { сохранён, настоящее, ложное, ярлык: !самЖе && !ложное };
+}
 export function контактСНастоящимИменем(контакты, имя) {
   const список = (Array.isArray(контакты) ? контакты : []).filter(c => c && c.name);
   const ищем = String(имя || '').trim().toLowerCase();
   if (!ищем) return null;
   const точно = список.find(c => String(c.name).trim().toLowerCase() === ищем);
-  const запись = точно || список.find(c => этоОнПоИмени(настоящееИмяЗаписи(c), имя));
+  // Игрок записал контакт иначе (contact-names.js): переписки и звонки в HUD остались под прежним именем.
+  const запись = точно || список.find(c => c.раньше && String(c.раньше).trim().toLowerCase() === ищем) || список.find(c => этоОнПоИмени(настоящееИмяЗаписи(c), имя));
+  if (запись && запись.раньше) return переименованный(запись);
   const настоящее = настоящееИмяЗаписи(запись);
   if (!настоящее || namesLikelySame(настоящее, запись.name)) return null;
   // Записан по фамилии или по имени («Озерова» у «Веры Озеровой») — это не

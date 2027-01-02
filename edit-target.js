@@ -26,9 +26,9 @@
 //   data-edit-from="12"   — сначала искать в этом ответе (одинаковые траты разных дней);
 //   data-edit-no="norms"  — HUD считает это сам: карандаш объясняет, а не молчит.
 
-import { частьПути as часть } from './edit-mark.js?v=23.91.42';
-import { взять } from './block-edit.js?v=23.91.42';
-import { namesLikelySame } from './names.js?v=23.91.42';
+import { частьПути as часть } from './edit-mark.js?v=23.91.43';
+import { взять } from './block-edit.js?v=23.91.43';
+import { namesLikelySame } from './names.js?v=23.91.43';
 
 /** Узлы с подсказкой. */
 export const УЗЕЛ_ПОДСКАЗКИ = '[data-edit], [data-edit-no], [data-edit-order]';
@@ -97,6 +97,18 @@ const строкой = (v) => (Array.isArray(v) ? v.map(строкой).join(' '
 const ровно = (s) => s.replace(/[\u200b-\u200d\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 // Поля записи по одному: у строки — её куски между «|», и вся строка целиком.
 const полями = (v) => (Array.isArray(v) ? v.flatMap(полями) : объект(v) ? Object.values(v).flatMap(полями) : [String(v ?? ''), ...String(v ?? '').split('|')].map(ровно));
+/**
+ * Нажатый текст — дословно эта запись, а не просто похожие слова: «Купить хлеб»
+ * и «Купить хлеб и сыр» — разные заметки, и карандаш ищет дальше, в прошлых ходах.
+ */
+export function дословно(лист, текст) {
+  const а = ровно(строкой(лист)), б = ровно(String(текст ?? ''));
+  if (!а || !б) return false;
+  if (а === б) return true;
+  // Запись внутри нажатого (рядом время, подпись) — целыми словами.
+  const i = а.length >= 6 ? б.indexOf(а) : -1;
+  return i >= 0 && !/[\p{L}\p{N}]/u.test((б[i - 1] || '') + (б[i + а.length] || ''));
+}
 /**
  * Пункт списка по словам из data-edit-find: { i, точно }. Сначала тот, где каждое
  * слово — целое поле: иначе «Кофе −5» открывал бы «Кофе −50», а «Анна» — «Анну

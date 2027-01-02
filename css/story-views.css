@@ -1785,8 +1785,11 @@
 .hud-ft-crown .rl { fill: #b9caa6; font: italic calc(11px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 /* Подписи в дереве становятся мельче 11px — убираем их, портреты крупнее, а
    имена и роли идут списком под рисунком. Широкому дереву это нужно раньше. */
+/* В карточке — только само дерево: имена, легенда и список родства ждут в раскрытом окне. */
+.hud-rel-graph:not(.is-expanded) .hud-ft-crown > .hud-gr-legend, .hud-rel-graph:not(.is-expanded) .hud-ft-crown > .hud-gr-say, .hud-rel-graph:not(.is-expanded) .hud-ft-crown > .hud-gr-pairs { display: none; }
 .hud-ft-crown .hud-fam-list { padding: 0 2px 4px; }
-.hud-ft-crown .hud-fam-list li { cursor: pointer; border-radius: 16px 8px 8px 16px; }
+.hud-ft-crown .hud-fam-list section { --fc: #86cc80; }
+.hud-ft-crown .hud-fam-list li { cursor: pointer; }
 .hud-ft-crown .sway .ini { paint-order: stroke; stroke: rgba(0, 0, 0, .5); stroke-width: 2.4px; stroke-linejoin: round; }
 .hud-ft-crown .hud-fam-list .ava { box-shadow: 0 0 0 1.5px #1a120a, 0 0 0 3px #d6ad52; }
 .hud-ft-crown .hud-fam-list .is-user .ava { box-shadow: 0 0 0 1.5px #1a120a, 0 0 0 3px var(--hud-accent, #b48cff); }
@@ -1794,19 +1797,20 @@
 .hud-ft-crown .hud-fam-list .fam { font-style: italic; color: #c4ebb0; }
 .hud-ft-crown .hud-fam-list li.is-me { background: rgba(232, 192, 104, .2); }
 .hud-ft-crown .hud-fam-list + .grove { margin-top: 10px; }
-:root.hud-scheme-light .hud-ft-crown .hud-fam-list .fam { color: #2f7a36; } :root.hud-scheme-light .hud-ft-crown .hud-fam-list .who b, :root.hud-scheme-light .hud-ft-crown .hud-fam-list .who small, :root.hud-scheme-light .hud-ft-crown .hud-fam-list .legit { color: #2a1d10; }
+:root.hud-scheme-light .hud-ft-crown .hud-fam-list section { --fc: #3f8f46; } :root.hud-scheme-light .hud-ft-crown .hud-fam-list li.is-user { --rc: var(--hud-accent, #8c5ad2); } :root.hud-scheme-light .hud-ft-crown .hud-fam-list li.is-primary { --rc: #b0832a; }
+:root.hud-scheme-light .hud-ft-crown .hud-fam-list .fam { color: #235c29; } :root.hud-scheme-light .hud-ft-crown .hud-fam-list .who b, :root.hud-scheme-light .hud-ft-crown .hud-fam-list .who small, :root.hud-scheme-light .hud-ft-crown .hud-fam-list .legit { color: #2a1d10; }
 @container hud-fam (max-width: 330px) {
   .hud-ft-crown { padding: 8px; }
   .hud-ft-crown :where(.plate):is(.plate, .fruit text:not(.ini), .kin, .plaque), .hud-ft-crown :where(text):is(.plate, .fruit text:not(.ini), .kin, .plaque), .hud-ft-crown :where(.kin):is(.plate, .fruit text:not(.ini), .kin, .plaque), .hud-ft-crown :where(.plaque):is(.plate, .fruit text:not(.ini), .kin, .plaque) { display: none; }
   .hud-ft-crown .sway { transform-origin: 0 0; scale: 1.4; }
 }
 @container hud-fam (max-width: 560px) {
-  .hud-ft-crown .hud-fam-list.is-wide { display: grid; }
+  .hud-rel-graph.is-expanded .hud-ft-crown .hud-fam-list.is-wide { display: grid; }
   .hud-ft-crown .is-wide :where(.plate):is(.plate, .fruit text:not(.ini), .kin, .plaque), .hud-ft-crown .is-wide :where(text):is(.plate, .fruit text:not(.ini), .kin, .plaque), .hud-ft-crown .is-wide :where(.kin):is(.plate, .fruit text:not(.ini), .kin, .plaque), .hud-ft-crown .is-wide :where(.plaque):is(.plate, .fruit text:not(.ini), .kin, .plaque) { display: none; }
   .hud-ft-crown .grove.is-wide .sway { transform-origin: 0 0; scale: 1.4; }
 }
 @container hud-fam (max-width: 940px) {
-  .hud-ft-crown .hud-fam-list.is-huge { display: grid; }
+  .hud-rel-graph.is-expanded .hud-ft-crown .hud-fam-list.is-huge { display: grid; }
   .hud-ft-crown .is-huge :where(.plate):is(.plate, .fruit text:not(.ini), .kin, .plaque), .hud-ft-crown .is-huge :where(text):is(.plate, .fruit text:not(.ini), .kin, .plaque), .hud-ft-crown .is-huge :where(.kin):is(.plate, .fruit text:not(.ini), .kin, .plaque), .hud-ft-crown .is-huge :where(.plaque):is(.plate, .fruit text:not(.ini), .kin, .plaque) { display: none; }
   .hud-ft-crown .grove.is-huge .sway { transform-origin: 0 0; scale: 1.4; }
 }

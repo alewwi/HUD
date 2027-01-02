@@ -10,19 +10,19 @@
 // голосового, переключили на обычное и обратно — она на месте. В строку
 // уходит только то, что относится к выбранному виду.
 
-import { т } from './i18n.js?v=23.91.42';
+import { т } from './i18n.js?v=23.91.43';
 import {
   формаЗначения, подписьКлюча, разобратьМетки, собратьМетки, разобратьСписок, собратьСписок, разобратьЧасти, собратьЧасти,
   разобратьДоверие, собратьДоверие, разобратьСообщениеПравки, собратьСообщение, ВИДЫ_СООБЩЕНИЯ, СТАТУСЫ_СООБЩЕНИЯ, пусто,
-} from './block-edit.js?v=23.91.42';
-import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.42';
-import { перевестиМетку } from './utils.js?v=23.91.42';
-import { магияВМире } from './era.js?v=23.91.42';
-import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.42';
-import { яркость } from './contrast.js?v=23.91.42';
-import { кодСтадии } from './misunderstandings.js?v=23.91.42';
-import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.42';
-import { выборПоля, выборМетки, узнатьКод, дополнитьУслуги } from './edit-choices.js?v=23.91.42';
+} from './block-edit.js?v=23.91.43';
+import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.43';
+import { перевестиМетку } from './utils.js?v=23.91.43';
+import { магияВМире } from './era.js?v=23.91.43';
+import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.43';
+import { яркость } from './contrast.js?v=23.91.43';
+import { кодСтадии } from './misunderstandings.js?v=23.91.43';
+import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.43';
+import { выборПоля, выборМетки, узнатьКод, дополнитьУслуги } from './edit-choices.js?v=23.91.43';
 
 дополнитьУслуги(УСЛУГИ_ДОМА);
 
@@ -1012,7 +1012,7 @@ export function открытьОкноПравки({ заголовок, поя�
     // Чат сменили — окно убрали со страницы без нас: Escape больше не наш.
     if (!фон.isConnected) { document.removeEventListener('keydown', клавиши, true); return; }
     // Пишут ассистенту, открытому поверх окна: Ctrl+Enter там — не «Сохранить».
-    if (e.target?.closest?.('.hud-as-win, .hud-as-view')) return;
+    if (e.target?.closest?.('.hud-as-win, .hud-as-view, .hud-as-full')) return;
     // Окно свёрнуто — клавиши у того, что под ним.
     if (фон.classList.contains('is-folded')) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); закрыть(); }

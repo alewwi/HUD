@@ -13,14 +13,14 @@
 //
 // Ссылка на источник (`(сообщение #214; HUD: Флаги)`) — сноска: тише текста, сообщение в ней открывается.
 
-import { escapeHtml } from '../utils.js?v=23.91.42';
-import { подписьКлюча, заголовокБлока, разобратьМетки } from '../block-edit.js?v=23.91.42';
-import { МЕТКИ } from '../codes.js?v=23.91.42';
-import { КАТАЛОГ } from '../deep-fields.js?v=23.91.42';
-import { т } from '../i18n.js?v=23.91.42';
-import { меньшеДвижения } from '../settings.js?v=23.91.42';
-import { ЗНАЧКИ } from './assistant-parts.js?v=23.91.42';
-import { рисуется, показать } from './assistant-show.js?v=23.91.42';
+import { escapeHtml } from '../utils.js?v=23.91.43';
+import { подписьКлюча, заголовокБлока, разобратьМетки } from '../block-edit.js?v=23.91.43';
+import { МЕТКИ } from '../codes.js?v=23.91.43';
+import { КАТАЛОГ } from '../deep-fields.js?v=23.91.43';
+import { т } from '../i18n.js?v=23.91.43';
+import { меньшеДвижения } from '../settings.js?v=23.91.43';
+import { ЗНАЧКИ } from './assistant-parts.js?v=23.91.43';
+import { рисуется, показать } from './assistant-show.js?v=23.91.43';
 
 const СТРОК_СРАЗУ = 10;     // длиннее — распечатка свёрнута
 const ЛЮДИ = new Set(['cs', 'bb']);

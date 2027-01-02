@@ -6,8 +6,8 @@
 // пришло ли / оплачено ли, сколько дней до зарплаты, «вес» покупки и
 // напоминания модели о пропущенном.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.42';
-import { моментТранзакции } from './life.js?v=23.91.42';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.43';
+import { моментТранзакции } from './life.js?v=23.91.43';
 
 const ДЕНЬ = 864e5;
 const текст = (v) => String(v ?? '').trim();
@@ -350,7 +350,7 @@ export function историяОпераций(ходы, индекс = ходы
     for (const оп of (х && х.wl && Array.isArray(х.wl.trx)) ? х.wl.trx : []) {
       const n = сумма(оп && оп.am);
       if (n === null || !текст(оп.ti)) continue;
-      все.push({ ti: текст(оп.ti), n, am: текст(оп.am), nte: текст(оп.nte), t: деньОперации(оп.tm, t, х.hm), tm: текст(оп.tm) || текст(х.tm), j, ...(оп.phst ? { phst: true } : {}) });
+      все.push({ ti: текст(оп.ti), n, am: текст(оп.am), nte: текст(оп.nte), t: деньОперации(оп.tm, t, х.hm), tm: текст(оп.tm) || текст(х.tm), j, ...(оп.phst ? { phst: true } : {}), ...(оп.см ? { см: оп.см } : {}), ...(оп.зак ? { зак: true } : {}) });
     }
   });
   const итог = безПовторов(все, (о) => о.ti.toLowerCase() + '|' + о.n);

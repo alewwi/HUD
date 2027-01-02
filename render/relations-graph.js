@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.42';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.42';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.42';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.42';
-import { settings } from '../settings.js?v=23.91.42';
-import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.42';
-import { законностьДляДрева } from './medieval-life.js?v=23.91.42';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.42';
-import { parseRelationList, nameIdentityKey } from '../records-merge.js?v=23.91.42';
-export { parseRelationList, задатьРодныхТёзок, mergeCharacterRecords } from '../records-merge.js?v=23.91.42';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.43';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.43';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.43';
+import { buildFamilyTree, рольСИменем, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.43';
+import { settings } from '../settings.js?v=23.91.43';
+import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.43';
+import { законностьДляДрева } from './medieval-life.js?v=23.91.43';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.43';
+import { parseRelationList, nameIdentityKey } from '../records-merge.js?v=23.91.43';
+export { parseRelationList, задатьРодныхТёзок, mergeCharacterRecords } from '../records-merge.js?v=23.91.43';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -513,11 +513,12 @@ export function списокСемьи(данные, класс = '') {
   const ветки = (данные && данные.ветки || []).map(в => {
     const люди = в.люди.map(id => поИд.get(id)).filter(Boolean).sort((a, b) => a.y - b.y || a.x - b.x);
     if (!люди.length) return '';
-    return (в.подпись ? `<b class="fam" data-i18n-skip>${escapeHtml(в.подпись)}</b>` : '')
+    // Семья — своим островком того же цвета, что в рисунке (data-fb, family-tree.js); человек — пилюля в обводке.
+    return `<section data-fb="${Number(в.цвет) || 0}">` + (в.подпись ? `<b class="fam" data-i18n-skip>${escapeHtml(в.подпись)}</b>` : '')
       + `<ul>${люди.map(ч => `<li class="${ч.вы ? 'is-user' : ч.герой ? 'is-primary' : ч.неизвестно ? 'is-unknown' : ''}" data-gn="${escapeHtml(ч.id).replace(/"/g, '&quot;')}">`
         + `<span class="ava" style="--pc:${escapeHtml(ч.цвет || '#6b5a8a')}" aria-hidden="true">${ч.адрес ? `<img src="${escapeHtml(ч.адрес).replace(/"/g, '&quot;')}" alt="" loading="lazy" decoding="async">` : `<i data-i18n-skip>${escapeHtml(ч.инициалы || '?')}</i>`}</span>`
         + `<span class="who">${ч.неизвестно ? '<b>неизвестно</b>' : `<b data-i18n-skip>${escapeHtml(имяБезПриставки(ч.имя))}</b>`}`
-        + `${ч.роль ? `<small data-i18n-skip>${escapeHtml(ч.роль)}</small>` : ''}</span>${ч.законность ? `<small class="legit" data-i18n-skip>${escapeHtml(ч.законность)}</small>` : ''}</li>`).join('')}</ul>`;
+        + `${ч.роль ? `<small>${рольСИменем(ч.роль)}</small>` : ''}</span>${ч.законность ? `<small class="legit" data-i18n-skip>${escapeHtml(ч.законность)}</small>` : ''}</li>`).join('')}</ul></section>`;
   }).join('');
   return ветки ? `<div class="hud-fam-list${класс}">${ветки}</div>` : '';
 }

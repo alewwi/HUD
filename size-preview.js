@@ -11,10 +11,10 @@
 // видеокарты; закрыли раздел или ушли из настроек — карточка убирается.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.91.42';
-import { escapeHtml } from './utils.js?v=23.91.42';
-import { т } from './i18n.js?v=23.91.42';
-import { КРАЙ } from './phone-width.js?v=23.91.42';
+import { settings } from './settings.js?v=23.91.43';
+import { escapeHtml } from './utils.js?v=23.91.43';
+import { т } from './i18n.js?v=23.91.43';
+import { КРАЙ } from './phone-width.js?v=23.91.43';
 
 const тэ = (s) => escapeHtml(т(s));
 

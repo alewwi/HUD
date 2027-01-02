@@ -301,6 +301,7 @@ export const defaultSettings = {
   firstTimeCues: true,
   firstTimePainDuring: 70,
   firstTimePainAfter: 50,
+  firstTimeBlood: 40,
   enableNeglect: true,
   enableWeight: true,
   enableEraHolidays: true,
@@ -652,6 +653,9 @@ export const defaultSettings = {
   carryTurns: 20,        // на сколько ходов назад заглядывать
   carryMaxItems: 30,     // не длиннее скольких записей держать список
   carryMaxMessages: 60,  // и не длиннее скольких сообщений — переписку
+  // Сколько прошлых сообщений чата собирать в телефоны персонажа и игрока
+  // (render/phone-depth.js). null — как раньше, по «Ходов назад» и пределам выше.
+  phoneTurns: null,
   // Со снимком 1 — только снимок, история в сводках: полный HUD перед ним
   // почти целиком повторял снимок и стоил тысячи токенов.
   hudsToKeep: 1,

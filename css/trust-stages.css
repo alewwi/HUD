@@ -106,6 +106,8 @@
 /* --- Полоски (прежний вид) --- */
 .hud-trustmap .hud-zone.has-stage { row-gap: 2px; }
 .hud-trustmap .hud-zone .hud-tst { grid-column: 1 / -1; margin-top: 2px; }
+/* Имя ступени переносится, а не обрезается: «Заклятые враги» на узкой плашке. */
+.hud-trustmap .hud-tst-name { overflow: visible; white-space: normal; overflow-wrap: break-word; }
 .hud-zone.is-neg { --уровень: #c8414f; }
 .hud-zone.is-neg .hud-zone-bar > i {
   background: repeating-linear-gradient(-45deg, #c8414f 0 4px, #8a2431 4px 7px);

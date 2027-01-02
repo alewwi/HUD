@@ -7,12 +7,12 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.91.42';
-import { mapKey } from './utils.js?v=23.91.42';
-import { mergeCharacterRecords } from './records-merge.js?v=23.91.42';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.91.42';
-import { сценаПоРусски } from './scene-ru.js?v=23.91.42';
-import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.91.42';
+import { settings } from './settings.js?v=23.91.43';
+import { mapKey } from './utils.js?v=23.91.43';
+import { mergeCharacterRecords } from './records-merge.js?v=23.91.43';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.91.43';
+import { сценаПоРусски } from './scene-ru.js?v=23.91.43';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.91.43';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -324,7 +324,8 @@ export function normalizeJSONData(parsed) {
   // === ПАРСЕР ПАМЯТИ ===
   let memoryParsed = { timeline: [], mood: { user: { current: '', history: [] }, char: { current: '', history: [] } }, route: { user: [], char: [] }, important: [], secrets: [], guns: [] };
   if (parsed.memory && typeof parsed.memory === 'object') {
-      memoryParsed.timeline = cleanArray(parsed.memory.timeline).slice(-5);
+      // Без среза: первой модель ставит еду, дописанную задним числом по просьбе HUD, — раньше она молча пропадала.
+      memoryParsed.timeline = cleanArray(parsed.memory.timeline);
       memoryParsed.important = typeof parsed.memory.important === 'string' ? parsed.memory.important.split(';').map(s=>s.trim()).filter(Boolean) : cleanArray(parsed.memory.important);
       // Ружья Чехова: строка «завязка | к кому относится | статус».
       memoryParsed.guns = cleanArray(parsed.memory.guns).filter(valid);

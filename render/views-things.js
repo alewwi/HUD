@@ -6,11 +6,11 @@
 // шкалы (секреты). Разбор данных — в render/views.js, рисунки — в
 // view-props.js и view-props-art.js, оформление — css/views-things.css.
 
-import { escapeHtml, applyTooltips, безБуквицы } from '../utils.js?v=23.91.42';
-import { ико } from './view-icons.js?v=23.91.42';
-import { рисунокВещи } from './view-props.js?v=23.91.42';
-import { пометка, карандаш, сургуч, шишка, нажатиеХранимого } from './vid-keeps.js?v=23.91.42';
-import { бусина, породаБусины, кадрПлёнки, катушка, роза, прутик, барабан, курок, дымок, гильза, замок, голос } from './view-props-art.js?v=23.91.42';
+import { escapeHtml, applyTooltips, безБуквицы } from '../utils.js?v=23.91.43';
+import { ико } from './view-icons.js?v=23.91.43';
+import { рисунокВещи } from './view-props.js?v=23.91.43';
+import { пометка, карандаш, сургуч, шишка, нажатиеХранимого } from './vid-keeps.js?v=23.91.43';
+import { бусина, породаБусины, кадрПлёнки, катушка, роза, прутик, барабан, курок, дымок, гильза, замок, голос } from './view-props-art.js?v=23.91.43';
 
 const ф = (x) => +x.toFixed(1);
 
@@ -124,12 +124,12 @@ export function видКармашков(группы) {
   const полки = [[]]; let сумма = 0;
   for (const г of группы) { const w = вес(г), п = полки.at(-1), тут = п.reduce((a, x) => a + вес(x), 0); if (п.length && (тут + w > 5 || (сумма >= цель * полки.length - .01 && полки.length < полок))) полки.push([]); полки.at(-1).push(г); сумма += w; }
   return `<div class="hud-v hud-v-inv hud-ob-pockets"><div class="cloth"><i class="loop" aria-hidden="true"></i><i class="loop" aria-hidden="true"></i>${полки.map(п => `<div class="tier${п.length > 3 ? ' is-tight' : ''}">${п.map(([имя, , вещи]) =>
-    `<details class="group" open style="--w:${вес([0, 0, вещи])}"><summary><span class="tag">${escapeHtml(имя)}${вещи.length > 1 ? `<em>${вещи.length}</em>` : ''}</span><span class="brief">${вещи.map(в => escapeHtml(в.имя)).join(', ')}</span></summary>`
-    + `<ul>${вещи.map((в, i) => `<li style="--i:${i}" title="${подсказка(в)}"><i class="pic" aria-hidden="true">${рисунокВещи(в.имя, в.значок)}</i><span class="pill"><span class="nm">${имяВещи(в)}</span>${в.текст ? `<small>${escapeHtml(в.текст)}</small>` : ''}</span></li>`).join('')}</ul></details>`).join('')}</div>`).join('')}</div></div>`;
+    `<details class="group" open style="--w:${вес([0, 0, вещи])}"><summary><span class="tag">${escapeHtml(имя)}${вещи.length > 1 ? `<wbr><em>${вещи.length}</em>` : ''}</span><span class="brief">${вещи.map(в => escapeHtml(в.имя)).join(', ')}</span></summary>`
+    + `<ul>${вещи.map((в, i) => `<li style="--i:${i}" title="${подсказка(в)}"><i class="pic" aria-hidden="true">${рисунокВещи(в.имя, в.значок, в.текст)}</i><span class="pill"><span class="nm">${имяВещи(в)}</span>${в.текст ? `<small>${escapeHtml(в.текст)}</small>` : ''}</span></li>`).join('')}</ul></details>`).join('')}</div>`).join('')}</div></div>`;
 }
 /** Витрина: главная вещь под светом, две следующие на полке, прочее — в лотке. */
 export function видВажности(по) {
-  const вещь = (в, место, класс) => `<div class="${класс}" title="${подсказка(в)}"><span class="show">${место ? `<i class="rank">${место}</i>` : ''}${рисунокВещи(в.имя, в.значок)}</span><span class="label"><span class="nm">${имяВещи(в)}</span>${в.текст ? `<small>${escapeHtml(в.текст)}</small>` : ''}</span></div>`;
+  const вещь = (в, место, класс) => `<div class="${класс}" title="${подсказка(в)}"><span class="show">${место ? `<i class="rank">${место}</i>` : ''}${рисунокВещи(в.имя, в.значок, в.текст)}</span><span class="label"><span class="nm">${имяВещи(в)}</span>${в.текст ? `<small>${escapeHtml(в.текст)}</small>` : ''}</span></div>`;
   const [первая, ...ещё] = по, полка = ещё.slice(0, 2), лоток = ещё.slice(2);
   return `<div class="hud-v hud-v-inv hud-ob-case${ещё.length ? '' : ' is-solo'}${лоток.length ? '' : ' is-few'}${лоток.length > 3 ? ' is-many' : ''}"><div class="hud-ob-in">${вещь(первая, 1, 'star')}${полка.length ? `<div class="shelf">${полка.map((в, i) => вещь(в, i + 2, 'item')).join('')}</div>` : ''}${лоток.length ? `<div class="tray">${лоток.map(в => вещь(в, 0, 'bit')).join('')}</div>` : ''}</div></div>`;
 }
@@ -148,7 +148,7 @@ export function видБарабана(все) {
 /** секреты: [{ уровень 1–3, огласка 0–3, тайна, кто, гриф, статус, счёт }] — строки уже готовы. */
 export function видШкалСекретов(секреты) {
   const волны = (n) => `<svg class="waves" viewBox="0 0 96 60" aria-hidden="true">${[0, 1, 2, 3].map(i => { const r = 14 + i * 20; return `<path class="${i < n ? 'is-on' : ''}" style="--i:${i}" d="M${ф(2 + r * .8)} ${ф(30 - r * .42)}Q${ф(8 + r * 1.06)} 30 ${ф(2 + r * .8)} ${ф(30 + r * .42)}"/>`; }).join('')}</svg>`;
-  return `<div class="hud-v hud-ob-secrets">${секреты.map(с => `<article class="hud-ob-secret l${с.уровень} o${с.огласка}"><div class="fact">${с.тайна}</div>`
+  return `<div class="hud-v hud-ob-secrets">${секреты.map(с => `<article class="hud-ob-secret l${с.уровень} o${с.огласка}"${с.где || ''}><div class="fact">${с.тайна}</div>`
     + `<div class="gauges"><div class="gauge is-lock"><h6>гриф</h6><div class="locks" aria-hidden="true">${[1, 2, 3].map(i => замок(i <= с.уровень)).join('')}</div><strong>${escapeHtml(с.гриф)}</strong></div>`
     + `<div class="gauge is-voice"><h6>огласка</h6><div class="sound" aria-hidden="true">${голос(с.огласка)}${волны(с.огласка === 3 ? 4 : с.огласка)}</div><strong>${escapeHtml(с.статус)}${с.счёт ? `<span class="count">${ико('eye')}${escapeHtml(с.счёт)}</span>` : ''}</strong></div></div>${с.кто}</article>`).join('')}</div>`;
 }

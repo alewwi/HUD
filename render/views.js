@@ -7,28 +7,29 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.42';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.42';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.42';
-import { namesLikelySame } from '../names.js?v=23.91.42';
-import { календарь, времяСДнём } from './day-order.js?v=23.91.42';
-import { картаМаршрута } from './route-map.js?v=23.91.42';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.42';
-import { settings } from '../settings.js?v=23.91.42';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.42';
-import { точкиПоТексту } from './look.js?v=23.91.42';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.42';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.42';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.42';
-import { подписиСтарины } from './era-dress.js?v=23.91.42';
-import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.42';
-import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.42';
-import { видВещи } from './view-props.js?v=23.91.42';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.42';
-import { разобратьМаску } from './notice-dice.js?v=23.91.42';
-import { вещиНаДоске, крючья, фитиль } from './vid-keeps.js?v=23.91.42';
-import { треугольник, ОБОРОТ, ОБЛАКО_МЫСЛИ, сердцеОблаком, силаСердцами, рольРевности, поводыРевности } from './vid-mind.js?v=23.91.42';
-import { небоСтрахов } from './vid-ties.js?v=23.91.42';
+import { имяДляВкладки } from '../utils.js?v=23.91.43';
+import { гдеПункт } from '../edit-mark.js?v=23.91.43';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.43';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.43';
+import { namesLikelySame } from '../names.js?v=23.91.43';
+import { календарь, времяСДнём } from './day-order.js?v=23.91.43';
+import { картаМаршрута } from './route-map.js?v=23.91.43';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.43';
+import { settings } from '../settings.js?v=23.91.43';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.43';
+import { точкиПоТексту } from './look.js?v=23.91.43';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.43';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.43';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.43';
+import { подписиСтарины } from './era-dress.js?v=23.91.43';
+import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.43';
+import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.43';
+import { видВещи } from './view-props.js?v=23.91.43';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.43';
+import { разобратьМаску } from './notice-dice.js?v=23.91.43';
+import { вещиНаДоске, крючья, фитиль } from './vid-keeps.js?v=23.91.43';
+import { треугольник, ОБОРОТ, ОБЛАКО_МЫСЛИ, сердцеОблаком, силаСердцами, рольРевности, поводыРевности } from './vid-mind.js?v=23.91.43';
+import { небоСтрахов } from './vid-ties.js?v=23.91.43';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.
@@ -921,10 +922,10 @@ const ВЕЩИ = [
   ['Интимное', 'heart', /презерватив|кондом|смазк|лубрикант|вибратор|секс-игрушк|condom|lube/i],
   ['Оружие', 'dagger', /пистолет|револьвер|ружь|меч(?![а-яё])|кинжал|клинок|нож(?!ниц)|бит[аы](?![а-яё])|кастет|патрон(?!ус|аж)|обойм|электрошок|перцов|оружи|топор|секир|арбалет|стрел[аыу](?![а-яё])|(?:лук|щит)(?![а-яё])|посох|(?:hand|shot)?guns?(?![a-z])|knife|sword|shield|crossbow/i],
   ['Связь и техника', 'phone', /телефон|смартфон|ноутбук|планшет|рация|наушник|headphone|earbud|(?:смарт|умн[а-яё]*)[ -]?час|smart ?watch|(?:видео|веб-?)?камер|заряд|пауэрбанк|флешк|плеер|гаджет|phone|laptop/i],
-  ['Деньги и ценности', 'coins', /деньг|кошел|бумажник|банковск|кредитк|карт[аы]? банк|монет|золот|купюр|наличн(?!ик)|чек(?![а-яё])|money|wallet|cash(?![a-z])/i],
+  ['Деньги и ценности', 'coins', /деньг|кошел|бумажник|банковск|кредитк|карт[аы]? банк|(?:корпоративн|безлимитн|зарплатн|платинов|ч[её]рн|золот|пластиков)[а-яё]* (?:[а-яё-]+ )?карт[аыу](?![а-яё])|карт[аыу] (?:centurion|amex|visa)|(?:credit|debit|bank) card|монет|золот|купюр|наличн(?!ик)|чек(?![а-яё])|money|wallet|cash(?![a-z])/i],
   ['Документы и письма', 'letter', /письм|записк|документ|паспорт|договор|удостовер|пропуск|справк|карт(?:[ауы]|ой|оч)|фото|снимок|билет|конверт|letter|note(?!book)|ticket/i],
   ['Книги и записи', 'book', /книг|блокнот|дневник|тетрад|журнал|ручк|карандаш|(?:note)?book/i],
-  ['Украшения', 'gem', /кольц|серьг|серёж|цепоч|кулон|браслет|ожерел|жемч|хронограф|брош(?!ен|ур)|украш|запонк|час(?:ы|ики)(?![а-яё])|(?:wrist)?watch|ring|necklace/i],
+  ['Украшения', 'gem', /кольц|серьг|серёж|цепоч|кулон|браслет|ожерел|жемч|хронограф|брош(?!ен|ур)|украш|запонк|час(?:ы|ики)(?![а-яё])|breitling|rolex|richard mille|(?:wrist)?watch|ring|necklace/i],
   ['Ключи и доступ', 'key', /ключ|брелок|отмычк|key(?!board|pad|note)/i],
   ['Лекарства', 'pill', /таблет|лекарств|бинт|марл|(?:марлев|стерильн|давящ|тугая|тугую|окровавлен)[а-яё]* повязк|повязк[а-яё]* на (?:[а-яё]+ )?(?:ладон|рук(?!ав)|ног|плеч|запяст|предплеч|ран|палец|пальц|колен|груд|живот|ше[ея]|бедр|лодыжк|кист|локт)|gauze|bandag|аптечк|шприц|пластыр|антисептик|ингалятор|обезбол|витамин|pill|meds/i],
   ['Еда и напитки', 'cup', /вод[аыу](?![а-яё])|ед[аыу](?![а-яё])|бутер|сэндвич|шоколад|конфет|печень|яблок|вин[оа](?![а-яё])|бутылк|фляг|кофе|чай|термос|жвачк|перекус|food|drink/i],
@@ -933,15 +934,17 @@ const ВЕЩИ = [
   ['Одежда', 'shirt', /шарф|перчат|очки|куртк|пальто|шляп|платок|галстук|плащ|кофт|пиджак|бель[её](?![а-яё])|чулк|свитер|толстовк|зонт|шапк|кепк|маск[аиу](?![а-яё])|туфл|ботин|ботиль|босонож|сандал|лофер|тапоч|тапк|кед(?:ы|ов|ах)(?![а-яё])|кроссовк|колгот|носочк|блуз|сарафан|жилет|кардиган|водолазк|шорт|пижам|сапог|сапож|носк[иа](?![а-яё])|плать[еяю]|рубаш|футболк|юбк|брюк|джинс|ремень|ремн|фартук|халат|jacket|coat|scarf|shoes|boots|shirt|dress(?![a-z])|gloves|hat(?![a-z])/i],
   ['Сумки', 'bag', /сумк|рюкзак|пакет|портфел|чемодан|клатч|bag/i],
   ['Инструменты', 'tool', /инструмент|отвёртк|отвертк|фонар|верёвк|веревк|скотч|изолент|молот|плоскогуб|мультитул|tool|flashlight/i],
-  ['Памятное', 'star', /амулет|талисман|оберег|медальон|игрушк|сувенир|памят|подарок|плюшев|открытк|засушен|реликви|медаль|keepsake/i],
+  ['Музыка и игры', 'dice', /гитар|скрипк|барабан|флейт|бубен(?![а-яё])|игральн|игрушк|плюшев|мяч(?![а-яё])|кукл[аыу](?![а-яё])|пазл|guitar|violin|toy(?![a-z])|doll(?!ar)/i],
+  ['Памятное', 'star', /амулет|талисман|оберег|медальон|сувенир|памят|подарок|открытк|засушен|реликви|медаль|keepsake/i],
 ].map(([имя, значок, rx]) => [имя, значок, new RegExp(`(?<![а-яёa-z])(?:${rx.source})`, 'i')]);
 // Узнали саму вещь — кармашек тот же, что и рисунок: «клатч с телефоном» — сумка, «золотая зажигалка» — не деньги,
 // «папка: в сумке» — документы. Чего тут нет, раскладывают слова выше.
 const ГРУППА_ВЕЩИ = Object.fromEntries(Object.entries({
-  'Связь и техника': 'phone radio laptop headphones camera powerbank', 'Сумки': 'bag case backpack', 'Ключи и доступ': 'key', 'Курение': 'lighter smoke',
-  'Документы и письма': 'folder paper doc ticket', 'Книги и записи': 'notebook pen', 'Деньги и ценности': 'wallet coins', 'Украшения': 'cufflinks ring earring',
-  'Еда и напитки': 'goblet can cookie cutlery plate cup bottle thermos', 'Косметика и уход': 'mirror napkin toothbrush soap comb perfume',
-  'Оружие': 'ammo pistol', 'Инструменты': 'pin thread scissors tool torch', 'Прочее': 'palette',
+  'Связь и техника': 'phone flip pager radio laptop tablet tabletrug monitor headphones camera powerbank flash remote mic binoculars', 'Сумки': 'bag case backpack', 'Ключи и доступ': 'key keycard keycardlight carkey badge lock', 'Одежда': 'glasses', 'Курение': 'lighter smoke',
+  'Документы и письма': 'folder clipboard paper doc ticket letter sticker blueprint map', 'Книги и записи': 'notebook pen book newspaper catalog pencase ruler', 'Деньги и ценности': 'wallet coins cash', 'Украшения': 'cufflinks ring signet earring jewelbox pearls',
+  'Еда и напитки': 'goblet can cookie cutlery plate cup bottle thermos tumbler water jug kettle flask food lime lemon orange pear banana grapes peach pizza croissant bun sandwich bread basket meat cloche icecream cake popcorn bowl chocolate cheese lunchbox babybottle cezve chips ice', 'Косметика и уход': 'mirror napkin toothbrush soap comb perfume makeup lipstick cotton tweezers pacifier',
+  'Лекарства': 'pill vial syringe stethoscope thermometer aid tube drip ptest', 'Оружие': 'ammo pistol rifle baton dagger knuckles', 'Инструменты': 'pin thread scissors tool torch crowbar bucket hose',
+  'Музыка и игры': 'drumsticks drum guitar disc dice cards billiard toy bunny dolphin toycar blocks blaster racket', 'Прочее': 'palette shard car',
 }).flatMap(([г, имена]) => имена.split(' ').map(и => [и, ВЕЩИ.find(([имя]) => имя === г) || [г, 'box']])));
 // «Золотой браслет» — украшение, «золотые часы» — часы: золото — деньги, только когда больше зацепиться не за что.
 const ЗОЛОТОЙ = /(?<![а-яё])золот(?:о[йе]|ая|ую|ые|ого|ому|ым|ых|ыми)(?![а-яё])/gi;
@@ -1078,7 +1081,7 @@ export function видСекретов(secrets, вид, кнопки = []) {
   if (вид === 'vault') {
     // Сейф: болтов по ободу — по грифу (4, 8, 12), дверца приоткрыта тем
     // шире, чем больше огласка, из щели светит. Лампа — огласка словом.
-    return `<div class="hud-v hud-v-vaults">${все.map(с => `<div class="hud-v-vault l${с.уровень} o${с.огласка}">${сейф(с)}`
+    return `<div class="hud-v hud-v-vaults">${все.map(с => `<div class="hud-v-vault l${с.уровень} o${с.огласка}"${гдеПункт('me/sec', с.факт)}>${сейф(с)}`
       + `<div class="hud-v-vault-body"><span class="hud-v-vault-top"><span class="hud-v-vault-grade">${'◆'.repeat(с.уровень)} ${ГРИФ[с.уровень].toLowerCase()}</span><span class="hud-v-lamp o${с.огласка}"><i aria-hidden="true"></i>${ОГЛАСКА[с.огласка]}</span></span>`
       + `<b>${тайна(с.факт)}</b>${кто(с)}</div></div>`).join('')}</div>`;
   }
@@ -1089,7 +1092,7 @@ export function видСекретов(secrets, вид, кнопки = []) {
     return `<div class="hud-v hud-v-envs">${все.map(с => {
       const id = новыйId('en');
       const печать = с.огласка === 3 ? '' : печатьСургуча(с.огласка, id);
-      return `<div class="hud-v-env l${с.уровень} o${с.огласка}"><svg class="hud-v-envelope" viewBox="0 -10 104 74" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="p0"/><stop offset="1" class="p1"/></linearGradient></defs>`
+      return `<div class="hud-v-env l${с.уровень} o${с.огласка}"${гдеПункт('me/sec', с.факт)}><svg class="hud-v-envelope" viewBox="0 -10 104 74" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="p0"/><stop offset="1" class="p1"/></linearGradient></defs>`
         + (с.огласка === 3 ? `<path class="letter" d="M14 22V4h76v18"/><path class="letter-lines" d="M22 10h52M22 15h40"/>` : '')
         + `<rect class="body" x="4" y="14" width="96" height="48" rx="4" fill="url(#${id})"/><path class="fold" d="M4 62 44 34M100 62 60 34"/>`
         + (с.огласка === 3 ? `<path class="flap is-open" d="M4 14 52 -8 100 14"/>` : `<path class="flap" d="M4 14 52 40 100 14Z"/>`)
@@ -1099,7 +1102,7 @@ export function видСекретов(secrets, вид, кнопки = []) {
     }).join('')}</div>`;
   }
   if (вид === 'files') {
-    return `<div class="hud-v hud-v-files">${все.map((с, i) => `<div class="hud-v-file l${с.уровень}" style="--r:${((hudHashSeed(с.факт) % 5) - 2) * 0.5}deg"><span class="hud-v-file-tab">ДЕЛО №${String(i + 1).padStart(3, '0')}</span><i class="clip" aria-hidden="true"></i><span class="hud-v-stamp">${ГРИФ[с.уровень]}</span>`
+    return `<div class="hud-v hud-v-files">${все.map((с, i) => `<div class="hud-v-file l${с.уровень}" style="--r:${((hudHashSeed(с.факт) % 5) - 2) * 0.5}deg"${гдеПункт('me/sec', с.факт)}><span class="hud-v-file-tab">ДЕЛО №${String(i + 1).padStart(3, '0')}</span><i class="clip" aria-hidden="true"></i><span class="hud-v-stamp">${ГРИФ[с.уровень]}</span>`
       + `<b>${тайна(с.факт)}</b><span class="hud-v-file-status">статус: ${ОГЛАСКА[с.огласка]}</span><div class="hud-v-file-lines"><div><i class="hud-kp k-green">в курсе</i>${с.знают.length ? пилюлиИмён(с.знают, с.источники) : '<small>никто</small>'}</div>${с.неЗнают.length ? `<div><i class="hud-kp k-red">в неведении</i>${пилюлиИмён(с.неЗнают)}</div>` : ''}</div>${с.кнопка ? `<div class="hud-v-lore">${с.кнопка}</div>` : ''}</div>`).join('')}</div>`;
   }
   if (вид === 'web') {
@@ -1110,7 +1113,7 @@ export function видСекретов(secrets, вид, кнопки = []) {
       const все2 = [...с.знают.map(n => [n, true]), ...с.неЗнают.map(n => [n, false])].slice(0, 8);
       const C = [70, 46], Rx = 52, Ry = 32, id = новыйId('wb');
       const узлы = все2.map(([n, знает], i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / Math.max(1, все2.length); return { n, знает, x: C[0] + Rx * Math.cos(a), y: C[1] + Ry * Math.sin(a) }; });
-      return `<div class="hud-v-card hud-v-web l${с.уровень}"><svg viewBox="0 0 140 92" role="img" aria-label="Кто знает секрет">`
+      return `<div class="hud-v-card hud-v-web l${с.уровень}"${гдеПункт('me/sec', с.факт)}><svg viewBox="0 0 140 92" role="img" aria-label="Кто знает секрет">`
         + узлы.map(у => `<path class="${у.знает ? 'k' : 'u'}" d="M${C[0]} ${C[1]}Q${((C[0] + у.x) / 2 + (у.y - C[1]) * .15).toFixed(1)} ${((C[1] + у.y) / 2 - (у.x - C[0]) * .15).toFixed(1)} ${у.x.toFixed(1)} ${у.y.toFixed(1)}"/>`).join('')
         + `<circle class="core-glow" cx="${C[0]}" cy="${C[1]}" r="14"/><circle class="core" cx="${C[0]}" cy="${C[1]}" r="9"/><path class="core-t" transform="translate(${C[0] - 5.4} ${C[1] - 5.6}) scale(.45)" d="M6 11h12v9H6Z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>`
         + узлы.map((у, k) => { const url = аватарка(у.n), cid = `${id}n${k}`; return `<g class="node ${у.знает ? 'k' : 'u'}${url ? ' has-img' : ''}" style="${тон(у.n)}"><circle cx="${у.x.toFixed(1)}" cy="${у.y.toFixed(1)}" r="8"/><text x="${у.x.toFixed(1)}" y="${(у.y + 2.6).toFixed(1)}">${escapeHtml(инициалы(у.n))}</text>`
@@ -1123,7 +1126,7 @@ export function видСекретов(secrets, вид, кнопки = []) {
     // Две шкалы на листе дела: замки — гриф, голос от шёпота до рупора — огласка.
     return видШкалСекретов(все.map(с => {
       const всего = с.знают.length + с.неЗнают.length;
-      return { уровень: с.уровень, огласка: с.огласка, тайна: тайна(с.факт), кто: кто(с), гриф: ГРИФ[с.уровень].toLowerCase(), статус: ОГЛАСКА[с.огласка], счёт: всего ? `${с.знают.length}/${всего}` : '' };
+      return { уровень: с.уровень, огласка: с.огласка, тайна: тайна(с.факт), где: гдеПункт('me/sec', с.факт), кто: кто(с), гриф: ГРИФ[с.уровень].toLowerCase(), статус: ОГЛАСКА[с.огласка], счёт: всего ? `${с.знают.length}/${всего}` : '' };
     }));
   }
   return '';

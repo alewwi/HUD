@@ -5,11 +5,11 @@
 // самого вида (views-plus.js, views-fields.js); цвета и движение — css/vid-look.css.
 // Людей и лиц здесь нет: на снимке — гладкий силуэт.
 
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.42';
-import { вещьРисунком } from './clothes-art.js?v=23.91.42';
-import { рисунокОдежды, раздача, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.42';
-import { вещьНеНаСебе } from './body-layers.js?v=23.91.42';
-import { наброскиПримет } from './decor-card.js?v=23.91.42';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.43';
+import { вещьРисунком } from './clothes-art.js?v=23.91.43';
+import { рисунокОдежды, раздача, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.43';
+import { вещьНеНаСебе } from './body-layers.js?v=23.91.43';
+import { наброскиПримет } from './decor-card.js?v=23.91.43';
 
 const ф = (n) => String(Math.round(n * 10) / 10);
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
