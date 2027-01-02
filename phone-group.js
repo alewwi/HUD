@@ -6,14 +6,14 @@
 // фото и видео из переписки. Здесь же игрок ставит группе свою картинку и меняет название.
 // Разметку кладёт render/messenger.js (<template class="hud-pgi-t">), вид — css/phone-apps.css.
 
-import { escapeHtml } from './utils.js?v=23.91.43-species.1';
-import { картинкаГруппы, записатьКартинкуГруппы, названиеГруппы } from './group-look.js?v=23.91.43-species.1';
-import { refreshAvatarFaces } from './avatars.js?v=23.91.43-species.1';
-import { namesLikelySame, тотЖеСтрого } from './names.js?v=23.91.43-species.1';
-import { т } from './i18n.js?v=23.91.43-species.1';
-import { G_ICONS } from './render/icons.js?v=23.91.43-species.1';
-import { сжатьСнимок } from './render/phone-settings.js?v=23.91.43-species.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.43-species.1';
+import { escapeHtml } from './utils.js?v=23.91.44-species.1';
+import { картинкаГруппы, записатьКартинкуГруппы, названиеГруппы } from './group-look.js?v=23.91.44-species.1';
+import { refreshAvatarFaces } from './avatars.js?v=23.91.44-species.1';
+import { namesLikelySame, тотЖеСтрого } from './names.js?v=23.91.44-species.1';
+import { т } from './i18n.js?v=23.91.44-species.1';
+import { G_ICONS } from './render/icons.js?v=23.91.44-species.1';
+import { сжатьСнимок } from './render/phone-settings.js?v=23.91.44-species.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.44-species.1';
 
 // { showHudToast, сохранитьМету(), перерисовать(), переименовать(тело, название) → true | false } — даёт index.js.
 let основа = null;

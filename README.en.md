@@ -781,8 +781,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.43-species.1**
+Test branch `species` — **23.91.44-species.1**
 
+- 🛟 A long chat is no longer wiped if it was saved while loading. Health and clothes entries are not torn into pieces, “Superior” and “Family” appear in relationships only where they are true, wardrobe items are drawn in their own color, and schedule tickets are labelled correctly.
 - 📱 Group chats on the phone have a window with a picture, members and media, contacts can have your own names, and phone history is one number. You can jump from an argument straight to the secret and back. The inventory has about a hundred new drawings, and items take the color from their name. “In the scene” music is picked together with the other sections.
 - 🎨 More than twenty views are redrawn, “Place” has over a hundred pictures in three settings, and the Archive has a “Height” tab. Clothes hang straight, inventory items got twenty new drawings, and wounds that have not healed do not vanish. The background of “Weight and height” follows the slider again.
 - 🎨 Letters on buttons of the theme colour are readable on any colour: dark on light, white on dark. Light themes are no longer muddy at night, and letters and icons sit exactly in the middle of their circles. Secrets no longer lose their words, and the arrow in intercepts is fixed.

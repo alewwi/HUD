@@ -4,8 +4,8 @@
 // Данные и порядок строк — в файле самого вида, цвета и движение — в css/vid-keeps.css.
 // Краска предметов — переменные --vk-* (оттенки акцента), вшитых цветов нет; огонь остаётся огнём.
 
-import { оружиеРисунком } from './decor-weapons.js?v=23.91.43-species.1';
-import { рисунокВещи, знакомаяВещь, холст } from './view-props.js?v=23.91.43-species.1';
+import { оружиеРисунком } from './decor-weapons.js?v=23.91.44-species.1';
+import { рисунокВещи, знакомаяВещь, холст } from './view-props.js?v=23.91.44-species.1';
 
 const ф = (n) => +n.toFixed(1);
 let счёт = 0;

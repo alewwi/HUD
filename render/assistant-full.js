@@ -7,10 +7,10 @@
 // Страница внутри той же закрытой рамки: без скриптов и без интернета. Рамка ростом во всю
 // страницу, а листает её окно вокруг: так прокрутка и масштаб одинаковы во всех браузерах.
 
-import { т } from '../i18n.js?v=23.91.43-species.1';
-import { guardTouchSwipe } from '../utils.js?v=23.91.43-species.1';
-import { меньшеДвижения } from '../settings.js?v=23.91.43-species.1';
-import { эл, значком, кнопка } from './assistant-parts.js?v=23.91.43-species.1';
+import { т } from '../i18n.js?v=23.91.44-species.1';
+import { guardTouchSwipe } from '../utils.js?v=23.91.44-species.1';
+import { меньшеДвижения } from '../settings.js?v=23.91.44-species.1';
+import { эл, значком, кнопка } from './assistant-parts.js?v=23.91.44-species.1';
 
 const между = (v, от, до) => Math.max(от, Math.min(до, v));
 

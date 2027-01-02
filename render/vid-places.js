@@ -7,18 +7,18 @@
 // Слово не нашлось — одна из тридцати запасных картинок (vid-places-spare-*.js). Современность, старина
 // и фэнтези рисуются отдельно: новые места — vid-places-new-*.js, природа — vid-places-nature.js, фэнтези — vid-places-magic-*.js.
 
-import { ИКОНКИ } from './view-icons.js?v=23.91.43-species.1';
-import { ПРИРОДА } from './vid-places-nature.js?v=23.91.43-species.1';
-import { НОВЫЕ_А } from './vid-places-new-a.js?v=23.91.43-species.1';
-import { НОВЫЕ_Б } from './vid-places-new-b.js?v=23.91.43-species.1';
-import { НОВЫЕ_В } from './vid-places-new-c.js?v=23.91.43-species.1';
-import { ЗАПАС_А } from './vid-places-spare-a.js?v=23.91.43-species.1';
-import { ЗАПАС_Б } from './vid-places-spare-b.js?v=23.91.43-species.1';
-import { МАГИЯ_А } from './vid-places-magic-a.js?v=23.91.43-species.1';
-import { МАГИЯ_Б } from './vid-places-magic-b.js?v=23.91.43-species.1';
-import { номераЗапасных } from './decor-memory.js?v=23.91.43-species.1';
-import { ф, зерно, ряд, п, р, о, э, г, окна, ель, дерево, холмы, искра, кристалл, цветы, ковёр, книги, бутылки, бочка, ящик, стул, круглыйСтол, набор } from './vid-places-kit.js?v=23.91.43-species.1';
-import { старина, фэнтези } from '../era.js?v=23.91.43-species.1';
+import { ИКОНКИ } from './view-icons.js?v=23.91.44-species.1';
+import { ПРИРОДА } from './vid-places-nature.js?v=23.91.44-species.1';
+import { НОВЫЕ_А } from './vid-places-new-a.js?v=23.91.44-species.1';
+import { НОВЫЕ_Б } from './vid-places-new-b.js?v=23.91.44-species.1';
+import { НОВЫЕ_В } from './vid-places-new-c.js?v=23.91.44-species.1';
+import { ЗАПАС_А } from './vid-places-spare-a.js?v=23.91.44-species.1';
+import { ЗАПАС_Б } from './vid-places-spare-b.js?v=23.91.44-species.1';
+import { МАГИЯ_А } from './vid-places-magic-a.js?v=23.91.44-species.1';
+import { МАГИЯ_Б } from './vid-places-magic-b.js?v=23.91.44-species.1';
+import { номераЗапасных } from './decor-memory.js?v=23.91.44-species.1';
+import { ф, зерно, ряд, п, р, о, э, г, окна, ель, дерево, холмы, искра, кристалл, цветы, ковёр, книги, бутылки, бочка, ящик, стул, круглыйСтол, набор } from './vid-places-kit.js?v=23.91.44-species.1';
+import { старина, фэнтези } from '../era.js?v=23.91.44-species.1';
 
 let счёт = 0;
 const слово = (ру, en) => new RegExp('(?<![\\p{L}])(?:' + ру + '|(?:' + en + ')(?![a-z]))', 'iu');

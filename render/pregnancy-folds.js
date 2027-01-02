@@ -9,7 +9,8 @@
 // Оформление — css/pregnancy-plus.css.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.91.43-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.44-species.1';
+import { оборот } from './know-lines.js?v=23.91.44-species.1';
 
 const РИСУНОК = {
   // Щит с пульсом; живот в профиль с сердцем; спелёнутый малыш без лица.
@@ -53,7 +54,7 @@ export function пунктыПеречня(текст) {
   }
   const итог = [];
   for (const ч of части.map(x => x.trim()).filter(Boolean)) {
-    if (итог.length && ПРОДОЛЖЕНИЕ.test(ч)) итог[итог.length - 1] += ', ' + ч;
+    if (итог.length && (ПРОДОЛЖЕНИЕ.test(ч) || оборот(ч, итог[итог.length - 1]))) итог[итог.length - 1] += ', ' + ч;
     else итог.push(итог.length ? ч.replace(СОЮЗ, '') : ч);
   }
   return итог;

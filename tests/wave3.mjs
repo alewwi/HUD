@@ -442,7 +442,7 @@ settings.tempoView = 'xray';
     const IC = await модуль('render/intercepts.js');
     const MF = await модуль('render/msg-feed.js');
     const сост = (и) => IC.interceptParticipants(и).split(';').map(s => s.trim()).filter(Boolean);
-    const дворецкий = сост({ target: 'Valeria Holloway-Albright', chatName: 'Beacon Hill Estate Line', messages: ['Valeria -> Private Butler: Edward is asleep. | 20:50 | Read', 'Butler -> Valeria: No, ma\'am. | 20:52 | Read'] });
+    const дворецкий = сост({ target: 'Valeria Holloway-Albright', chatName: 'Beacon Hill Estate Line', messages: ['Valeria -> Private Butler: Mark is asleep. | 20:50 | Read', 'Butler -> Valeria: No, ma\'am. | 20:52 | Read'] });
     const декан = сост({ target: 'Профессор Грей', chatName: 'Грей -> Декан Торвальд', messages: ['Грей -> Декан: Она приходила сегодня. | 21:50 | Прочитано', 'Декан Торвальд -> Грей: Не лезьте. | 21:52 | Прочитано'] });
     const группа = сост({ target: 'Felix Pryor', chatName: 'Pryor Frat Boys', messages: ['Felix Pryor -> Pryor Frat Boys: Срочно скорую. | 22:17 | Read', 'Friend -> Felix Pryor: Кто это сделал?! | 22:17 | Read'] });
     проверить('перехват: одно лицо под разными подписями и адресат-группа — не третий участник', дворецкий.length === 2 && декан.length === 2 && декан.includes('Декан Торвальд') && группа.length === 2 && !группа.includes('Pryor Frat Boys'), JSON.stringify({ дворецкий, декан, группа }));

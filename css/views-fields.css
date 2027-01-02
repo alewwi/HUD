@@ -227,6 +227,7 @@
   clip-path: var(--kant, polygon(evenodd, 9px 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%, 0 9px, 9px 0, 9.500px 1.200px, 1.200px 9.500px, 1.200px calc(100% - 1.200px), calc(100% - 1.200px) calc(100% - 1.200px), calc(100% - 1.200px) 9.500px, calc(100% - 9.500px) 1.200px, 9.500px 1.200px)); }
 .hud-f-clothes.is-hanger .tag > * { position: relative; }
 .hud-f-clothes.is-hanger .tag b { font-size: 1.16em; font-style: italic; font-weight: 700; color: var(--f-pen); }
+:root.hud-scheme-light .hud-f-clothes.is-hanger .tag b { color: color-mix(in srgb, var(--f-pen) 68%, #1c1418); }
 .hud-f-clothes.is-hanger .eyelet { position: absolute; left: 50%; top: 4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--wd-2); box-shadow: inset 0 0 0 1.500px #c9a868; }
 /* Узкая карточка: каждая вещь на своей штанге; короткие — парой. */
 @container (max-width: 399.900px) {

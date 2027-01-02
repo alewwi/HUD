@@ -5,8 +5,8 @@
 // Данные и порядок строк — в файле самого вида (render/views-fields.js), цвета и
 // движение — в css/vid-things.css: здесь только формы, без единого цвета.
 
-import { ИКОНКИ } from './view-icons.js?v=23.91.43-species.1';
-import { номераЗапасных, запаснойРяд } from './decor-memory.js?v=23.91.43-species.1';
+import { ИКОНКИ } from './view-icons.js?v=23.91.44-species.1';
+import { номераЗапасных, запаснойРяд } from './decor-memory.js?v=23.91.44-species.1';
 
 const ф = (n) => (Math.round(n * 10) / 10).toString();
 function зерно(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -139,23 +139,25 @@ export const ФЛАГ = '<svg class="flag" viewBox="0 0 34 40" aria-hidden="true
 // здоровье, «обед у мамы» — еда; «встреча» и «дом» — в самом конце.
 const ДЕЛА = [
   ['health', 'Здоровье', ИКОНКИ.cross, 'врач|доктор|лекар[яеью]|знахар|целител|при[её]м у|узи' + КОНЕЦ + '|больниц|клиник|стоматолог|дантист|анализ|процедур|массаж|осмотр|терапевт|терапи|психолог|психотерап|лекарств|прививк|укол|гинеколог|перевязк', 'doctor|hospital|clinic|dentist|check-?up|ultrasound|therapy|therapist|massage|vaccination|medicine|appointment with dr'],
-  ['call', 'Звонок', ИКОНКИ.phone, 'звон(?:ок|ки|ка|ить)|позвон|перезвон|созвон|дозвон|набрать(?! вес)|видеосвязь', 'call|call back|phone|ring|video ?call'],
+  ['call', 'Звонок', ИКОНКИ.phone, 'звон(?:ок|ки|ка|ить)|позвон|перезвон|созвон|дозвон|набрать(?! вес)|видеосвяз', 'call|call back|phone|ring|video ?call'],
   ['food', 'За столом', ИКОНКИ.fork, 'обед|пообед|ужин|поужин|завтрак|позавтрак|ланч|бранч|кафе' + КОНЕЦ + '|ресторан|кофе' + КОНЕЦ + '|пикник|чаепит|банкет|пир(?:а|у)?' + КОНЕЦ + '|застоль|шашлык', 'dinner|lunch|breakfast|brunch|coffee|restaurant|picnic|tea|feast|supper'],
   ['study', 'Учёба', ИКОНКИ.book, 'урок|лекци|экзамен|зач[её]т|школ|универ|семинар|курсы|курсов|тренинг|заняти|репетитор|учёб|учеб|пара по|контрольн', 'lesson|lecture|exam|school|university|seminar|course|class|tutor|study|homework'],
   ['sport', 'Спорт', ИКОНКИ.ball, 'трениров|спорт|пробежк|матч|бассейн|йог[аеуи]' + КОНЕЦ + '|фитнес|зал(?:а|е)?' + КОНЕЦ + '(?! суда| заседан)|бокс|спарринг|поединок|дуэль|турнир|секци', 'training|gym|sport|run|match|pool|yoga|fitness|boxing|sparring|duel|tournament|practice'],
   ['party', 'Выход в свет', ИКОНКИ.music, 'праздник|вечеринк|день рождения|юбилей|свадьб|годовщин|концерт|театр|кино' + КОНЕЦ + '|выставк|бал(?:а|у)?' + КОНЕЦ + '|спектакл|премьер|фестивал|корпоратив|при[её]м' + КОНЕЦ + '|церемони', 'party|birthday|anniversary|wedding|concert|theat(?:re|er)|movie|exhibition|ball|premiere|festival|ceremony|gala|reception'],
   ['papers', 'Бумаги', ИКОНКИ.scales, 'суд(?:а|е|у)?' + КОНЕЦ + '|заседани|нотариус|юрист|адвокат|банк(?:е|а|у)?' + КОНЕЦ + '|документ|подпис|договор|паспорт|оплат|налог|виз[аыу]' + КОНЕЦ, 'court|hearing|notary|lawyer|bank|documents?|sign|contract|passport|payment|taxes|visa'],
   ['shop', 'Покупки', ИКОНКИ.bag, 'магазин|покупк|купить|рынок|закуп|шопинг|забрать заказ|доставк|примерк|заехать за', 'shop|shopping|buy|market|groceries|delivery|fitting|pick up'],
-  ['trip', 'В пути', ИКОНКИ.road, 'поезд|рейс|вылет|самол[её]т|вокзал|аэропорт|отъезд|приезд|прилёт|прилет|выезд|уезж|переезд|такси' + КОНЕЦ + '|путешеств|командиров|прогул|поход|экскурси|дорог[аеуи]' + КОНЕЦ + '|поехать|в путь', 'trip|flight|train|airport|departure|arrival|travel|journey|drive|walk|hike|tour|move to'],
+  ['trip', 'В пути', ИКОНКИ.road, 'поезд|рейс|вылет|самол[её]т|вокзал|аэропорт|отъезд|приезд|прилёт|прилет|выезд|уезж|переезд|такси' + КОНЕЦ + '|путешеств|командиров|прогул|поход|экскурси|дорог[аеуи]' + КОНЕЦ + '|поехать|в путь|возвращени[ея] (?:в|во|на|из|со?|домой)' + КОНЕЦ + '|вернуться (?:в|во|на|из|домой)' + КОНЕЦ, 'trip|flight|train|airport|departure|arrival|travel|journey|drive|walk|hike|tour|move to'],
   ['letter', 'Почта', ИКОНКИ.letter, 'письм|почт|посылк|отправить|конверт|бандерол', 'letter|mail|post|parcel|send'],
   ['work', 'Работа', ИКОНКИ.work, 'работ|смен[аыуе]' + КОНЕЦ + '|совещан|план[её]рк|отч[её]т|сдач[аеиу]|сдать|дедлайн|офис|презентац|заказ|проект|клиент|интервью|собеседован|съ[её]мк|дежурств|репетиц|эфир|летучк|доклад', 'work|shift|meeting|briefing|report|deadline|office|presentation|project|client|interview|shoot|shooting|rehearsal|duty|submit'],
   ['meet', 'Встреча', ИКОНКИ.hearts, 'встреч|встрет|свидан|увидет|гост[ияе]' + КОНЕЦ + '|визит|переговор|зайти к|заехать к|навестить|посидеть с|разговор', 'meet|date|visit|guests?|see|talk|negotiations?'],
   ['home', 'Дом', ИКОНКИ.house, 'уборк|убрать|ремонт|стирк|сборк|собрать|починить|дом(?:а|ой)?' + КОНЕЦ + '|приготов|готовк|полить|выгул|кроватк|мебел', 'cleaning|clean|repair|laundry|assemble|fix|home|cook|water the|walk the dog|furniture'],
   ['rest', 'Отдых', ИКОНКИ.moon, 'сон' + КОНЕЦ + '|спать|лечь|отдых|отдохн|выходн|ванн[аыу]|спа' + КОНЕЦ + '|баня|сауна|полежать', 'sleep|rest|bed|day off|spa|sauna|relax|nap'],
 ].map(([к, имя, знак, ру, en]) => [к, имя, знак, слово(ру, en)]);
+// «Встреча по поводу звонка» — встреча, а не звонок. Но «После обеда у мамы» целиком состоит из оборота — читаем как есть.
+const БЕЗ_ГЛАГОЛА = /^(?:по поводу|насчёт|насчет|из-за|после|about|regarding|after)(?![\p{L}])/iu;
 /** Дела списком: [{ род, имя, знак(svg) }]. Незнакомые — запасные знаки, соседи разные. */
 export function делаБилетов(тексты) {
-  const нашли = тексты.map(т => ДЕЛА.find(([, , , rx]) => rx.test(String(т || ''))));
+  const нашли = тексты.map(т => ДЕЛА.find(([, , , rx]) => rx.test(String(т || '').replace(/(?<![\p{L}])(?:по поводу|насчёт|насчет|из-за|после|about|regarding|after)(?![\p{L}]).*$/iu, ' ')) || rx.test(БЕЗ_ГЛАГОЛА.test(String(т || '').trim()) ? String(т) : '')));
   const запас = запаснойРяд('событие', тексты.map((т, i) => (нашли[i] ? null : String(т || ''))));
   return нашли.map((д, i) => (д ? { род: д[0], имя: д[1], знак: `<svg class="vth-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${д[2]}"/></svg>` } : { род: 'any', имя: 'Входной билет', знак: запас[i] }));
 }

@@ -5,9 +5,9 @@
 // половине: в кармашках нижняя спрятана за тканью. Цвета — настоящих
 // материалов (сталь, кожа, бумага), поэтому одни и те же на любой теме.
 
-import { вещьРисунком } from './clothes-art.js?v=23.91.43-species.1';
-import { НОВЫЕ_ПРЕДМЕТЫ } from './view-props-new.js?v=23.91.43-species.1';
-import { вЦвете, словоЦвета } from './view-props-color.js?v=23.91.43-species.1';
+import { вещьРисунком } from './clothes-art.js?v=23.91.44-species.1';
+import { НОВЫЕ_ПРЕДМЕТЫ } from './view-props-new.js?v=23.91.44-species.1';
+import { вЦвете, словоЦвета } from './view-props-color.js?v=23.91.44-species.1';
 
 let счёт = 0;
 /**

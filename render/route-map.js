@@ -5,7 +5,7 @@
 // место стоит там, куда указал хэш названия, поэтому на схемах героя и игрока
 // (и на следующем ходу) оно в той же точке. Город тоже всегда один и тот же.
 // Цвета — в css/views.css, раздел «Карта».
-import { hudHashSeed } from '../utils.js?v=23.91.43-species.1';
+import { hudHashSeed } from '../utils.js?v=23.91.44-species.1';
 
 const W = 320, H = 214, П = 26;
 const ф = (n) => Number(n).toFixed(1);
