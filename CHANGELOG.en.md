@@ -4,6 +4,19 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.44 — 2027-01-02
+
+- Fixed: a long chat could be wiped if it was saved while still loading. At that moment SillyTavern shows its start screen, and that screen was written over the conversation. The HUD now stops such a save, and the chat file stays intact.
+- Fixed: “Health”, “Role”, “Status”, “Body”, “Physiology”, “Clothes”: a phrase with commas is no longer torn into pieces. “Right shoulder, bruised in April, fully healed” is one entry, while separate complaints still stand apart.
+- Fixed: “Medical chart” and “First-aid kit”: the fourth complaint and everything after it vanished past the edge, with no “More” button. Now everything is visible.
+- Fixed: “Relationships” and the graph. “Superior” is only for a real boss, not for everyone called a commander or an owner. “Family” is only for relatives: “the gardener’s son” is no longer your child. “Beloved friend” is friendship, and so is “comrade and old friend”.
+- Fixed: “Clothes”, the “Layers” view. Coats and jackets are on the outside, trousers and skirts at the bottom, and hair, bandages and stains are not layers. The material is taken from the item itself, not from the one under it.
+- Fixed: wardrobe. “Dark trousers” are drawn dark and a “light shirt” light; the color used to be random. Wounds and cuts written next to clothes no longer hang in the closet. Headphones around the neck and an item in the hand are labelled as carried.
+- Fixed: “Schedule”, the “Tickets” view. “Until”, “after” and “now” are visible, approximate time reads “≈16:55”, a trip home is “On the way” instead of an entrance ticket, and a video call is a “Call”. Words do not break on a narrow card.
+- Fixed: “Conflict”. Stages the model wrote in other English words (edge, standoff, crisis, peak) are now recognized. When it is not a quarrel, the counter speaks of days of conflict.
+- Fixed: “Fears” tell jealousy, a wound, danger and being late apart. A stock market crash in the news is “Money”, a reminder in announcements is “Attention”.
+- Fixed: faint labels on tickets and wardrobe tags are easier to read, especially on light themes.
+
 ## 23.91.43 — 2027-01-02
 
 - New: phone, group chats. Tap the group name or picture and a window opens, as in messengers: picture, name, members and a “Media” tab with every photo and video. You can set your own group picture and rename the group right there; the name changes in all replies and on both phones.

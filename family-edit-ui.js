@@ -1,8 +1,8 @@
-import { т } from './i18n.js?v=23.91.43';
-import { записьДерева, правкиДерева } from './render/family-asks.js?v=23.91.43';
-import { родствоИз } from './render/family-tree.js?v=23.91.43';
-import { фотоПоИмени, getAvatarUrl, HUD_AVATAR_COLORS } from './avatars.js?v=23.91.43';
-import { commentInitials, hudHashSeed } from './utils.js?v=23.91.43';
+import { т } from './i18n.js?v=23.91.44';
+import { записьДерева, правкиДерева } from './render/family-asks.js?v=23.91.44';
+import { родствоИз } from './render/family-tree.js?v=23.91.44';
+import { фотоПоИмени, getAvatarUrl, HUD_AVATAR_COLORS } from './avatars.js?v=23.91.44';
+import { commentInitials, hudHashSeed } from './utils.js?v=23.91.44';
 
 const роли = 'мать|отец|дочь|сын|брат|сестра|брат-близнец|сестра-близнец|муж|жена|бывший муж|бывшая жена|бабушка|дедушка|внук|внучка|дядя|тётя|племянник|племянница|кузен|кузина|отчим|мачеха|пасынок|падчерица|приёмный отец|приёмная мать|приёмный сын|приёмная дочь|опекун|свекровь|свёкор|тёща|тесть|зять|невестка'.split('|');
 const норм = s => String(s || '').trim().toLowerCase().replace(/ё/g, 'е');

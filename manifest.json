@@ -4,10 +4,10 @@
   "loading_order": 10,
   "requires": [],
   "optional": [],
-  "js": "build/hud.js?v=23.91.43",
-  "css": "style.css?v=23.91.43",
+  "js": "build/hud.js?v=23.91.44",
+  "css": "style.css?v=23.91.44",
   "author": "alewwi",
-  "version": "23.91.43",
+  "version": "23.91.44",
   "auto_update": false,
   "minimum_client_version": "1.12.0",
   "generate_interceptor": "tavernOSGenerateInterceptor"

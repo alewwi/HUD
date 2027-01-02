@@ -129,7 +129,8 @@
 .hud-hw.is-form .say, .hud-hw.is-form .say.is-long { font-family: inherit; font-weight: inherit; font-size: 1.16em; line-height: 1.2; text-wrap: pretty; } .hud-hw.is-form .say.is-long { font-size: 1em; }
 .hud-hw.is-form .beat { flex-wrap: nowrap; gap: 8px; } .hud-hw.is-form .beat b { font-family: inherit; font-size: 1.24em; } .hud-hw.is-form .beat span { min-width: 0; color: inherit; }
 .hud-hw.is-form .beat > svg { flex: 1 1 60px; min-width: 44px; max-width: 150px; height: 26px; margin-inline-start: auto; fill: none; stroke: color-mix(in srgb, var(--t-acc) 45%, #e0505a); stroke-width: 1.500; stroke-linecap: round; }
-.hud-hw.is-form .hud-hw-notes { flex-direction: column; gap: 3px; } .hud-hw.is-form .hud-hw-notes > li { position: relative; padding-inline-start: 17px; } .hud-hw.is-form .hud-hw-notes > li::first-letter { text-transform: uppercase; }
+/* nowrap: у свёрнутого столбца высота ограничена, и с wrap хвост уезжал второй колонкой за край. */
+.hud-hw.is-form .hud-hw-notes { flex-flow: column nowrap; gap: 3px; } .hud-hw.is-form .hud-hw-notes > li { position: relative; padding-inline-start: 17px; } .hud-hw.is-form .hud-hw-notes > li::first-letter { text-transform: uppercase; }
 .hud-hw.is-form .hud-hw-notes > li::before { content: ''; position: absolute; left: 1px; top: .58em; width: 9px; height: 3px; border-radius: 2px; rotate: -12deg; background: var(--n); }
 .hud-hw.is-form .is-red .nm { font-weight: 700; color: var(--bad); } .hud-hw.is-form .is-red .vl { color: color-mix(in srgb, var(--bad) 42%, var(--f-paper-ink)); }
 .hud-hw.is-form .is-blank .vl { display: flex; align-items: center; gap: 12px; } .hud-hw.is-form .is-blank small { flex: 0 1 auto; min-width: 0; font-size: 1em; color: inherit; }
@@ -163,7 +164,7 @@
   background: var(--glass-sheen, none), linear-gradient(color-mix(in srgb, var(--t-acc) 20%, transparent), color-mix(in srgb, var(--t-acc) 12%, transparent)), var(--f-glass); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-acc) 46%, transparent), inset 0 0 0 4px transparent, 0 6px 12px -7px rgba(0,0,0,.6); }
 .hud-hw-tag .eye { position: absolute; left: 11px; top: calc(50% - 7px); width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--t-acc) 26%, #d8d0c8); background: rgba(0,0,0,.6); box-shadow: 0 1px 2px rgba(0,0,0,.5), inset 0 1px 2px #000; }
 .hud-hw.is-kit .say { font-size: max(1.06em, min(1.45em, 14cqi, calc((100cqi - 34px) / (var(--w, 6) * .6)))); } .hud-hw.is-kit .say.is-long { font-size: 1.14em; }
-.hud-hw.is-kit .hud-hw-notes { flex-direction: column; align-self: stretch; gap: 0; } .hud-hw.is-kit .hud-hw-notes > li { padding: 4px 0 4px 13px; border-top: 1px dashed var(--f-paper-rule); background: linear-gradient(var(--n), var(--n)) 0 calc(4px + .5em) / 6px 6px no-repeat; }
+.hud-hw.is-kit .hud-hw-notes { flex-flow: column nowrap; align-self: stretch; gap: 0; } .hud-hw.is-kit .hud-hw-notes > li { padding: 4px 0 4px 13px; border-top: 1px dashed var(--f-paper-rule); background: linear-gradient(var(--n), var(--n)) 0 calc(4px + .5em) / 6px 6px no-repeat; }
 .hud-hw.is-kit .hud-kit-case { grid-area: 1 / 1; width: 100%; margin: 4px 0 2px; }
 /* Шнурок от ручки к дырочке бирки. */
 .hud-kit-case.is-whole { position: relative; } .hud-kit-case.is-whole::after { content: ''; position: absolute; left: calc(50% + 24px); top: -9px; width: calc(50% + 21px); height: calc(50% + 9px); z-index: 2; pointer-events: none; box-sizing: border-box; border: solid color-mix(in srgb, var(--t-acc) 26%, #dccfc0); border-width: 2px 2px 0 0; border-radius: 0 100% 0 0; filter: drop-shadow(0 2px 1px rgba(0,0,0,.45)); }

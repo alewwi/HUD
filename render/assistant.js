@@ -1,6 +1,6 @@
-import { forAssistant, сбойСообщения, понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.43';
-import { открытьОтчёт, строкаСвязи } from '../report-window.js?v=23.91.43';
-import { правилаПроверки } from '../trouble-report.js?v=23.91.43';
+import { forAssistant, сбойСообщения, понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.44';
+import { открытьОтчёт, строкаСвязи } from '../report-window.js?v=23.91.44';
+import { правилаПроверки } from '../trouble-report.js?v=23.91.44';
 // hud-manager/render/assistant.js
 //
 // «Ассистент»: помощник к истории и HUD прямо из карточки.
@@ -23,45 +23,45 @@ import { правилаПроверки } from '../trouble-report.js?v=23.91.43'
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.43';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.43';
-import { settings } from '../settings.js?v=23.91.43';
-import { профильГотов } from '../profile-guard.js?v=23.91.43';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.91.43';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.91.43';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.91.43';
-import { английский, т, тМодели } from '../i18n.js?v=23.91.43';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.43';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.91.43';
-import { запомнитьВопрос, ктоДумает, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.91.43';
-import { основы, совпало } from '../assistant-trace.js?v=23.91.43';
-import * as Ядро from '../assistant-core.js?v=23.91.43';
-import * as Запас from '../assistant-keep.js?v=23.91.43';
-import { снятьМесто, вернутьМесто } from './assistant-place.js?v=23.91.43';
-import * as Копия from '../assistant-backup.js?v=23.91.43';
-import * as Настройки from '../assistant-settings.js?v=23.91.43';
-import * as Запрос from '../assistant-request.js?v=23.91.43';
-import * as Лор from '../assistant-lore.js?v=23.91.43';
-import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.91.43';
-import * as Память from '../assistant-memory.js?v=23.91.43';
-import * as Чат from '../assistant-messages.js?v=23.91.43';
-import * as Файлы from '../assistant-files.js?v=23.91.43';
-import * as Фото from '../assistant-photo.js?v=23.91.43';
-import { следитьЗаФото, проверкаСнимка } from '../phone-image-gen.js?v=23.91.43';
-import { снимокВОкне, фокусОкну, потесниться } from '../photo-window.js?v=23.91.43';
-import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.91.43';
-import { участникиГруппы } from '../group-cards.js?v=23.91.43';
-import { проПропуски } from '../assistant-fill.js?v=23.91.43';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.91.43';
-import { меню, сколькоHUD } from './assistant-menu.js?v=23.91.43';
-import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.91.43';
-import * as Режимы from '../assistant-modes.js?v=23.91.43';
-import { картаЛорбука, картаПамяти, картаФото, картаСообщения, отличиеЛора, отличиеСообщения } from './assistant-cards.js?v=23.91.43';
-import * as Код from './assistant-code.js?v=23.91.43';
-import * as Вид from '../assistant-design.js?v=23.91.43';
-import { рисунок, миниатюра } from './assistant-show.js?v=23.91.43';
-import { конецРазметки } from './assistant-show.js?v=23.91.43';
-import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.91.43';
+import { имяДляВкладки } from '../utils.js?v=23.91.44';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.44';
+import { settings } from '../settings.js?v=23.91.44';
+import { профильГотов } from '../profile-guard.js?v=23.91.44';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.91.44';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.91.44';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.91.44';
+import { английский, т, тМодели } from '../i18n.js?v=23.91.44';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.44';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.91.44';
+import { запомнитьВопрос, ктоДумает, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.91.44';
+import { основы, совпало } from '../assistant-trace.js?v=23.91.44';
+import * as Ядро from '../assistant-core.js?v=23.91.44';
+import * as Запас from '../assistant-keep.js?v=23.91.44';
+import { снятьМесто, вернутьМесто } from './assistant-place.js?v=23.91.44';
+import * as Копия from '../assistant-backup.js?v=23.91.44';
+import * as Настройки from '../assistant-settings.js?v=23.91.44';
+import * as Запрос from '../assistant-request.js?v=23.91.44';
+import * as Лор from '../assistant-lore.js?v=23.91.44';
+import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.91.44';
+import * as Память from '../assistant-memory.js?v=23.91.44';
+import * as Чат from '../assistant-messages.js?v=23.91.44';
+import * as Файлы from '../assistant-files.js?v=23.91.44';
+import * as Фото from '../assistant-photo.js?v=23.91.44';
+import { следитьЗаФото, проверкаСнимка } from '../phone-image-gen.js?v=23.91.44';
+import { снимокВОкне, фокусОкну, потесниться } from '../photo-window.js?v=23.91.44';
+import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.91.44';
+import { участникиГруппы } from '../group-cards.js?v=23.91.44';
+import { проПропуски } from '../assistant-fill.js?v=23.91.44';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.91.44';
+import { меню, сколькоHUD } from './assistant-menu.js?v=23.91.44';
+import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.91.44';
+import * as Режимы from '../assistant-modes.js?v=23.91.44';
+import { картаЛорбука, картаПамяти, картаФото, картаСообщения, отличиеЛора, отличиеСообщения } from './assistant-cards.js?v=23.91.44';
+import * as Код from './assistant-code.js?v=23.91.44';
+import * as Вид from '../assistant-design.js?v=23.91.44';
+import { рисунок, миниатюра } from './assistant-show.js?v=23.91.44';
+import { конецРазметки } from './assistant-show.js?v=23.91.44';
+import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.91.44';
 
 export { ПРОМПТ_АССИСТЕНТА };
 

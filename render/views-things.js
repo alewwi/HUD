@@ -6,11 +6,11 @@
 // шкалы (секреты). Разбор данных — в render/views.js, рисунки — в
 // view-props.js и view-props-art.js, оформление — css/views-things.css.
 
-import { escapeHtml, applyTooltips, безБуквицы } from '../utils.js?v=23.91.43';
-import { ико } from './view-icons.js?v=23.91.43';
-import { рисунокВещи } from './view-props.js?v=23.91.43';
-import { пометка, карандаш, сургуч, шишка, нажатиеХранимого } from './vid-keeps.js?v=23.91.43';
-import { бусина, породаБусины, кадрПлёнки, катушка, роза, прутик, барабан, курок, дымок, гильза, замок, голос } from './view-props-art.js?v=23.91.43';
+import { escapeHtml, applyTooltips, безБуквицы } from '../utils.js?v=23.91.44';
+import { ико } from './view-icons.js?v=23.91.44';
+import { рисунокВещи } from './view-props.js?v=23.91.44';
+import { пометка, карандаш, сургуч, шишка, нажатиеХранимого } from './vid-keeps.js?v=23.91.44';
+import { бусина, породаБусины, кадрПлёнки, катушка, роза, прутик, барабан, курок, дымок, гильза, замок, голос } from './view-props-art.js?v=23.91.44';
 
 const ф = (x) => +x.toFixed(1);
 

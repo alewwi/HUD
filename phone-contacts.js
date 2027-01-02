@@ -6,9 +6,9 @@
 // меняется сразу, пишется в метаданные чата (contact-names.js) — ответы модели не трогаем.
 // Разметку строки кладёт render/phone-apps.js, вид — css/phone-apps.css.
 
-import { escapeHtml } from './utils.js?v=23.91.43';
-import { записатьИмя, имяЗанято, прежнееИмя, чистоеИмя } from './contact-names.js?v=23.91.43';
-import { т } from './i18n.js?v=23.91.43';
+import { escapeHtml } from './utils.js?v=23.91.44';
+import { записатьИмя, имяЗанято, прежнееИмя, чистоеИмя } from './contact-names.js?v=23.91.44';
+import { т } from './i18n.js?v=23.91.44';
 
 // { showHudToast, сохранитьМету(), перерисовать() } — даёт index.js.
 let основа = null;

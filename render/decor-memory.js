@@ -6,11 +6,11 @@
 // duel.js), здесь только то, чем они нарисованы. Оформление —
 // css/decor-memory.css, приставка классов — mz-.
 
-import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.43';
-import { ико } from './view-icons.js?v=23.91.43';
-import { пометка, календарь, времяСДнём } from './day-order.js?v=23.91.43';
-import { normalizeDiaryMood, настроениеЗнакомо, ТЕМЫ_ДНЕВНИКА } from './diary.js?v=23.91.43';
-import { семьяНастроения } from './views-diary.js?v=23.91.43';
+import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.44';
+import { ико } from './view-icons.js?v=23.91.44';
+import { пометка, календарь, времяСДнём } from './day-order.js?v=23.91.44';
+import { normalizeDiaryMood, настроениеЗнакомо, ТЕМЫ_ДНЕВНИКА } from './diary.js?v=23.91.44';
+import { семьяНастроения } from './views-diary.js?v=23.91.44';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);

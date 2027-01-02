@@ -9,9 +9,9 @@
 // Словари ищут целые слова: «завтрак» — не «завтра», «рубашка» — не рубли.
 // Оформление — css/decor-card.css.
 
-import { ИКОНКИ } from './view-icons.js?v=23.91.43';
-import { разобратьОблик, ЦВЕТА_ВОЛОС, ТОНА_КОЖИ } from './look.js?v=23.91.43';
-import { выборЗапасных } from './decor-body.js?v=23.91.43';
+import { ИКОНКИ } from './view-icons.js?v=23.91.44';
+import { разобратьОблик, ЦВЕТА_ВОЛОС, ТОНА_КОЖИ } from './look.js?v=23.91.44';
+import { выборЗапасных } from './decor-body.js?v=23.91.44';
 
 const ф = (n) => (Math.round(n * 10) / 10).toString();
 let счёт = 0;

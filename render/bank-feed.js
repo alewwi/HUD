@@ -6,10 +6,10 @@
 // lv, inc, bil, trx } }. Последний ход — кошелёк этого HUD как его показывает
 // телефон (с переводами и оплатами доставки).
 
-import { разборХода, ходТелефона } from './carryover.js?v=23.91.43';
-import { неМеньшеТелефона } from './phone-depth.js?v=23.91.43';
-import { namesLikelySame } from '../names.js?v=23.91.43';
-import { сверка, напоминания, датаСцены as датаСценыЧислом } from './wallet-plan-logic.js?v=23.91.43';
+import { разборХода, ходТелефона } from './carryover.js?v=23.91.44';
+import { неМеньшеТелефона } from './phone-depth.js?v=23.91.44';
+import { namesLikelySame } from '../names.js?v=23.91.44';
+import { сверка, напоминания, датаСцены as датаСценыЧислом } from './wallet-plan-logic.js?v=23.91.44';
 
 const ГЛУБИНА = 300;
 const список = (v) => (Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : []);

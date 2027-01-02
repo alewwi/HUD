@@ -10,16 +10,16 @@
 // ничего не меняется. У правки обязательно прежний текст: не совпал с тем, что
 // стоит в HUD, — правка не предлагается. Разрешение даёт только игрок кнопкой.
 
-import { возрастПоПравке } from './age-check.js?v=23.91.43';
-import { битыеСлэши } from './utils.js?v=23.91.43';
-import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.91.43';
-import { namesLikelySame } from './names.js?v=23.91.43';
-import { МЕТКИ, стадияБолезни } from './codes.js?v=23.91.43';
-import { новоеМесто, видПункта } from './assistant-fill.js?v=23.91.43';
-import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.91.43';
-import { разобратьСообщения, ПРАВИЛА_СООБЩЕНИЙ } from './assistant-messages.js?v=23.91.43';
-import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.91.43';
-import { местаКуска, прибрать } from './edit-past.js?v=23.91.43';
+import { возрастПоПравке } from './age-check.js?v=23.91.44';
+import { битыеСлэши } from './utils.js?v=23.91.44';
+import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.91.44';
+import { namesLikelySame } from './names.js?v=23.91.44';
+import { МЕТКИ, стадияБолезни } from './codes.js?v=23.91.44';
+import { новоеМесто, видПункта } from './assistant-fill.js?v=23.91.44';
+import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.91.44';
+import { разобратьСообщения, ПРАВИЛА_СООБЩЕНИЙ } from './assistant-messages.js?v=23.91.44';
+import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.91.44';
+import { местаКуска, прибрать } from './edit-past.js?v=23.91.44';
 export { местаКуска };
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);

@@ -16,7 +16,7 @@
 // ключ поля data-k, свой стат data-cst, класс из КЛЮЧ_ПО_КЛАССУ или путь правки
 // data-edit. Плашка без ключа не прищепляется.
 
-import { settings } from './settings.js?v=23.91.43';
+import { settings } from './settings.js?v=23.91.44';
 
 const КОРЕНЬ = '.hud-tab-content > ';
 // Чьи прямые дети — плашки. Тот же список, что ТЕЛА в wide-layout.js, плюс «Бой» и «Детская».

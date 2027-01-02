@@ -8,8 +8,8 @@
 // имя — в телефоне игрока оно всё равно будет его. Телефон персонажа это не трогает.
 // Накладывают: render/carryover.js (экран) и hud-snapshot.js (запрос к модели).
 
-import { владелецИгрок } from './phone-owner.js?v=23.91.43';
-import { ласковаяЗапись, namesLikelySame } from './names.js?v=23.91.43';
+import { владелецИгрок } from './phone-owner.js?v=23.91.44';
+import { ласковаяЗапись, namesLikelySame } from './names.js?v=23.91.44';
 
 const МЕТА = 'hud_phone_contact_names';
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);

@@ -8,9 +8,9 @@
 // поправил то же место сам — его правку не затираем, а говорим об этом.
 // Люди в шагах узнаются по имени: номер в cs меняется от хода к ходу.
 
-import { перваяДата, новыйСвайп } from './chat-shift.js?v=23.91.43';
-import { settings } from './settings.js?v=23.91.43';
-import { лимитИгрока } from './utils.js?v=23.91.43';
+import { перваяДата, новыйСвайп } from './chat-shift.js?v=23.91.44';
+import { settings } from './settings.js?v=23.91.44';
+import { лимитИгрока } from './utils.js?v=23.91.44';
 
 export const КЛЮЧ_АССИСТЕНТА = 'tavernosHudAssistant';
 // Сколько сессий хранить в чате и вопросов в сессии — решает игрок. 0 — все.

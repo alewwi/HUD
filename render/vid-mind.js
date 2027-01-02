@@ -4,8 +4,8 @@
 // ревность («Треугольник», «Мысли»).
 // Данные и порядок строк — в файле самого вида, цвета и движение — в css/vid-mind.css.
 
-import { hudHashSeed } from '../utils.js?v=23.91.43';
-import { ико } from './view-icons.js?v=23.91.43';
+import { hudHashSeed } from '../utils.js?v=23.91.44';
+import { ико } from './view-icons.js?v=23.91.44';
 
 const ч = (n) => +n.toFixed(1);
 let номер = 0;

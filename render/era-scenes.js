@@ -14,9 +14,9 @@
 // Рисунки — без id: одинаковые виды на странице не мешают друг другу. Рисованный
 // предмет плотный, плашка под текстом — стекло. Оформление — css/era-scenes.css.
 
-import { escapeHtml, hudHashSeed, снятьКавычки } from '../utils.js?v=23.91.43';
-import { кружокФото } from '../avatars.js?v=23.91.43';
-import { ико } from './view-icons.js?v=23.91.43';
+import { escapeHtml, hudHashSeed, снятьКавычки } from '../utils.js?v=23.91.44';
+import { кружокФото } from '../avatars.js?v=23.91.44';
+import { ико } from './view-icons.js?v=23.91.44';
 
 const т = (s) => escapeHtml(String(s ?? ''));
 const хэш = (s) => hudHashSeed(String(s ?? '')) >>> 0;

@@ -6,11 +6,11 @@
 // из-за одной этой функции грузил вторую копию двух с лишним сотен модулей.
 // Модули отрисовки сюда не импортировать: за размером следит tests/worker-size.mjs.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.43';
-import { hudFilled, имяБезПриставки, именаГруппы } from './utils.js?v=23.91.43';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from './names.js?v=23.91.43';
-import { родствоИз } from './render/family-tree.js?v=23.91.43';
-import { нормаИмени } from './archive-names.js?v=23.91.43';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.44';
+import { hudFilled, имяБезПриставки, именаГруппы } from './utils.js?v=23.91.44';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from './names.js?v=23.91.44';
+import { родствоИз } from './render/family-tree.js?v=23.91.44';
+import { нормаИмени } from './archive-names.js?v=23.91.44';
 
 export function parseRelationList(raw) {
   if (!hudFilled(raw)) return [];

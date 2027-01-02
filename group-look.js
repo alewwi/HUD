@@ -7,7 +7,7 @@
 // сообщениях должны остаться при ней, а держатся они за название. Поэтому помним, как
 // группа называлась сначала, и ищем всё по первому названию.
 
-import { hudHashSeed } from './utils.js?v=23.91.43';
+import { hudHashSeed } from './utils.js?v=23.91.44';
 
 const ИМЕНА = 'hud_phone_group_names', КАРТИНКИ = 'hud_phone_group_pics';
 const СНИМОК = /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/;
