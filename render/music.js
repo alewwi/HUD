@@ -17,26 +17,26 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.42-omega.1';
-import { строкаЗнаков, вПределах, показатьЗнаки, принятьПредел } from './char-limit.js?v=23.91.42-omega.1';
-import { понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.42-omega.1';
-import { settings, темаВида } from '../settings.js?v=23.91.42-omega.1';
-import { профильПропал, можноСпросить } from '../profile-guard.js?v=23.91.42-omega.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.42-omega.1';
-import { parseHUDComplex } from '../hud-parser.js?v=23.91.42-omega.1';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.91.42-omega.1';
-import { развернутьHUD } from '../offload.js?v=23.91.42-omega.1';
-import { hudHasCombat } from './combat.js?v=23.91.42-omega.1';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.91.42-omega.1';
-import { английский } from '../i18n.js?v=23.91.42-omega.1';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.91.42-omega.1';
-import { ключСообщения } from '../chronicle.js?v=23.91.42-omega.1';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.43-omega.1';
+import { строкаЗнаков, вПределах, показатьЗнаки, принятьПредел } from './char-limit.js?v=23.91.43-omega.1';
+import { понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.43-omega.1';
+import { settings, темаВида } from '../settings.js?v=23.91.43-omega.1';
+import { профильПропал, можноСпросить } from '../profile-guard.js?v=23.91.43-omega.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.43-omega.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.91.43-omega.1';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.91.43-omega.1';
+import { развернутьHUD } from '../offload.js?v=23.91.43-omega.1';
+import { hudHasCombat } from './combat.js?v=23.91.43-omega.1';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.91.43-omega.1';
+import { английский } from '../i18n.js?v=23.91.43-omega.1';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.91.43-omega.1';
+import { ключСообщения } from '../chronicle.js?v=23.91.43-omega.1';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.91.42-omega.1';
-import { станцииСцены } from './music-radio.js?v=23.91.42-omega.1';
-import { записиКниг } from './lore-share.js?v=23.91.42-omega.1';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.91.42-omega.1';
-import { сохранитьЧат as сохранитьНаверняка } from '../chat-save.js?v=23.91.42-omega.1';
+  библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.91.43-omega.1';
+import { станцииСцены } from './music-radio.js?v=23.91.43-omega.1';
+import { записиКниг } from './lore-share.js?v=23.91.43-omega.1';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.91.43-omega.1';
+import { сохранитьЧат as сохранитьНаверняка } from '../chat-save.js?v=23.91.43-omega.1';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -219,12 +219,13 @@ function блокКонтекста(контекст) {
 
 // вкус — строки «нравится / не предлагать» игрока (music-lib.js, строкиВкуса);
 // у телефона свой вкус — телефон.вкус. языкПесни — язык песен; мемы — мемный
-// саундтрек; радио — к музыке в сцене теги станции и страна (music-radio.js).
-export function промптМузыки({ сцена, проза = '', прежние = [], сколько = 8, средневековье = settings.musicMedieval, телефон = null, части = ['soundtrack', 'scene'], контекст = null, правила = null, пожелание = settings.musicWish, вкус = [], языкПесни = '', мемы = false, радио = false }) {
+// саундтрек; радио — к музыке в сцене теги станции и страна (music-radio.js);
+// сценаНужна — игрок сам нажал «подобрать всё»: ответить «в сцене тихо» нельзя.
+export function промптМузыки({ сцена, проза = '', прежние = [], сколько = 8, средневековье = settings.musicMedieval, телефон = null, части = ['soundtrack', 'scene'], контекст = null, правила = null, пожелание = settings.musicWish, вкус = [], языкПесни = '', мемы = false, радио = false, сценаНужна = false }) {
   const просьба = вПределах(плоско(пожелание || ''), 'musicWishChars');
   const нужно = new Set(части);
   if (!телефон) нужно.delete('phone');
-  const толькоСцена = нужно.has('scene') && !нужно.has('soundtrack');
+  const сценуПросили = нужно.has('scene') && (сценаНужна || !нужно.has('soundtrack'));
   // Подписи для интерфейса (метка, пояснения, где играет) — на его языке.
   const язык = английский() ? 'English' : 'Russian';
   const эпоха = сцена.эра === 'medieval'
@@ -246,7 +247,7 @@ export function промптМузыки({ сцена, проза = '', преж
     'Rules:',
     String(правила ?? settings.musicPrompt ?? '').trim() || ПРАВИЛА_МУЗЫКИ,
     нужно.has('soundtrack') && (мемы ? правилоМемов(сколько + 3) : `- soundtrack: ${сколько + 3} tracks for the listener, like the soundtrack of a film or series at this exact moment, best match first.`),
-    нужно.has('scene') && (толькоСцена
+    нужно.has('scene') && (сценуПросили
       ? '- scene: music the characters themselves can hear right now. The player asked for it, so always return 1-3 tracks: what plays or could plausibly play in that place (radio, venue, a speaker, a street musician, a bard). "source" — where it plays, 2-5 words in ' + язык + '.'
       : '- scene: music the characters themselves can hear right now (car radio, club, bar pianist, street musician, tavern bard, a phone speaker). Only when the snapshot or the text implies music is playing or plausible in that place; otherwise "scene": null. 1-3 tracks. "source" — where it plays, 2-5 words in ' + язык + '.'),
     нужно.has('scene') && радио && '- radio: when the scene music comes from a radio, a venue\'s speakers or a stream, 1-3 English style tags of such a station for an internet radio directory (e.g. "russian pop", "80s", "lo-fi", "jazz", "rock", "chanson", "slow romantic"); otherwise null. country: ISO 3166 two-letter code of the country the scene is in.',
@@ -353,7 +354,8 @@ const тегиРадио = (v) => (typeof v === 'string' && !/^(null|none|нет
 const странаРадио = (v) => (typeof v === 'string' && /^[a-z]{2}$/i.test(v.trim()) ? v.trim().toUpperCase() : '');
 
 export function разобратьОтвет(raw) {
-  const j = jsonОтвета(raw, спастиОборванный);
+  let спасали = false;
+  const j = jsonОтвета(raw, (кусок) => { спасали = true; return спастиОборванный(кусок); });
   const саундтрек = безПовторов((Array.isArray(j.soundtrack) ? j.soundtrack : []).map(трекИз).filter(Boolean)).slice(0, 16);
   const сц = j.scene && typeof j.scene === 'object' ? j.scene : null;
   const вСцене = сц ? безПовторов((Array.isArray(сц.tracks) ? сц.tracks : []).map(трекИз).filter(Boolean)).slice(0, 4) : [];
@@ -366,6 +368,8 @@ export function разобратьОтвет(raw) {
     soundtrack: саундтрек,
     scene: вСцене.length || радио ? { src: плоско(сц.source || сц.src || ''), tracks: вСцене, ...(радио ? { radio: радио } : {}), ...(странаРадио(сц.country) ? { country: странаРадио(сц.country) } : {}) } : null,
     phone: вТелефоне.length ? { tracks: вТелефоне } : null,
+    // Ответ оборвался до музыки в сцене: пусто не потому, что там тихо.
+    ...(спасали && !вСцене.length && !радио ? { cut: true } : {}),
   };
 }
 
@@ -686,7 +690,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.91.42-omega.1');
+      const A = await import('./assistant.js?v=23.91.43-omega.1');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }
@@ -785,7 +789,7 @@ export async function подобратьМузыку(индекс, { вручн�
   if (!вручную && прежняя && !причина) {
     // Сцена та же — играет та же подборка. Сцену оставляем прежнюю: сравнивать
     // надо с той, под которую музыку подбирали, иначе мелкие сдвиги копятся.
-    сохранитьМузыку(message, { ...прежняя.м, swipe: номерСвайпа(message), from: прежняя.м.from ?? прежняя.i, at: Date.now() });
+    сохранитьМузыку(message, { ...прежняя.м, kept: undefined, swipe: номерСвайпа(message), from: прежняя.м.from ?? прежняя.i, at: Date.now() });
     сохранитьЧат(ctx);
     вЛетопись(message, индекс);
     обновитьПолосу(индекс); обновитьСтрокуСцены();
@@ -816,7 +820,7 @@ export async function подобратьМузыку(индекс, { вручн�
     const мемы = нужно.includes('soundtrack') && (мемыКнопкой ?? мемныйРежим(settings.musicMeme, сцена));
     const радио = нужно.includes('scene') && сцена.эра === 'modern' && settings.musicRadio !== false;
     const { system, user } = промптМузыки({ сцена, проза: проза(message), прежние: вручную || причина ? прежние : [], сколько, телефон, части: нужно, контекст: справка,
-      вкус: строкиВкуса({ лайки: лайкиИгрока(), запреты: запретыИгрока() }), языкПесни: языкПесен(settings), мемы, радио });
+      вкус: строкиВкуса({ лайки: лайкиИгрока(), запреты: запретыИгрока() }), языкПесни: языкПесен(settings), мемы, радио, сценаНужна: вручную });
     const raw = await спросить(ctx, system, user, отмена);
     const ответ = разобратьОтвет(raw);
     // То, что игрок просил не предлагать, — прочь, даже если модель прислала.
@@ -861,6 +865,11 @@ export async function подобратьМузыку(индекс, { вручн�
     } else if (!Array.isArray(новая.soundtrack)) новая.soundtrack = [];
     if (нужно.includes('scene')) {
       новая.scene = вСцене.length || радиоТеги ? { src: ответ.scene.src, tracks: вСцене, ...(радиоТеги ? { radio: радиоТеги } : {}), ...(ответ.scene.country ? { country: ответ.scene.country } : {}) } : null;
+      // Почему пусто, помним и пишем в самой части (ПУСТАЯ_СЦЕНА). А по кнопке музыку,
+      // подобранную в этом ходу раньше, пустым ответом не стираем.
+      const осталась = !новая.scene && вручную && былоУХода && былоУХода.scene;
+      if (осталась) { новая.scene = осталась; новая.kept = ответ.cut ? 'cut' : 'none'; } else delete новая.kept;
+      if (новая.scene) delete новая.quiet; else новая.quiet = ответ.cut ? 'cut' : ответ.scene ? 'ban' : 'quiet';
       радиоХода.delete(Number(индекс));
       if (!нужно.includes('soundtrack') && вСцене.length) новая.now = ['c', 0];
     } else if (новая.scene === undefined) новая.scene = null;
@@ -1029,6 +1038,13 @@ function сменитьЧислоТреков(шаг) {
   });
   if (основа && typeof основа.saveSettings === 'function') основа.saveSettings();
 }
+
+// Сцену подбирали, а она пуста: почему (новая.quiet).
+const ПУСТАЯ_СЦЕНА = {
+  quiet: 'модель решила, что здесь сейчас тихо',
+  ban: 'модель прислала только то, что вы просили не предлагать',
+  cut: 'ответ модели оборвался раньше — увеличьте «Токенов на ответ для музыки» в настройках',
+};
 
 // Часть плейлиста: заголовок с кнопкой «заново», треки, а пока пусто —
 // крупная кнопка «подобрать». Подбирается часть отдельным запросом.
@@ -1214,6 +1230,7 @@ export function полосаМузыки(индекс, { chat = null, откры
     ненайдено ? 'не найдено: ' + ненайдено : '',
     м.dropped ? 'отброшено ненайденных: ' + м.dropped : '',
     м.meme ? 'мемный саундтрек' : '',
+    м.kept === 'cut' ? 'в сцене — прежняя: ответ оборвался, увеличьте «Токенов на ответ для музыки» в настройках' : м.kept ? 'в сцене — прежняя: новой модель не прислала' : '',
   ].filter(Boolean).join(' · ');
   const состояние = (занято ? ' is-busy' : '') + (!все.length && !занято ? ' is-empty' : '') + (ошибка ? ' is-error' : '') + (открыта ? ' is-open' : '') + классИгры(i);
   const группаТекущего = радио ? 'r' : фон ? 'f' : вСцене.includes(текущий) ? 'c' : 's';
@@ -1233,7 +1250,7 @@ export function полосаМузыки(индекс, { chat = null, откры
     + `<span class="hud-music-chev" aria-hidden="true">${ико('chev')}</span><i class="hud-music-prog" role="slider" tabindex="0" aria-label="Перемотка" title="Перемотать" data-mu="seek"><b></b></i></div>`
     + `<div class="hud-music-list">`
     + частьПлейлиста({ часть: 'soundtrack', заголовок: 'Саундтрек', пояснение: 'для вас, как в кино' + (саундтрек.length ? ' · ' + сЧислом(саундтрек.length, ['трек', 'трека', 'треков']) : ''), треки: саундтрек, группа: 's', текущий, занята: занятыЧасти.includes('soundtrack'), доп: фонСтрока(i) })
-    + частьПлейлиста({ часть: 'scene', заголовок: 'В сцене', пояснение: escapeHtml((м && м.scene && м.scene.src) || 'то, что слышат герои') + (settings.musicSceneLine && вСцене.length ? ' · модель знает' : ''), треки: вСцене, группа: 'c', текущий, занята: занятыЧасти.includes('scene'), класс: ' is-scene', доп: радиоСтрока(i, м) })
+    + частьПлейлиста({ часть: 'scene', заголовок: 'В сцене', пояснение: escapeHtml((м && м.scene && м.scene.src) || (м && !вСцене.length && ПУСТАЯ_СЦЕНА[м.quiet]) || 'то, что слышат герои') + (settings.musicSceneLine && вСцене.length ? ' · модель знает' : ''), треки: вСцене, группа: 'c', текущий, занята: занятыЧасти.includes('scene'), класс: ' is-scene', доп: радиоСтрока(i, м) })
     + строкаНастроек()
     + `<div class="hud-music-foot">`
     + (саундтрек.length ? `<button type="button" class="hud-music-btn hud-music-mt" data-mu="queue-all">${ико('queue')}Всё в очередь MoodTube</button>` : '')

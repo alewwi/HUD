@@ -10,10 +10,11 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.42-omega.1';
-import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.42-omega.1';
-import { getSafeUserName, escapeHtml, адресДляCss, flattenFieldValue } from './utils.js?v=23.91.42-omega.1';
-import { namesLikelySame } from './names.js?v=23.91.42-omega.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.43-omega.1';
+import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.43-omega.1';
+import { getSafeUserName, escapeHtml, адресДляCss, flattenFieldValue } from './utils.js?v=23.91.43-omega.1';
+import { namesLikelySame } from './names.js?v=23.91.43-omega.1';
+import { картинкаГруппы } from './group-look.js?v=23.91.43-omega.1';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -703,11 +704,14 @@ export const неЧеловек = (имя) => НЕ_ЧЕЛОВЕК.test(String(и
 
 /**
  * Фото только при полном совпадении имени: общий чат, служба, курьер.
+ * Картинка, которую игрок поставил группе в телефоне (phone-group.js), главнее.
  * Похожее имя не годится — ни вписанное вручную, ни с карточки Таверны.
  */
 export function фотоТочно(имя) {
   const н = normName(имя);
   if (!н) return '';
+  const группы = картинкаГруппы(имя);
+  if (группы) return группы;
   const набор = наборАватарок();
   if (namesOf(набор.avatarCharNames).includes(н) && живоеФото(набор.avatarCharImg)) return набор.avatarCharImg;
   const ручное = живоеФото(строкаПортрета(имя, true)?.img);

@@ -24,15 +24,15 @@
 // к кому», потолок и номер хода, с которого он действует. Старые ходы до
 // этого номера рисуются как модель их написала.
 
-import { сохранитьМету } from '../chat-save.js?v=23.91.42-omega.1';
-import { settings } from '../settings.js?v=23.91.42-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.42-omega.1';
-import { escapeHtml, flattenFieldValue, именаГруппы, getSafeUserName } from '../utils.js?v=23.91.42-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.42-omega.1';
-import { английский, тМодели } from '../i18n.js?v=23.91.42-omega.1';
-import { ико } from './view-icons.js?v=23.91.42-omega.1';
-import { прошлоеЛи, идётФлешбэк, картаВремени } from '../story-time.js?v=23.91.42-omega.1';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.42-omega.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.43-omega.1';
+import { settings } from '../settings.js?v=23.91.43-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.43-omega.1';
+import { escapeHtml, flattenFieldValue, именаГруппы, getSafeUserName } from '../utils.js?v=23.91.43-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.43-omega.1';
+import { английский, тМодели } from '../i18n.js?v=23.91.43-omega.1';
+import { ико } from './view-icons.js?v=23.91.43-omega.1';
+import { прошлоеЛи, идётФлешбэк, картаВремени } from '../story-time.js?v=23.91.43-omega.1';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.43-omega.1';
 
 const КЛЮЧ = 'tavernosHudTrust';
 

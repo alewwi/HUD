@@ -4,12 +4,12 @@
 // Таверны, но под ассистентом. <dialog> с showModal() для этого не годится: он выше любого
 // z-index, а всё вне его не нажимается — спросить ассистента можно было, только закрыв окно.
 // Поэтому слой свой, и что делал <dialog>, делает он: затемнение, Escape, Tab по кругу, фокус назад.
-import { guardTouchSwipe } from './utils.js?v=23.91.42-omega.1';
+import { guardTouchSwipe } from './utils.js?v=23.91.43-omega.1';
 
 const открытые = [];       // окна по порядку: последнее — сверху
 let место = null;          // где сейчас окно ассистента (DOMRect) или null
 
-const уАссистента = (узел) => !!узел?.closest?.('.hud-as-win, .hud-as-view');
+const уАссистента = (узел) => !!узел?.closest?.('.hud-as-win, .hud-as-view, .hud-as-full');
 const ЖИВЫЕ = 'button, input, select, textarea, summary, a[href]';
 const видно = (у) => !у.disabled && (у.checkVisibility ? у.checkVisibility() : у.getClientRects().length > 0);
 

@@ -482,7 +482,7 @@ body:has(> .hud-shot-over.is-photo) > .hud-as-fab { visibility: hidden; }
 .hud-os-card .hud-bodymap.is-capped-x:not(.hud-trustmap) > .hud-zone { max-width: none !important; }
 .hud-zone {
   display: grid; align-items: center; gap: 8px;
-  grid-template-columns: minmax(0, 1fr) 58px 22px;
+  grid-template-columns: minmax(0, 1fr) 58px minmax(22px, max-content);
   padding: 5px 9px 5px 8px; border-radius: 8px; font-size: calc(11.5px * var(--hud-fs, 1));
   background: rgba(255,255,255,.045);
   border: 1px solid var(--hud-border, rgba(255,255,255,.12));
@@ -502,6 +502,8 @@ body:has(> .hud-shot-over.is-photo) > .hud-as-fab { visibility: hidden; }
   text-align: right; font-variant-numeric: tabular-nums;
   color: var(--уровень, var(--hud-text-muted, rgba(226,232,240,.6)));
 }
+/* «-100» не рвётся на «-10» и «0». */
+.hud-zone-val { white-space: nowrap; }
 :is(em, i).hud-zone-val { color: var(--уровень, var(--hud-text-muted, rgba(226,232,240,.6))); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 /* Строка без числа: имя занимает всю ширину, пустых колонок не остаётся. */
 .hud-zone:not(:has(.hud-zone-bar)) { grid-template-columns: minmax(0, 1fr) auto; }
@@ -562,8 +564,10 @@ body:has(> .hud-shot-over.is-photo) > .hud-as-fab { visibility: hidden; }
 /* --- Доверие, страхи, характерные реплики --------------------------------- */
 
 /* Шкала доверия: красное — не доверяет, зелёное — верит. Цвет живёт в
-   переменной уровня выше, здесь только ширина колонки под число до ста. */
-.hud-trustmap .hud-zone { grid-template-columns: minmax(0, 1fr) 64px 26px; }
+   переменной уровня выше, здесь только ширина колонки под число от «-100» до «100»: одна на всех,
+   чтобы шкалы стояли ровно, и растёт с размером текста. */
+.hud-trustmap .hud-zone { grid-template-columns: minmax(0, 1fr) 64px max-content; }
+.hud-trustmap .hud-zone-val { min-width: calc(32px * var(--hud-fs, 1)); }
 
 /* Страхи. Раньше вся разница между «панически» и «изредка» была в сером
    слове сбоку — на глаз они читались одинаково. Теперь силу страха несут
@@ -1790,31 +1794,50 @@ body:has(> .hud-shot-over.is-photo) > .hud-as-fab { visibility: hidden; }
   -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; overscroll-behavior: contain;
 }
 .hud-family-stage { container: hud-fam / inline-size; }
-/* Люди списком под рисунком — когда подписи в самом рисунке уже не прочесть. */
-.hud-fam-list { display: none; gap: 6px; margin-top: 8px; }
-.hud-fam-list .fam { font-size: calc(12px * var(--hud-fs, 1)); letter-spacing: .05em; color: color-mix(in srgb, var(--hud-accent, #d8b4fe) 55%, #fff); overflow-wrap: break-word; }
-.hud-fam-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 4px 10px; }
-.hud-fam-list li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: center; padding: 3px 0; }
-.hud-fam-list .ava { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--pc); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .28); }
+/* Люди списком под рисунком — когда подписи в самом рисунке уже не прочесть.
+   Только в раскрытом окне: в карточке — одно нарисованное дерево, имена — по нажатию на него. */
+.hud-fam-list { display: none; gap: 8px; margin-top: 10px; }
+.hud-fam-list section { --fc: #79a6ff; min-width: 0; display: grid; gap: 7px; padding: 8px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--fc) 34%, transparent); background: var(--glass-sheen, none), color-mix(in srgb, var(--fc) calc(4% + var(--hud-card-inner-alpha, 15%) * .06), transparent); }
+/* Окно тёмное и на светлых темах: их блик стекла здесь лёг бы белым пятном. */
+:root.hud-scheme-light .hud-fam-list section { background-image: none; }
+.hud-fam-list [data-fb="1"] { --fc: #45d4b4; }
+.hud-fam-list [data-fb="2"] { --fc: #c08cff; }
+.hud-fam-list [data-fb="3"] { --fc: #ff9a6b; }
+.hud-fam-list [data-fb="4"] { --fc: #a6d86e; }
+.hud-fam-list [data-fb="5"] { --fc: #e58bd6; }
+/* Подложки островка и пилюль плотнее и прозрачнее вместе с ползунком «Плашки». Фамилия — бирка цвета семьи. */
+.hud-fam-list .fam { justify-self: start; max-width: 100%; box-sizing: border-box; padding: 2px 11px; border-radius: 12px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; letter-spacing: .05em; color: color-mix(in srgb, var(--fc) 62%, #fff); background: color-mix(in srgb, var(--fc) 20%, transparent); overflow-wrap: break-word; }
+.hud-fam-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr)); gap: 6px; }
+/* Человек — пилюля в обводке цвета семьи; вы — белой, герой — золотой, как в рисунке. */
+.hud-fam-list li { --rc: var(--fc); display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 8px; align-items: center; margin: 0; padding: 4px 10px 4px 4px; border-radius: 20px; border: 1.5px solid color-mix(in srgb, var(--rc) 72%, transparent); background: color-mix(in srgb, var(--rc) calc(6% + var(--hud-card-inner-alpha, 15%) * .1), transparent); }
+.hud-fam-list li.is-user { --rc: #fff; } .hud-fam-list li.is-primary { --rc: #f2c46b; }
+.hud-fam-list li.is-unknown { border-style: dashed; background: none; }
+.hud-fam-list .ava { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--pc); box-shadow: 0 0 0 1.5px var(--rc); }
 .hud-fam-list .ava img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hud-fam-list .ava i { font: 700 calc(11px * var(--hud-fs, 1))/1 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
-.hud-fam-list .is-user .ava { box-shadow: 0 0 0 2px #fff; } .hud-fam-list .is-primary .ava { box-shadow: 0 0 0 2px #f2c46b; }
 .hud-fam-list .is-unknown .ava { background: transparent; box-shadow: none; outline: 1.5px dashed currentColor; outline-offset: -2px; opacity: .7; }
 .hud-fam-list .who { display: grid; min-width: 0; line-height: 1.25; }
 .hud-fam-list .who b { font-size: calc(12.5px * var(--hud-fs, 1)); overflow-wrap: break-word; }
-.hud-fam-list small { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.25; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); overflow-wrap: break-word; min-width: 0; }
-.hud-fam-list .legit { grid-column: 2; margin-top: -6px; }
+.hud-fam-list small { font-size: max(11px, calc(11px * var(--hud-fs, 1))); line-height: 1.25; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); overflow-wrap: break-word; min-width: 0; }
+.hud-fam-list .who small { color: color-mix(in srgb, var(--rc) 48%, #fff); }
+.hud-fam-list .legit { grid-column: 2; }
+/* Окно стоит вне карточки — размер текста из «Кастомизации» берём сами. */
+.hud-rel-graph.is-expanded .hud-fam-list { --hud-fs: var(--hud-textk-card, 1); }
+/* Широкое окно: семьи по две в ряд, чтобы справа не пустовало. */
+@container hud-fam (min-width: 640px) {
+  .hud-fam-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hud-fam-list section { align-content: start; }
+  .hud-rel-graph.is-expanded .hud-fam-list ul { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .hud-fam-list section:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 @container hud-fam (max-width: 200px) {
   .hud-fam-list li { grid-template-columns: 26px minmax(0, 1fr); column-gap: 7px; }
   .hud-fam-list .ava { width: 26px; height: 26px; }
   .hud-fam-list .who b { font-size: calc(12px * var(--hud-fs, 1)); }
-  .hud-fam-list .legit { grid-column: 1 / -1; margin: -4px -4px 0 0; letter-spacing: -.02em; }
+  .hud-fam-list .legit { grid-column: 1 / -1; padding-inline-start: 6px; letter-spacing: -.02em; }
 }
-:root.hud-scheme-light .hud-fam-list .fam { color: color-mix(in srgb, var(--hud-accent, #8c5ad2) 60%, #000); }
-/* В окне графа список стоит на тёмной панели и на светлых темах. */
-:root.hud-scheme-light .hud-rel-shell .hud-family-stage > .hud-fam-list .fam { color: color-mix(in srgb, var(--hud-accent, #d8b4fe) 45%, #fff); }
-.hud-rel-graph[data-fam-small] .hud-family-stage:not(.is-own) .hud-fam-list { display: grid; }
-@container hud-fam (max-width: 330px) { .hud-fam-list { display: grid; } }
+.hud-rel-graph.is-expanded[data-fam-small] .hud-family-stage:not(.is-own) .hud-fam-list { display: grid; }
+@container hud-fam (max-width: 330px) { .hud-rel-graph.is-expanded .hud-fam-list { display: grid; } }
 .hud-fam-zoom { display: flex; justify-content: flex-end; gap: 4px; margin: 0 2px 6px; }
 .hud-fam-zoom-btn.is-fit { white-space: nowrap; }
 /* На телефоне «Всё дерево» ломалось пополам: ей — свой ряд, круглые кнопки — под ней. */
@@ -9342,6 +9365,9 @@ dialog.hud-avatar-crop {
    экране (телефон с разделённым экраном) всё не влезает — листается само окно,
    а шапка с ✕ остаётся на месте. Высоту окна ставит relations-graph.js. */
 .hud-rel-graph.is-expanded { overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+/* Узкий экран: «19 персонажей · 36 связей» переносится, а не заезжает под «Связи / Семья». */
+.hud-rel-graph.is-expanded .hud-rel-heading > div { min-width: 0; }
+.hud-rel-graph.is-expanded .hud-rel-heading small { white-space: normal; }
 .hud-rel-graph.is-expanded > .hud-rel-toolbar { position: sticky; top: 0; z-index: 6; background: #0e111d; }
 .hud-rel-graph.is-expanded .hud-fam-scroll { overscroll-behavior: auto; }
 @media (max-height: 640px) {
@@ -9359,15 +9385,13 @@ dialog.hud-avatar-crop {
   .hud-rel-graph.is-expanded .hud-family-stage { padding-bottom: 8px; }
   .hud-rel-graph.is-expanded .hud-family-stage:not(#_) .hud-fam-scroll { max-height: max(180px, calc(var(--hud-rel-room, 70vh) - 122px)); }
   .hud-rel-graph.is-own.is-expanded .hud-family-stage.is-own:not(#_) .hud-fam-own { max-height: calc(var(--hud-rel-room, 70vh) - 66px); }
-  /* Имена под деревом — мелким шрифтом в строку: место нужнее рисунку. */
-  .hud-rel-graph.is-expanded .hud-fam-list { gap: 2px 6px; margin-top: 6px; }
-  .hud-rel-graph.is-expanded .hud-fam-list ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 2px 10px; }
-  .hud-rel-graph.is-expanded .hud-fam-list li { grid-template-columns: 22px minmax(0, 1fr); gap: 0 7px; padding: 2px 0; }
-  .hud-rel-graph.is-expanded .hud-fam-list .ava { width: 22px; height: 22px; }
-  .hud-rel-graph.is-expanded .hud-fam-list .ava i { font-size: calc(9px * var(--hud-fs, 1)); }
-  .hud-rel-graph.is-expanded .hud-fam-list .who { display: block; line-height: 1.3; }
+  /* Пилюли людей под деревом — поменьше: место нужнее рисунку. */
+  .hud-rel-graph.is-expanded .hud-fam-list { gap: 7px; margin-top: 8px; }
+  .hud-rel-graph.is-expanded .hud-fam-list ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 5px; }
+  .hud-rel-graph.is-expanded .hud-fam-list li { grid-template-columns: 26px minmax(0, 1fr); gap: 0 7px; padding: 3px 8px 3px 3px; }
+  .hud-rel-graph.is-expanded .hud-fam-list .ava { width: 26px; height: 26px; }
+  .hud-rel-graph.is-expanded .hud-fam-list .ava i { font-size: calc(10px * var(--hud-fs, 1)); }
   .hud-rel-graph.is-expanded .hud-fam-list .who b { font-size: calc(12px * var(--hud-fs, 1)); }
-  .hud-rel-graph.is-expanded .hud-fam-list .who small { display: inline-block; margin-inline-start: 5px; }
 }
 .hud-rel-graph.is-expanded .hud-fam-node:not(.is-unknown), .hud-edit-mode .hud-family-stage [data-gn] { cursor: pointer; }
 

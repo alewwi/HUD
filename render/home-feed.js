@@ -13,23 +13,24 @@
 //     «жильё уже записано — hm не повторяй».
 // Расчёт — home-logic.js, вид — home.js.
 
-import { сохранитьМету as метаПозже } from '../chat-save.js?v=23.91.42-omega.1';
-import { разборХода } from './carryover.js?v=23.91.42-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.42-omega.1';
-import { развернутьHUD, загруженоБлоков } from '../offload.js?v=23.91.42-omega.1';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.42-omega.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.42-omega.1';
-import { settings } from '../settings.js?v=23.91.42-omega.1';
-import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.42-omega.1';
-import { ходыКошелька } from './bank-feed.js?v=23.91.42-omega.1';
-import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.42-omega.1';
-import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.42-omega.1';
-import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.42-omega.1';
-import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.42-omega.1';
-import { приОплатеДома } from './home.js?v=23.91.42-omega.1';
-import { операция } from './home-panel.js?v=23.91.42-omega.1';
-import { связьПраздников } from './holiday-lore.js?v=23.91.42-omega.1';
-import { прошлоеЛи } from '../story-time.js?v=23.91.42-omega.1';
+import { сохранитьМету as метаПозже } from '../chat-save.js?v=23.91.43-omega.1';
+import { разборХода, ходТелефона } from './carryover.js?v=23.91.43-omega.1';
+import { неМеньшеТелефона } from './phone-depth.js?v=23.91.43-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.43-omega.1';
+import { развернутьHUD, загруженоБлоков } from '../offload.js?v=23.91.43-omega.1';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.43-omega.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.43-omega.1';
+import { settings } from '../settings.js?v=23.91.43-omega.1';
+import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.43-omega.1';
+import { ходыКошелька } from './bank-feed.js?v=23.91.43-omega.1';
+import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.43-omega.1';
+import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.43-omega.1';
+import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.43-omega.1';
+import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.43-omega.1';
+import { приОплатеДома } from './home.js?v=23.91.43-omega.1';
+import { операция } from './home-panel.js?v=23.91.43-omega.1';
+import { связьПраздников } from './holiday-lore.js?v=23.91.43-omega.1';
+import { прошлоеЛи } from '../story-time.js?v=23.91.43-omega.1';
 
 const ДЕНЬ = 864e5;
 const ГЛУБИНА = 300;
@@ -154,14 +155,15 @@ export function дниДома(чат, конец, дом, владелец, ad 
   const самый = Math.min(конец, чат.length) - 1;
   let прошлый = null;
   const день = (t) => { if (!поДням.has(t)) поДням.set(t, { градусы: [], ночь: null, днём: null }); return поДням.get(t); };
-  for (let j = Math.min(конец, чат.length) - 1, n = 0; j >= 0 && n < ГЛУБИНА; j--) {
+  const глубина = неМеньшеТелефона(ГЛУБИНА);
+  for (let j = Math.min(конец, чат.length) - 1, n = 0; j >= 0 && n < глубина; j--) {
     const m = чат[j];
     if (!m || m.is_user) continue;
     n++;
     // Флешбэк — не день этого дома: он растягивал бы счёт на годы.
     if (вПрошлом(j, чат)) continue;
     let d = null;
-    try { d = разборХода(m); } catch (_) { d = null; }
+    try { d = ходТелефона(m); } catch (_) { d = null; }
     const сцена = d && d.scene;
     const t0 = датаСцены(сцена && сцена['Дата']);
     if (!Number.isFinite(t0)) continue;
@@ -342,9 +344,10 @@ function основаДома(чат, mesId, телефон, владелец, �
     const ходы = ходыКошелька(mesId, владелец, кошелёк || {}, датаСценыСтрокой, чат);
     trx = историяОпераций(ходы, ходы.length - 1, 1200).map(о => ({ ti: о.ti, am: String(о.n), t: о.t, mes: ходы[о.j] && Number.isInteger(ходы[о.j].j) ? ходы[о.j].j : mesId }));
     let ответов = 0;
-    for (let j = 0; j < mesId && ответов <= ГЛУБИНА; j++) if (чат[j] && !чат[j].is_user) ответов++;
+    const глубина = неМеньшеТелефона(ГЛУБИНА); // столько же читает банк (bank-feed.js)
+    for (let j = 0; j < mesId && ответов <= глубина; j++) if (чат[j] && !чат[j].is_user) ответов++;
     // Кошелёк прочитан не с первого хода: дальше помнит книга.
-    if (ответов > ГЛУБИНА) начало = датаСцены(ходы[0] && ходы[0].dt);
+    if (ответов > глубина) начало = датаСцены(ходы[0] && ходы[0].dt);
   } catch (_) { trx = []; }
   if (владелецИгрок(текст(владелец) || '{{user}}')) trx = сОплатамиДома(trx, mesId, сейчас, дом);
   // Валюта тарифов — та, в которой модель пишет кошелёк в HUD (этот ход или

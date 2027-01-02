@@ -4,8 +4,8 @@
 // детектива», «Закладки»), глубина конфликта («Стадии»).
 // Данные и порядок строк — в файле самого вида, цвета и движение — в css/vid-ties.css.
 
-import { hudHashSeed, escapeHtml } from '../utils.js?v=23.91.42-omega.1';
-import { ико } from './view-icons.js?v=23.91.42-omega.1';
+import { hudHashSeed, escapeHtml } from '../utils.js?v=23.91.43-omega.1';
+import { ико } from './view-icons.js?v=23.91.43-omega.1';
 
 const ф = (n) => (Math.round(n * 10) / 10).toString();
 // Детерминированный «случай» по строке: рисунок не прыгает от перерисовки.

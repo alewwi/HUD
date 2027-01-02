@@ -3,8 +3,8 @@
 // Мелочи окна ассистента: значки, узлы, права. Общие у самого окна
 // (render/assistant.js) и его панелей (render/assistant-menu.js).
 
-import { settings, меньшеДвижения } from '../settings.js?v=23.91.42-omega.1';
-import { т } from '../i18n.js?v=23.91.42-omega.1';
+import { settings, меньшеДвижения } from '../settings.js?v=23.91.43-omega.1';
+import { т } from '../i18n.js?v=23.91.43-omega.1';
 
 export const ПРАВА = [['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']];
 export const легкоЧитать = () => settings.assistantEasyRead === 'on' || (settings.assistantEasyRead !== 'off' && settings.settingsEasyRead === true);
@@ -59,6 +59,9 @@ export const ЗНАЧКИ = {
   образец: SVG('<path d="M12 19.500H5a1.500 1.500 0 0 1-1.500-1.500V6A1.500 1.500 0 0 1 5 4.500h14A1.500 1.500 0 0 1 20.500 6v3M3.500 9h17M7 13h5"/><path class="hud-as-mv is-brush" d="M20.600 12.400l-4.900 5.300c1 .2 1.500.8 1.600 1.700l4.900-5.300c.9-1.200-.500-2.700-1.600-1.700zM15.700 17.700c-1.700 0-1.500 1.900-2.900 2.700 1.700.8 4.300.6 4.500-1"/>'),
   поиск: SVG('<circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l5.3 5.3"/>', 18),
   плюс: SVG('<path d="M12 5v14M5 12h14"/>', 18),
+  минус: SVG('<path d="M5 12h14"/>', 18),
+  // Углы рисунка расходятся к краям экрана.
+  развернуть: SVG('<path class="hud-as-mv is-out a" d="M14 4.5h5.5V10M19.500 4.500 13.500 10.500"/><path class="hud-as-mv is-out b" d="M10 19.5H4.5V14M4.500 19.500 10.500 13.500"/>', 17),
   вверх: SVG('<path class="hud-as-mv" d="M6 14.5l6-6 6 6"/>', 18),
   вниз: SVG('<path class="hud-as-mv" d="M6 9.5l6 6 6-6"/>', 18),
   // Закладки настроек.

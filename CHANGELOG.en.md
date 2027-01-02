@@ -4,6 +4,29 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.43-omega.1 — 2027-01-02
+
+- New: phone, group chats. Tap the group name or picture and a window opens, as in messengers: picture, name, members and a “Media” tab with every photo and video. You can set your own group picture and rename the group right there; the name changes in all replies and on both phones.
+- New: “📱 Phone” → “🕰 Phone history” (“🕰 Casket history” in medieval settings). One number: how many past chat messages the phone is built from, for all apps at once. Empty means as before. Nothing extra is sent to the model.
+- New: “Contacts” on the player’s phone. The pencil next to a person lets you save them under another name: it shows in chats, calls and notifications, the conversation is kept, and you can restore the old name. The model knows both the new name and who it is.
+- New: “Memory” → “Who knows what”. A secret in “Surfaced in an argument” and in the red “not in this scene” plates can now be tapped: the HUD unfolds the list, opens that secret and highlights it, and “Back to the argument” takes you back. Works in all six views of secrets.
+- New: inventory: about a hundred item drawings. Car keys, an access card, a flash drive, a tablet, a monitor, a drum, dice, plush animals, a helmet, a kettle, a cake, a syringe, a jewellery box, a signet ring; every fruit has its own drawing. You can see what is in a glass. There is a new “Music & games” pocket.
+- New: an item takes its color from its name or description: “red lighter”, “khaki bag”, “silver ring with a ruby”. Someone else’s color does not interfere: “a cup of black coffee” stays an ordinary cup.
+- New: a design drawn by the Assistant opens full screen. Tap the drawing or the “Full screen” strip under it. A narrow block stretches, a wide table is visible whole, and you can zoom with two fingers or the − and + buttons.
+- Redrawn: X-ray has a new cut-away drawing. A finish outside is shown separately, and licking is no longer confused with oral sex.
+- Changed: “🌸 First time” now goes by role, not by sex. Pain goes to the one being entered, a little blood happens only the first time in the vagina, and the one who enters gets their own living detail in character. First caresses with hands and mouth are a first time too, but virginity ends only with a penis. Next to the pain chances there is a new number, “🩸 Blood the first time”, 40% by default. What the text says beats the dice.
+- Changed: family tree. The card now shows only the drawing, and names are in the window that opens on tap: families as separate islands, people as pills in the color of their family.
+- Fixed: music, “Pick everything at once”. The “In the scene” section often stayed empty and had to be picked separately. Now all three sections are picked. If nothing was found for the scene, the HUD says why: the model decided it is quiet, sent what you asked not to suggest, or the reply was cut off by the limit.
+- Fixed: “Trust”, the bars view. “-100” no longer breaks into “-10” and “0”, and a long stage name wraps instead of being cut.
+- Fixed: “Daily life” took conversations about food and showers, a robot vacuum and a bitten wire for meals and washing. And when a reply had more than five events, the first ones silently vanished. Entries are recounted from the chat, so the false lines will go away by themselves.
+- Fixed: “Bank”. When you remove, add or edit a transaction, the balance is recounted in this reply and in all later ones. A transfer from a conversation is no longer added to the balance twice. The pencil opens exactly the transaction you tapped, and a removed transfer does not come back.
+- Fixed: phone: the pencil on an entry from an old reply (a note, photo, search, place, rumor) used to open a similar entry from another reply.
+- Fixed: after renaming a group with the pencil, the pictures of its messages and the chat background are no longer lost.
+- Fixed: “Pockets” on the narrowest card: the plate does not cut the drawing, the number on the tag stays inside, and words do not break in the middle.
+- Fixed: after zooming or editing, the family tree stayed stretched over the whole card, and the pencil made it smaller with every tap.
+- Fixed: after a card was redrawn, every secret with the same heading unfolded; now only the one that was open does.
+- Faster: an edit with the HUD pencil saves the chat once instead of three times, which is noticeable in long chats.
+
 ## 23.91.42-omega.1 — 2027-01-01
 
 - New: “Place”, the “Postcard” and “Key with a tag” views: 72 places with their own picture and 30 spare ones for unfamiliar names. Each is drawn three times: modern, historical and fantasy. In urban fantasy, technical places get the modern drawing with magic around it.

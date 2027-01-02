@@ -780,8 +780,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.42-omega.1**
+Test branch `omegaverse` — **23.91.43-omega.1**
 
+- 📱 Group chats on the phone have a window with a picture, members and media, contacts can have your own names, and phone history is one number. You can jump from an argument straight to the secret and back. The inventory has about a hundred new drawings, and items take the color from their name. “In the scene” music is picked together with the other sections.
 - 🎨 More than twenty views are redrawn, “Place” has over a hundred pictures in three settings, and the Archive has a “Height” tab. Clothes hang straight, inventory items got twenty new drawings, and wounds that have not healed do not vanish. The background of “Weight and height” follows the slider again.
 - 🎨 Letters on buttons of the theme colour are readable on any colour: dark on light, white on dark. Light themes are no longer muddy at night, and letters and icons sit exactly in the middle of their circles. Secrets no longer lose their words, and the arrow in intercepts is fixed.
 - ⋯ The card buttons are gathered in a labelled “⋯” menu, and the card is shorter on phones. The assistant's paperclip asks first: a file or a sample from the chat. Pumpkins and New Year fireworks come and go on time.
@@ -1044,7 +1045,7 @@ The main version is **23.90.67**
 - Social exposure: the chance is read with any dash and in brackets with a remark.
 - A "Like the Tavern" button in Customization: the HUD takes colours, borders, blur, font and rounded corners from the SillyTavern theme and follows it; "Step forward"; card corner rounding and border; a label for erotic dreams.
 - Phone: read messages no longer hang as notifications, the notification shows the message time, "Yesterday" and dates in the chat list, a sent draft leaves the input field.
-- First time: the HUD knows a character or the player is a virgin (0 partners, a word in the card, the persona description, "rdy" in the scene) — a "🌸" plaque in the card; living details prompt: for him, hard to hold back; for her, pain at first and afterwards by a dice roll (chances in "Intimacy"), and what the text says beats the dice.
+- First time: the HUD knows a character or the player is a virgin (0 partners, a word in the card, the persona description, "rdy" in the scene) — a "🌸" plaque in the card; living details go by role: pain at first and afterwards is for the one being entered, a little blood only the first time in the vagina, the one who enters gets their own detail in character, and a man also finds it hard to hold back. Virginity ends only with a penis. Chances are in "Intimacy", and what the text says beats the dice.
 - "Did anyone notice" dice — only for those in the same room; a "Dice for the player too" box. Social exposure is drawn as its view again when the chance sits at the end: "… (35%)".
 - The player always first in trust and relations; "lt: nc" in goals fills in the earlier goal; "Who knows what" updates without the tab jumping; the token field in the lorebook window matches the theme.
 - You choose what goes into the [HUD_SUMMARY]: a line in "Token savings" opens all HUD data as tick plaques, with an example summary and its token cost on top; whatever is off in the settings is not sent.

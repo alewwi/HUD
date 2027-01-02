@@ -12,12 +12,12 @@
 // значение, сообщение и путь; как найти блок по тексту на экране. Окно —
 // block-edit-ui.js, запись в чат — index.js.
 
-import { КАТАЛОГ } from './deep-fields.js?v=23.91.42-omega.1';
-import { разобратьАдресСообщения, mapKey, имяБезПриставки } from './utils.js?v=23.91.42-omega.1';
-import { раныВкл, гуморыВкл, вестиВНовостяхВкл, вераМираНастройка } from './render/medieval-life.js?v=23.91.42-omega.1';
-import { меткаСтроки, одинДень } from './render/day-order.js?v=23.91.42-omega.1';
-import { namesLikelySame } from './names.js?v=23.91.42-omega.1';
-import { схемаСписка, схемаПоля } from './edit-choices.js?v=23.91.42-omega.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.91.43-omega.1';
+import { разобратьАдресСообщения, mapKey, имяБезПриставки } from './utils.js?v=23.91.43-omega.1';
+import { раныВкл, гуморыВкл, вестиВНовостяхВкл, вераМираНастройка } from './render/medieval-life.js?v=23.91.43-omega.1';
+import { меткаСтроки, одинДень } from './render/day-order.js?v=23.91.43-omega.1';
+import { namesLikelySame } from './names.js?v=23.91.43-omega.1';
+import { схемаСписка, схемаПоля } from './edit-choices.js?v=23.91.43-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const ПУСТО = /^(?:|empty|none|null|n\/a|нет|-|—)$/i;
@@ -859,6 +859,35 @@ export function убратьПеренесённое(hud, цели, { тотЖе
   return убрано;
 }
 
+/**
+ * «Ада -> Семья: Торт?» — у переименованной группы и адресат новый: прежнее название
+ * телефон принимал за ещё одного собеседника. Двоеточие в названии адресом не записать.
+ */
+export function новыйАдресат(строка, старое, новое) {
+  const м = typeof строка === 'string' && !новое.includes(':') && /^[^:\n]*?(?:->|→)\s*/.exec(строка);
+  if (!м) return строка;
+  const имя = старое.trim(), дальше = строка.slice(м[0].length), хвост = дальше.slice(имя.length);
+  return имя && дальше.slice(0, имя.length).toLowerCase() === имя.toLowerCase() && /^\s*:/.test(хвост) ? м[0] + новое + хвост : строка;
+}
+
+/**
+ * Написанное игроком в этом ходе и ответы, пришедшие запросом переписки (user-chat-ui.js), —
+ * тоже под новым названием: иначе пропадут заметка модели и «Другой ответ». Запись живёт
+ * со свайпом, поэтому и в его копии.
+ */
+export function переименоватьЗаписиИгрока(message, старое, новое) {
+  if (!объект(message?.extra)) return;
+  const строки = (с) => (Array.isArray(с) ? с.map(s => новыйАдресат(s, старое, новое)) : с);
+  const запись = (з) => (!объект(з) || з.где === 'tp' || з.чат !== старое ? з
+    : { ...з, чат: новое, ...Object.fromEntries(['строки', 'до', 'ответ'].filter(п => п in з).map(п => [п, строки(з[п])])), ...(з.записьДо ? { записьДо: запись(з.записьДо) } : {}) });
+  const свайп = Array.isArray(message.swipe_info) ? message.swipe_info[message.swipe_id] : null;
+  for (const поле of ['hud_user_chat', 'hud_uc_regen']) {
+    if (!Array.isArray(message.extra[поле])) continue;
+    message.extra[поле] = message.extra[поле].map(запись);
+    if (объект(свайп)) свайп.extra = { ...свайп.extra, [поле]: message.extra[поле] };
+  }
+}
+
 /** Переименовать переписку в cm, сохранив порядок. false — пусто или имя занято. */
 export function переименоватьПереписку(hud, старое, новое) {
   const имя = безЧерты(новое).replace(/\n+/g, ' ').trim();
@@ -867,6 +896,8 @@ export function переименоватьПереписку(hud, старое, 
   if (Object.prototype.hasOwnProperty.call(hud.cm, имя)) return false;
   const новыйСписок = {};
   for (const [к, v] of Object.entries(hud.cm)) новыйСписок[к === старое ? имя : к] = v;
+  const чат = новыйСписок[имя];
+  for (const п of ['ms', 'messages']) if (Array.isArray(чат?.[п])) чат[п] = чат[п].map(s => новыйАдресат(s, старое, имя));
   hud.cm = новыйСписок;
   return true;
 }

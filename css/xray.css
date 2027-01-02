@@ -1051,3 +1051,361 @@
   .hud-xray-hint .is-mouse { display: inline; }
   .hud-xray-hint .is-touch { display: none; }
 }
+
+/* ═══ Разрез (новый рисунок X-ray): поверх правил выше ═══ */
+/* =========================================================================
+   X-RAY · АТЛАС (стенд): кости, соседние органы, ткани, складки слизистой.
+   Полотно снимка всегда тёмное, поэтому цвета — свои, как у всего разреза.
+   Соседнее приглушено: главное — канал и то, что в нём.
+   ========================================================================= */
+
+/* Кости: тёплая слоновая кость в глубине ткани — губчатое вещество чуть
+   темнее, плотная кромка светлее; мягкая тень под костью даёт глубину. */
+.xr-bn0 { stop-color: #dcc3a0; } .xr-bn1 { stop-color: #a17a58; }
+.xr-bone { stroke: none; opacity: .9; filter: drop-shadow(0 1.2px 1.6px rgba(60, 12, 30, .45)); }
+.xr-spongy { fill: #7a5638; opacity: .5; }
+.xr-bone-sp { opacity: .32; }
+.xr-bone-rim { fill: none; stroke: #f6e6cc; stroke-opacity: .8; stroke-width: 1.5; stroke-linejoin: round; filter: blur(.25px); }
+.xr-bone.is-small { opacity: .8; }
+.xr-disc { fill: none; stroke: #c6dbe2; stroke-opacity: .6; stroke-width: 1.4; stroke-linecap: round; filter: blur(.3px); }
+.xr-bone-seam { fill: none; stroke: #8a6446; stroke-opacity: .45; stroke-width: .8; stroke-linecap: round; filter: blur(.2px); }
+.xr-sac-canal { fill: none; stroke: #3c1c26; stroke-opacity: .7; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.xr-nerve { fill: none; stroke: #f0d890; stroke-opacity: .7; stroke-width: .6; stroke-linecap: round; stroke-dasharray: 5 1.4; }
+.xr-bone-plate { fill: none; stroke: #c9a886; stroke-opacity: .45; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: blur(.3px); }
+/* На тёмной голове (рот) кости приглушены, чтобы не спорить с языком. */
+.xr-film.is-dark .xr-bn0 { stop-color: #b7a48c; } .xr-film.is-dark .xr-bn1 { stop-color: #7e6a58; }
+.xr-film.is-dark .xr-bone-rim { stroke-opacity: .45; }
+.xr-film.is-dark .xr-spongy { fill: #4e3c30; }
+/* Старый крестец-полоса уступает позвонкам. */
+.xr-film.has-bones .xr-sacrum, .xr-film.has-bones .xr-sacrum-core, .xr-film.has-bones .xr-sacrum-seam { display: none; }
+
+/* Органы по соседству — в глубине: мягче и темнее канала. */
+.xr-bl0 { stop-color: #a4586e; } .xr-bl1 { stop-color: #7a3850; }
+.xr-bladder { stroke: #c98094; stroke-width: 2.2; stroke-linejoin: round; stroke-opacity: .7; filter: drop-shadow(0 1px 1.6px rgba(60, 12, 30, .4)); }
+.xr-bladder-hi { fill: none; stroke: #ffd8e2; stroke-opacity: .22; stroke-width: 1.6; stroke-linecap: round; filter: blur(.8px); }
+.xr-bladder-in { fill: none; stroke: #eab0be; stroke-opacity: .26; stroke-width: .7; stroke-linecap: round; filter: blur(.2px); }
+.xr-urethra { fill: none; stroke: #c9788c; stroke-width: 3.2; stroke-linecap: round; stroke-opacity: .9; }
+.xr-urethra-l { fill: none; stroke: #6e2238; stroke-width: .8; stroke-linecap: round; stroke-opacity: .8; }
+.xr-ut0 { stop-color: #c2667c; } .xr-ut1 { stop-color: #93425a; }
+.xr-uterus { stroke: #e39aac; stroke-opacity: .35; stroke-width: .8; filter: drop-shadow(0 1px 1.6px rgba(60, 12, 30, .4)); }
+.xr-myo { fill: none; stroke: #e890a6; stroke-opacity: .22; stroke-width: .6; stroke-linecap: round; stroke-linejoin: round; }
+.xr-endo { fill: none; stroke: #f0a6b8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .6; filter: blur(.6px); }
+.xr-endo-l { fill: none; stroke: #5e1428; stroke-width: .8; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .7; }
+.xr-rectum { fill: #8e4a5e; opacity: .85; filter: blur(.5px); }
+.xr-rectum-l { fill: none; stroke: #5a1a2e; stroke-width: .9; stroke-opacity: .55; stroke-linecap: round; stroke-linejoin: round; filter: blur(.2px); }
+.xr-vagina { fill: #a4546a; }
+.xr-ghost { opacity: .8; }
+.xr-cervix.is-small { filter: none; }
+.xr-vesicle { fill: #c48090; stroke: #f0b8c4; stroke-opacity: .35; stroke-width: .6; }
+
+/* Ткани: жир дольками у кожи, мышцы — волокнами и точками среза, сосуды. */
+.xr-fat-lob { fill: none; stroke-width: 10; opacity: .6; }
+.xr-lob { fill: #f3d49a; fill-opacity: .42; stroke: #c99a5e; stroke-opacity: .55; stroke-width: .35; }
+.xr-film.has-fat .xr-fat { stroke-opacity: .14; }
+.xr-fibre { fill: none; stroke: #e58aa0; stroke-opacity: .4; stroke-width: .55; stroke-linecap: round; }
+.xr-fibre.is-soft { stroke-opacity: .26; }
+.xr-fibre.is-tongue { stroke: #e8788e; stroke-opacity: .34; stroke-width: .6; }
+.xr-stip { fill: #5a1628; opacity: .6; }
+.xr-muscle { fill: #9a3a54; opacity: .5; filter: blur(1.1px); }
+.xr-muscle.is-ring { opacity: .55; }
+.xr-sphincter.is-fibre { fill: none; stroke: #e890a6; stroke-opacity: .3; stroke-width: .55; stroke-linecap: round; opacity: 1; filter: none; }
+.xr-artery { fill: none; stroke: #e4587a; stroke-width: .85; stroke-opacity: .5; stroke-linecap: round; filter: blur(.2px); }
+.xr-venule { fill: none; stroke: #9a88cc; stroke-width: 1.1; stroke-opacity: .34; stroke-linecap: round; filter: blur(.3px); }
+
+/* Складки слизистой: поперечные гребни лона, полулунные складки кишки. */
+.xr-ruga { fill: none; stroke: #7a2240; stroke-opacity: .22; stroke-width: 1.1; stroke-linecap: round; filter: blur(.45px); }
+.xr-ruga-hi { fill: none; stroke: #f8c0ce; stroke-opacity: .14; stroke-width: .6; stroke-linecap: round; filter: blur(.2px); }
+.xr-valve { fill: #a84e68; stroke: #eaa2b4; stroke-opacity: .35; stroke-width: .5; }
+.xr-valve-sh { fill: #4e1024; opacity: .32; filter: blur(.8px); }
+
+/* --- Движение — только при наведении или касании, как у всего снимка ---
+   Матка и пузырь — вторичное движение: на глубоком толчке шейку толкает,
+   матка чуть подаётся вглубь с опозданием, пузырь — ещё позже и меньше.
+   Сосуды наливаются на ударе, как вены на стволе. */
+@keyframes xr-nudge { 0% { transform: translate(0, 0); } 10% { transform: translate(1.4px, -.9px); } 34% { transform: translate(-.35px, .22px); } 62%, 100% { transform: translate(0, 0); } }
+@keyframes xr-nudge2 { 0%, 6% { transform: translate(0, 0); } 18% { transform: translate(.5px, -.6px); } 44% { transform: translate(-.15px, .12px); } 70%, 100% { transform: translate(0, 0); } }
+.xr-uterus-g, .xr-bladder-g { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold):not(.l0) .hud-xray-row[style*="--push:2.6"] .xr-uterus-g { animation: xr-nudge var(--beat1, 1s) ease-out infinite; }
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold):not(.l0) .hud-xray-row[style*="--push:2.6"] .xr-bladder-g { animation: xr-nudge2 var(--beat1, 1s) ease-out infinite; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on):not(.l0) .hud-xray-row[style*="--push:2.6"] .xr-uterus-g, :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on):not(.l0) .hud-xray-row[style*="--push:2.6"] .xr-bladder-g { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on):not(.l0) .hud-xray-row[style*="--push:2.6"] .xr-uterus-g, :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on):not(.l0) .hud-xray-row[style*="--push:2.6"] .xr-bladder-g { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold):not(.l0) .hud-xray-row[style*="--push:2.6"] .xr-uterus-g { animation: xr-nudge var(--beat1, 1s) ease-out infinite; }
+    :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold):not(.l0) .hud-xray-row[style*="--push:2.6"] .xr-bladder-g { animation: xr-nudge2 var(--beat1, 1s) ease-out infinite; }
+    :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on):not(.l0) .hud-xray-row[style*="--push:2.6"] .xr-uterus-g, :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on):not(.l0) .hud-xray-row[style*="--push:2.6"] .xr-bladder-g { animation-play-state: paused !important; } }
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on):not(.l0) .xr-artery { stroke-opacity: calc(.55 + clamp(0, (var(--k, 1) - .8) * 5, 1) * .3); }
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on):not(.l0) .xr-venule { stroke-opacity: calc(.45 + clamp(0, (var(--k, 1) - .8) * 5, 1) * .2); }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone):hover:not(.l0) .xr-artery { stroke-opacity: calc(.55 + clamp(0, (var(--k, 1) - .8) * 5, 1) * .3); }
+    :is(.hud-tempo, .hud-xray.is-standalone):hover:not(.l0) .xr-venule { stroke-opacity: calc(.45 + clamp(0, (var(--k, 1) - .8) * 5, 1) * .2); } }
+}
+.xr-dim { opacity: .5; }
+.xr-dim .xr-bone { filter: none; }
+
+/* ===== Стенка канала (вариант 2: фокус на акте) ===== */
+.xr-lamina { fill: none; stroke: #7e2840; stroke-opacity: .28; stroke-width: .7; stroke-linecap: round; filter: blur(.25px); }
+.xr-artery.is-wall { stroke-width: .7; stroke-opacity: .34; }
+.xr-circ { fill: none; stroke: #8e3450; stroke-opacity: .2; stroke-width: .8; stroke-linecap: round; filter: blur(.4px); }
+.xr-circ.is-sph { stroke: #7a2440; stroke-opacity: .3; stroke-width: .9; }
+.xr-circ.is-throat { stroke: #8e3450; stroke-opacity: .2; filter: blur(.35px); }
+.xr-lamina.is-throat { stroke-linejoin: round; }
+.xr-ruga.is-throat { stroke-opacity: .26; }
+.xr-column { fill: none; stroke: #82284a; stroke-opacity: .36; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; filter: blur(.3px); }
+.xr-ruga.is-flat { stroke-opacity: .2; }
+.xr-ruga-hi.is-flat { stroke-opacity: .14; }
+.xr-pal-ruga { fill: none; stroke: #4a1826; stroke-opacity: .55; stroke-width: .8; stroke-linecap: round; }
+.xr-pal-ruga-hi { fill: none; stroke: #f0a0b4; stroke-opacity: .25; stroke-width: .5; stroke-linecap: round; }
+.xr-papilla { fill: none; stroke: #f4a0b4; stroke-opacity: .4; stroke-width: .55; stroke-linecap: round; }
+/* Слизистая за головкой тянется за стволом на отходе — на ту же --k, что и толчок, но слабее. */
+.xr-drag { transform: translateX(calc((1 - var(--k, 1)) * var(--amp, 20) * -.14px)); }
+/* Складки впереди кончика — часть стенки: стоят на месте, а при толчке
+   поджимаются к глубине (гармошка) и расправляются на отходе. */
+.xr-crowd { transform-box: fill-box; transform-origin: 100% 50%; transform: scaleX(calc(1 - var(--k, 1) * .14)); }
+/* Кишка: розово-красная гладкая слизистая (тон как у изгиба кишки наверху,
+   .xr-wall.is-soft), темнее лона, редкие крупные бугры, продольный блеск. */
+.xr-w0.is-a { stop-color: #9e4a5f; stop-opacity: 0; }
+.xr-w1.is-a { stop-color: #aa5468; }
+.xr-w2.is-a { stop-color: #b05a6f; }
+.xr-w3.is-a { stop-color: #b65f75; }
+.xr-ruffle.is-a { fill: #bb6a7c; stroke: #f2bcc6; stroke-opacity: .2; }
+.xr-fold-deep.is-a { fill: #6a2438; opacity: .26; filter: blur(1.6px); }
+.xr-sheen { fill: none; stroke: #f7ccd3; stroke-opacity: .2; stroke-width: .8; stroke-linecap: round; stroke-dasharray: 22 9 6 9; filter: blur(.35px); }
+/* Кольцо сфинктера в разрезе: мышечные манжеты с кольцами волокон. */
+.xr-sph-cuff { fill: #7a2848; fill-opacity: .66; stroke: #5a1a34; stroke-opacity: .35; stroke-width: .5; filter: blur(.35px); }
+.xr-sph-ring { fill: none; stroke: #4a1230; stroke-opacity: .55; stroke-width: .55; }
+.xr-sph-hi { fill: none; stroke: #eaa6c0; stroke-opacity: .3; stroke-width: .55; stroke-linecap: round; }
+/* Член: объём ствола, выпуклые вены, складка кожи за головкой, ободок головки. */
+.xr-shaft-rim { fill: none; stroke: #ffe4d2; stroke-opacity: .2; stroke-width: 1.4; stroke-linecap: round; filter: blur(.7px); }
+.xr-shaft-top { fill: none; stroke: #8c4a36; stroke-opacity: .14; stroke-width: 2.4; stroke-linecap: round; filter: blur(1.2px); }
+.xr-vein-br { fill: none; stroke: #9a6c86; stroke-opacity: .3; stroke-width: 1.6; stroke-linecap: round; filter: blur(.6px); }
+.xr-vein-hi { fill: none; stroke: #ffe6d6; stroke-opacity: .26; stroke-width: .8; stroke-linecap: round; filter: blur(.3px); }
+.xr-collar { fill: #9c5844; opacity: .2; filter: blur(1.8px); }
+.xr-glans-vol, .xr-shaft-vol { stroke: none; }
+.xr-vein-hi { stroke-opacity: .34; stroke-width: 1; }
+.xr-corona-hi { fill: none; stroke: #ffd6dc; stroke-opacity: .42; stroke-width: .9; stroke-linecap: round; filter: blur(.3px); }
+.xr-meatus-hi { fill: none; stroke: #ffd6dc; stroke-opacity: .3; stroke-width: .6; stroke-linecap: round; }
+/* >>> выплеск */
+/* ВЫПЛЕСК ── семя выходит струйками: каждая бежит из головки по ходу канала и
+   уходит в стенку или шейку, у сильных — мелкие брызги; лужа и плёнка растут
+   плавно, чуть быстрее после каждой струйки. В покое — итог: всё залито. */
+.xr-cum-gush { fill: none; stroke: #fffaf0; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 2; stroke-dashoffset: 0; opacity: 0; filter: drop-shadow(0 0 1.4px rgba(255,255,255,.45)); }
+.xr-cum-splat { fill: #fffdf8; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.xr-cum-bloom { fill: #fffaf0; opacity: 0; transform-box: fill-box; transform-origin: 20% 50%; filter: drop-shadow(0 0 1.2px rgba(255,255,255,.5)); }
+.xr-cum-press { fill: #fffaf0; opacity: 0; transform-box: fill-box; transform-origin: 0% 50%; filter: drop-shadow(0 0 1.6px rgba(255,255,255,.55)); }
+.xr-cum-fornix { fill: #fbf7ef; fill-opacity: .72; transform-box: fill-box; transform-origin: 0% 50%; filter: blur(.35px) drop-shadow(0 0 1.2px rgba(255,255,255,.4)); }
+.xr-cum-fornix.is-low { fill-opacity: .86; }
+.xr-cum-seep { fill: #fbf7ef; fill-opacity: .6; filter: blur(.3px); clip-path: inset(-4px -4px -4px 0); }
+.xr-cum-seep.is-low { fill-opacity: .72; }
+.xr-cum-cap { fill: #fbf7ef; fill-opacity: .86; filter: blur(.3px) drop-shadow(0 0 1px rgba(255,255,255,.4)); }
+.xr-cum-mark { fill: #fbf7ef; fill-opacity: .9; transform-box: fill-box; transform-origin: 50% 0; filter: drop-shadow(0 0 1px rgba(255,255,255,.35)); }
+.hud-xray-row.is-seed .xr-cum-cap, .hud-xray-row.is-seed .xr-cum-mark { display: none; }
+.xr-cum-pool.is-burst { transform-origin: 100% 50% !important; }
+.xr-cum-run.is-burst { filter: blur(2px); }
+.hud-xray-row.is-seed .xr-cum-gush, .hud-xray-row.is-seed .xr-cum-press, .hud-xray-row.is-seed .xr-cum-splat, .hud-xray-row.is-seed .xr-cum-bloom, .hud-xray-row.is-seed .is-burst { animation: none !important; }
+.hud-xray.is-after .xr-cum-gush, .hud-xray.is-after .xr-cum-press, .hud-xray.is-after .xr-cum-splat, .hud-xray.is-after .xr-cum-bloom { animation: none !important; opacity: 0 !important; }
+.hud-xray.is-after .is-burst, .hud-xray.is-after .xr-cum-mark { animation: none !important; }
+.hud-xray-row.is-seed .xr-cum-seep { display: none; }
+@keyframes xr-roll {
+  0% { opacity: 0; stroke-dasharray: 0 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.35,.2,.55,1); }
+  0.83% { opacity: .9; }
+  8.33% { stroke-dasharray: 1 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4,0,.6,1); }
+  11.67% { opacity: .85; }
+  16.67% { opacity: 0; stroke-dasharray: 0 2; stroke-dashoffset: -1; }
+  100% { opacity: 0; stroke-dasharray: 0 2; stroke-dashoffset: -1; }
+}
+@keyframes xr-gush {
+  0% { opacity: 0; stroke-dasharray: 0 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2,.65,.35,1); }
+  0.33% { opacity: .95; }
+  2.67% { stroke-dasharray: 1 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  6.67% { opacity: .9; }
+  10.33% { opacity: 0; stroke-dasharray: 0 2; stroke-dashoffset: -1; }
+  100% { opacity: 0; stroke-dasharray: 0 2; stroke-dashoffset: -1; }
+}
+@keyframes xr-press {
+  0% { opacity: 0; transform: scale(.2, .35); animation-timing-function: cubic-bezier(.25,.7,.4,1); }
+  3.67% { opacity: .9; transform: scale(1, 1); animation-timing-function: cubic-bezier(.4,0,.6,1); }
+  10.33% { opacity: 0; transform: scale(.7, 1.4); }
+  100% { opacity: 0; transform: scale(.7, 1.4); }
+}
+@keyframes xr-splat {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+  0.83% { opacity: .85; }
+  6% { opacity: .7; transform: translate(var(--dx), var(--dy)) scale(.9); animation-timing-function: cubic-bezier(.45,0,.8,.6); }
+  11.33% { opacity: 0; transform: translate(calc(var(--dx) * 1.1), calc(var(--dy) * 1.1 + 1.5px)) scale(.5); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.1), calc(var(--dy) * 1.1 + 1.5px)) scale(.5); }
+}
+@keyframes xr-bead { 0% { transform: scale(.2); opacity: 0; } 0% { transform: scale(0.30); opacity: 0.30; } 3.83% { transform: scale(0.95, 0.90); opacity: 0.80; } 7.83% { transform: scale(.32); opacity: .22; } 9.83% { transform: scale(0.26); opacity: 0.26; } 14.17% { transform: scale(0.90, 0.86); opacity: 0.76; } 18.17% { transform: scale(.32); opacity: .22; } 21.83% { transform: scale(0.21); opacity: 0.21; } 26.17% { transform: scale(0.83, 0.80); opacity: 0.69; } 30.17% { transform: scale(.32); opacity: .22; } 35.5% { transform: scale(0.15); opacity: 0.15; } 39.83% { transform: scale(0.75, 0.73); opacity: 0.63; } 43.83% { transform: scale(.32); opacity: .22; } 51.17% { transform: scale(0.10); opacity: 0.10; } 55.5% { transform: scale(0.68, 0.66); opacity: 0.56; } 59.5% { transform: scale(.32); opacity: .22; } 63.33%, 100% { transform: scale(.2); opacity: 0; } }
+@keyframes xr-bead-o { 0% { transform: scale(.2); opacity: 0; } 0% { transform: scale(0.15); opacity: 0.15; } 3.83% { transform: scale(0.75, 0.73); opacity: 0.63; } 7.83% { transform: scale(.32); opacity: .22; } 6.5% { transform: scale(0.30); opacity: 0.30; } 10.83% { transform: scale(0.95, 0.90); opacity: 0.80; } 14.83% { transform: scale(.32); opacity: .22; } 18.67% { transform: scale(0.23); opacity: 0.23; } 23% { transform: scale(0.86, 0.82); opacity: 0.72; } 27% { transform: scale(.32); opacity: .22; } 32% { transform: scale(0.16); opacity: 0.16; } 36.33% { transform: scale(0.76, 0.73); opacity: 0.63; } 40.33% { transform: scale(.32); opacity: .22; } 47% { transform: scale(0.10); opacity: 0.10; } 51.33% { transform: scale(0.68, 0.66); opacity: 0.56; } 55.33% { transform: scale(.32); opacity: .22; } 59.17%, 100% { transform: scale(.2); opacity: 0; } }
+@keyframes xr-pool-burst { 0% { transform: scale(0.020, 0.60); } 10% { transform: scale(0.020, 0.60); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 24.76% { transform: scale(0.380, 1.00); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 41.9% { transform: scale(0.620, 1.00); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 61.43% { transform: scale(0.800, 1.00); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 83.81% { transform: scale(0.920, 1.00); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 94.52%, 100% { transform: scale(1.000, 1.00); } }
+@keyframes xr-dash-burst { 0% { stroke-dashoffset: 1.000; } 10% { stroke-dashoffset: 1.000; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 24.76% { stroke-dashoffset: 0.640; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 41.9% { stroke-dashoffset: 0.380; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 61.43% { stroke-dashoffset: 0.190; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 83.81% { stroke-dashoffset: 0.070; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 94.52%, 100% { stroke-dashoffset: 0.000; } }
+@keyframes xr-throat-burst { 0% { stroke-dashoffset: 1.000; } 13.1% { stroke-dashoffset: 1.000; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 20.24% { stroke-dashoffset: 0.840; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 37.14% { stroke-dashoffset: 0.420; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 56.19% { stroke-dashoffset: 0.200; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 77.62% { stroke-dashoffset: 0.070; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 88.33%, 100% { stroke-dashoffset: 0.000; } }
+@keyframes xr-cap-burst { 0% { opacity: 0.000; } 13.1% { opacity: 0.000; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 20.24% { opacity: 0.300; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 37.14% { opacity: 0.620; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 56.19% { opacity: 0.840; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 77.62% { opacity: 0.950; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 88.33%, 100% { opacity: 1.000; } }
+@keyframes xr-cap-burst-h { 0% { opacity: 0.000; } 10% { opacity: 0.000; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 24.76% { opacity: 0.500; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 41.9% { opacity: 0.720; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 61.43% { opacity: 0.880; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 83.81% { opacity: 0.960; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 94.52%, 100% { opacity: 1.000; } }
+@keyframes xr-mark-in { 0% { opacity: 0; transform: scale(.35, .2); } 55% { opacity: 1; transform: scale(1.06, .8); } 100% { opacity: 1; transform: scale(1, 1); } }
+@keyframes xr-canal-burst { 0% { stroke-dashoffset: 100.0; } 10% { stroke-dashoffset: 100.0; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 24.76% { stroke-dashoffset: 50.0; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 41.9% { stroke-dashoffset: 16.0; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 61.43% { stroke-dashoffset: 0.0; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 83.81% { stroke-dashoffset: 0.0; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 94.52%, 100% { stroke-dashoffset: 0.0; } }
+@keyframes xr-film-burst { 0% { transform: scale(0.000); } 10% { transform: scale(0.000); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 24.76% { transform: scale(0.500); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 41.9% { transform: scale(0.740); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 61.43% { transform: scale(0.880); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 83.81% { transform: scale(0.960); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 94.52%, 100% { transform: scale(1.000); } }
+@keyframes xr-fornix-burst { 0% { transform: scale(0.000, 0.500); } 10% { transform: scale(0.000, 0.500); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 24.76% { transform: scale(0.450, 0.770); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 41.9% { transform: scale(0.700, 0.920); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 61.43% { transform: scale(0.860, 1.000); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 83.81% { transform: scale(0.950, 1.000); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 94.52%, 100% { transform: scale(1.000, 1.000); } }
+@keyframes xr-seep-burst { 0% { clip-path: inset(-4px -4px -4px 100.0%); } 10% { clip-path: inset(-4px -4px -4px 100.0%); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 24.76% { clip-path: inset(-4px -4px -4px 86.0%); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 41.9% { clip-path: inset(-4px -4px -4px 66.0%); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 61.43% { clip-path: inset(-4px -4px -4px 44.0%); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 83.81% { clip-path: inset(-4px -4px -4px 22.0%); animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 94.52%, 100% { clip-path: inset(-4px -4px -4px 0.0%); } }
+@keyframes xr-tongue-burst { 0% { stroke-dashoffset: 1.000; } 10% { stroke-dashoffset: 1.000; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 24.76% { stroke-dashoffset: 1.000; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 41.9% { stroke-dashoffset: 1.000; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 61.43% { stroke-dashoffset: 0.620; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 83.81% { stroke-dashoffset: 0.300; animation-timing-function: cubic-bezier(.3,.45,.6,.9); } 94.52%, 100% { stroke-dashoffset: 0.000; } }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-cap.is-burst.is-out { animation: xr-cap-burst-h 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-cap.is-burst.is-out { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-cap.is-burst.is-out { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-cap.is-burst.is-out { animation: xr-cap-burst-h 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-cap.is-burst.is-out { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-mark { animation: xr-mark-in .55s cubic-bezier(.3,.6,.4,1) var(--dl, 0s) both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-mark { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-mark { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-mark { animation: xr-mark-in .55s cubic-bezier(.3,.6,.4,1) var(--dl, 0s) both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-mark { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-gush { animation: xr-gush 6s calc(var(--dl, 0s) + .25s) infinite; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-gush { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-gush { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-gush { animation: xr-gush 6s calc(var(--dl, 0s) + .25s) infinite; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-gush { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-press { animation: xr-press 6s calc(var(--dl, 0s) + .25s) infinite; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-press { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-press { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-press { animation: xr-press 6s calc(var(--dl, 0s) + .25s) infinite; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-press { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-fornix.is-burst { animation: xr-fornix-burst 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-fornix.is-burst { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-fornix.is-burst { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-fornix.is-burst { animation: xr-fornix-burst 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-fornix.is-burst { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-seep.is-burst { animation: xr-seep-burst 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-seep.is-burst { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-seep.is-burst { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-seep.is-burst { animation: xr-seep-burst 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-seep.is-burst { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-splat { animation: xr-splat 6s calc(var(--dl, 0s) + .25s) infinite; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-splat { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-splat { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-splat { animation: xr-splat 6s calc(var(--dl, 0s) + .25s) infinite; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-splat { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-bloom { animation: xr-bead 6s linear infinite; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-bloom { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-bloom { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-bloom { animation: xr-bead 6s linear infinite; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-bloom { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-bloom.is-oral { animation: xr-bead-o 6s linear infinite; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-bloom.is-oral { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-bloom.is-oral { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-bloom.is-oral { animation: xr-bead-o 6s linear infinite; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-bloom.is-oral { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-gush.is-roll { animation: xr-roll 6s calc(var(--dl, 0s) + .25s) infinite; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-gush.is-roll { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-gush.is-roll { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-gush.is-roll { animation: xr-roll 6s calc(var(--dl, 0s) + .25s) infinite; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-gush.is-roll { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-cap.is-burst { animation: xr-cap-burst 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-cap.is-burst { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-cap.is-burst { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-cap.is-burst { animation: xr-cap-burst 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-cap.is-burst { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-throat.is-burst.is-oral { animation: xr-throat-burst 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-throat.is-burst.is-oral { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-throat.is-burst.is-oral { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-throat.is-burst.is-oral { animation: xr-throat-burst 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-throat.is-burst.is-oral { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-pool.is-burst { animation: xr-pool-burst 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-pool.is-burst { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-pool.is-burst { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-pool.is-burst { animation: xr-pool-burst 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-pool.is-burst { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-film.is-burst { animation: xr-film-burst 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-film.is-burst { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-film.is-burst { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-film.is-burst { animation: xr-film-burst 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-film.is-burst { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-canal.is-burst { animation: xr-canal-burst 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-canal.is-burst { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-canal.is-burst { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-canal.is-burst { animation: xr-canal-burst 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-canal.is-burst { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-throat.is-burst { animation: xr-dash-burst 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-throat.is-burst { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-throat.is-burst { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-throat.is-burst { animation: xr-dash-burst 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-throat.is-burst { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-cum-tongue.is-burst { animation: xr-tongue-burst 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-tongue.is-burst { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-tongue.is-burst { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-cum-tongue.is-burst { animation: xr-tongue-burst 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-cum-tongue.is-burst { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .is-finish .xr-cum-run.is-burst { animation: xr-dash-burst 4.2s linear both; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .is-finish .xr-cum-run.is-burst { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .is-finish .xr-cum-run.is-burst { animation-play-state: paused !important; } }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .is-finish .xr-cum-run.is-burst { animation: xr-dash-burst 4.2s linear both; }
+  :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .is-finish .xr-cum-run.is-burst { animation-play-state: paused !important; }
+}
+/* <<< выплеск */

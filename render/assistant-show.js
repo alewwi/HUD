@@ -7,9 +7,11 @@
 // Таверны есть доступ к чатам и ключам. Из интернета рамка ничего не грузит: по адресу картинки
 // наружу можно унести текст чата. allow-same-origin без allow-scripts нужен, чтобы измерить высоту.
 
-import { escapeHtml } from '../utils.js?v=23.91.42-omega.1';
-import { т } from '../i18n.js?v=23.91.42-omega.1';
-import { меньшеДвижения } from '../settings.js?v=23.91.42-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.43-omega.1';
+import { т } from '../i18n.js?v=23.91.43-omega.1';
+import { меньшеДвижения } from '../settings.js?v=23.91.43-omega.1';
+import { ЗНАЧКИ } from './assistant-parts.js?v=23.91.43-omega.1';
+import { высотаСтраницы, наВесьЭкран } from './assistant-full.js?v=23.91.43-omega.1';
 
 /* --- Что можно показать --- */
 
@@ -149,16 +151,34 @@ export function миниатюра(код) {
   return у;
 }
 
+// Что в самом оформлении нажимается: вкладки, раскрывашки, поля. Остальное открывает его на весь экран.
+const ЖИВОЕ = 'a, area, button, input, label, select, textarea, summary, audio, video, [tabindex], [contenteditable]';
+const живое = (у) => (у?.closest ? у.closest(ЖИВОЕ) : null);
+// Старый Safari не отдаёт нам события из рамки без скриптов. Слышно ли — спрашиваем саму рамку.
+function слышно(д) {
+  let да = false;
+  const ответ = () => { да = true; };
+  д.body.addEventListener('hud-as-проба', ответ);
+  д.body.dispatchEvent(new д.defaultView.Event('hud-as-проба'));
+  д.body.removeEventListener('hud-as-проба', ответ);
+  return да;
+}
+
 function сценой(лист, код, стили, корень, тихо = false) {
   const сцена = document.createElement('div');
   сцена.className = 'hud-as-show';
-  сцена.innerHTML = `<div class="hud-as-show-in"></div>${чегоНет(стили + '\n' + код).map(с => `<small class="hud-as-show-note">${escapeHtml(т(с))}</small>`).join('')}`;
+  сцена.innerHTML = `<div class="hud-as-show-in"></div><button type="button" class="hud-as-show-full" hidden>${ЗНАЧКИ.развернуть}<b>${escapeHtml(т('На весь экран'))}</b></button>${чегоНет(стили + '\n' + код).map(с => `<small class="hud-as-show-note">${escapeHtml(т(с))}</small>`).join('')}`;
   лист.append(сцена);
   const место = сцена.firstChild, вид = getComputedStyle(сцена), рама = document.createElement('iframe');
   рама.setAttribute('sandbox', 'allow-same-origin');
   рама.setAttribute('referrerpolicy', 'no-referrer');
   рама.title = т('Оформление из ответа');
-  рама.srcdoc = страница(код, стили, { цвет: вид.color, шрифт: вид.fontFamily, размер: вид.fontSize });
+  const html = страница(код, стили, { цвет: вид.color, шрифт: вид.fontFamily, размер: вид.fontSize });
+  рама.srcdoc = html;
+  const воВесь = сцена.querySelector('.hud-as-show-full');
+  const развернуть = () => { наВесьЭкран({ html, из: рама.contentDocument, откуда: сцена }); };
+  воВесь.addEventListener('click', (e) => { e.stopPropagation(); развернуть(); });
+  let щит = null;
   let первый = true, ждём = 0, ширина = 0, безПолей = false;
 
   // Картинка ушла под край окна — подвинем ленту, но не страницу.
@@ -179,8 +199,7 @@ function сценой(лист, код, стили, корень, тихо = fal
     if (доля < 1) к.style.zoom = String(доля);
     const коробки = [...тело.querySelectorAll('*')].filter(у => !/^(?:script|style|template|link|meta|title)$/i.test(у.localName)).map(у => у.getBoundingClientRect()).filter(б => б.width > 1 && б.height > 1);
     const есть = коробки.length > 0 || !!тело.innerText.trim();
-    const дети = [...тело.children].map(у => у.getBoundingClientRect());
-    let высота = Math.ceil(Math.max(к.scrollHeight, тело.getBoundingClientRect().height, ...дети.map(б => б.bottom - Math.min(0, б.top))));
+    let высота = высотаСтраницы(д);
     // Всё держится на высоте экрана или висит поверх — своей высоты нет.
     if (есть && высота < 40 && !тело.innerText.trim()) высота = 240;
     const видно = Math.max(220, Math.round((корень.clientHeight || window.innerHeight) * .8));
@@ -195,10 +214,14 @@ function сценой(лист, код, стили, корень, тихо = fal
     к.style.overflow = высота > предел || к.scrollHeight > итог + 1 || широко * доля > ширина + 1 ? 'auto' : 'hidden';
     if (!есть) {
       место.style.height = '';
+      воВесь.hidden = true;
       место.innerHTML = `<p class="hud-as-show-empty">${escapeHtml(т(/<script\b/i.test(код) ? 'Рисовать нечего: это оформление собирают скрипты.' : 'Рисовать нечего: видимых частей в коде нет.'))}</p>`;
       подвинуть();
       return;
     }
+    воВесь.hidden = false;
+    // Щит поверх рамки ловит нажатия, поэтому листает не она, а место вокруг.
+    if (щит) { const весь = Math.max(итог, высота, к.scrollHeight); рама.style.height = щит.style.height = весь + 'px'; к.style.overflow = 'hidden'; место.classList.toggle('is-long', весь > итог + 1); }
     const было = место.offsetHeight;
     место.style.height = итог + 'px';
     if (!первый) return;
@@ -214,9 +237,41 @@ function сценой(лист, код, стили, корень, тихо = fal
     if (!д?.body) return;
     // Ссылка увела бы рамку на другую страницу.
     for (const у of д.querySelectorAll('a, area')) { у.removeAttribute('href'); у.removeAttribute('xlink:href'); }
+    щит?.remove(); щит = null;
+    if (слышно(д)) {
+      д.documentElement.style.cursor = matchMedia('(hover: hover) and (pointer: fine)').matches ? 'zoom-in' : 'pointer';
+      д.documentElement.style.setProperty('-webkit-tap-highlight-color', 'transparent');
+      // Выделяли слова — это не нажатие.
+      const можно = (e) => !живое(e.target) && !String(д.getSelection?.() || '');
+      д.addEventListener('click', (e) => { if (можно(e)) развернуть(); });
+      // Из касания по простому тексту Safari щелчка не делает. Палец не сдвинулся и не держал — открываем сами.
+      let палец = null;
+      д.addEventListener('touchstart', (e) => { const п = e.touches[0]; палец = e.touches.length === 1 ? { x: п.screenX, y: п.screenY, когда: Date.now() } : null; }, { passive: true });
+      д.addEventListener('touchmove', (e) => { const п = e.touches[0]; if (палец && Math.hypot(п.screenX - палец.x, п.screenY - палец.y) > 9) палец = null; }, { passive: true });
+      д.addEventListener('touchcancel', () => { палец = null; }, { passive: true });
+      д.addEventListener('touchend', (e) => {
+        const был = палец;
+        палец = null;
+        if (!был || Date.now() - был.когда > 450 || !можно(e)) return;
+        if (e.cancelable) e.preventDefault();
+        развернуть();
+      }, { passive: false });
+    } else {
+      щит = document.createElement('div');
+      щит.className = 'hud-as-show-veil';
+      щит.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const б = рама.getBoundingClientRect(), у = живое(д.elementFromPoint(e.clientX - б.left, e.clientY - б.top));
+        if (!у) развернуть();
+        else if (у.matches('input:not([type="radio"], [type="checkbox"]), textarea, select')) у.focus();
+        else у.click();
+      });
+      место.append(щит);
+    }
+    следим?.disconnect();
     мерить();
     следим?.observe(д.body); снаружи?.observe(место);
-  }, { once: true });
+  });
   место.append(рама);
   сцена.__убрать = () => { clearTimeout(ждём); следим?.disconnect(); снаружи?.disconnect(); сцена.remove(); };
 }

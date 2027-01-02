@@ -12,12 +12,12 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.42-omega.1';
-import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.42-omega.1';
-import { avaFace } from './phone-common.js?v=23.91.42-omega.1';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.42-omega.1';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.42-omega.1';
-import { первыйВид, адресСообщения, естьПромпт } from '../photo-album.js?v=23.91.42-omega.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.43-omega.1';
+import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.43-omega.1';
+import { avaFace } from './phone-common.js?v=23.91.43-omega.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.43-omega.1';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.43-omega.1';
+import { первыйВид, адресСообщения, естьПромпт } from '../photo-album.js?v=23.91.43-omega.1';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -448,6 +448,7 @@ export function собратьЛенту(messages, { переписка = null, 
   const кружок = (подпись, кто) => { const л = ярлык(кто); return л && !лицо ? кружокПоИмени(подпись, л.настоящее) : кружокПоИмени(подпись); };
   const имяОтправителя = (подпись, кто) => { const л = ярлык(кто); return л ? `<span class="hud-nick-name" title="${escapeHtml(л.настоящее)}">${escapeHtml(подпись)}</span>` : escapeHtml(подпись); };
   const снимки = переписка == null ? null : снимкиЛенты({ переписка, зеркало, сцена });
+  const границы = []; // где в html начинается каждое сообщение — длинную переписку режут порциями (long-list.js)
   let html = '', draft = '', прошлыйДень = '', блокировка = null, вСети = '';
   // Чат продолжился после блокировки — значит, она уже не действует.
   let последняяНастоящая = -1;
@@ -478,6 +479,7 @@ export function собратьЛенту(messages, { переписка = null, 
 
     // Разделитель дня — перед первым сообщением этого дня.
     const день = дни[i] || { ключ: '', подпись: '' };
+    границы.push(html.length);
     if (день.подпись && день.ключ !== прошлыйДень) {
       прошлыйДень = день.ключ;
       html += разделитель(день.подпись);
@@ -526,5 +528,5 @@ export function собратьЛенту(messages, { переписка = null, 
       </div>
     </div>`;
   });
-  return { html, draft, блокировка, вСети };
+  return { html, границы, draft, блокировка, вСети };
 }
