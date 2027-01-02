@@ -10,7 +10,7 @@
 // нашлось, без пределов: 500 на чат в 500 сообщений — телефон от первого до
 // последнего.
 
-import { settings } from '../settings.js?v=23.91.43-omega.1';
+import { settings } from '../settings.js?v=23.91.44-omega.1';
 
 const целое = (v) => Math.max(0, Math.floor(Number(v)) || 0);
 

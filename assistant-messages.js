@@ -9,12 +9,12 @@
 // него не перешагнёт. Поэтому и правка HUD между делом нашей не мешает.
 // Оформление (HTML со стилями) вставляется целиком: его стили — тоже защищённые куски.
 
-import { т } from './i18n.js?v=23.91.43-omega.1';
-import { hudБлоки, заглушкиHUD, маскаРассуждений } from './hud-block.js?v=23.91.43-omega.1';
-import { местаКуска } from './assistant-actions.js?v=23.91.43-omega.1';
-import { атрибутыТега, безПустыхРамок, МЕСТО } from './assistant-lore.js?v=23.91.43-omega.1';
-import { записатьВЖурнал, память, отпечаток, найтиСообщение } from './assistant-log.js?v=23.91.43-omega.1';
-import { кускиОформления, разделить, дляЧата, безРамок, соСкриптами, стилиКБлоку } from './assistant-design.js?v=23.91.43-omega.1';
+import { т } from './i18n.js?v=23.91.44-omega.1';
+import { hudБлоки, заглушкиHUD, маскаРассуждений } from './hud-block.js?v=23.91.44-omega.1';
+import { местаКуска } from './assistant-actions.js?v=23.91.44-omega.1';
+import { атрибутыТега, безПустыхРамок, МЕСТО } from './assistant-lore.js?v=23.91.44-omega.1';
+import { записатьВЖурнал, память, отпечаток, найтиСообщение } from './assistant-log.js?v=23.91.44-omega.1';
+import { кускиОформления, разделить, дляЧата, безРамок, соСкриптами, стилиКБлоку } from './assistant-design.js?v=23.91.44-omega.1';
 
 const копия = (v) => JSON.parse(JSON.stringify(v));
 

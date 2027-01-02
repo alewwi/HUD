@@ -16,14 +16,14 @@
 // Вписанное и выбранное лежит в данных чата. В HUD и в запрос модели отсюда
 // ничего не уходит: это линейка, а не правка персонажа.
 
-import { одинЧеловек } from './archive-names.js?v=23.91.43-omega.1';
-import { имяБезПриставки, getSafeUserName, flattenFieldValue } from './utils.js?v=23.91.43-omega.1';
-import { весЧата } from './turn-notes.js?v=23.91.43-omega.1';
-import { канонОблика } from './render/canon.js?v=23.91.43-omega.1';
-import { строкиОблика } from './render/look.js?v=23.91.43-omega.1';
-import { РОСТ } from './render/family-views.js?v=23.91.43-omega.1';
-import { возрастПерсонажа } from './render/babies.js?v=23.91.43-omega.1';
-import { сохранитьМету } from './chat-save.js?v=23.91.43-omega.1';
+import { одинЧеловек } from './archive-names.js?v=23.91.44-omega.1';
+import { имяБезПриставки, getSafeUserName, flattenFieldValue } from './utils.js?v=23.91.44-omega.1';
+import { весЧата } from './turn-notes.js?v=23.91.44-omega.1';
+import { канонОблика } from './render/canon.js?v=23.91.44-omega.1';
+import { строкиОблика } from './render/look.js?v=23.91.44-omega.1';
+import { РОСТ } from './render/family-views.js?v=23.91.44-omega.1';
+import { возрастПерсонажа } from './render/babies.js?v=23.91.44-omega.1';
+import { сохранитьМету } from './chat-save.js?v=23.91.44-omega.1';
 
 const КЛЮЧ = 'tavernosHudHeights';
 const ВЗРОСЛЫЙ = 18 * 365;

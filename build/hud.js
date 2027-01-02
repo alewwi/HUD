@@ -1,4 +1,4 @@
-/* TavernOS HUD 23.91.43-omega.1, sources 8130fb7ac9c080e5. Built from index.js by build.mjs - edit the sources, not this file. */ const __hudUrl = (n) => new URL('../' + n + new URL(import.meta.url).search, import.meta.url).href; globalThis.__hudUrl = __hudUrl;
+/* TavernOS HUD 23.91.44-omega.1, sources 3b0d29e2867ad63c. Built from index.js by build.mjs - edit the sources, not this file. */ const __hudUrl = (n) => new URL('../' + n + new URL(import.meta.url).search, import.meta.url).href; globalThis.__hudUrl = __hudUrl;
   var __webpack_modules__ = ({
 
   "./age-check.js"
@@ -17029,6 +17029,13 @@ const СЕТКИ = '.hud-tl-board .strip, .hud-em-sw-set .fan, .hud-rep-garden';
 const верхиРядов = (дети) => [...new Set(дети.map(x => Math.round(x.offsetTop)))].sort((a, b) => a - b);
 
 
+function нижеБезНаклона(дети) {
+  if (new Set(дети.map(x => x.offsetParent)).size !== 1) return undefined;
+  const низ = Math.max(...дети.slice(0, 3).map(x => x.offsetTop + x.offsetHeight));
+  return дети.slice(3).find(x => x.offsetTop >= низ - 6);
+}
+
+
 
 
 
@@ -17170,7 +17177,7 @@ function ужатьПроход(карточки, область, повтор, 
 
     const ряды = п.сетка ? верхиРядов(п.дети) : null;
 
-    const узелЧетвёртой = п.сетка ? п.дети.find(x => Math.round(x.offsetTop) >= ряды[3]) : п.свой ? п.дети.slice(3).find(x => x.getBoundingClientRect().top >= низ - 6) : п.дети[3];
+    const узелЧетвёртой = п.сетка ? п.дети.find(x => Math.round(x.offsetTop) >= ряды[3]) : п.свой ? (п.дети.slice(3).find(x => x.getBoundingClientRect().top >= низ - 6) || нижеБезНаклона(п.дети)) : п.дети[3];
 
     if (!узелЧетвёртой) { п.пропуск = true; continue; }
     const четвёртая = узелЧетвёртой.getBoundingClientRect();
@@ -40219,7 +40226,7 @@ const ВЕЩИ = [
 
 
 
-const ЛЕЖИТ_ОТДЕЛЬНО = 'сдан\\p{L}* (?:в|на) (?:\\p{L}+ )?(?:гардероб|раздевалк|хранени|химчистк|стирк|чистк|прокат)|checked (?:in|at|into|with)(?: (?:in|at|with|the|a))* (?:cloak|coat)|оставлен\\p{L}* (?:на|в|во|у|под|возле|около|рядом|за)(?![\\p{L}])(?! (?:ней|нём|нем|себе|теле|бёдр|бедр|талии|ногах|плечах))|(?:лежит|лежат|брошен\\p{L}*|сложен\\p{L}*|забыт\\p{L}*) (?:на|в|во|у|под|возле|около|рядом)(?![\\p{L}])|вис(?:ит|ят) (?:на (?:\\p{L}+ )?(?:спинк|стул|кресл|вешалк|стойк|крючк|гвозд|плечиках|сушилк|поручн|двер|ветк|перил|ширм)|в (?:\\p{L}+ )?(?:шкаф|гардероб|прихож|коридор|ванн|углу))|в (?:его |её |ее |своей )?рук(?:е|ах)(?![\\p{L}])|пере(?:кинут|брошен)\\p{L}* через (?:\\p{L}+ )?(?:плеч|руку|локот|предплеч|спинк|подлокот|сгиб)|повешен\\p{L}* (?:на|в)|убран\\p{L}* в (?:\\p{L}+ )?(?:шкаф|сумк|карман|рюкзак|гардероб)|спрятан\\p{L}* (?:в|под)|остал(?:ся|ась|ось|ись) (?:лежать )?(?:на|в|во|у|под)(?![\\p{L}])(?! (?:ней|нём|нем|себе|теле|ногах|плечах))|отдан\\p{L}* |валя(?:ется|ются)|под мышкой'
+const ЛЕЖИТ_ОТДЕЛЬНО = 'сдан\\p{L}* (?:в|на) (?:\\p{L}+ )?(?:гардероб|раздевалк|хранени|химчистк|стирк|чистк|прокат)|checked (?:in|at|into|with)(?: (?:in|at|with|the|a))* (?:cloak|coat)|оставлен\\p{L}* (?:на|в|во|у|под|возле|около|рядом|за)(?![\\p{L}])(?! (?:ней|нём|нем|себе|теле|бёдр|бедр|талии|ногах|плечах))|(?:лежит|лежат|брошен\\p{L}*|сложен\\p{L}*|забыт\\p{L}*) (?:на|в|во|у|под|возле|около|рядом)(?![\\p{L}])|вис(?:ит|ят) (?:на (?:\\p{L}+ )?(?:спинк|стул|кресл|вешалк|стойк|крючк|гвозд|плечиках|сушилк|поручн|двер|ветк|перил|ширм)|в (?:\\p{L}+ )?(?:шкаф|гардероб|прихож|коридор|ванн|углу))|в (?:его |её |ее |своей )?рук(?:е|ах)(?![\\p{L}])|пере(?:кинут|брошен)\\p{L}* через (?:\\p{L}+ ){0,2}(?:плеч|руку|локот|предплеч|спинк|подлокот|сгиб)|повешен\\p{L}* (?:на|в)|убран\\p{L}* (?:в|внутрь) (?:\\p{L}+ )?(?:шкаф|сумк|карман|рюкзак|гардероб|баул|чемодан|багаж)|спрятан\\p{L}* (?:в|под)|остал(?:ся|ась|ось|ись) (?:лежать )?(?:на|в|во|у|под)(?![\\p{L}])(?! (?:ней|нём|нем|себе|теле|ногах|плечах))|отдан\\p{L}* |валя(?:ется|ются)|под мышкой'
   + '|left behind|left (?:on|in|at|by|over) (?:the|a) (?!(?:body|hips|waist|floor of her))|(?:lying|lies|lay|tossed|thrown|folded|draped|hung|hanging|slung) (?:on|over|across|in) (?:a |the |his |her )?(?:chair|couch|sofa|bed|lounger|deck ?chair|floor|railing|hook|door|hanger|banister|arm|shoulder|bag|car)|in (?:his|her) hands?(?![\\p{L}])';
 
 const БЕЗ_ВЕРХА = 'голый торс|торс обнаж|обнаж[её]нн\\p{L}* торс|без рубашк|без футболк|без майк|по пояс (?:гол|обнаж|раздет)|(?:гол|обнаж[её]н|раздет)\\p{L}* (?:по|до) пояс'
@@ -43794,7 +43801,10 @@ function рисованныеЗначки(html) {
 
 
 var decor_body = __webpack_require__("./render/decor-body.js");
+
+var know_lines = __webpack_require__("./render/know-lines.js");
 ;
+
 
 
 
@@ -43935,7 +43945,7 @@ function монитор(пункты) {
 
 
 
-const ХОРОШО = /(?<![\p{L}])(?:отличн\p{L}*|здоров(?:а|ы|о|ый|ая|ое|ые|ее)?|в (?:полном |полнейшем )?порядке|в (?:пределах )?норм[еы]|норм(?:а|ально|альное|альный|альная|альные)?|идеальн\p{L}*|прекрасн\p{L}*|превосходн\p{L}*|замечательн\p{L}*|великолепн\p{L}*|хорош(?:о|ее|ий|ая|ем)|неплох\p{L}*|бодр(?:а|ый|ая|ы|о|ое|ствует)?|полн\p{L}* сил|стабил(?:ьн\p{L}*|ен)|удовлетворительн\p{L}*|невредим\p{L}*|excellent|healthy|good|fine|perfect(?:ly)?|great|normal|well|ok|okay|stable|unharmed|uninjured|unhurt)(?![\p{L}])/iu;
+const ХОРОШО = /(?<![\p{L}])(?:физически (?:полностью |вполне )?(?:цела?|крепо?к(?:а|ий|ая)?|вынослива?|собрана?)|отличн\p{L}*|здоров(?:а|ы|о|ый|ая|ое|ые|ее)?|в (?:полном |полнейшем )?порядке|в (?:пределах )?норм[еы]|норм(?:а|ально|альное|альный|альная|альные)?|идеальн\p{L}*|прекрасн\p{L}*|превосходн\p{L}*|замечательн\p{L}*|великолепн\p{L}*|хорош(?:о|ее|ий|ая|ем)|неплох\p{L}*|бодр(?:а|ый|ая|ы|о|ое|ствует)?|полн\p{L}* сил|стабил(?:ьн\p{L}*|ен)|удовлетворительн\p{L}*|невредим\p{L}*|excellent|healthy|good|fine|perfect(?:ly)?|great|normal|well|ok|okay|stable|unharmed|uninjured|unhurt)(?![\p{L}])/iu;
 const ОТРИЦАНИЕ = /(?<![\p{L}])(?:не|едва ли|not|hardly|isn['’]t|aren['’]t|doesn['’]t (?:feel|look))\s+(?:(?:очень|совсем|вполне|слишком|особо|полностью|до конца|так уж|в|самое|very|quite|really|so|entirely|fully|in|feeling)\s+)*$/iu;
 const НЕТ_ЖАЛОБ = [
   /(?<![\p{L}])(?:без|нет|никаких|no|without|free of)\s+(?:\p{L}+\s+){0,2}(?:жалоб|болезн|травм|повреждени|патологи|отклонени|симптом|ран(?![\p{L}])|особенност|проблем|бол(?:и|ей)(?![\p{L}])|complaint|injur|illness|issue|problem|symptom|wound|pain)/iu,
@@ -43951,22 +43961,33 @@ const НЕ_СОШЛО = /(?<![\p{L}])(?:не|not|haven['’]t|hasn['’]t)\s+(?:
 const ПЛОХО = /нездоров|недомога|(?<![\p{L}])неважн|(?<![\p{L}])плох|скверн|паршив|ухудш|тяж[её]л\p{L}* состояни|критическ|(?<![\p{L}])(?:без|нет) сил(?![\p{L}])|(?<![\p{L}])сил нет|рассеч|(?<![\p{L}])(?:за|по|раз)?ноет|(?<![\p{L}])ноют|ноющ|садн(?:ит|ят|ящ)|(?<![\p{L}])лом(?:от|ит(?![\p{L}]))|(?<![\p{L}])(?:пере|от|с)бит|(?<![\p{L}])трещин|треснувш|(?<![\p{L}])травм|(?<![\p{L}])ослабле|раздражени|покрасне|(?<![\p{L}])красно(?:та|ты|той)(?![\p{L}])|судорог|спазм|недоедани|анеми|(?<![\p{L}])бол(?:ь(?!ш|ниц)|ит|ят|и(?![\p{L}])|ей(?![\p{L}])|ен(?![\p{L}])|еет|езн)|побалива|разбит|перелом|(?<![\p{L}])слом|вывих|растяж|порез|(?<![\p{L}])ран(?:а|ы|у|ой|ен[аыо]?|ения?)(?![\p{L}])|(?<![\p{L}])укус|ушиб|синяк|ссадин|царапин|гематом|(?<![\p{L}])кров(?!ат|ян\p{L}* давл)|ожог|обморож|отравл|истощ|обезвож|хронич|простуд|простыл|грипп|насморк|(?<![\p{L}])каш(?:ель|ля|ляет)|ангин|температур|(?<![\p{L}])жар(?![\p{L}])|лихорад|озноб|воспал|инфекц|мигрен|тошн|рвот|головокруж|обморок|слабост|контуз|сотряс|опух|(?<![\p{L}])от[её](?:к|чн)|хромает|unwell|(?<![\p{L}])(?:sick|ill|flu|hurts?|sore|bad|worse|poor|weak)(?![\p{L}])|(?<![\p{L}])injur|(?<![\p{L}])wound|bruis|broken|fractur|sprain|(?<![\p{L}])bleed|(?<![\p{L}])blood(?! pressure)|(?<![\p{L}])burn|fever|cough|infect|(?<![\p{L}])pain|ach(?:e|es|ing)(?![\p{L}])|nause|dizz|exhaust|dehydrat|malnour|concuss|critical|scratch|(?<![\p{L}])cuts?(?![\p{L}])/iu;
 
 const ПОД_ПОВЯЗКОЙ = /(?<![\p{L}])(?:(?:за|пере)?бинт|зашит|наложен\p{L}* шв|шв(?:ы|ов|ами|ах)(?![\p{L}])|пластыр|(?:за)?гипс|лангет|stitch|sutur|bandag|plaster)/iu, ПОВЯЗКУ_СНЯЛИ = /(?<![\p{L}])(?:снят|снял|сним|removed|(?:stitches|bandages?) (?:are |is )?(?:out|off))|(?<![\p{L}])(?:без|no|without)\s+(?:\p{L}+\s+)?(?:бинт|шв|пластыр|гипс|stitch|bandag|plaster)/iu;
-const ЛЕГКО = /(?<![\p{L}])(?:побалива\p{L}*|л[её]гк\p{L}*|слегка|немного|немножко|чуть|едва|небольш\p{L}*|остаточн\p{L}*|mild\p{L}*|slight\p{L}*|faint\p{L}*|a (?:bit|little)|minor)(?![\p{L}])/iu;
+const ЛЕГКО = /(?<![\p{L}])(?:побалива\p{L}*|л[её]гк\p{L}*|слегка|немного|немножко|чуть|почти (?:не (?:вид|замет|бол|беспок)|незамет)\p{L}*|едва|небольш\p{L}*|остаточн\p{L}*|mild\p{L}*|slight\p{L}*|faint\p{L}*|a (?:bit|little)|minor)(?![\p{L}])/iu;
 const ПУЛЬС = /(?<![\p{L}])(?:пульс|чсс|pulse|heart rate|hr)(?![\p{L}])|уд\.?\s*(?:\/|в)\s*мин|(?<![\p{L}])bpm(?![\p{L}])/iu;
 const ЧИСЛО_ПУЛЬСА = /\d{2,3}(?:\s*[–—-]\s*\d{2,3})?/u;
 
 const ГОЛЫЙ_ПУЛЬС = /^\s*(?:(пульс|чсс|pulse|heart rate|hr)\s*[:—–-]?\s*)?(\d{2,3}(?:\s*[–—-]\s*\d{2,3})?)\s*(уд\.?\s*(?:\/|в)\s*мин\.?|bpm|beats per minute)?\s*$/iu;
-const ПРОДОЛЖЕНИЕ = /^(?:как|что|чтобы|хотя|когда|если|пока|потому|поскольку|так как|из-за|котор\p{L}*|где|because|although|though|since|which|who|while|as)(?![\p{L}])/iu;
+const ПРОДОЛЖЕНИЕ = /^(?:несмотря на|невзирая на|включая|кроме|особенно|despite|especially|как|что|чтобы|хотя|когда|если|пока|потому|поскольку|так как|из-за|котор\p{L}*|где|чей|чья|чьё|чьи|не \p{L}+(?:[аяую]я|в|вшись)(?![\p{L}])|because|although|though|since|which|who|while|as)(?![\p{L}])/iu;
+
+const ДЕЕПРИЧАСТНЫЙ = /^(?!(?:прилив|отлив|перелив|рукав|сустав|состав|красив|терпелив|счастлив|молчалив|болтлив|ленив|бодр|здрав)(?![\p{L}]))\p{L}{3,}(?:ясь|вшись|ывая|ивая|авая|ув|ив|ав(?!а))(?![\p{L}])/iu;
 const ОДНО_ПРИЛАГАТЕЛЬНОЕ = /^\p{L}+(?:ая|яя|ое|ее|ый|ий|ой|ые|ие)$/iu;
 
+const СОЮЗ_В_НАЧАЛЕ = /^(?:но|а|и|зато|однако|хотя|but|and|however|although|though)\s+(?=[\p{L}\d])/iu;
 
 function частиФразы(текст) {
-  const сырые = String(текст ?? '').split(/[;；\n]+|[.!]\s+(?=\p{Lu})|(?:[，、]|(?<!\d),|,(?!\d))\s*(?![^()（）]*[)）])|\s+(?=(?:но|однако|but|however)\s)/u)
+
+  return String(текст ?? '').split(/[;；\n]+|[.!]\s+(?=\p{Lu})/u).flatMap(кускиФразы);
+}
+function кускиФразы(текст) {
+  const сырые = текст.split(/(?:[，、]|(?<!\d),|,(?!\d))\s*(?![^()（）]*[)）])|\s+(?=(?:но|однако|but|however)\s)/u)
     .map(x => x.trim().replace(/[.;,]+$/, '').trim()).filter(Boolean);
   const в = [];
   for (const x of сырые) {
     const п = в[в.length - 1];
-    if (п !== undefined && (ПРОДОЛЖЕНИЕ.test(x) || (ОДНО_ПРИЛАГАТЕЛЬНОЕ.test(п) && !ХОРОШО.test(п)))) в[в.length - 1] = п + ', ' + x;
+
+    const оПредмете = п !== undefined && !ХОРОШО.test(п);
+
+    const оговорка = п !== undefined && !оПредмете && /^(?:хотя|although|though)\s/iu.test(x);
+    if (п !== undefined && !оговорка && (ПРОДОЛЖЕНИЕ.test(x) || (0,know_lines .TS)(x, п) || ДЕЕПРИЧАСТНЫЙ.test(x) || (оПредмете && (ОДНО_ПРИЛАГАТЕЛЬНОЕ.test(п) || (0,know_lines .sy)(x, п) || (0,know_lines .wV)(x))))) в[в.length - 1] = п + ', ' + x;
     else в.push(x);
   }
   return в;
@@ -44001,7 +44022,8 @@ function жалобаЧасти(x) {
 
 
 function разобратьСамочувствие(текст, память = []) {
-  const части = частиФразы(текст).map(т => ({ т, тон: тонЧасти(т) }));
+
+  const части = частиФразы(текст).map(т => ({ т: т.replace(СОЮЗ_В_НАЧАЛЕ, ''), тон: тонЧасти(т) }));
   let пульс = null;
   const к = части.findIndex(ч => ПУЛЬС.test(ч.т) && ЧИСЛО_ПУЛЬСА.test(ч.т));
   if (к >= 0) {
@@ -44365,6 +44387,7 @@ var views_story = __webpack_require__("./render/views-story.js");
 
 
 
+
 const РИСУНОК = {
 
   threat: '<path d="M12 3l7.5 2.8v5.4c0 4.6-3.1 7.9-7.5 9.8-4.4-1.9-7.5-5.2-7.5-9.8V5.8Z"/><path d="M7 12.4h2.6l1.6-3.6 2 6.4 1.4-2.8H17"/>',
@@ -44407,7 +44430,7 @@ function пунктыПеречня(текст) {
   }
   const итог = [];
   for (const ч of части.map(x => x.trim()).filter(Boolean)) {
-    if (итог.length && pregnancy_folds_.test(ч)) итог[итог.length - 1] += ', ' + ч;
+    if (итог.length && (pregnancy_folds_.test(ч) || (0,know_lines .sy)(ч, итог[итог.length - 1]))) итог[итог.length - 1] += ', ' + ч;
     else итог.push(итог.length ? ч.replace(СОЮЗ, '') : ч);
   }
   return итог;
@@ -44415,8 +44438,6 @@ function пунктыПеречня(текст) {
 
 
 
-
-var know_lines = __webpack_require__("./render/know-lines.js");
 
 var player_edits = __webpack_require__("./player-edits.js");
 
@@ -48644,14 +48665,14 @@ const render_vid_things_2 = '<svg class="flag" viewBox="0 0 34 40" aria-hidden="
 
 const ДЕЛА = [
   ['health', 'Здоровье', view_icons .IL.cross, 'врач|доктор|лекар[яеью]|знахар|целител|при[её]м у|узи' + КОНЕЦ + '|больниц|клиник|стоматолог|дантист|анализ|процедур|массаж|осмотр|терапевт|терапи|психолог|психотерап|лекарств|прививк|укол|гинеколог|перевязк', 'doctor|hospital|clinic|dentist|check-?up|ultrasound|therapy|therapist|massage|vaccination|medicine|appointment with dr'],
-  ['call', 'Звонок', view_icons .IL.phone, 'звон(?:ок|ки|ка|ить)|позвон|перезвон|созвон|дозвон|набрать(?! вес)|видеосвязь', 'call|call back|phone|ring|video ?call'],
+  ['call', 'Звонок', view_icons .IL.phone, 'звон(?:ок|ки|ка|ить)|позвон|перезвон|созвон|дозвон|набрать(?! вес)|видеосвяз', 'call|call back|phone|ring|video ?call'],
   ['food', 'За столом', view_icons .IL.fork, 'обед|пообед|ужин|поужин|завтрак|позавтрак|ланч|бранч|кафе' + КОНЕЦ + '|ресторан|кофе' + КОНЕЦ + '|пикник|чаепит|банкет|пир(?:а|у)?' + КОНЕЦ + '|застоль|шашлык', 'dinner|lunch|breakfast|brunch|coffee|restaurant|picnic|tea|feast|supper'],
   ['study', 'Учёба', view_icons .IL.book, 'урок|лекци|экзамен|зач[её]т|школ|универ|семинар|курсы|курсов|тренинг|заняти|репетитор|учёб|учеб|пара по|контрольн', 'lesson|lecture|exam|school|university|seminar|course|class|tutor|study|homework'],
   ['sport', 'Спорт', view_icons .IL.ball, 'трениров|спорт|пробежк|матч|бассейн|йог[аеуи]' + КОНЕЦ + '|фитнес|зал(?:а|е)?' + КОНЕЦ + '(?! суда| заседан)|бокс|спарринг|поединок|дуэль|турнир|секци', 'training|gym|sport|run|match|pool|yoga|fitness|boxing|sparring|duel|tournament|practice'],
   ['party', 'Выход в свет', view_icons .IL.music, 'праздник|вечеринк|день рождения|юбилей|свадьб|годовщин|концерт|театр|кино' + КОНЕЦ + '|выставк|бал(?:а|у)?' + КОНЕЦ + '|спектакл|премьер|фестивал|корпоратив|при[её]м' + КОНЕЦ + '|церемони', 'party|birthday|anniversary|wedding|concert|theat(?:re|er)|movie|exhibition|ball|premiere|festival|ceremony|gala|reception'],
   ['papers', 'Бумаги', view_icons .IL.scales, 'суд(?:а|е|у)?' + КОНЕЦ + '|заседани|нотариус|юрист|адвокат|банк(?:е|а|у)?' + КОНЕЦ + '|документ|подпис|договор|паспорт|оплат|налог|виз[аыу]' + КОНЕЦ, 'court|hearing|notary|lawyer|bank|documents?|sign|contract|passport|payment|taxes|visa'],
   ['shop', 'Покупки', view_icons .IL.bag, 'магазин|покупк|купить|рынок|закуп|шопинг|забрать заказ|доставк|примерк|заехать за', 'shop|shopping|buy|market|groceries|delivery|fitting|pick up'],
-  ['trip', 'В пути', view_icons .IL.road, 'поезд|рейс|вылет|самол[её]т|вокзал|аэропорт|отъезд|приезд|прилёт|прилет|выезд|уезж|переезд|такси' + КОНЕЦ + '|путешеств|командиров|прогул|поход|экскурси|дорог[аеуи]' + КОНЕЦ + '|поехать|в путь', 'trip|flight|train|airport|departure|arrival|travel|journey|drive|walk|hike|tour|move to'],
+  ['trip', 'В пути', view_icons .IL.road, 'поезд|рейс|вылет|самол[её]т|вокзал|аэропорт|отъезд|приезд|прилёт|прилет|выезд|уезж|переезд|такси' + КОНЕЦ + '|путешеств|командиров|прогул|поход|экскурси|дорог[аеуи]' + КОНЕЦ + '|поехать|в путь|возвращени[ея] (?:в|во|на|из|со?|домой)' + КОНЕЦ + '|вернуться (?:в|во|на|из|домой)' + КОНЕЦ, 'trip|flight|train|airport|departure|arrival|travel|journey|drive|walk|hike|tour|move to'],
   ['letter', 'Почта', view_icons .IL.letter, 'письм|почт|посылк|отправить|конверт|бандерол', 'letter|mail|post|parcel|send'],
   ['work', 'Работа', view_icons .IL.work, 'работ|смен[аыуе]' + КОНЕЦ + '|совещан|план[её]рк|отч[её]т|сдач[аеиу]|сдать|дедлайн|офис|презентац|заказ|проект|клиент|интервью|собеседован|съ[её]мк|дежурств|репетиц|эфир|летучк|доклад', 'work|shift|meeting|briefing|report|deadline|office|presentation|project|client|interview|shoot|shooting|rehearsal|duty|submit'],
   ['meet', 'Встреча', view_icons .IL.hearts, 'встреч|встрет|свидан|увидет|гост[ияе]' + КОНЕЦ + '|визит|переговор|зайти к|заехать к|навестить|посидеть с|разговор', 'meet|date|visit|guests?|see|talk|negotiations?'],
@@ -48659,8 +48680,10 @@ const ДЕЛА = [
   ['rest', 'Отдых', view_icons .IL.moon, 'сон' + КОНЕЦ + '|спать|лечь|отдых|отдохн|выходн|ванн[аыу]|спа' + КОНЕЦ + '|баня|сауна|полежать', 'sleep|rest|bed|day off|spa|sauna|relax|nap'],
 ].map(([к, имя, знак, ру, en]) => [к, имя, знак, render_vid_things_1(ру, en)]);
 
+const БЕЗ_ГЛАГОЛА = /^(?:по поводу|насчёт|насчет|из-за|после|about|regarding|after)(?![\p{L}])/iu;
+
 function делаБилетов(тексты) {
-  const нашли = тексты.map(т => ДЕЛА.find(([, , , rx]) => rx.test(String(т || ''))));
+  const нашли = тексты.map(т => ДЕЛА.find(([, , , rx]) => rx.test(String(т || '').replace(/(?<![\p{L}])(?:по поводу|насчёт|насчет|из-за|после|about|regarding|after)(?![\p{L}]).*$/iu, ' ')) || rx.test(БЕЗ_ГЛАГОЛА.test(String(т || '').trim()) ? String(т) : '')));
   const запас = (0,decor_memory .TZ)('событие', тексты.map((т, i) => (нашли[i] ? null : String(т || ''))));
   return нашли.map((д, i) => (д ? { род: д[0], имя: д[1], знак: `<svg class="vth-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${д[2]}"/></svg>` } : { род: 'any', имя: 'Входной билет', знак: запас[i] }));
 }
@@ -48743,6 +48766,7 @@ var vid_mind = __webpack_require__("./render/vid-mind.js");
 
 
 
+
 const views_fields_ = (s) => (0,utils .ZD)(String(s ?? '').trim());
 const render_views_fields_ = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -48778,14 +48802,15 @@ function фразы(value) {
 
 
 
-const ПРИДАТОЧНОЕ = /^(?:но|а|зато|что|чтобы|будто|словно|будучи|котор\p{L}*|когда|где|куда|откуда|если|пока|потому|поскольку|так как|хотя|ведь|чем|как|ни|не|отчего|зачем|почему|\p{L}+(?:ясь|вшись|вши)|(?!ключи|лучи|тучи|обручи)\p{L}+[юу]чи|\p{L}{3,}ув|(?:под|о|у|рас|вы)перев|(?:с|рас)крестив|(?:с|по|от|у)ложив|услышав|спрятав|(?:с|за|при|раз)жав|задрав|(?:за|при|от|рас|с)крыв|опустив|обхватив|\p{L}+(?:[юуяа]щ|вш)(?:их|ими?|его|ему|ей|ую|ем)|(?!струя|чешуя|статуя|стая|шлея)\p{L}{2,}[аяу]я|that|which|who|whom|whose|when|where|while|because|since|although|though|as if|as though|if|unless|until|being|having|hoping|knowing|thinking|believing|wondering|pretending)(?![\p{L}])/iu;
+const ПРИДАТОЧНОЕ = /^(?:но|а|зато|однако|(?:в|во|на|с|со|к|ко|у|о|об|из|от|под|за|при|для|без|через|перед|после|ради)\s+(?:котор|ч(?:ей|ь))\p{L}*|чей|чь\p{L}+|что|чтобы|будто|словно|будучи|котор\p{L}*|когда|где|куда|откуда|если|пока|потому|поскольку|так как|хотя|ведь|чем|как|ни|не|отчего|зачем|почему|\p{L}+(?:ясь|вшись|вши)|(?!ключи|лучи|тучи|обручи)\p{L}+[юу]чи|\p{L}{3,}ув|(?:под|о|у|рас|вы)перев|(?:с|рас)крестив|(?:с|по|от|у)ложив|услышав|спрятав|(?:с|за|при|раз)жав|задрав|(?:за|при|от|рас|с)крыв|опустив|обхватив|\p{L}+(?:[юуяа]щ|вш)(?:их|ими?|его|ему|ей|ую|ем)|(?!струя|чешуя|статуя|стая|шлея)\p{L}{2,}[аяу]я|that|which|who|whom|whose|when|where|while|because|since|although|though|as if|as though|if|unless|until|being|having|hoping|knowing|thinking|believing|wondering|pretending)(?![\p{L}])/iu;
 
 
 
 const ДЕЕПРИЧАСТИЕ = /^(?!(?:не)?(?:живая|кривая|красивая|ревнивая|игривая)$|\p{L}*(?:яз|ой|зыв|мен|вер|дир|дум|люб)чивая$|\p{L}*стижимая$)\p{L}*(?:(?<!л)[иы]вая|(?<!р|пр|кр)[дст]авая|[лр]яя|(?:жи|ни|ду|ло)мая|(?:ра|ло|ме|ди|чи|л)няя|(?:блю|жи|ла|па|стра|ки|ры)дая|уя)$/iu;
 function этоПрилагательное(x) {
   const [а, б = ''] = x.split(/\s+/);
-  return /(?:ая|яя)$/iu.test(а) && !/^какая$/i.test(а) && /[ая]$|ь$/iu.test(б) && !ДЕЕПРИЧАСТИЕ.test(а);
+
+  return /(?:ая|яя)$/iu.test(а) && !/^какая$/i.test(а) && (/[аяеё]нная$/iu.test(а) || /[ая]$|ь$/iu.test(б)) && !ДЕЕПРИЧАСТИЕ.test(а);
 }
 
 
@@ -48804,7 +48829,7 @@ function склеитьПридаточные(части) {
     const ещёПризнак = прошлый !== undefined && ПРИЛАГАТЕЛЬНОЕ.test(x) && слов(прошлый) > 1 && ПРИЛАГАТЕЛЬНОЕ.test(прошлый.split(/\s+/).pop());
 
     const послеПрилагательного = прошлый !== undefined && ПРИЛАГАТЕЛЬНОЕ.test(прошлый.split(/\s(?:и|или)\s/).pop()) && слов(x) >= 2 && !/,/.test(прошлый);
-    if (прошлый !== undefined && ((ПРИДАТОЧНОЕ.test(x) && !этоПрилагательное(x)) || ещёПризнак || хвостПеречня || послеПрилагательного)) итог[итог.length - 1] += ', ' + x;
+    if (прошлый !== undefined && ((0,know_lines .sy)(x, прошлый) || (0,know_lines .TS)(x, прошлый) || (ПРИДАТОЧНОЕ.test(x) && !этоПрилагательное(x)) || ещёПризнак || хвостПеречня || послеПрилагательного)) итог[итог.length - 1] += ', ' + x;
     else итог.push(x);
   }
   return итог;
@@ -48969,23 +48994,55 @@ function видВозраста(value, вид, имя, чьё) {
 const ПОСЛЕ_ПРЕДЛОГА = /(?:^|\s)(?:в|во|на|под|с|со|из|от|до|к|над|поверх|без|у|in|into|under|over|with|without|from|on|to|of)\s+(?:[\p{L}-]+\s+){0,2}$/iu;
 function вещиОдежды(value) {
   const группы = (0,utils .oC)(String(value ?? '')).map(x => x.trim()).filter(x => x && !render_views_fields_(x));
-  if (группы.length < 2) return куски(value);
+
+  if (группы.length < 2) return куски(value).flatMap(x => x.split(/\s+·\s+/)).map(x => x.trim()).filter(Boolean);
   const новая = (x) => { const о = (0,clothes_art .Cq)(x, 'hud-f-probe'); return !!о.имя && !ПОСЛЕ_ПРЕДЛОГА.test(x.slice(0, о.имя[0])); };
   return группы.flatMap(г => поЗапятым(г).reduce((итог, x) => { if (итог.length && !новая(x)) итог[итог.length - 1] += ', ' + x; else итог.push(x); return итог; }, []))
-    .map(x => x.replace(/[.;]+$/, ''));
+    .flatMap(x => x.split(/\s+·\s+/)).map(x => x.trim().replace(/[.;]+$/, '')).filter(Boolean);
 }
 
 
+const ВЕРХНЕЕ = /^(?:поверх|сверху|over(?![\p{L}]))|^(?:[\p{L}-]+\s+){0,5}?(?:пальто|куртк|косух|плащ|дублёнк|дубленк|пуховик|шуб[аыу](?![\p{L}])|парк[аи](?![\p{L}])|ветровк|тренч|coat|overcoat|trench|parka|(?:leather|denim|down|bomber)\s+jacket)/iu;
+const НИЗ_ОДЕЖДЫ = /^(?:[\p{L}-]+\s+){0,5}?(?:брюк|штан|джинс(?:ы|ах)|шорт|юбк|леггинс|лосин|trousers|pants|jeans|shorts|skirt|leggings)/iu;
+
+const ТЕЛО = /(?<![\p{L}])(?:губ[аы]|ладон[ьи]|палец|пальцы|щиколотк[аи]|лодыжк[аи]|запясть[ея]|предплечь[ея]|голен[ьи]|костяшк[аи]|ступн[яи]|скул[аы]|бров[ьи]|царапин[аы]|ссадин[аы]|порезы?|синяки?|засосы?|укусы?|следы|шрамы?|кровоподт[её]ки?|рук[аи]|ног[аи]|плеч[ои]|спина|шея|торс|кожа|волосы|кудри|локоны|пряди)(?![\p{L}])/iu;
+const РАНА = /^(?:[\p{L}-]+(?:ый|ий|ой|ая|яя|ое|ее|ые|ие)\s+){0,2}(?:порезы?|ран[аы]|царапин[аы]|ссадин[аы]|синяки?|ушибы?|ожоги?|укусы?|шрамы?|засосы?|гематом[аы])(?![\p{L}])/iu;
+const неВещь = (x) => {
+
+  if (РАНА.test(x)) return true;
+
+  const без = x.replace(/\([^)]*\)?/g, ' ').replace(/(?<![\p{L}])(?:в|во|на|с|со|к|ко|у|о|об|из|от|до|по|под|над|за|при|для|без|через|поверх|вокруг|вдоль)\s+(?:\p{L}+(?:ый|ий|ой|ая|ое|ее|ые|ие|ого|его|ом|ем|ым|им|ых|их|ую|юю|ей)\s+)*\p{L}+/giu, ' ');
+  return ТЕЛО.test(без) && (0,clothes_art .Cq)(x, 'hud-f-probe').вид === 'cover';
+};
 function слоиОдежды(вещи) {
   const роль = вещи.map(x => {
+
+    if (/^(?:[\p{L}-]+\s+){0,2}?(?:манжет|пятн[оа](?![\p{L}])|воротник|ворот(?![\p{L}])|подол|рукава?(?![\p{L}])|cuffs?(?![\p{L}])|collar|hem(?![\p{L}])|stains?(?![\p{L}])|sleeves?(?![\p{L}]))/iu.test(x)) return 'деталь';
+
+    if (/^(?:[\p{L}-]+\s+){0,2}?(?:стакан|бокал|чашк|кружк|наушник|планшет|смартфон|телефон|палочк|зонт|папк|headphones|glass of|cup of|phone|umbrella)|^(?:в|во|из) (?:\p{L}+ )?(?:карман|рук)/iu.test(x)) return 'с собой';
+    if (/(?<![\p{L}])в (?:левой |правой )?рук(?:е|ах)$/iu.test(x)) return 'с собой';
     if ((0,body_layers .Wl)(x)) return 'не на себе';
+    const тело = неВещь(x) || /^(?:туго |плотно )?(?:перевязанн|забинтованн|перебинтованн)\p{L}*\s.*(?:ладонь|ладони|рука|руки|запясть[ея]|предплечье|голень|ступн[яи]|колено|голова|плечо)(?![\p{L}])/iu.test(x);
     const { вид, где } = (0,clothes_art .Cq)(x, 'hud-f-probe');
-    if (/^(?:earrings|watch|crown|choker|necklace|ring|bracelet|brooch|glasses)$/.test(вид)) return 'украшение';
-    if (где !== 's') return '';
-    return /сум(?:к|оч)|клатч|рюкзак|портфел|кошел|(?<![\p{L}])(?:bag|handbag|purse|clutch|backpack)(?![\p{L}])/iu.test(x) ? 'с собой' : /туфл|ботин|ботил|сапо|кроссов|кед|лодочк|шпильк|каблук|угг|сандал|босонож|тапо|балетк|лофер|валенк|лапт|обув|shoe|boot|sneaker|heel|sandal|slipper|loafer|flats/i.test(x) ? 'на ногах' : 'в дополнение';
+
+    if (/^(?:босиком|босая|босой|босые|barefoot)(?![\p{L}])/iu.test(x)) return 'на ногах';
+    if (тело) return /волосы|кудри|локоны|пряди/iu.test(x) ? 'облик' : 'на теле';
+    if (/^(?:[\p{L}-]+\s+){0,3}?(?:волос|кудр|локон|причёск|прическ|макияж|подводк|hair|makeup)|^на (?:лице|виск|шее|щек|лбу|губах)\p{L}*(?![\p{L}])|^(?:обнаж|полностью обнаж|голая|голый|раздет|nude|naked)/iu.test(x)) return 'облик';
+    if (/^(?:earrings|watch|crown|choker|necklace|ring|bracelet|brooch|glasses)$/.test(вид) || /^(?:[\p{L}-]+\s+){0,3}?(?:запонк|patek|rolex|cartier|richard mille|audemars|пирсинг|шарик|заколк|cufflink|piercing)/iu.test(x)) return 'украшение';
+    if (/^(?:[\p{L}-]+\s+){0,3}?(?:пластыр|бинт|повязк|гипс|шина(?![\p{L}])|bandage|plaster|band-aid)|(?:ладон|запяст|предплеч|рук|стоп|колен|голов)\p{L}* (?:\p{L}+ ){0,3}?(?:перевязан|забинтован|перебинтован)|намотан\p{L}* (?:\p{L}+ )?бинт/iu.test(x)) return 'на теле';
+    if (/^(?:[\p{L}-]+\s+){0,4}?(?:трусик|трус(?:ы|ах)|стринг|боксер(?:ы|ах)|лифчик|бюстгальтер|бель[её](?![\p{L}])|носк|носочк|чулк|колготк|panties|briefs|bra(?![\p{L}])|underwear|socks|stockings|tights)/iu.test(x)) return 'ближе к телу';
+    if (где !== 's') {
+      if (/^(?:belt|tie|gloves|scarf|handkerchief)$/.test(вид)) return 'в дополнение';
+      if (/^(?:pants|shorts|skirt|jeans|leggings|miniskirt)$/.test(вид) || НИЗ_ОДЕЖДЫ.test(x)) return 'снизу';
+      if (/^(?:bra|panties|stockings|socks|tights|pouch)$/.test(вид)) return 'ближе к телу';
+      return ВЕРХНЕЕ.test(x) ? 'верхнее' : '';
+    }
+    return /сум(?:к|оч)|клатч|рюкзак|портфел|кошел|(?<![\p{L}])(?:bag|handbag|purse|clutch|backpack)(?![\p{L}])/iu.test(x.replace(/\([^)]*\)/g, ' ').trim() || x) ? 'с собой' : /туфл|ботин|ботил|сапо|кроссов|кед|лодочк|шпильк|каблук|угг|сандал|босонож|тапо|балетк|лофер|валенк|лапт|обув|shoe|boot|sneaker|heel|sandal|slipper|loafer|flats/i.test(x) ? 'на ногах' : 'в дополнение';
   });
-  const всего = роль.filter(р => !р).length; let n = 0;
-  return роль.map(р => р || (++n === 1 ? 'сверху' : n === всего ? 'ближе к телу' : `слой ${n}`));
+
+
+  const очередь = [...роль.keys()].filter(i => роль[i] === 'верхнее').concat([...роль.keys()].filter(i => !роль[i]));
+  return роль.map((р, i) => { const n = очередь.indexOf(i); return n < 0 ? р : n === 0 ? 'сверху' : n === очередь.length - 1 ? 'ближе к телу' : `слой ${n + 1}`; });
 }
 function видОдежды(value, вид) {
   const в = вещиОдежды(value);
@@ -48996,7 +49053,9 @@ function видОдежды(value, вид) {
 
 
 
-    const вещи = в.map((x) => ({ x, ...(0,clothes_art .Cq)(x, views_fields_Id('cl')) }));
+
+    const люди = в.filter(неВещь), носят = люди.length < в.length ? в.filter(x => !люди.includes(x)) : в;
+    const вещи = носят.map((x) => ({ x, ...(0,clothes_art .Cq)(x, views_fields_Id('cl')) }));
     const короткая = (о) => !!о && [...о.x].length <= 16 && о.x.split(/[\s-]+/).every(w => [...w].length <= 7);
     const ряд = (список) => {
       let пара = 0;
@@ -49011,16 +49070,18 @@ function видОдежды(value, вид) {
         + `<div class="tag"><i class="eyelet" aria-hidden="true"></i><span>${имя}</span></div></div>`;
     });
     const зона = (где) => вещи.filter(о => о.где === где), r = зона('r'), s = зона('s');
-    return обёртка('clothes', 'hanger', `<div class="wardrobe${r.length && s.length && в.length < 5 ? ' is-side' : ''}" style="--r:${r.length};--s:${s.length}">${r.length ? `<div class="rail">${ряд(r)}</div>` : ''}${s.length ? `<div class="shelf">${ряд(s)}</div>` : ''}</div>`);
+    return обёртка('clothes', 'hanger', `<div class="wardrobe${r.length && s.length && в.length < 5 ? ' is-side' : ''}" style="--r:${r.length};--s:${s.length}">${r.length ? `<div class="rail">${ряд(r)}</div>` : ''}${s.length ? `<div class="shelf">${ряд(s)}</div>` : ''}</div>${носят === в ? '' : люди.map(x => `<p class="hud-f-more">${views_fields_(с1(x))}</p>`).join('')}`);
   }
   if (вид === 'layers') {
 
-    const ткань = (x) => /шёлк|шелк|атлас|сатин|silk|satin/i.test(x) ? 'silk' : /джинс|деним|denim|jeans/i.test(x) ? 'denim' : /кружев|чулк|колгот|сетк|капрон|lace|stocking|tights|mesh|nylon|fishnet/i.test(x) ? 'lace'
-      : /вязан|свитер|кардиган|шерст|knit|sweater|cardigan|wool|cashmere/i.test(x) ? 'knit' : /кож|замш|лакир|leather|suede|patent|latex/i.test(x) ? 'leather' : /бархат|вельвет|velvet|velour|corduroy/i.test(x) ? 'velvet' : 'linen';
-    const ИМЕНА = { silk: 'шёлк', denim: 'деним', lace: 'кружево', knit: 'вязка', leather: 'кожа', velvet: 'бархат', linen: 'ткань' };
+    const ткань = (весь) => { const x = (весь.replace(/\([^)]*\)/g, ' ').trim() || весь).split(/\s(?:поверх|под|на|over|under)\s/i)[0] || весь; return /шёлк|шелк|атлас|сатин|silk|satin/i.test(x) ? 'silk' : /джинс|деним|denim|jeans/i.test(x) ? 'denim' : /кружев|чулк|колгот|сетк|капрон|lace|stocking|tights|mesh|nylon|fishnet/i.test(x) ? 'lace'
+      : /(?<!\p{L})вязан|свитер|кардиган|джемпер|knit|sweater|cardigan|jumper/iu.test(x) ? 'knit' : /шерст|кашемир|твид|драп|wool|cashmere|tweed/i.test(x) ? 'wool' : /кож|замш|лакир|leather|suede|patent|latex/i.test(x) ? 'leather' : /бархат|вельвет|velvet|velour|corduroy/i.test(x) ? 'velvet' : 'linen'; };
+    const ИМЕНА = { silk: 'шёлк', denim: 'деним', lace: 'кружево', knit: 'вязка', wool: 'шерсть', leather: 'кожа', velvet: 'бархат', linen: 'ткань' };
+
+    const подпись = (x, где) => где + (ткань(x) === 'linen' && /^(?:украшение|облик|на теле|на ногах|с собой|в дополнение|деталь)$/.test(где) || /^(?:босиком|босая|босой|barefoot)/i.test(x) ? '' : ' · ' + ИМЕНА[ткань(x)]);
     const слои = слоиОдежды(в);
-    return обёртка('clothes', 'layers', `<div class="book">${в.map((x, i) => `<div class="swatch f-${ткань(x)}" style="--i:${i};--h:${(i * 61) % 300 - 150}">`
-      + `<span class="cloth" aria-hidden="true"></span><span class="lbl"><small>${слои[i]} · ${ИМЕНА[ткань(x)]}</small><b>${views_fields_(с1(x))}</b></span></div>`).join('')}</div>`);
+    return обёртка('clothes', 'layers', `<div class="book">${в.map((x, i) => `<div class="swatch f-${ткань(x) === 'wool' ? 'knit' : ткань(x)}" style="--i:${i};--h:${(i * 61) % 300 - 150}">`
+      + `<span class="cloth" aria-hidden="true"></span><span class="lbl"><small>${подпись(x, слои[i])}</small><b>${views_fields_(с1(x))}</b></span></div>`).join('')}</div>`);
   }
 
   if (вид === 'tags') return обёртка('clothes', 'tags', `<div class="vl-rack">${(0,vid_look .sC)(в)}</div>`);
@@ -49438,7 +49499,7 @@ function видЦелей(value, вид) {
 
 const ВРЕМЯ_ПУНКТА = /\d{1,2}:\d{2}(?:\s*[-—–]\s*\d{1,2}:\d{2})?/;
 
-const ЧАСТЬ_ДНЯ = /(?<=^|[\s,])(?:утр(?:о|ом)|д(?:ень|нём|нем)|вечер(?:ом)?|ноч(?:ь|ью)|полдень|в полдень|полночь|в полночь|после обеда|morning|afternoon|evening|night|noon|midnight)$/iu;
+const ЧАСТЬ_ДНЯ = /(?<=^|[\s,])(?:утр(?:о|ом)|д(?:ень|нём|нем)|вечер(?:ом)?|ноч(?:ь|ью)|полдень|в полдень|полночь|в полночь|после обеда|сейчас|прямо сейчас|на рассвете|на закате|now|morning|afternoon|evening|night|noon|midnight)$/iu;
 
 const времяЦеликом = (s) => views_fields_(s).replace(/\d{1,2}:\d{2}/g, '<span class="hud-nowrap">$&</span>');
 
@@ -49465,7 +49526,10 @@ function разобратьРасписание(value) {
     const конец = что.match(КОНЕЦ_ПЕРИОДА);
     if (конец && конец[2].trim()) { до = конец[1].replace(/[\s,.;]+$/, '').trim(); что = конец[2].trim(); }
 
-    return { когда, до, что, время, день: когда.replace(время, '').replace(/^[\s,.;—–-]+|[\s,.;—–-]+$/g, '').trim() };
+    const день = когда.replace(время, '').replace(/^[\s,.;—–-]+|[\s,.;—–-]+$/g, '').replace(/\s+(?:в|во|at|on)$/i, '').trim();
+
+    const примерно = время && /[~≈]$/.test(день);
+    return { когда, до, что, время: примерно ? '≈\u2060' + время : время, день: примерно ? день.replace(/[\s,]*[~≈]$/, '') : день };
   });
 }
 
@@ -49530,10 +49594,12 @@ function видРасписания(value, вид, имя = '', { дата = nul
     const дела = делаБилетов(с.map(x => x.что));
     const первое = с.length > 1 ? ближайшееДело(с.map(x => ({ день: x.день, час: минутыПункта(x.время) })), дата, часы) : -1;
     return обёртка('sched', 'tickets', с.map((x, i) => {
-      const к = крупноПункта(x), дни = [x.время ? x.день : [к.день, к.год].filter(Boolean).join(' '), x.до].filter(Boolean).map(времяЦеликом).join(' → ');
-      const крупно = x.время ? `<span class="vth-when${к.слово ? ' is-word' : ''}"><small>время</small>${времяЦеликом(x.время)}</span>` : к.крупно ? `<span class="vth-when${к.слово ? ' is-word' : ''}"><small>день</small>${views_fields_(к.крупно)}</span>` : '';
+
+      const к = крупноПункта(x), ПРЕДЛОГ = /(?:^|\s+)(до|после|к|с|от|около|by|until|till|after|from|before)$/i, предлог = ((x.время ? x.день : к.день).match(ПРЕДЛОГ) || ['', ''])[1].toLowerCase();
+      const дни = [x.время ? x.день.replace(ПРЕДЛОГ, '') : [к.день.replace(ПРЕДЛОГ, ''), к.год].filter(Boolean).join(' · '), x.до].filter(Boolean).map(времяЦеликом).join(' → ');
+      const крупно = x.время ? `<span class="vth-when${к.слово ? ' is-word' : ''}"><small data-f="время"${предлог ? ' class="vth-pre"' : ''}>${предлог || 'время'}</small>${времяЦеликом(x.время)}</span>` : к.крупно ? `<span class="vth-when${к.слово ? ' is-word' : ''}"><small data-f="день"${предлог ? ' class="vth-pre"' : ''}>${предлог || 'день'}</small>${views_fields_(к.крупно)}</span>` : '';
       return `<div class="tk vth-e-${дела[i].род}${i === первое ? ' is-next' : ''} hud-sv is-closed" role="button" tabindex="0" aria-expanded="false" title="Оторвать корешок" style="--i:${i}"><div class="main">`
-        + `<span class="fields">${крупно}${дни ? `<span class="vth-day"><small>${x.время ? 'день' : 'дата'}</small>${дни}</span>` : ''}</span>`
+        + `<span class="fields">${крупно}${дни ? `<span class="vth-day"><small data-f="${x.время ? 'день' : 'дата'}">${x.время ? 'день' : /^\d{4}$/.test(дни) ? 'год' : 'дата'}</small>${дни}</span>` : ''}</span>`
         + `<span class="head">${дела[i].имя}${i === первое ? '<em class="vth-next">ближайшее</em>' : ''}<i class="holo" aria-hidden="true"></i></span><b class="ev">${views_fields_(с1(x.что))}</b></div>`
         + `<div class="stub" aria-hidden="true"><i class="vth-med">${дела[i].знак}</i>${штрихкод(x.когда + x.что)}</div></div>`;
     }).join(''));
@@ -49579,11 +49645,16 @@ const СТАДИИ = [
   ['brewing', 'назревает', /brew|назрев/i], ['open', 'открытый', /^open|открыт/i],
   ['cold', 'холодная война', /cold|холодн/i], ['peace', 'примирение', /reconcil|примир/i],
 ];
+
+const СТАДИЯ_СЛОВОМ = { tense: 'натянутый', tension: 'натянутый', strained: 'натянутый', simmering: 'тлеет', smoldering: 'тлеет', escalating: 'нарастает', rising: 'нарастает', escalated: 'обострение', heated: 'обострение', hostile: 'вражда', active: 'открытый', ongoing: 'открытый',
+  hidden: 'скрытый', latent: 'скрытый', internal: 'внутренний', inner: 'внутренний', unresolved: 'не улажен', resolved: 'улажен', settled: 'улажен', calm: 'затишье', paused: 'затишье', stalemate: 'затишье', truce: 'перемирие', armistice: 'перемирие', ceasefire: 'перемирие', edge: 'на грани', 'on edge': 'на грани', brink: 'на грани', 'on the brink': 'на грани', 'breaking point': 'на грани', critical: 'на грани', standoff: 'противостояние', crisis: 'кризис', climax: 'разгар', peak: 'разгар', easing: 'остывает', cooling: 'остывает', fading: 'остывает',
+  brewing: 'назревает', open: 'открытый', 'cold war': 'холодная война', reconciliation: 'примирение' };
+const стадияСловом = (слово) => { const к = String(слово || '').trim().toLowerCase(); return Object.hasOwn(СТАДИЯ_СЛОВОМ, к) ? СТАДИЯ_СЛОВОМ[к] : слово; };
 function видКонфликта(value, вид) {
   const о = render_views_fields_4(value);
   const причина = взять(о, 'wy', 'причина', 'why');
   const дней = parseInt(взять(о, 'dys', 'дней', 'days'), 10);
-  const сырое = взять(о, 'sg', 'стадия', 'stage');
+  const сырое = стадияСловом(взять(о, 'sg', 'стадия', 'stage'));
   const ст = СТАДИИ.findIndex(([, , rx]) => rx.test(сырое));
   if (!причина && ст < 0) return '';
   const слово = ст >= 0 ? СТАДИИ[ст][1] : сырое;
@@ -49606,7 +49677,7 @@ function видКонфликта(value, вид) {
     const знак = ст < 0 ? 'st-other' : 'st-' + кл;
 
     const цифры = Number.isFinite(дней) ? String(Math.max(0, дней)).padStart(2, '0').split('') : ['–', '–'];
-    return обёртка('conflict', 'counter', `<div class="flip ${знак}"><div class="mz-leaves">${цифры.map(d => `<span class="digit"><i class="dn">${d}</i><i class="up">${d}</i><s aria-hidden="true"></s></span>`).join('')}</div><small><span>${днейТекст ? днейТекст.replace(/^\d+\s*/, '') : 'дней'}</span> <span>в ссоре</span></small>`
+    return обёртка('conflict', 'counter', `<div class="flip ${знак}"><div class="mz-leaves">${цифры.map(d => `<span class="digit"><i class="dn">${d}</i><i class="up">${d}</i><s aria-hidden="true"></s></span>`).join('')}</div><small><span>${днейТекст ? днейТекст.replace(/^\d+\s*/, '') : 'дней'}</span> <span>${кл === 'open' || кл === 'cold' ? 'в ссоре' : 'конфликту'}</span></small>`
       + `<span class="mz-lamps" aria-hidden="true">${СТАДИИ.map(([к], i) => `<i class="st-${к}${i === ст ? ' is-lit' : ''}"></i>`).join('')}</span></div>`
       + `<div class="info">${слово ? `<em class="chip ${знак}">${ст < 0 ? (0,decor_memory .y8)('стадия', сырое) : (0,view_icons .Z9)({ brewing: 'cloud', open: 'bolt', cold: 'snow', peace: 'heart' }[кл])}<span>${views_fields_(слово)}</span></em>` : ''}${причина ? `<div class="mz-why ${знак}"><svg viewBox="0 0 10 60" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0 2 9l5 6-5 9 6 7-6 8 4 7-3 6 2 8"/></svg><p>${views_fields_(с1(причина))}</p></div>` : ''}${ещё}</div>`);
   }
@@ -50760,7 +50831,7 @@ const ЧУВСТВО_К_ИГРОКУ = [
   [/влюбл|(?<![\p{L}])люб(?:ит|лю|овь)|обожа|без ума|in love|loves?(?![\p{L}])/iu, 'любовь'], [/ревну|ревност|jealous/iu, 'ревность'],
   [/защищ|опека|опекает|бережёт|бережет|заботит|оберега|присматрива|protect|cares? for/iu, 'опека'], [/хочет е|хочет его|желани|влеч|страст|desire|wants? (?:her|him)/iu, 'влечение'],
   [/ненавид|враж|презира|мстит|месть|hate|despise|revenge/iu, 'вражда'], [/(?<![\p{L}])вин(?:а|у|ит|оват)|guilt/iu, 'вина'],
-  [/боит|страх|опасает|насторож|не доверя|подозрева|fear|wary|suspic/iu, 'настороженность'], [/раздраж|бесит|злит|annoy|irritat/iu, 'раздражение'],
+  [/боит(?!ся за )|страх(?! за )|опасает|насторож|не доверя|(?<!(?<![\p{L}])не )подозрева|fear|wary|suspic/iu, 'настороженность'], [/раздраж|бесит|злит|annoy|irritat/iu, 'раздражение'],
   [/интерес|любопыт|заинтриг|curious|intrigu/iu, 'интерес'], [/уважа|respect/iu, 'уважение'], [/дружб|дружеск|friendship/iu, 'дружба'],
 ];
 function кемПриходится(запись) {
@@ -52157,9 +52228,8 @@ function строкиКарточки(charData, charName, uid, свои = [], { 
     } else if (lowerKey === 'глубина конфликта') {
 
 
-      const ПО_РУССКИ = { brewing: 'назревает', open: 'открытый', 'cold war': 'холодная война', reconciliation: 'примирение' };
-      const поРусски = String(value).replace(/((?:^|;)\s*(?:sg|стадия)\s*[:：]\s*)(brewing|open|cold war|reconciliation)\s*(?=;|$)/gi,
-        (всё, перед, слово) => перед + ПО_РУССКИ[слово.toLowerCase()]);
+      const поРусски = String(value).replace(/((?:^|;)\s*(?:sg|стадия)\s*[:：]\s*)([a-z][a-z ]*?)\s*(?=;|$)/gi,
+        (всё, перед, слово) => перед + стадияСловом(слово));
       html += `<div class="${rowClass}"><span class="hud-key">${icon}${(0,utils .ZD)(key)}:</span> <div class="hud-vertical-container">${(0,utils .Ab)(поРусски, простойВид() ? 'hud-detail-pill' : 'hud-conflict-pill')}</div></div>`;
     } else if (lowerKey === 'отзыв о сексе') {
       html += `<div class="${rowClass} full-width"><span class="hud-key">${icon}${(0,utils .ZD)(key)}:</span> <span class="${valueClass} hud-sex-rev">${(0,utils .tf)(String(value)).replace(/([★☆]+)/g, '<span class="hud-stars-rating">$1</span>')}</span></div>`;
@@ -52616,6 +52686,7 @@ const ЦВЕТА = [
 ].map(([s, c]) => [слово(s), c]);
 
 const ТКАНИ = [['джинс|деним|jeans?(?![\\p{L}])|denim', '#4a6a9c'], ['кожан|кожи|leather', '#5a4036'], ['соломк|льнян|лен(?![\\p{L}])|linen|wicker', '#d8c8a6'], ['тельняшк', '#efecef']].map(([s, c]) => [слово(s), c]);
+const СЕРОЕ = '#7d7a86', ТОН_ТЁМНЫЙ = /(?<!\p{L})т[её]мн(?:ый|ая|ое|ые|ого|ой|ую|ым|ых|ом)(?!\p{L})|(?<![a-z])dark(?![a-z])/iu, ТОН_СВЕТЛЫЙ = /(?<!\p{L})светл(?:ый|ая|ое|ые|ого|ой|ую|ым|ых|ом)(?!\p{L})|(?<![a-z])(?:light-colou?red|pale)(?![a-z])/iu;
 const ТЁМНОЕ = /т[её]мно|dark|deep/iu, СВЕТЛОЕ = /светло|бледно|нежно|light|pale/iu;
 
 const ЧУЖОЙ_ЦВЕТ = /(?<!\p{L})(?:with|со?|на)\s(?:[\p{L}-]+\s+){0,4}?(?:пояс|ремн|ремеш|пряж|пуговиц|воротни|манжет|логотип|принт|надпис|рисунк|подошв|каблук|отделк|подклад|строч|заплат|нашив|кружев|вышивк|шнур|молни|бант|linings?|stitch|patch|sherpa|belts?|buckles?|buttons?|collars?|cuffs?|logos?|prints?|letter|soles?|heels?|trims?|lace|embroider|zippers?|laces|bows?|sash)\p{L}*/giu;
@@ -52625,7 +52696,11 @@ function цветВещи(описание, свой, вид = '') {
 
   const s = текст.replace(/(т[её]мно|светло|бледно|нежно)-/giu, '$1 ');
   const ц = ЦВЕТА.map(([rx, c]) => { const m = rx.exec(s); return m ? [m.index, c] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0])[0];
-  if (!ц) return ТКАНИ.find(([rx]) => rx.test(s))?.[1] || свой;
+  if (!ц) {
+
+    const ткань = ТКАНИ.find(([rx]) => rx.test(s))?.[1] || свой;
+    return ТОН_ТЁМНЫЙ.test(s) ? `color-mix(in oklab, ${ткань || СЕРОЕ} 38%, #1b1922)` : ТОН_СВЕТЛЫЙ.test(s) ? `color-mix(in oklab, ${ткань || СЕРОЕ} 42%, #fff)` : ткань;
+  }
   return ТЁМНОЕ.test(текст) ? `color-mix(in oklab, ${ц[1]} 68%, #14121c)` : СВЕТЛОЕ.test(текст) ? `color-mix(in oklab, ${ц[1]} 62%, #fff)` : ц[1];
 }
 const УЗОРЫ = [[слово('полос|stripe'), 'stripe'], [слово('клет(?:к|чат)|шотланд|тартан|plaid|check'), 'check'], [слово('горош|polka'), 'dots'], [слово('цвет(?:ы|ов|оч|ас)|floral|flower'), 'floral'], [слово('вязан|шерст|knit|wool'), 'knit']];
@@ -58615,7 +58690,9 @@ const ЗАПАСНЫЕ_ТЕМЫ = [['quill', 'Хроника'], ['way', 'Вес�
 const ЗАПАСНЫХ_НОВОСТЕЙ = ЗАПАСНЫЕ_ТЕМЫ.length;
 
 function темыЗаметок(все) {
-  const свои = все.map(с => { for (const где of [с.title, с.body]) { const н = ТЕМЫ.find(([rx]) => rx.test(где)); if (н) return { рис: н[1], рубрика: н[2] }; } return null; });
+
+  const ДЕНЬГИ = ТЕМЫ.find(т => т[2] === 'Деньги'), биржа = (s) => /(?<![\p{L}])(?:обвал|рухну|crash|collapse)/iu.test(s) && /(?<![\p{L}])(?:бирж|акци[йяюе]|котиров|инвестор|фондов|курс(?![\p{L}])|stock|shares|market)/iu.test(s);
+  const свои = все.map(с => { for (const где of [с.title, с.body]) { const н = (ДЕНЬГИ && биржа(String(где || ''))) ? ДЕНЬГИ : ТЕМЫ.find(([rx]) => rx.test(где)); if (н) return { рис: н[1], рубрика: н[2] }; } return null; });
   const з = запасные(все, (_, i) => !свои[i], (с) => `${с.title || ''}|${с.body || ''}`, ЗАПАСНЫЕ_ТЕМЫ.length);
   return свои.map((т, i) => т || { рис: ЗАПАСНЫЕ_ТЕМЫ[з[i]][0], рубрика: ЗАПАСНЫЕ_ТЕМЫ[з[i]][1], запас: з[i] });
 }
@@ -74914,8 +74991,11 @@ function buildCycle(value, контекст = {}) {
 
   __webpack_require__.d(__webpack_exports__, {
     Rc: () => (  фразы),
+    TS: () => (  хвостФразы),
     fn: () => (  безПовтора),
     gI: () => (  абзацы),
+    sy: () => (  оборот),
+    wV: () => (  сказуемое),
     x_: () => (  пунктыЗнания)
   });
 
@@ -74977,6 +75057,126 @@ function фразы(текст) {
   }
   return итог;
 }
+
+
+
+
+
+const ПРИЧ_ДЕЙСТВ = /^(?!(?:млад|стар|боль|мень|луч|худ|выс|низ|преж|даль|быв)ш)(?:не\s+)?\p{L}{2,}(?:[вдкгхсрпзб]ш|ющ|ущ|ащ|ящ)(ий|ая|ее|ие|его|ей|ую|им|их|ими|ем|ему)(ся)?(?![\p{L}])/iu;
+
+const ПРИЧ_СТРАД = /^(?!(?:камен|дерев|времен|воен|плен|степен|медлен|откровен|почтен|современ|обыкновен|\p{L}*ствен)н|деревянн|странн)(?:не\s+)?\p{L}{2,}(?:[аяеё]нн|[ео]м|[иы]м|[аеиоуыя]т)(ый|ая|ое|ые|ого|ой|ую|ым|ых|ыми|ом|ому)(?![\p{L}])/iu;
+const РОД_ОКОНЧАНИЯ = { ий: 'м', ый: 'м', ая: 'ж', ее: 'с', ое: 'с', ие: 'мн', ые: 'мн' };
+
+const С_ПРЕДМЕТОМ = /^(?:держа|облега|обтягива|облеп|стягива|открыва|обнажа|подчёркива|подчеркива|несу|неся|скрыва|пряч|сжима|стиска|нос|вытира|стерегу|защища|зна|помн|веду|обнима|прикрыва|закрыва|охраня|охран|руковод|возглавля|ищу|жду|лю[бв]|ненавид|изуча|пиш|чита|пь|кур|ем?д|уплета|разгля|рассматрива|преследу|подстав|оберега|соблюда|храня|хран|име|получа|теря|контролиру|представля|поддержива|рассказыва|обвиня|убежд|жела|счита|мечта|стара|пыта|готов|собира|надея|боя|отказыва|продолжа|начина|требу)\p{L}*?(?:вш|ющ|ущ|ащ|ящ)|^(?!(?:\p{L}{1,3})?живш|запыха|уста|опозда|отста|пропа|упа|выпа|совпа|замолча|просто)\p{L}{3,}[иая]вш/iu;
+const ПРЕДЛОГ = /^(?:в|во|на|с|со|к|ко|у|о|об|из|от|до|по|под|над|за|при|для|без|через|перед|после|между|возле|около|из-за|из-под|среди|против|ради|поверх|вокруг|вдоль|внутри|во время)$/iu;
+const НАРЕЧИЕ_ОБОРОТА = /^(?:вчера|сегодня|утром|днём|днем|вечером|ночью|недавно|давно|только|что|уже|ещё|еще|тогда|однажды|накануне|случайно|нечаянно|сильно|слегка|наспех|наскоро|плохо|кое-как|крепко|туго|аккуратно|намертво|насквозь|изнутри|снаружи|мимо|всё|все|так|там|тут|здесь|её|ее|его|их|им|ей|ею|ему|мной|мною|нами|вами|ими|тобой|собой|кем-то|чем-то)$/iu;
+const ТВОРИТЕЛЬНЫЙ = /^(?!дом$|альбом$|объём$|объем$|подъём$|подъем$|приём$|прием$)\p{L}{2,}(?:ом|ем|ём|ами|ями|[жшчщнртсдлмвбзп]ью|ой|ей)$/iu;
+const рода = (слово) => {
+  const w = String(слово || '').toLowerCase().replace(/[^\p{L}-]/gu, '');
+
+  if (/^(?:глава|дядя|дедушка|папа|мужчина|юноша|судья|староста|коллега|слуга|воевода|сирота|убийца|умница|бродяга)$/.test(w)) return 'м ж';
+  if (/(?:[уюъ]|ого|его|ому|ему|ым|им|ом|ем|ами|ями|ах|ях|ых|их)$/.test(w) && !/^(?:дом|альбом|ком|сом|атом|крем|шрам|шов|режим|грим|дым|экстрим|псих)$/.test(w)) return '';
+  const о = (w.match(/(ий|ый|ой|ая|яя|ее|ое|ие|ые)$/) || [])[1];
+  if (о) return о === 'ой' ? 'м' : о === 'яя' ? 'ж' : о === 'ие' ? 'мн с' : РОД_ОКОНЧАНИЯ[о];
+  return /[ая]$/.test(w) ? 'ж мн с' : /[ое]$/.test(w) ? 'с' : /[ыи]$/.test(w) ? 'мн' : /ь$/.test(w) ? 'м ж' : w ? 'м' : '';
+};
+
+function родаПункта(пункт) {
+  const слова = String(пункт).split(/[,(—–]/).pop().trim().split(/\s+/), до = слова.findIndex(w => ПРЕДЛОГ.test(w));
+  return (до > 0 ? слова.slice(0, до) : слова).map(рода).join(' ');
+}
+const ОБОРОТ_АНГЛ = /^(?:still\s+|recently\s+|badly\s+)?(?:\p{L}+(?:ed|own|orn|oken|itten)|cut|hurt|hit|bent|torn|burnt|made|left|caught|held|kept|taken|given)\s+(?:by|on|in|at|from|during|after|before|with|under|while|yesterday|last|this)(?![\p{L}])/iu;
+
+
+
+const ПРЕДМЕТЫ = {
+  мн: /^(?:пальцы|зубы|волосы|глаза|зрачки|плечи|колени|веки|локоны|кудри|брюки|штаны|джинсы|шорты|трусы|сапоги|ботинки|носки|рукава|чулки|р[её]бра|б[её]дра|следы|шрамы|виски|усы|синяки|порезы|ожоги|локти|ногти|мускулы|уши|ноздри|очки)$/iu,
+
+  мн2: /^(?:губы|руки|ноги|ладони|ступни|стопы|кисти|щ[её]ки|скулы|брови|костяшки|коленки|челюсти|ресницы|мышцы|вены|пряди|косы|туфли|перчатки|кроссовки|лодыжки|щиколотки|запястья|ссадины|царапины|раны|икры|связки|манжеты)$/iu,
+  ж: /^(?:кровь|кожа|губа|рука|нога|кисть|щека|скула|бровь|спина|шея|грудь|голова|челюсть|ладонь|ступня|стопа|лодыжка|щиколотка|голень|мышца|рана|ссадина|царапина|костяшка|переносица|поясница|прядь|коса|ч[её]лка|улыбка|боль|рубашка|сорочка|блузка|юбка|футболка|куртка|майка|кофта|шаль|накидка|шляпа|шапка|повязка)$/iu,
+  с: /^(?:лицо|горло|тело|дыхание|плечо|колено|бедро|запястье|предплечье|ухо|веко|сердце|ребро|платье|пальто|бель[её])$/iu,
+  м: /^(?:взгляд|пульс|палец|висок|живот|нос|лоб|глаз|рот|голос|подбородок|локоть|затылок|шрам|синяк|ушиб|порез|ожог|шов|от[её]к|жар|кашель|румянец|свитер|пиджак|халат|плащ)$/iu,
+};
+const СОГЛАСОВАНО = { мн: /(?:ые|ие)(?:ся)?$/iu, ж: /(?:ая|яя)(?:ся)?$/iu, с: /(?:ое|ее)(?:ся)?$/iu, м: /(?:ый|ий|ой)(?:ся)?$/iu };
+const слово = (w) => String(w || '').replace(/^[«"“(]+|[,.;:!?)»"”]+$/g, '');
+
+function свойПредметДальше(дальше, род, сДополнением) {
+  for (let i = 0; i < дальше.length; i++) {
+    const w = слово(дальше[i]), двояко = род === 'мн' && ПРЕДМЕТЫ.мн2.test(w);
+    if (!двояко && !ПРЕДМЕТЫ[род].test(w)) continue;
+    let j = i - 1; while (j >= 0 && СОГЛАСОВАНО[род].test(слово(дальше[j]))) j--;
+    if (j < 0) { if (сДополнением) continue; return true; }
+    const до = слово(дальше[j]);
+    if (ПРЕДЛОГ.test(до) || /^(?:и|или|да)$/i.test(до) || /(?:ую|юю)$/i.test(до)) continue;
+    if (двояко && (/^(?:середин|кра|низ|верх|начал|основани|уровн|кромк|лини|кончик|стор)/i.test(до) || (j > 0 && /(?:ой|ей)$/i.test(до)))) continue;
+    return true;
+  }
+  return false;
+}
+function оборот(кусок, прошлый) {
+  let x = String(кусок ?? '').trim(); const п = String(прошлый ?? '').trim();
+  if (!x || !п) return false;
+
+  for (let без = x, к = 0; к < 4; к++) {
+    if (ПРИЧ_СТРАД.test(без) || ПРИЧ_ДЕЙСТВ.test(без)) { x = без; break; }
+    const дальше = без.replace(/^(?:вс[её]|ещ[её]|уже|по-прежнему|до сих пор|собственными руками|\p{L}{3,}(?:[оеё]|[сц]ки))\s+(?=\p{L})/iu, '');
+
+    if (дальше === без || ПРЕДМЕТЫ.с.test(слово(без.split(/\s+/)[0]))) break;
+    без = дальше;
+  }
+  if (ОБОРОТ_АНГЛ.test(x)) return true;
+  const д = x.match(ПРИЧ_ДЕЙСТВ), с = !д && x.match(ПРИЧ_СТРАД), м = д || с;
+  if (!м || !п.split(/\s+/).some(w => /\p{L}{3,}/u.test(w))) return false;
+  const род = РОД_ОКОНЧАНИЯ[м[1].toLowerCase()];
+
+  if (!род || !new RegExp('(?:^|\\s)' + род + '(?:\\s|$)').test(родаПункта(п))) return false;
+  const дальше = x.slice(м[0].length).trim().split(/\s+/).filter(Boolean), а = (дальше[0] || '').replace(/[,.;:!?]+$/, '');
+  if (!а) return п.split(/\s+/).length > 1;
+
+  const последнее = (дальше[дальше.length - 1] || '').replace(/[,.;:!?]+$/, ''), перед = дальше[дальше.length - 2] || '';
+  const свойПредмет = род !== 'мн' && дальше.length > 2 && !ПРЕДЛОГ.test(перед) && ПРЕДЛОГ.test(а) && /ую$|[оы]й$|ку$|ку\s*$/.test(перед) && рода(последнее).split(' ').includes(род);
+
+  const своёСреднее = род === 'с' && дальше.length > 2 && ПРЕДЛОГ.test(а) && !ПРЕДЛОГ.test(перед) && !/(?:ом|ем|ой|ей|ого|его|ых|их)$/.test(перед) && /(?:[нть]и|ь)е$|(?:[лнтквр]|ств)о$/.test(последнее) && !НАРЕЧИЕ_ОБОРОТА.test(последнее);
+  if (свойПредмет || своёСреднее) return false;
+  if (свойПредметДальше(дальше, род, !!д && !м[2])) return false;
+  if (ПРЕДЛОГ.test(а) || НАРЕЧИЕ_ОБОРОТА.test(а) || /^[\d«"“(]/.test(а)) return true;
+
+  if (м[2]) return /(?:ой|ей|ам|ям)$/i.test(а) || /^\p{Lu}/u.test(а) || !рода(а).split(' ').includes(род);
+  if (д) return С_ПРЕДМЕТОМ.test(x.replace(/^не\s+/i, '')) || !рода(а).split(' ').includes(род);
+
+  if (/^\p{Lu}\p{Ll}+[иуоеэ]$/u.test(а) && !рода(а).split(' ').includes(род)) return true;
+
+  if (/[ыи]м$/.test(а) && ТВОРИТЕЛЬНЫЙ.test(слово(дальше[1]))) return true;
+  return ТВОРИТЕЛЬНЫЙ.test(а) && !/[оы]й$/.test(а) || (/^\p{Lu}/u.test(а) && ТВОРИТЕЛЬНЫЙ.test(а)) || (/[оы]й$/.test(а) && (род !== 'м' || /(?:ью|ой|ей)$/.test(дальше[1] || '')));
+}
+
+const КОСВЕННОЕ = /^\p{L}{3,}(?:ого|его|ому|ему|ых|их|ым|им|ыми|ими|ой|ей|ую|юю)$/iu;
+function хвостФразы(кусок, прошлый) {
+  const x = String(кусок ?? '').trim().split(/\s+/), п = String(прошлый ?? '').trim().split(/\s+/), а = x[0] || '', б = п[п.length - 1] || '';
+  if (п.length < 2 || x.length < 2 || !КОСВЕННОЕ.test(а)) return false;
+  const конец = (w) => (w.match(/(?:ого|его|ому|ему|ыми|ими|ых|их|ым|им|ой|ей|ую|юю)$/i) || [''])[0].toLowerCase().replace(/^е/, 'о').replace(/^и/, 'ы').replace('юю', 'ую');
+  if (КОСВЕННОЕ.test(б) && конец(а) === конец(б)) return true;
+
+  if (/^(?:не\s+)?\p{L}{2,}(?:[вдкгхсрпзб]ш|ющ|ущ|ащ|ящ)(?:его|ему|ем|ей|ую|их|им|ими)(?:ся)?(?![\p{L}])/iu.test(x.join(' ')) && !/^(?:общ|настоящ|будущ|следующ|предыдущ|бывш|хорош|больш|меньш|лучш|старш|младш|высш|низш)/iu.test(а)) return true;
+
+  if (/(?:ого|его|ых|их)$/iu.test(а) && !/^(?:его|их|него|ничего|никак(?:ого|их)|жених|псих|стих|много|немного|некоторых|троих|двоих)$/iu.test(а) && п.length > 1) return true;
+
+  return ПРИЧ_СТРАД.test(x.join(' ')) && !/[оы]й$/i.test(а) && (ПРЕДЛОГ.test(x[1]) || ТВОРИТЕЛЬНЫЙ.test(слово(x[1]))) || /(?:нн|[аеиоуыя]т)ой$/i.test(а) && ПРЕДЛОГ.test(x[1]);
+}
+const УЖЕ = '(?:уже|ещё|еще|почти|полностью|совсем|пока|не|больше|теперь|сейчас|всё|частично|окончательно|хорошо|быстро|медленно|давно|наконец|понемногу|постепенно|практически)';
+const СКАЗУЕМОЕ = new RegExp('^(?:' + УЖЕ + '\\s+)+(?!(?:горло|тело|скула|укол|мыло|сила|пот|живот|кисть)(?![\\p{L}]))\\p{L}+(?:л|ла|ло|ли|лся|лась|лось|лись|ет|ит|ёт|ют|ят|ут|ат|ется|ится|ются|ятся)(?![\\p{L}])'
+  + '|^(?:' + УЖЕ + '\\s+)*(?:за(?:жи|тян|рубц|рос)|прош[ёел]|сош[ёел]|срос|подсох|опух|распух|посинел|восстанов|исчез|ноет|ноют|бол[ия]т|саднит|саднят|чеш[еу]т|зудит|тянет|побалива|кровоточит|пульсиру[ею]т|беспоко[ия]т)(?:л|ла|ло|ли|лся|лась|лось|лись|ся|ась|ось|ись|а|о|и|ет|ют)?(?![\\p{L}])'
+  + '|^(?:' + УЖЕ + '\\s+)+(?:вид(?:ен|на|но|ны)|замет(?:ен|на|но|ны)|цел(?:а|о|ы)?|здоров(?:а|о|ы)?)(?![\\p{L}])'
+  + '|^(?:is\\s+|now\\s+|still\\s+|already\\s+|almost\\s+|nearly\\s+|fully\\s+|completely\\s+|mostly\\s+)*(?:healed|healing|recovered|gone|faded|aches?|hurts?|sore)(?![\\p{L}])', 'iu');
+
+const сказуемое = (кусок) => {
+  const x = String(кусок ?? '').trim(), м = x.match(СКАЗУЕМОЕ);
+
+  if (!м || /^(?:почти\s+)?не\s+(?:спал|ел|пил|отдыхал)/iu.test(x)) return false;
+  const дальше = x.slice(м[0].length).trim().split(/\s+/).map(слово).filter(Boolean);
+  while (дальше.length > 1 && (/^(?:вся|весь|вс[её]|все)$/iu.test(дальше[0]) || /(?:ый|ий|ая|яя|ое|ее|ые|ие)(?:ся)?$/iu.test(дальше[0]))) дальше.shift();
+  return !Object.values(ПРЕДМЕТЫ).some(rx => rx.test(дальше[0] || ''));
+};
 
 
 function абзацы(текст, по = 2, от = 220) {
@@ -93843,9 +94043,11 @@ function блокИмён(кто, { nmi = '', bnm = '', сколько = 1, по
     Nj: () => (  buildRelGraphHTML),
     O0: () => (  списокСемьи),
     Rf: () => (  classifyRelationVisual),
+    Rv: () => (  короткаяПодпись),
     SD: () => (  applyRelGraphFocus),
     Vu: () => (  данныеОтношений),
     qu: () => (  setRelGraphExpandedState),
+    rj: () => (  безБлизнеца),
     x1: () => (  hudHasRelations),
     zZ: () => (  создатьДерево)
   });
@@ -93902,9 +94104,13 @@ function видыСвязей(nodes, edges, дайХоды, hudData) {
   const родня = деревоСИсторией(nodes, edges, дайХоды, hudData);
   const чужиеБлизнецы = (0,_family_tree_js__WEBPACK_IMPORTED_MODULE_3__  .Xf)(родня.edges);
   const имена = new Map(nodes.map(n => [n.id, n.name]));
-  const вид = (e) => classifyRelationVisual(чужиеБлизнецы.has(e) ? String(e.label || '').replace(/(?:(?:младш|старш)\p{L}*\s+)?(?:(?:брат|сестра)-)?близн\p{L}*|(?:(?:older|younger)\s+)?twin(?:\s+(?:brother|sister))?/giu, ' ') : (e.label || e.rel || ''), имена.get(e.to) || '', имена.get(e.from) || '');
+  const вид = (e) => classifyRelationVisual(чужиеБлизнецы.has(e) ? безБлизнеца(e.label) : (e.label || e.rel || ''), имена.get(e.to) || '', имена.get(e.from) || '');
   return { родня, вид };
 }
+
+
+const безБлизнеца = (запись) => String(запись || '').replace(БЛИЗНЕЦ_В_ЗАПИСИ, ' ');
+const БЛИЗНЕЦ_В_ЗАПИСИ = /(?:(?:младш|старш)\p{L}*\s+)?(?:(?:брат|сестра)-)?близн\p{L}*|(?:(?:older|younger)\s+)?twin(?:\s+(?:brother|sister))?/giu;
 
 function collectRelationGraph(hudData) {
   const nodes = [];
@@ -94061,7 +94267,7 @@ const ГРУППЫ_СВЯЗЕЙ = (() => {
     ['child', ру('(?:сын|сынок|сыночек|дочь|дочка|доченька|дочурка|падчерица|пасынок|подопечн(?:ый|ая)|воспитанни(?:к|ца))(?![\\p{L}])'), ан('child(?:ren)?|sons?|daughters?|step(?:daughter|son)|ward', НЕ_ПО_БРАКУ)],
     ['sibling', ру('(?:брат|братик|братишка|братец|сестра|сестричка|сестренка|близнец|близняшка|близнецы)(?![\\p{L}])'), ан('siblings?|brothers?|sisters?|twins?', НЕ_ПО_БРАКУ)],
 
-    ['boss', ру('начальни|руководител|командир|босс|шеф|хозяин|наниматель|работодател'), ан('boss|chief|commander|employer|superior')],
+    ['boss', ру('начальни|руководител|командир|босс|шеф|хозяин(?![\\p{L}])|наниматель|работодател'), ан('boss|chief|commander|employer|superior')],
     ['subordinate', ру('подчиненн|подчин|сотрудни|работни|помощни|секретар'), ан('subordinate|employee|assistant|underling')],
 
     ['mentor', ру('учител|наставни|ментор|тренер|профессор'), ан('mentor|teacher|coach|professor')],
@@ -94069,19 +94275,19 @@ const ГРУППЫ_СВЯЗЕЙ = (() => {
 
     ['group', ру('член |одногруппни|одноклассни|однокурсни|сокурсни|сослужив|соратни|коллега по|состоит в|входит в|братств'), ан('member of|classmates?|teammates?|squadmates?|fellow')],
 
-    ['love', ру('люб(?!опыт)|влюб|обожа|страст|симпати|привязан|романт|возлюбл|избранни|одержимост|невест(?!к)|жених|девушк|парень|парня|парнем|бойфренд'), ан('loves?|loved|loving|adores?|adored|romance|romantic|crush|attract\\w*|fond|cherish\\w*|desires?|obsession|girlfriend|boyfriend|fianc[ée]e?')],
+    ['love', ру('люб(?!опыт)|влюб|обожа|страст|симпати|привязан|романт|возлюбл|избранни|одержимост|обсесси|наваждени|невест(?!к)|жених|девушк|парень|парня|парнем|бойфренд'), ан('loves?|loved|loving|adores?|adored|romance|romantic|crush|attract\\w*|fond|cherish\\w*|desires?|obsession|girlfriend|boyfriend|fianc[ée]e?')],
 
-    ['friend', ру('друж|друг(?!ой|ая|ое|ие|их|ую|им|ом|ими|ого|ому)|друз|подруг|довер|уважа|товарищ|союз|приятел|опора|защитни'), ан('friends?|friendly|trust\\w*|respect\\w*|ally|allies|support\\w*')],
-    ['hostile', ру('ненав|вражд|враг|презир|ярост|злост|противни|ликвидац|мститель|палач|мучител|похитител'), ан('hate[sd]?|hatred|enem(?:y|ies)|hostile|loathe[sd]?|disgust\\w*|rage|enmity|nemesis')],
+    ['friend', ру('друж|друг(?!ой|ая|ое|ие|их|ую|им|ом|ими|ого|ому)|друз|подруг|довер|уважа|товарищ|союз|приятел|опора|защитни|преданност|забот(?:а|ой)(?![\\p{L}])'), ан('friends?|friendly|trust\\w*|respect\\w*|ally|allies|support\\w*')],
+    ['hostile', ру('ненав|вражд|враг|презир|ярост|злост|противни|ликвидац|мститель|палач|мучител|похитител|насильни|(?<!-)тиран|отвращени|омерзени'), ан('hate[sd]?|hatred|enem(?:y|ies)|hostile|loathe[sd]?|disgust\\w*|rage|enmity|nemesis')],
 
-    ['jealous', ру('ревн|завист|собственни|собственност|соперни'), ан('jealous\\w*|envy|envious|possessive|rivals?')],
+    ['jealous', ру('ревн|завист|собственни|собственност(?!ью)|соперни'), ан('jealous\\w*|envy|envious|possessive|rivals?')],
 
-    ['fear', /страх|боит|боя(?:тся|лась|лся)|(?<!без)опас|пуга|испуг|тревог|угроз/u, ан('fear\\w*|afraid|scared|threat\\w*|anxious|uneasy')],
+    ['fear', /страх|боит|боя(?:тся|лась|лся)|(?<!без)опас|пуга|испуг|тревог|угроз|(?<![\p{L}])(?:ужас(?:а|ом|е)?(?![\p{L}])|жутк|кошмар(?![\p{L}])|паник)/u, ан('fear\\w*|afraid|scared|threat\\w*|anxious|uneasy')],
     ['suspicious', ру('подоз|насторож|невер|сомне'), ан('suspicious|suspect\\w*|doubt\\w*|distrust\\w*|wary|skeptic\\w*')],
 
 
-    ['family', ру('семь(?=[яеию])|семей|родн(?!ик)|родствен|муж(?!чин|ик|еств|ск)|жена|жены|жене|женой|жену|жен(?![\\p{L}])|супруг|племянни|тет(?!рад)|дяд|дед(?!лайн)|бабуш|кузен|кузин|шурин|девер|золовк|свояк|зят|невестк|свекр|тест(?:ь|я|ю|ем)(?![\\p{L}])|тещ'), ан('family|husband|wife|spouse|cousins?|uncle|aunt|nephew|niece|grand(?:mother|father|ma|pa)|in[\\s-]+laws?')],
-    ['neutral', ру('нейтр|коллег|знаком|незнаком|делов|рабоч|формаль'), ан('neutral|colleagues?|acquaint\\w*|professional|formal|stranger')],
+    ['family', ру('семья(?![\\p{L}])|семейн\\p{L}* (?:уз|связ|родств)|родн(?!ик)|родствен|муж(?!чин|ик|еств|ск)|жена|жены|жене|женой|жену|жен(?![\\p{L}])|супруг|племянни|тет(?!рад)|дяд|дед(?!лайн)|бабуш|кузен|кузин|шурин|девер|золовк|свояк|зят|невестк|свекр|тест(?:ь|я|ю|ем)(?![\\p{L}])|тещ'), ан('family|husband|wife|spouse|cousins?|uncle|aunt|nephew|niece|grand(?:mother|father|ma|pa)|in[\\s-]+laws?')],
+    ['neutral', ру('нейтр(?!ализ)|коллег|знаком|незнаком|неизвестн(?!ост)|делов|рабоч|формаль'), ан('neutral|colleagues?|acquaint\\w*|professional|formal|stranger')],
   ];
 })();
 
@@ -94098,7 +94304,10 @@ function типПоСловам(текст) {
 
 
 const ЧУЖАЯ_РОЛЬ = new RegExp('(?<![\\p{L}])(?:(?:родн|сводн|младш|старш|двоюродн|единокровн|единоутробн)\\p{L}*\\s+){0,3}(?:брат\\p{L}*(?:-близнец\\p{L}*)?|сестр\\p{L}*(?:-близнец\\p{L}*)?|близнец\\p{L}*|близняшк\\p{L}*|отец|отц\\p{L}*|мать|матер\\p{L}*|мам\\p{L}*|пап[аеуы]|папой|сын\\p{L}*|доч\\p{L}*|муж|мужа|мужем|жена|жены|женой|невест(?!к)\\p{L}*|жених\\p{L}*|девушк\\p{L}*|парень|парн\\p{L}*|бойфренд\\p{L}*|друг|друга|другом|дружок|дружка|подруг\\p{L}*|возлюбленн\\p{L}*|любовни\\p{L}*|подопечн\\p{L}*|воспитанни\\p{L}*|падчериц\\p{L}*|пасын\\p{L}*|опекун\\p{L}*|отчим\\p{L}*|мачех\\p{L}*|крестни\\p{L}*|кр[её]стн(?:ый|ая|ого|ой)|племянни\\p{L}*|дяд\\p{L}*|т[её]т\\p{L}*|кузен\\p{L}*|кузин\\p{L}*|дед(?:ушк\\p{L}*|а|ом)?|бабушк\\p{L}*|внук\\p{L}*|внучк\\p{L}*|супруг\\p{L}*|секретар\\p{L}*|помощни\\p{L}*|ассистент\\p{L}*|начальни\\p{L}*|босс\\p{L}*|подчин[её]нн\\p{L}*|сотрудни\\p{L}*|учител\\p{L}*|наставни\\p{L}*|учени(?:к|ц)\\p{L}*|студент\\p{L}*)'
-  + '\\s+(?:(?:его|её|ее|их|своего|своей|своих|моего|моей)\\s+)?(\\p{Lu}[\\p{L}\'’-]*|брата|сестры|отца|матери|мамы|папы|друга|подруги|жены|мужа|сына|дочери|босса|лидера|хозяина|хозяйки)(?![\\p{L}])'
+  + '\\s+(?:(?:его|её|ее|их|своего|своей|своих|моего|моей)\\s+)?(\\p{Lu}[\\p{L}\'’-]*|брата|сестры|отца|матери|мамы|папы|друга|подруги|жены|мужа|сына|дочери|босса|лидера|хозяина|хозяйки|опекуна|опекунши'
+
+
+  + '|(?<!(?<![\\p{L}])(?:отец|отц\\p{L}*|мать|матер\\p{L}*|мам\\p{L}*|пап\\p{L}*)\\s+(?:\\p{L}+\\s+){0,1})(?:\\p{L}{3,}(?:ого|его|ой|ей)\\s+)?(?!наследни)(?:\\p{L}{2,}(?:ника|ницы|теля|тельницы|щика|чика|щицы|иста|истки|[аоеёи]ра|аря|олога)|мэра|врача|судьи|сосед(?:а|ки|ей)|короля|королевы|царя|царицы|барона|князя|графа|герцога|императора|вождя|главы|слуги|кузнеца|купца|торговца|пилота|солдата|адвоката|депутата|магната|дипломата|рыбака|моряка|шефа|однокурсницы))(?![\\p{L}])'
   + '|(?<![\\p{L}])будущ\\p{L}*\\s+(\\p{L}+)', 'gu');
 const ЧУЖАЯ_РОЛЬ_АНГЛ = /\b([A-Z][\w-]*)['’]s\s+(?:\w+\s+)?(?:father|mother|dad|mom|mum|son|daughter|brother|sister|twin|wife|husband|fianc[ée]e?|girlfriend|boyfriend|friend|lover|ward|stepson|stepdaughter|stepfather|stepmother|godson|goddaughter|godfather|godmother|nephew|niece|uncle|aunt|cousin|grandson|granddaughter|grandfather|grandmother|guardian|secretary|assistant|boss|employee|student|teacher|mentor|apprentice)\b|\b(?:his|her|their|my)\s+(?:brother|sister|father|mother|friend|wife|husband)['’]s\s+\w+|\b(?:father|mother|son|daughter|brother|sister|twin|wife|husband|fianc[ée]e?|girlfriend|boyfriend|friend|lover|ward|stepson|stepdaughter|stepfather|stepmother|godson|goddaughter|godfather|godmother|nephew|niece|uncle|aunt|cousin|grandson|granddaughter|grandfather|grandmother|guardian|secretary|assistant|boss|employee|student|teacher|mentor|apprentice)\s+of\s+(?:(?:his|her|their)\s+\w+|([A-Z][\w-]*))|\bfuture\s+(\w+)(?:-in-law)?/g;
 const СУПРУГ_РУ = /^(?:муж|мужем|мужа|жена|жену|женой|жены|супруг\p{L}*)$/u, СУПРУГ_АН = /^(?:husband|wife|spouse)$/i;
@@ -94107,13 +94316,50 @@ const изИмени = (слово, цель) => { const с = String(слово 
 
 
 const вИменах = (слово, цель, чья) => изИмени(слово, цель) || (!!чья && (изИмени(слово, чья) || (0,_names_js__WEBPACK_IMPORTED_MODULE_2__  .RF)(String(слово), String(чья))));
-const безЧужих = (s, цель = '', чья = '') => String(s || '')
+
+
+
+
+
+const ОБЩИЕ_ДЕТИ = /(?<![\p{L}])(?:отец|отц\p{L}+|мать|матер\p{L}+|мам[аыеу]|мамой|мамочк\p{L}+|пап[аыеу]|папой|папочк\p{L}+)\s+(?:(?:его|е[её]|их|мо\p{L}{1,3}|сво\p{L}{2,3})\s+)?(?:(?:будущ|общ|родн|маленьк|нерожд[её]нн|двухлетн|тр[её]хлетн|новорожд[её]нн)\p{L}*\s+)*(?:детей|реб[её]нка|близнецов|близняшек|двойняшек|двойни|тройни|тройняшек|малыш\p{L}*|наследни\p{L}*|сына|сыновей|дочери|дочерей|племянни\p{L}*|внук\p{L}*|внучек)(?![\p{L}])(?:\s+(\p{Lu}[\p{L}'’-]*))?/gu;
+const ОБЩИЕ_ДЕТИ_АНГЛ = /\b(?:father|mother|dad|mom|mum|parent)\s+(?:of|to)\s+(?:his|her|their|my)\s+(?:\w+\s+){0,2}?(?:child(?:ren)?|kids?|bab(?:y|ies)|twins|sons?|daughters?|heirs?)\b/gi;
+const ЕГО = /(?<![\p{L}])(?:его|е[её]|мо[йяею]|мо(?:его|ей|ему|им)|сво[йяею]|сво(?:его|ей|ему|им))(?![\p{L}])/iu;
+const ПАРА = /(?<![\p{L}])(?:бывш|любим|желанн|нынешн|настоящ|официальн|неофициальн|фиктивн|постоянн|тайн|новоиспеч)\p{L}*/iu;
+const ИНФИНИТИВ = /(?<![\p{L}])(?:не\s+)?(?:долж(?:ен|на|ны)|обязан\p{L}*)\s+(?:был\p{L}?\s+|быть(?![\p{L}])|(?:\p{L}+\s+){0,2}?\p{L}+(?:ть|ти|чь|ться|тись|чься)(?![\p{L}]))/giu;
+function безЛожных(s, цель, чья) {
+
+  const перед = (весь, i) => весь.slice(0, i).split(/[,;(—–]/).pop();
+  return s
+    .replace(ОБЩИЕ_ДЕТИ, (м, чей) => (чей && !вИменах(чей, цель, чья) ? ' ' : ' семья '))
+    .replace(ОБЩИЕ_ДЕТИ_АНГЛ, ' family ')
+    .replace(/(?<![\p{L}])отец\s+семейства(?![\p{L}])/giu, ' ')
+    .replace(/(?<![\p{L}])не\s+подозрева\p{L}*|\b(?:doesn['’]?t|does not|not|never)\s+suspect\w*/giu, ' ')
+    .replace(/(?<![\p{L}])родн\p{L}*\s+(?:по\s+духу|душ\p{L}*|человек\p{L}*)|(?<![\p{L}])родственн\p{L}*\s+душ\p{L}*/giu, ' друг ')
+    .replace(/(?<![\p{L}])(?:страх\p{L}*|тревог\p{L}*|беспоко\p{L}+|бо(?:ится|юсь|ял(?:ся|ась))|волну\p{L}+|пережива\p{L}+)\s+за(?![\p{L}])/giu, ' забота ')
+    .replace(ИНФИНИТИВ, ' ')
+    .replace(/(?<![\p{L}])(?:член|част(?:ь|ью))\p{L}{0,2}\s+(?:(?:его|е[её]|их|мо\p{L}{1,3}|сво\p{L}{2,3}|наш\p{L}{1,2})\s+)?семьи(?![\p{L}])(?!\s+\p{Lu})/giu, ' родня ')
+
+    .replace(/(?<![\p{L}])(?:командир|начальни(?:к|ца)|руководител(?:ь|ьница)|босс|шеф)(?![\p{L}])(?:-повар|\s+(?!(?:и|или|его|е[её]|их|в|во|на|с|со|у|под|за|над|из|от|без|по|перед|рядом|впереди|напротив|отряда|взвода|роты|группы|полка|части|эскадрильи|звена|дивизии|батальона|who|whose|котор\p{L}*|чей|чь\p{L}+)(?![\p{L}]))(?=\p{Ll}|[A-Z\d]))/gu, (м, i, весь) => { const д = перед(весь, i); return ЕГО.test(д) || /(?<![\p{L}])(?:прям|непосредственн)\p{L}*/iu.test(д) ? м : ' '; })
+    .replace(/\bchief\s+(?:of|executive|engineer|medical|technical|financial|operating)\b|\b(?:flight|ship|crew)\s+(?:commander|chief)\b/gi, ' ')
+    .replace(/(?<![\p{L}])хозяин\p{L}{0,2}\s+(?!(?:и|или|его|е[её]|их|в|во|на|с|со|у|под|за|над|из|от|без|рядом|впереди|сверху|по)(?![\p{L}]))(?=\p{Ll})/giu, ' ')
+    .replace(/(?<![\p{L}])(?:девушк(?:а|е|и|у|ой)|парень|парня|парнем)(?![\p{L}])(?=\s*(\S*))/giu, (м, дальше, i, весь) => {
+      const д = перед(весь, i);
+      return ЕГО.test(д) || ПАРА.test(д) || (!д.trim() && (!дальше || /^[,;(.—–/]/.test(дальше) || /^(?:и|или)$/i.test(дальше) || /^\p{Lu}/u.test(дальше))) ? м : ' ';
+    })
+    .replace(/(?<![\p{L}])(?:женщина|мужчина)(?![\p{L}])/giu, (м, i, весь) => { const д = перед(весь, i); return ЕГО.test(д) || /(?<![\p{L}])(?:любим|желанн)\p{L}*/iu.test(д) ? ' возлюбленная ' : м; })
+    .replace(/(?<![\p{L}])студент\p{L}*(?=\s*(\S*))/giu, (м, дальше, i, весь) => (ЕГО.test(перед(весь, i)) || ЕГО.test(дальше) || весь.trim() === м ? м : ' '))
+    .replace(/\bstudents?\b(?!\s+of\b)/gi, (м, i, весь) => (/\b(?:his|her|my|their)\s+(?:\w+\s+){0,2}$/i.test(весь.slice(0, i)) || весь.trim() === м ? м : ' '));
+}
+
+const КТО_ТО_ТРЕТИЙ = /(?<![\p{L}])(?:его|е[её]|их|своего|своей|своему|моего|моей)\s+(?:(?:родн|сводн|младш|старш|двоюродн|покойн)\p{L}*\s+)*(?:брата|брату|братом|сестр[ыеу]|сестрой|отца|отцу|отцом|матери|матерью|сына|сыну|сыном|дочери|дочерью|мужа|мужу|жен[ыеу])(?![\p{L}])/giu;
+const безЧужих = (s, цель = '', чья = '') => безЛожных(String(s || ''), цель, чья)
   .replace(ЧУЖАЯ_РОЛЬ_АНГЛ, (м, чей1, чей2, будущее) => будущее !== undefined ? (СУПРУГ_АН.test(будущее) ? ' fiance ' : ' ') : (чей1 || чей2) && вИменах(чей1 || чей2, цель, чья) ? м : ' ')
   .replace(/^(\s*)(\p{Lu})(?=\p{Ll})/u, (_, п, б) => п + б.toLowerCase())
-  .replace(ЧУЖАЯ_РОЛЬ, (м, чей, будущее) => будущее !== undefined ? (СУПРУГ_РУ.test(будущее.toLowerCase()) ? ' жених ' : ' ') : /^\p{Lu}/u.test(чей) && вИменах(чей, цель, чья) ? м : ' ');
+  .replace(ЧУЖАЯ_РОЛЬ, (м, чей, будущее) => будущее !== undefined ? (СУПРУГ_РУ.test(будущее.toLowerCase()) ? ' жених ' : ' ') : /^\p{Lu}/u.test(чей) && вИменах(чей, цель, чья) ? м : ' ')
+  .replace(КТО_ТО_ТРЕТИЙ, ' ');
 
 
-const ИСТОРИЯ = /^\s*(?:котор\p{L}*|чей|чья|чье|чьё|чьи|чью|чьим\p{L}*|кто|что|где|когда|who|whose|which|that)(?![\p{L}])|^\s*(?!будущ|бывш|настоящ|следующ|предыдущ)\p{L}+(?:ш|щ)(?:ий|ая|ее|ие|его|ей|ему|им|ую|их|ими)(?![\p{L}])/iu;
+const ИСТОРИЯ = /^\s*(?:(?:в|во|о|об|обо|с|со|к|ко|на|за|под|из|от|у|для|ради|при|перед|через|после|без|по|до|над|из-за|из-под|мимо|около)\s+)?(?:хотя|котор\p{L}*|чей|чья|чье|чьё|чьи|чью|чьим\p{L}*|кто|что|где|когда|who|whose|which|that)(?![\p{L}])|^\s*(?!будущ|бывш|настоящ|следующ|предыдущ)\p{L}+(?:ш|щ)(?:ий|ая|ее|ие|его|ей|ему|им|ую|их|ими)(?![\p{L}])/iu;
 
 
 
@@ -94121,9 +94367,12 @@ const ИСТОРИЯ = /^\s*(?:котор\p{L}*|чей|чья|чье|чьё|чь
 
 
 function classifyRelationVisual(label, цель = '', чья = '') {
-  const полная = String(label || '');
+
+  const полная = String(label || '').replace(/(?<![\p{L}])(?:нежно\s+|горячо\s+)?любим\p{L}*,?\s+((?:(?:но|и)\s+)?(?:\p{L}+\s+){0,3}?(?:подруг|друг(?!о)|приятел|коллег|сосед|учител|клиент|пациент|ученик|ученица))/giu, (_, кто) => (/сосед$/iu.test(кто) ? 'подруга ' : '') + кто);
   const голова = короткаяПодпись(полная);
   const тип = типПоСловам(безЧужих(голова, цель, чья));
+
+  if (тип === 'group' && /(?<![\p{L}])(?:друг|подруга|приятель(?:ница)?|friend)(?![\p{L}])/iu.test(безЧужих(голова, цель, чья))) return 'friend';
   if (тип !== 'other') return тип;
   const хвост = полная.slice(голова.length).replace(/\([^()]*\)/g, ' ').replace(/«[^«»]*»|"[^"]*"|“[^”]*”/g, ' ');
   for (const часть of хвост.split(/[,;(]/)) {
@@ -103947,22 +104196,28 @@ function тучаСтраха(сила) {
 }
 
 const страхО = (корни, англ) => new RegExp(`(?<!\\p{L})(?:${корни})|\\b(?:${англ})`, 'iu');
+
 const ТЕМЫ_СТРАХА = [
-  ['heartbreak', 'измена', страхО('измен(?:а|ы|е|у|ой|яет|яют)(?![а-яё])|предат|предаст|предаёт|предает|ревн', 'betray|cheat|unfaithful')],
+  ['heartbreak', 'измена', страхО('измен(?:а|ы|е|у|ой|яет|яют|ит)(?![а-яё])|предат|предаст|предаёт|предает|предала?(?![а-яё])', 'betray|cheat|unfaithful')],
   ['moonstar', 'сны', страхО('сн[ыа](?![а-яё])|сон(?![а-яё])|кошмар', 'dream|nightmare')],
   ['skull', 'смерть', страхО('смерт|умер|умр|умира|гибел|погиб|убь|убит|убива', 'death|die[sd]?\\b|dying|kill')],
-  ['swords', 'ссора', страхО('ссор|поссор|руга|разбираться|разборк|скандал|конфликт|драк(?:а|и|е|у|ой)?(?![а-яё])', 'quarrel|argu|fight|confront|row\\b')],
-  ['pill', 'болезнь', страхО('болезн|заболе|больниц|врач|диагноз|операци', 'illness|sick|disease|hospital|doctor|surgery')],
+  ['swords', 'ссора', страхО('ссор|поссор|руга|разбираться|разборк|скандал|конфликт|драк(?:а|и|е|у|ой)?(?![а-яё])|подер[её]тся|подерутся|сцепятся|сцепится|стычк|бойн|врежет|стравит|сорв[её]тся на(?![а-яё])|накинется', 'quarrel|argu|fight|confront|row\\b|brawl|clash')],
+  ['heart', 'ревность', страхО('ревн', 'jealous')],
+  ['cross', 'рана', страхО('ранен(?![а-яё]{3})|рана(?![а-яё])|раны(?![а-яё])|травм|кровопотер|покалеч|искалеч|потерял\\p{L}* сознани', 'wound|injur|bleed|maim')],
+  ['pill', 'болезнь', страхО('болезн|заболе|больниц|врач|диагноз|операци(?!он)', 'illness|sick|disease|hospital|doctor|surgery')],
+
+  ['eye', 'тайна', страхО('узна|раскро|раскры|раскус|раскол(?:ет|ют)|разоблач|правд|секрет|тайн|вскро|докоп|выследи|всплыв|догада|заподозр|пронюха|почу(?:ет|ют)(?![а-яё])|сложит два|вывалит|на (?:его|её|ее|их|мой) след|замет(?:ит|ят)(?![а-яё])', 'expose|truth|secret(?!ar)|find out|found out|discover')],
   ['house', 'семья', страхО('отец|отца|отцу|мать|матер(?:и|ью|ей)(?![а-яё])|мам[аеуы]|пап[аеуы]|семь|родител|родн|брат|сестр|сын|доч|дет(?:и|ей|ям)|ребён|ребен|малыш', 'father|mother|mom\\b|mum\\b|dad\\b|famil|parent|brother|sister|son\\b|daughter|child|baby')],
   ['bag', 'дело', страхО('работ|увол|мастерск|карьер|бизнес|проект|экзамен|учёб|учеб', 'work|job|fired|career|business|exam|school')],
   ['coins', 'деньги', страхО('деньг|денег|долг(?:а|и|у|ом|ов|ам|ами)?(?![а-яё])|бедн|нищ|кредит', 'money|debt|poor\\b|poverty|broke\\b')],
-  ['eye', 'тайна', страхО('узна|раскро|разоблач|правд|секрет|тайн', 'expose|truth|secret(?!ar)|find out|found out|discover')],
   ['alert', 'ошибка', страхО('ошиб|провал|неудач|не справ|опозор|подвед|подвест', 'mistake|fail|disappoint|mess up')],
   ['bolt', 'гроза', страхО('гроз[аоеуы](?![а-яё])|гром(?:а|у|ом|ы)?(?![а-яё])|молни', 'thunder|lightning|storm')],
-  ['fall', 'высота', страхО('высот|паден|упа[сд]|лифт|самолёт|самолет', 'height|fall|elevator|planes?\\b')],
-  ['moon', 'темнота', страхО('темн|тьм|ноч', 'dark|night')], ['wave', 'вода', страхО('вод[аеоуы]|утон|море|глубин', 'water|drown|sea\\b|deep water')],
-  ['flame', 'огонь', страхО('огон|огня|пожар|сгор', 'fire|burn')], ['cage', 'неволя', страхО('тюрьм|клетк|запер|плен(?:а|у|ом)?(?![а-яё])|замкн|тесн', 'cage|prison|trap|locked|captur')],
-  ['mic', 'люди', страхО('толп|людей|людн|публик|сцен[аеуы]|выступл', 'crowd|people|public|stage|audience')], ['drop', 'боль', страхО('боль(?!ш|ш)|болью|боли|пытк|удар|насили', 'pain|hurt|torture|violence')],
+  ['fall', 'высота', страхО('(?<!(?:на|набор[еау]?) )высот(?:а|ы|у|ой)(?![а-яё])|паден|упа[сд]|лифт|лета(?:ть|ет)(?![а-яё])|перел[её]т(?:а|ов|ы)?(?![а-яё])|самол[её]т(?:ы|ов|ам)?(?![а-яё])(?! (?:с|бомонт|кингсл))', 'heights?\\b|fall|elevator|planes?\\b|flying')],
+  ['moon', 'темнота', страхО('темнот|темно(?![-а-яё])|тьм|ноч(?:ь|и|ей|ами|ам)(?![а-яё])', 'dark|nights?\\b')], ['wave', 'вода', страхО('вод[аеоуы]|утон|море|глубин', 'water|drown|sea\\b|deep water')],
+  ['flame', 'огонь', страхО('огон|огня|пожар|сгор', 'fire|burn')], ['cage', 'неволя', страхО('тюрьм|клетк|запер(?:е|ет|ла|ли)?(?![а-яё])|запрут|запр[её]т(?![а-яё])|взаперти|плен(?:а|у|ом)?(?![а-яё])|замкнут\\p{L}* (?:пространств|помещ)|теснот|тесн\\p{L}* (?:пространств|помещ)', 'cage|prison|trap|locked|captur')],
+  ['mic', 'люди', страхО('толп|людей|людн|публик|сцен[аеуы]|выступл', 'crowd|people|public|stage|audience')], ['drop', 'боль', страхО('боль(?!ш|н)|боли(?![а-яё])|пытк|удар(?!\\p{L}*\\s+по(?![а-яё]))|насили', 'pain|hurt|torture|violence')],
+  ['burst', 'опасность', страхО('напад|засад|угрож|угроз|шантаж|полици|преследу|погон|под прицел|враг|опасн|бед[аыу](?![а-яё])', 'attack|threat|blackmail|police|chase|stalk|ambush|danger|enem')],
+  ['hourglass', 'опоздание', страхО('опозда|не успе|просп(?:ит|лю|ать)', 'too late|be late|oversleep|miss the')],
   ['heartbreak', 'потеря', страхО('потер|уйд|уход|брос|(?:остать?ся|остан\\S*|быть|жить|спать) (?:\\S+ )?од(?:ин|на|ной|ному)(?![а-яё])|одинок|расста|забуд|забыт', 'los(?:e|ing|s)\\b|abandon|alone|lonel|leav|forgot')],
 ];
 
@@ -106633,8 +106888,22 @@ const ГРУППА = {
   fear: 'fear', suspicious: 'fear', boss: 'power', subordinate: 'power', debt: 'debt', neutral: 'plain', other: 'plain',
 };
 const группаСвязи = (тип) => ГРУППА[тип] || 'plain';
+
+
+
+const БЛИЗНЕЦ = /близн|(?<![\p{L}])twins?(?![\p{L}])/iu, СВОЙ_БЛИЗНЕЦ = /(?:брат|сестр\p{L}*)[-\s]близн|^\s*(?:мой|моя|моё|его|е[её]|свой|своя|my|his|her)\s|twin\s+(?:brother|sister)/iu;
+function чужойБлизнец(rel, target, чья, всего) {
+  const голова = (0,_relations_graph_js__WEBPACK_IMPORTED_MODULE_5__  .Rv)(rel);
+  if (!БЛИЗНЕЦ.test(голова) || СВОЙ_БЛИЗНЕЦ.test(голова)) return false;
+  if (всего > 1) return true;
+  const фамилия = (и) => { const ч = имя(и).split(/\s+/).filter(x => /^\p{Lu}/u.test(x)); return ч.length > 1 ? ч[ч.length - 1].toLowerCase() : ''; };
+  const а = фамилия(target), б = фамилия(чья);
+  return !!а && !!б && /[а-яё]/.test(а) === /[а-яё]/.test(б) && а.slice(0, 4) !== б.slice(0, 4);
+}
 function связиИз(значение, чья = '') {
-  return (0,_relations_graph_js__WEBPACK_IMPORTED_MODULE_5__  .EJ)(значение).map(({ target, rel }) => { const тип = (0,_relations_graph_js__WEBPACK_IMPORTED_MODULE_5__  .Rf)(rel, target, чья); return { кто: target.replace(/\s*\([^()]*\)\s*$/, '').trim() || target, что: rel, тип, группа: группаСвязи(тип), метка: (0,_relations_graph_js__WEBPACK_IMPORTED_MODULE_5__  .Kc)(тип).label }; });
+  const список = (0,_relations_graph_js__WEBPACK_IMPORTED_MODULE_5__  .EJ)(значение);
+  const близнецов = список.filter(x => БЛИЗНЕЦ.test((0,_relations_graph_js__WEBPACK_IMPORTED_MODULE_5__  .Rv)(x.rel)) && !СВОЙ_БЛИЗНЕЦ.test((0,_relations_graph_js__WEBPACK_IMPORTED_MODULE_5__  .Rv)(x.rel))).length;
+  return список.map(({ target, rel }) => { const тип = (0,_relations_graph_js__WEBPACK_IMPORTED_MODULE_5__  .Rf)(чужойБлизнец(rel, target, чья, близнецов) ? (0,_relations_graph_js__WEBPACK_IMPORTED_MODULE_5__  .rj)(rel) : rel, target, чья); return { кто: target.replace(/\s*\([^()]*\)\s*$/, '').trim() || target, что: rel, тип, группа: группаСвязи(тип), метка: (0,_relations_graph_js__WEBPACK_IMPORTED_MODULE_5__  .Kc)(тип).label }; });
 }
 
 
@@ -106655,7 +106924,7 @@ function отношенияМедальоны(связи) {
     + `<path class="shape" d="${МЕДАЛЬОН[с.группа]}"/><path class="filigree" d="${МЕДАЛЬОН[с.группа]}" transform="translate(40 54) scale(.86) translate(-40 -54)"/><path class="rim" d="${МЕДАЛЬОН[с.группа]}"/>`
     + (с.группа === 'hostile' ? '<path class="crack" d="M40 24l-4 14 6 8-5 12 4 10-3 14"/>' : '') + (с.группа === 'debt' ? '<circle class="mint" cx="40" cy="54" r="24"/>' : '')
     + `<path class="glint" d="M22 42c4-9 11-13 19-14"/></svg><span class="ph">${(0,_views_js__WEBPACK_IMPORTED_MODULE_1__  .QP)(с.кто)}</span></div>`
-    + `<figcaption><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b><small>${э(с.метка)}</small><p data-i18n-skip${String(с.что || '').length > 60 ? ' data-rl-more role="button" tabindex="0" aria-expanded="false"' : ''} title="${э(с.что)}">${э(с.что)}</p></figcaption></figure>`).join('') + `</div>`;
+    + `<figcaption><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b>${с.тип === 'other' ? '' : `<small>${э(с.метка)}</small>`}<p data-i18n-skip${String(с.что || '').length > 60 ? ' data-rl-more role="button" tabindex="0" aria-expanded="false"' : ''} title="${э(с.что)}">${э(с.что)}</p></figcaption></figure>`).join('') + `</div>`;
 }
 
 
@@ -106680,7 +106949,7 @@ function отношенияКнижка(связи) {
 function отношенияПлющ(связи) {
   const запас = (0,_vid_ties_js__WEBPACK_IMPORTED_MODULE_7__  .jA)(связи.map(с => с.кто + с.что), 4);
   return `<div class="hud-v hud-rl hud-rl-ivy"><ol>` + связи.map((с, i) => `<li class="g-${с.группа} k-${с.тип}" style="--i:${i}">${(0,_vid_ties_js__WEBPACK_IMPORTED_MODULE_7__  .ug)(с.кто, i)}`
-    + `<div class="txt"><span class="hd"><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b><small>${э(с.метка)}</small></span><p data-i18n-skip>${э(с.что)}</p></div>${(0,_vid_ties_js__WEBPACK_IMPORTED_MODULE_7__  .OS)(с.тип, с.кто + с.что, запас[i])}</li>`).join('') + `</ol></div>`;
+    + `<div class="txt"><span class="hd"><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b>${с.тип === 'other' ? '' : `<small>${э(с.метка)}</small>`}</span><p data-i18n-skip>${э(с.что)}</p></div>${(0,_vid_ties_js__WEBPACK_IMPORTED_MODULE_7__  .OS)(с.тип, с.кто + с.что, запас[i])}</li>`).join('') + `</ol></div>`;
 }
 
 
@@ -111412,10 +111681,12 @@ function видАфиши(события, вид, заголовок) {
 
 
 
-const сНачала = (rx) => new RegExp('(?:^|[^а-яёa-z])(?:' + rx.source + ')', 'i');
+const сНачала = (rx) => new RegExp('(?:^|[^а-яёa-z])(?:' + rx.source + ')', rx.flags);
 const РУБРИКИ = [[/продаю|продам|продаётся|продается|продаются|распродаж|\bsell|for sale|\bsale\b/i, 'Продаю'], [/куплю|покупаю|\bbuy(?:ing)?\b/i, 'Куплю'], [/отдам|даром|бесплатно|в добрые руки|giving away|\bfree\b|good homes?/i, 'Даром'],
   [/сдам(?![а-яё])|сдаётся|сдается|сниму|аренд|квартир|комнат(?!н)|\brent|apartment|\broom\b|\bflat\b/i, 'Жильё'], [/ищу(?![а-яё])|требуется|требуются|нужен|нужна|ваканс|looking for|wanted|hiring|\bneeded\b|vacanc/i, 'Ищу'], [/потерял|пропал|пропала|найден|нашёл|нашел|\blost\b|missing|\bfound\b/i, 'Потери'],
-  [/приглаш|приходите|ждём|ждем|открыт|запись|приём|прием|invit|\bcome\b|welcome|\bopen|sign up/i, 'Приглашаем'], [/ремонт|репетитор|реставрац|услуг|мастер|уборк|стрижк|repair|tutor|restor|service|cleaning|haircut/i, 'Услуги'],
+
+  [/напоминает|запрет|запрещ|закрыти\p{L}* (?:при[её]м|запис)|reminds|prohibit/iu, 'Внимание'], [/ремонт|репетитор|реставрац|услуг|мастер(?!-класс)|уборк|вывоз|стрижк|передержк|оформлени|выгул|repair|tutor|restor|service|cleaning|haircut|boarding/i, 'Услуги'],
+  [/приглаш|приходите|ждём|ждем|открыт|запись|приём(?!ник)|прием(?!ник)|invit|\bcome\b|welcome|\bopen|sign up/i, 'Приглашаем'],
 
   [/обмен|меняю|swap|exchange|trade/i, 'Обмен'], [/урок|курс(?:ы|ов)|занятия|обучу|научу|lesson|course|classes/i, 'Уроки'], [/подработк|работа(?![а-яё])|работу|смен[аыу](?![а-яё])|\bjobs?\b|\bshifts?\b/i, 'Работа'],
   [/попутчик|подвезу|подброшу|carpool|\bride\b/i, 'Попутчики'], [/познаком|знакомств|пообщаться|meet up|make friends/i, 'Знакомства'], [/доставк|доставлю|привезу|deliver/i, 'Доставка'], [/внимани|осторожно|просьба|просим|объявляется|attention|beware|please\b|caution/i, 'Внимание']].map(([rx, р]) => [сНачала(rx), р]);
@@ -128668,7 +128939,7 @@ const вКолонке = (узел) => { const б = узел.closest('.hud-wide 
 
   	__webpack_require__.u = (chunkId) => {
 
-  		return "" + chunkId + ".js?v=23.91.43-omega.1";
+  		return "" + chunkId + ".js?v=23.91.44-omega.1";
   	};
   })();
 
@@ -135489,10 +135760,11 @@ function статус(st) {
 
 function расписание(sc) {
   const html = [...sc.querySelectorAll('.tk')].map((tk, i) => {
-    const поле = (...n) => { const f = [...tk.querySelectorAll('.fields > span')].find(x => n.includes(render_era_medieval_(x.querySelector('small')).toLowerCase())); if (!f) return ''; const k = f.cloneNode(true); k.querySelector('small')?.remove(); return render_era_medieval_(k); };
-    const время = поле('время', 'time'), день = поле('день', 'day');
+
+    const поле = (n) => { const м = tk.querySelector(`.fields small[data-f="${n}"]`); if (!м) return ''; const k = м.parentElement.cloneNode(true); k.querySelector('small')?.remove(); return (м.classList.contains('vth-pre') ? render_era_medieval_(м) + ' ' : '') + render_era_medieval_(k); };
+    const время = поле('время'), день = поле('день');
     const м = время.match(/(\d{1,2}):\d{2}/);
-    return `<div class="h"><span class="ini">${РИМ[i] || i + 1}</span><div class="what">${э(render_era_medieval_(tk.querySelector('.ev')))}<span>${м ? `<b>${часСлужбы(+м[1])}</b> · ${(0,utils .ZD)(время)}` : ''}${день && день !== '—' ? ' · ' + (0,utils .ZD)(день) : ''}</span></div>${колокол()}</div>`;
+    return `<div class="h"><span class="ini">${РИМ[i] || i + 1}</span><div class="what">${э(render_era_medieval_(tk.querySelector('.ev')))}<span>${[м ? `<b>${часСлужбы(+м[1])}</b> · ${(0,utils .ZD)(время)}` : (0,utils .ZD)(время), день && день !== '—' ? (0,utils .ZD)(день) : ''].filter(Boolean).join(' · ')}</span></div>${колокол()}</div>`;
   }).join('');
   return html ? render_era_medieval_0('era era-hours sheet orn', `<div class="head"><span class="cap">Часослов</span>${ЧЕРТА}</div>${html}`) : null;
 }
@@ -136267,6 +136539,10 @@ async function chat_load_guard_0(options) {
 
   return JSON.parse(await new Response(new Blob([б]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
 }
+
+
+const ЭКРАН = /^(?:welcome(?:_prompt)?|assistant_message)$/;
+const нечегоСохранять = (сообщения) => сообщения.length <= 1 || сообщения.slice(1).every(м => ЭКРАН.test(м?.extra?.type || ''));
 const идёт = (к, сейчас) => { const з = читаются.get(к); return !!з && (з.идёт > 0 || сейчас < з.до); };
 
 
@@ -136283,7 +136559,7 @@ async function остановитьСохранение(url, options) {
 
   if (неПрочитаны.has(к)) { console.warn('[TavernOS HUD] чат не загрузился — сохранение поверх него остановлено'); return ответ(503, { error: 'chat was not loaded' }); }
 
-  if (т.chat.length <= 1 && идёт(к, сейчас)) { console.warn('[TavernOS HUD] чат ещё загружается — пустое сохранение остановлено'); return ответ(200, { ok: true }); }
+  if (нечегоСохранять(т.chat) && идёт(к, сейчас)) { console.warn('[TavernOS HUD] чат ещё загружается — пустое сохранение остановлено'); return ответ(200, { ok: true }); }
   return null;
 }
 
@@ -148757,4 +149033,4 @@ function applyThemeColors() {
 
 
 
-globalThis.__hudLines = {"assistant-actions_js-assistant-lore_js.js":[[36,"assistant-actions.js"],[525,""],[553,"assistant-design-css.js"],[672,""],[675,"assistant-design.js"],[857,""],[875,"assistant-fill.js"],[1044,""],[1078,"assistant-lore-fine.js"],[1211,""],[1247,"assistant-lore.js"],[1711,""],[1739,"assistant-memory.js"],[1863,""],[1896,"assistant-messages.js"],[2702,""],[2733,"assistant-request.js"],[2919,""],[2943,"lore-dialog.js"],[3308,""],[3380,"assistant-core.js"],[3939,""],[3942,"assistant-keep.js"],[4040,""],[4043,"render/assistant-place.js"],[4087,""],[4104,"assistant-files.js"],[4267,""],[4276,"assistant-photo.js"],[4508,""],[4513,"assistant-stream.js"],[4682,""],[4689,"assistant-guide.js"],[4874,""],[4881,"render/assistant-menu.js"],[5322,""],[5325,"assistant-modes.js"],[5462,""],[5465,"render/assistant-sessions.js"],[5756,""],[5761,"render/assistant-full.js"],[6000,""],[6003,"render/assistant-show.js"],[6292,""],[6295,"render/assistant-cards.js"],[6926,""],[6933,"render/assistant-code.js"],[7309,""],[7312,"render/assistant.js"],[10283,""],[10320,"render/holiday-gen.js"],[10787,""]],"assistant-backup_js.js":[[20,"assistant-backup.js"],[160,""],[176,"chat-copy.js"],[326,""]],"assistant-float_js.js":[[18,"assistant-float.js"],[172,""],[200,"render/assistant-parts.js"],[367,""]],"assistant-settings_js.js":[[35,"assistant-settings.js"],[435,""]],"assistant-warm_js.js":[[12,"assistant-warm.js"],[54,""]],"chronicle-cleanup_js.js":[[14,"chronicle-cleanup.js"],[123,""]],"customize-detail_js.js":[[23,"customize-detail.js"],[157,""]],"customize-links_js.js":[[35,"customize-links.js"],[575,""]],"customize_js.js":[[23,"customize-detail.js"],[157,""],[207,"customize-off.js"],[256,""],[261,"customize-tabs.js"],[393,""],[408,"render/sample-translate.js"],[491,""],[514,"customize-easy.js"],[631,""],[634,"customize.js"],[1976,""]],"guide_js.js":[[17,"guide.js"],[336,""]],"hud-backup_js.js":[[17,"chat-copy.js"],[167,""],[193,"hud-backup.js"],[385,""]],"hud.js":[[16,"age-check.js"],[105,""],[121,"archive-names.js"],[483,""],[534,"assistant-log.js"],[972,""],[992,"assistant-trace.js"],[1143,""],[1160,"avatar-storage.js"],[1407,""],[1443,"avatars.js"],[2204,""],[2250,"omega-edit.js"],[2284,""],[2289,"block-edit-ui.js"],[3398,""],[3445,"block-edit.js"],[4349,""],[4367,"block-pins-ui.js"],[4696,""],[4721,"block-pins.js"],[4925,""],[4967,"body-cues.js"],[6501,""],[6513,"card-heights.js"],[6562,""],[6592,"cast.js"],[7110,""],[7140,"chat-looks.js"],[7574,""],[7587,"chat-save.js"],[7674,""],[7705,"chat-shift.js"],[8046,""],[8063,"chat-stats.js"],[8511,""],[8555,"chronicle-store.js"],[9248,""],[9266,"chronicle.js"],[9440,""],[9463,"cleared-fields.js"],[9672,""],[9702,"codes.js"],[10241,""],[10262,"compact-fields.js"],[10417,""],[10429,"confirm-erase.js"],[10463,""],[10482,"contact-names.js"],[10605,""],[10626,"contrast.js"],[10889,""],[10906,"css-loader.js"],[11070,""],[11102,"custom-stats.js"],[11364,""],[11388,"deep-fields.js"],[11766,""],[11784,"detail-boost.js"],[11848,""],[11876,"disputes.js"],[12116,""],[12135,"edit-choices.js"],[12461,""],[12476,"edit-mark.js"],[12503,""],[12524,"edit-past.js"],[12798,""],[12842,"era.js"],[12995,""],[13044,"render/xray-full.js"],[13510,""],[13561,"render/lift.js"],[13691,""],[13700,"color-picker.js"],[13900,""],[13903,"emoji-fallback.js"],[13992,""],[13995,"scroll-chain.js"],[14083,""],[14086,"skip-highlight.js"],[14117,""],[14128,"events.js"],[18172,""],[18190,"faction-groups.js"],[18351,""],[18365,"fonts.js"],[18421,""],[18434,"group-cards.js"],[18491,""],[18508,"group-look.js"],[18564,""],[18601,"heights.js"],[18966,""],[18986,"help.js"],[19532,""],[19577,"history-analyzer.js"],[20590,""],[20603,"history-context.js"],[20627,""],[20648,"history-maps.js"],[21066,""],[21100,"hud-block.js"],[21697,""],[21720,"hud-check.js"],[21955,""],[21992,"failed-reply.js"],[22270,""],[22282,"hud-diagnostics.js"],[22547,""],[22577,"hud-erase.js"],[23338,""],[23350,"hud-errors.js"],[23482,""],[23514,"hud-expand.js"],[24474,""],[24493,"hud-parser.js"],[25533,""],[25587,"hud-snapshot.js"],[26528,""],[26564,"translations/languages.js"],[26567,""],[26570,"i18n.js"],[27208,""],[27219,"key-names.js"],[27303,""],[27320,"korean-names.js"],[27414,""],[27425,"last-hud.js"],[27453,""],[27476,"lore.js"],[27875,""],[27896,"manual-gender.js"],[28046,""],[28070,"date-moves.js"],[28112,""],[28119,"memory-age.js"],[28337,""],[28356,"memory-restore.js"],[28469,""],[28486,"memorybooks-link.js"],[28639,""],[28666,"misunderstandings.js"],[28924,""],[28958,"names.js"],[29806,""],[29821,"no-fx.js"],[30022,""],[30061,"offload.js"],[30786,""],[30803,"omega-chat.js"],[30879,""],[30899,"omega-kinds.js"],[31091,""],[31106,"phone-contacts.js"],[31206,""],[31220,"phone-draft-chat.js"],[31240,""],[31257,"phone-foreign.js"],[31423,""],[31446,"phone-group.js"],[31675,""],[31698,"phone-hand.js"],[31869,""],[31913,"photo-cast.js"],[32215,""],[32220,"photo-options.js"],[32367,""],[32378,"phone-image-gen.js"],[33180,""],[33206,"phone-owner.js"],[33376,""],[33390,"phone-read.js"],[33455,""],[33475,"phone-st-apps.js"],[33764,""],[33799,"phone-st-link.js"],[34274,""],[34289,"phone-width.js"],[34474,""],[34507,"photo-album.js"],[34684,""],[34705,"photo-edits.js"],[34868,""],[34920,"photo-context.js"],[35009,""],[35016,"photo-drawers.js"],[35735,""],[35738,"photo-engine.js"],[36001,""],[36028,"photo-moment.js"],[36134,""],[36141,"photo-origin.js"],[36349,""],[36383,"photo-prompt.js"],[36845,""],[36859,"photo-view.js"],[37002,""],[37017,"photo-window.js"],[37135,""],[37159,"pinned-fields.js"],[37307,""],[37330,"player-edits.js"],[37578,""],[37594,"profile-guard.js"],[37694,""],[37707,"prompt-cache.js"],[37872,""],[37886,"raw-guard.js"],[37956,""],[37975,"records-merge.js"],[38109,""],[38128,"render/almanac.js"],[38242,""],[38274,"render/babies.js"],[38804,""],[38821,"render/bank-feed.js"],[38960,""],[38971,"render/bank-icons.js"],[39010,""],[39035,"render/bank.js"],[39672,""],[39688,"render/bets.js"],[39762,""],[39787,"render/body-art.js"],[40131,""],[40147,"render/body-layers.js"],[40280,""],[40305,"render/calendar.js"],[40794,""],[40815,"render/canon.js"],[41152,""],[41228,"render/old-friends.js"],[41304,""],[41331,"render/carryover.js"],[43389,""],[43409,"render/char-limit.js"],[43497,""],[43548,"render/underwear.js"],[43690,""],[43697,"render/ill-icons.js"],[43793,""],[43798,"render/vid-body.js"],[44145,""],[44168,"render/rest-hint.js"],[44195,""],[44202,"render/pregnancy-loss.js"],[44348,""],[44355,"render/pregnancy-folds.js"],[44416,""],[44425,"render/pregnancy.js"],[44840,""],[44847,"render/postpartum.js"],[44943,""],[44948,"render/sti-views.js"],[45425,""],[45434,"render/men-conception.js"],[45619,""],[45654,"render/key-art.js"],[45842,""],[45845,"render/vid-places-kit.js"],[45937,""],[45940,"render/vid-places-nature.js"],[46160,""],[46163,"render/vid-places-new-a.js"],[46400,""],[46403,"render/vid-places-new-b.js"],[46612,""],[46615,"render/vid-places-new-c.js"],[46852,""],[46855,"render/vid-places-spare-a.js"],[47110,""],[47113,"render/vid-places-spare-b.js"],[47441,""],[47444,"render/vid-places-magic-a.js"],[47802,""],[47805,"render/vid-places-magic-b.js"],[48127,""],[48130,"render/vid-places.js"],[48503,""],[48506,"render/vid-things.js"],[48702,""],[48713,"render/views-fields.js"],[49817,""],[49842,"render/character.js"],[52206,""],[52225,"render/clothes-art-sp.js"],[52584,""],[52587,"render/clothes-art.js"],[52961,""],[52982,"render/combat.js"],[53312,""],[53418,"render/conception.js"],[55806,""],[55829,"render/consequences.js"],[56060,""],[56076,"render/cycle-libido.js"],[56285,""],[56309,"render/day-order.js"],[56720,""],[56739,"render/decor-body.js"],[56844,""],[56879,"render/decor-card.js"],[57198,""],[57237,"render/decor-era.js"],[57523,""],[57566,"render/decor-life.js"],[57894,""],[57920,"render/decor-memory.js"],[58201,""],[58216,"render/decor-sky.js"],[58299,""],[58311,"render/decor-weapons.js"],[58386,""],[58441,"render/decor-news.js"],[58534,""],[58539,"render/decor-world.js"],[58950,""],[58991,"render/delivery.js"],[61854,""],[61881,"render/diary.js"],[62521,""],[62540,"render/duel.js"],[62881,""],[62906,"render/era-scenes.js"],[63176,""],[63179,"render/era-dress.js"],[63358,""],[63374,"render/erase-button.js"],[63419,""],[63463,"render/pet-real.js"],[64026,""],[64033,"render/extras.js"],[64846,""],[64871,"render/faction-locks.js"],[65104,""],[65126,"render/factions.js"],[65455,""],[65474,"render/family-asks.js"],[65573,""],[65594,"render/family-tree.js"],[66577,""],[66604,"render/family-views.js"],[67014,""],[67033,"render/fertility.js"],[67251,""],[67270,"render/fetus.js"],[67408,""],[67419,"render/fold.js"],[67450,""],[67462,"render/fx.js"],[67564,""],[67580,"render/heat-block.js"],[67848,""],[67877,"render/heraldry.js"],[68069,""],[68116,"render/holiday-lore.js"],[68782,""],[68800,"render/holidays.js"],[68977,""],[69004,"render/home-debt.js"],[69392,""],[69428,"render/home-feed.js"],[70274,""],[70292,"render/home-logic.js"],[70747,""],[70766,"render/home-panel.js"],[70863,""],[70884,"render/home.js"],[71231,""],[71256,"render/icon-paths.js"],[71411,""],[71414,"render/hud-icons.js"],[71626,""],[71637,"render/icons.js"],[71687,""],[71760,"render/morning-pill.js"],[72226,""],[72265,"render/intimacy.js"],[74907,""],[74921,"render/know-lines.js"],[74996,""],[75009,"render/lazy-svg.js"],[75108,""],[75127,"render/life-combat.js"],[75418,""],[75480,"render/life-prose.js"],[75625,""],[75644,"render/life.js"],[77949,""],[77965,"render/long-list.js"],[78055,""],[78082,"render/look.js"],[78809,""],[78821,"render/lore-share.js"],[78844,""],[78885,"render/medieval-life.js"],[79253,""],[79281,"render/medieval-workshop.js"],[79475,""],[79482,"render/medieval-views.js"],[79979,""],[80008,"render/messenger.js"],[80375,""],[80399,"render/milestones.js"],[80678,""],[80711,"render/msg-feed.js"],[81244,""],[81273,"render/msg-parts.js"],[81685,""],[81699,"render/music-data.js"],[81759,""],[81789,"render/music-lib.js"],[81962,""],[82020,"render/music-stations.js"],[82151,""],[82154,"render/music-radio.js"],[82297,""],[82302,"render/music-free.js"],[82489,""],[82494,"render/music.js"],[84963,""],[84994,"render/notice-dice.js"],[85486,""],[85523,"render/omega-heat.js"],[86653,""],[86668,"render/omegaverse.js"],[86879,""],[86896,"render/pet-wounds.js"],[87057,""],[87083,"render/phone-common.js"],[87238,""],[87254,"render/phone-depth.js"],[87289,""],[87330,"render/phone-extra.js"],[88129,""],[88144,"render/phone-home-edit.js"],[88672,""],[88690,"render/phone-icons.js"],[88962,""],[89020,"render/phone-settings.js"],[90599,""],[90614,"render/phone-shade.js"],[90890,""],[90915,"render/phone-widget-list.js"],[90979,""],[91039,"render/phone-widgets.js"],[91468,""],[91501,"render/phone-apps.js"],[91789,""],[91802,"render/phone.js"],[92515,""],[92540,"render/place-lore.js"],[92849,""],[92887,"render/power-atlas.js"],[92937,""],[92940,"render/powers.js"],[93498,""],[93525,"render/pregnancy-plus.js"],[93830,""],[93862,"render/relations-graph.js"],[95200,""],[95216,"render/rumor-times.js"],[95340,""],[95389,"render/xray.js"],[97248,""],[97251,"render/scene-body.js"],[99192,""],[99210,"render/scene-clock.js"],[99446,""],[99478,"render/sti.js"],[100265,""],[100291,"render/summary-card.js"],[100848,""],[100873,"render/thread-due.js"],[101408,""],[101424,"render/token-note.js"],[101454,""],[101467,"render/tones.js"],[101507,""],[101524,"render/topbar-icons.js"],[101615,""],[101672,"render/trust-stages.js"],[103000,""],[103022,"render/vid-keeps.js"],[103315,""],[103344,"render/vid-look.js"],[103637,""],[103659,"render/vid-mind.js"],[103816,""],[103844,"render/vid-ties.js"],[104071,""],[104084,"render/view-icons.js"],[104224,""],[104246,"render/view-props-new.js"],[104397,""],[104400,"render/view-props-color.js"],[104559,""],[104562,"render/view-props.js"],[104889,""],[104912,"render/views-diary.js"],[105311,""],[105336,"render/views-plus.js"],[105915,""],[105941,"render/views-scenes.js"],[106245,""],[106272,"render/views-story.js"],[107372,""],[107404,"render/view-props-art.js"],[107579,""],[107582,"render/views-things.js"],[107774,""],[107822,"render/route-map.js"],[108001,""],[108036,"render/views.js"],[109478,""],[109507,"render/wallet-plan-logic.js"],[109930,""],[109951,"render/wallet-plan.js"],[110183,""],[110201,"render/wallet-transfers.js"],[110306,""],[110326,"render/world-life-art.js"],[110679,""],[110684,"render/world-life-views.js"],[110895,""],[110924,"render/world-views.js"],[111660,""],[111693,"render/world-city.js"],[111826,""],[111841,"render/world.js"],[112216,""],[112234,"reply-knowledge.js"],[112307,""],[112321,"reply-target.js"],[112352,""],[112370,"report-window.js"],[112683,""],[112707,"request-memory.js"],[112949,""],[112961,"sample-meta.js"],[112978,""],[113001,"scene-focus.js"],[113168,""],[113186,"scene-pieces.js"],[113351,""],[113377,"scene-ru.js"],[113485,""],[113490,"schema.js"],[114079,""],[114094,"secret-jump.js"],[114218,""],[114243,"settings-easy.js"],[115080,""],[115110,"settings-friendly.js"],[115868,""],[115887,"settings-sync.js"],[116127,""],[116163,"settings.js"],[117511,""],[117531,"snapshot-edits.js"],[117675,""],[117688,"st-css-fix.js"],[117872,""],[117897,"stats-chat.js"],[118088,""],[118107,"store.js"],[118402,""],[118430,"story-time.js"],[118891,""],[118924,"summary-fields.js"],[119461,""],[119473,"swipe-away.js"],[119544,""],[119560,"tabs-order.js"],[119650,""],[119672,"tavern-theme.js"],[120033,""],[120061,"theme-file.js"],[120267,""],[120280,"theme-shield.js"],[120519,""],[120553,"themes.js"],[121670,""],[121695,"token-budget.js"],[121930,""],[121950,"translate-guard.js"],[122475,""],[122496,"trouble-report.js"],[122642,""],[122662,"trust-curves.js"],[123080,""],[123167,"cue-sources.js"],[123213,""],[123270,"render/pregnancy-notes.js"],[123382,""],[123391,"kid-notes.js"],[123551,""],[123554,"turn-notes.js"],[126025,""],[126044,"units.js"],[126239,""],[126296,"user-chat.js"],[127352,""],[127404,"utils.js"],[128119,""],[128135,"whats-new.js"],[128307,""],[128323,"wide-layout.js"],[128606,""],[128802,"gen-ticket.js"],[128870,""],[128877,"hud-every.js"],[128920,""],[128947,"render/pet-looks.js"],[129137,""],[129142,"render/companions.js"],[129235,""],[129252,"card-menu.js"],[129395,""],[129426,"disputes-ui.js"],[129539,""],[129559,"field-edit.js"],[129639,""],[129658,"edit-target.js"],[129807,""],[129812,"milestone-form.js"],[129901,""],[129908,"edit-copies.js"],[130106,""],[130139,"render/dreams.js"],[130501,""],[130510,"render/intercepts.js"],[130722,""],[130739,"render/route-places.js"],[130804,""],[130817,"render/secrets-grid.js"],[131092,""],[131107,"render/misunderstandings.js"],[131382,""],[131385,"render/memory.js"],[131869,""],[131886,"render/medieval.js"],[132323,""],[132330,"family-edit-ui.js"],[132708,""],[132711,"render/scene-art.js"],[133208,""],[133211,"render/scene-plus.js"],[133603,""],[133606,"render/scene.js"],[133848,""],[133851,"render/scene-era.js"],[134351,""],[134356,"pregnancy-ui.js"],[134470,""],[134495,"render/era-fantasy.js"],[135293,""],[135296,"render/era-medieval.js"],[135670,""],[135687,"anim-rest.js"],[135837,""],[135840,"crash-hint.js"],[135905,""],[135910,"dom-patch.js"],[135978,""],[135987,"render/light.js"],[136055,""],[136066,"adapt-prompt.js"],[136178,""],[136189,"edit-window.js"],[136231,""],[136240,"chat-load-guard.js"],[136302,""],[136321,"phone-known.js"],[136549,""],[136556,"stream-rescue.js"],[136633,""],[136636,"palette.js"],[136921,""],[136932,"index.js"],[148757,""]],"i18n-en_js.js":[[16,"i18n-en.js"],[12818,""]],"memory-restore-ui_js.js":[[15,"memory-restore-ui.js"],[141,""]],"phone-float_js.js":[[24,"phone-float.js"],[571,""]],"prompt_js.js":[[35,"prompt-en.js"],[208,""],[229,"kids-watch.js"],[300,""],[303,"auto-sections.js"],[472,""],[479,"prompt-short.js"],[651,""],[674,"prompt.js"],[1650,""]],"regen_js.js":[[67,"phone-regen.js"],[183,""],[208,"regen.js"],[1419,""]],"render_archive_js.js":[[33,"render/archive-maps.js"],[180,""],[187,"render/archive-height.js"],[487,""],[496,"render/archive-trust.js"],[735,""],[750,"render/archive.js"],[2092,""]],"render_assistant-prompt-edit_js.js":[[29,"render/assistant-parts.js"],[196,""],[214,"render/assistant-prompt-edit.js"],[363,""],[376,"render/assistant-prompt.js"],[414,""]],"render_delivery-gen_js.js":[[23,"render/delivery-gen.js"],[286,""]],"render_heraldry-edit_js.js":[[16,"render/heraldry-edit.js"],[106,""]],"render_holiday-day_js.js":[[25,"render/holiday-day.js"],[322,""]],"render_holiday-prep_js.js":[[22,"render/holiday-prep.js"],[253,""]],"render_music-incompetech_js.js":[[13,"render/music-incompetech.js"],[1470,""]],"render_place-gen_js.js":[[23,"render/place-gen.js"],[244,""]],"render_sample-hud-en_js.js":[[27,"render/sample-hud-en.js"],[799,""]],"render_sample-hud_js.js":[[27,"render/sample-hud.js"],[834,""]],"settings-deep_js.js":[[32,"settings-deep.js"],[610,""]],"settings-history_js.js":[[17,"chat-copy.js"],[167,""],[182,"settings-file.js"],[309,""],[327,"settings-history.js"],[415,""]],"settings-ui_js.js":[[27,"hud-backup.js"],[219,""],[234,"settings-file.js"],[361,""],[379,"settings-history.js"],[467,""],[499,"size-preview.js"],[1006,""],[1011,"settings-sections.js"],[1099,""],[1104,"trust-stages-settings.js"],[1212,""],[1217,"cues-settings.js"],[1357,""],[1362,"home-cutoffs-settings.js"],[1428,""],[1487,"avatar-crop.js"],[1685,""],[1714,"settings-ui.js"],[4211,""]],"sidebar_js.js":[[22,"sidebar.js"],[426,""]],"translations_meta_js.js":[[13,"translations/meta.js"],[16,""]],"translations_table_js.js":[[19,"translations/table.js"],[145,""]],"user-chat-ui_js.js":[[53,"user-chat-ui.js"],[2287,""]]};
+globalThis.__hudLines = {"assistant-actions_js-assistant-lore_js.js":[[36,"assistant-actions.js"],[525,""],[553,"assistant-design-css.js"],[672,""],[675,"assistant-design.js"],[857,""],[875,"assistant-fill.js"],[1044,""],[1078,"assistant-lore-fine.js"],[1211,""],[1247,"assistant-lore.js"],[1711,""],[1739,"assistant-memory.js"],[1863,""],[1896,"assistant-messages.js"],[2702,""],[2733,"assistant-request.js"],[2919,""],[2943,"lore-dialog.js"],[3308,""],[3380,"assistant-core.js"],[3939,""],[3942,"assistant-keep.js"],[4040,""],[4043,"render/assistant-place.js"],[4087,""],[4104,"assistant-files.js"],[4267,""],[4276,"assistant-photo.js"],[4508,""],[4513,"assistant-stream.js"],[4682,""],[4689,"assistant-guide.js"],[4874,""],[4881,"render/assistant-menu.js"],[5322,""],[5325,"assistant-modes.js"],[5462,""],[5465,"render/assistant-sessions.js"],[5756,""],[5761,"render/assistant-full.js"],[6000,""],[6003,"render/assistant-show.js"],[6292,""],[6295,"render/assistant-cards.js"],[6926,""],[6933,"render/assistant-code.js"],[7309,""],[7312,"render/assistant.js"],[10283,""],[10320,"render/holiday-gen.js"],[10787,""]],"assistant-backup_js.js":[[20,"assistant-backup.js"],[160,""],[176,"chat-copy.js"],[326,""]],"assistant-float_js.js":[[18,"assistant-float.js"],[172,""],[200,"render/assistant-parts.js"],[367,""]],"assistant-settings_js.js":[[35,"assistant-settings.js"],[435,""]],"assistant-warm_js.js":[[12,"assistant-warm.js"],[54,""]],"chronicle-cleanup_js.js":[[14,"chronicle-cleanup.js"],[123,""]],"customize-detail_js.js":[[23,"customize-detail.js"],[157,""]],"customize-links_js.js":[[35,"customize-links.js"],[575,""]],"customize_js.js":[[23,"customize-detail.js"],[157,""],[207,"customize-off.js"],[256,""],[261,"customize-tabs.js"],[393,""],[408,"render/sample-translate.js"],[491,""],[514,"customize-easy.js"],[631,""],[634,"customize.js"],[1976,""]],"guide_js.js":[[17,"guide.js"],[336,""]],"hud-backup_js.js":[[17,"chat-copy.js"],[167,""],[193,"hud-backup.js"],[385,""]],"hud.js":[[16,"age-check.js"],[105,""],[121,"archive-names.js"],[483,""],[534,"assistant-log.js"],[972,""],[992,"assistant-trace.js"],[1143,""],[1160,"avatar-storage.js"],[1407,""],[1443,"avatars.js"],[2204,""],[2250,"omega-edit.js"],[2284,""],[2289,"block-edit-ui.js"],[3398,""],[3445,"block-edit.js"],[4349,""],[4367,"block-pins-ui.js"],[4696,""],[4721,"block-pins.js"],[4925,""],[4967,"body-cues.js"],[6501,""],[6513,"card-heights.js"],[6562,""],[6592,"cast.js"],[7110,""],[7140,"chat-looks.js"],[7574,""],[7587,"chat-save.js"],[7674,""],[7705,"chat-shift.js"],[8046,""],[8063,"chat-stats.js"],[8511,""],[8555,"chronicle-store.js"],[9248,""],[9266,"chronicle.js"],[9440,""],[9463,"cleared-fields.js"],[9672,""],[9702,"codes.js"],[10241,""],[10262,"compact-fields.js"],[10417,""],[10429,"confirm-erase.js"],[10463,""],[10482,"contact-names.js"],[10605,""],[10626,"contrast.js"],[10889,""],[10906,"css-loader.js"],[11070,""],[11102,"custom-stats.js"],[11364,""],[11388,"deep-fields.js"],[11766,""],[11784,"detail-boost.js"],[11848,""],[11876,"disputes.js"],[12116,""],[12135,"edit-choices.js"],[12461,""],[12476,"edit-mark.js"],[12503,""],[12524,"edit-past.js"],[12798,""],[12842,"era.js"],[12995,""],[13044,"render/xray-full.js"],[13510,""],[13561,"render/lift.js"],[13691,""],[13700,"color-picker.js"],[13900,""],[13903,"emoji-fallback.js"],[13992,""],[13995,"scroll-chain.js"],[14083,""],[14086,"skip-highlight.js"],[14117,""],[14128,"events.js"],[18179,""],[18197,"faction-groups.js"],[18358,""],[18372,"fonts.js"],[18428,""],[18441,"group-cards.js"],[18498,""],[18515,"group-look.js"],[18571,""],[18608,"heights.js"],[18973,""],[18993,"help.js"],[19539,""],[19584,"history-analyzer.js"],[20597,""],[20610,"history-context.js"],[20634,""],[20655,"history-maps.js"],[21073,""],[21107,"hud-block.js"],[21704,""],[21727,"hud-check.js"],[21962,""],[21999,"failed-reply.js"],[22277,""],[22289,"hud-diagnostics.js"],[22554,""],[22584,"hud-erase.js"],[23345,""],[23357,"hud-errors.js"],[23489,""],[23521,"hud-expand.js"],[24481,""],[24500,"hud-parser.js"],[25540,""],[25594,"hud-snapshot.js"],[26535,""],[26571,"translations/languages.js"],[26574,""],[26577,"i18n.js"],[27215,""],[27226,"key-names.js"],[27310,""],[27327,"korean-names.js"],[27421,""],[27432,"last-hud.js"],[27460,""],[27483,"lore.js"],[27882,""],[27903,"manual-gender.js"],[28053,""],[28077,"date-moves.js"],[28119,""],[28126,"memory-age.js"],[28344,""],[28363,"memory-restore.js"],[28476,""],[28493,"memorybooks-link.js"],[28646,""],[28673,"misunderstandings.js"],[28931,""],[28965,"names.js"],[29813,""],[29828,"no-fx.js"],[30029,""],[30068,"offload.js"],[30793,""],[30810,"omega-chat.js"],[30886,""],[30906,"omega-kinds.js"],[31098,""],[31113,"phone-contacts.js"],[31213,""],[31227,"phone-draft-chat.js"],[31247,""],[31264,"phone-foreign.js"],[31430,""],[31453,"phone-group.js"],[31682,""],[31705,"phone-hand.js"],[31876,""],[31920,"photo-cast.js"],[32222,""],[32227,"photo-options.js"],[32374,""],[32385,"phone-image-gen.js"],[33187,""],[33213,"phone-owner.js"],[33383,""],[33397,"phone-read.js"],[33462,""],[33482,"phone-st-apps.js"],[33771,""],[33806,"phone-st-link.js"],[34281,""],[34296,"phone-width.js"],[34481,""],[34514,"photo-album.js"],[34691,""],[34712,"photo-edits.js"],[34875,""],[34927,"photo-context.js"],[35016,""],[35023,"photo-drawers.js"],[35742,""],[35745,"photo-engine.js"],[36008,""],[36035,"photo-moment.js"],[36141,""],[36148,"photo-origin.js"],[36356,""],[36390,"photo-prompt.js"],[36852,""],[36866,"photo-view.js"],[37009,""],[37024,"photo-window.js"],[37142,""],[37166,"pinned-fields.js"],[37314,""],[37337,"player-edits.js"],[37585,""],[37601,"profile-guard.js"],[37701,""],[37714,"prompt-cache.js"],[37879,""],[37893,"raw-guard.js"],[37963,""],[37982,"records-merge.js"],[38116,""],[38135,"render/almanac.js"],[38249,""],[38281,"render/babies.js"],[38811,""],[38828,"render/bank-feed.js"],[38967,""],[38978,"render/bank-icons.js"],[39017,""],[39042,"render/bank.js"],[39679,""],[39695,"render/bets.js"],[39769,""],[39794,"render/body-art.js"],[40138,""],[40154,"render/body-layers.js"],[40287,""],[40312,"render/calendar.js"],[40801,""],[40822,"render/canon.js"],[41159,""],[41235,"render/old-friends.js"],[41311,""],[41338,"render/carryover.js"],[43396,""],[43416,"render/char-limit.js"],[43504,""],[43555,"render/underwear.js"],[43697,""],[43704,"render/ill-icons.js"],[43800,""],[43807,"render/vid-body.js"],[44167,""],[44190,"render/rest-hint.js"],[44217,""],[44224,"render/pregnancy-loss.js"],[44370,""],[44377,"render/pregnancy-folds.js"],[44439,""],[44446,"render/pregnancy.js"],[44861,""],[44868,"render/postpartum.js"],[44964,""],[44969,"render/sti-views.js"],[45446,""],[45455,"render/men-conception.js"],[45640,""],[45675,"render/key-art.js"],[45863,""],[45866,"render/vid-places-kit.js"],[45958,""],[45961,"render/vid-places-nature.js"],[46181,""],[46184,"render/vid-places-new-a.js"],[46421,""],[46424,"render/vid-places-new-b.js"],[46633,""],[46636,"render/vid-places-new-c.js"],[46873,""],[46876,"render/vid-places-spare-a.js"],[47131,""],[47134,"render/vid-places-spare-b.js"],[47462,""],[47465,"render/vid-places-magic-a.js"],[47823,""],[47826,"render/vid-places-magic-b.js"],[48148,""],[48151,"render/vid-places.js"],[48524,""],[48527,"render/vid-things.js"],[48725,""],[48736,"render/views-fields.js"],[49888,""],[49913,"render/character.js"],[52276,""],[52295,"render/clothes-art-sp.js"],[52654,""],[52657,"render/clothes-art.js"],[53036,""],[53057,"render/combat.js"],[53387,""],[53493,"render/conception.js"],[55881,""],[55904,"render/consequences.js"],[56135,""],[56151,"render/cycle-libido.js"],[56360,""],[56384,"render/day-order.js"],[56795,""],[56814,"render/decor-body.js"],[56919,""],[56954,"render/decor-card.js"],[57273,""],[57312,"render/decor-era.js"],[57598,""],[57641,"render/decor-life.js"],[57969,""],[57995,"render/decor-memory.js"],[58276,""],[58291,"render/decor-sky.js"],[58374,""],[58386,"render/decor-weapons.js"],[58461,""],[58516,"render/decor-news.js"],[58609,""],[58614,"render/decor-world.js"],[59027,""],[59068,"render/delivery.js"],[61931,""],[61958,"render/diary.js"],[62598,""],[62617,"render/duel.js"],[62958,""],[62983,"render/era-scenes.js"],[63253,""],[63256,"render/era-dress.js"],[63435,""],[63451,"render/erase-button.js"],[63496,""],[63540,"render/pet-real.js"],[64103,""],[64110,"render/extras.js"],[64923,""],[64948,"render/faction-locks.js"],[65181,""],[65203,"render/factions.js"],[65532,""],[65551,"render/family-asks.js"],[65650,""],[65671,"render/family-tree.js"],[66654,""],[66681,"render/family-views.js"],[67091,""],[67110,"render/fertility.js"],[67328,""],[67347,"render/fetus.js"],[67485,""],[67496,"render/fold.js"],[67527,""],[67539,"render/fx.js"],[67641,""],[67657,"render/heat-block.js"],[67925,""],[67954,"render/heraldry.js"],[68146,""],[68193,"render/holiday-lore.js"],[68859,""],[68877,"render/holidays.js"],[69054,""],[69081,"render/home-debt.js"],[69469,""],[69505,"render/home-feed.js"],[70351,""],[70369,"render/home-logic.js"],[70824,""],[70843,"render/home-panel.js"],[70940,""],[70961,"render/home.js"],[71308,""],[71333,"render/icon-paths.js"],[71488,""],[71491,"render/hud-icons.js"],[71703,""],[71714,"render/icons.js"],[71764,""],[71837,"render/morning-pill.js"],[72303,""],[72342,"render/intimacy.js"],[74984,""],[75001,"render/know-lines.js"],[75196,""],[75209,"render/lazy-svg.js"],[75308,""],[75327,"render/life-combat.js"],[75618,""],[75680,"render/life-prose.js"],[75825,""],[75844,"render/life.js"],[78149,""],[78165,"render/long-list.js"],[78255,""],[78282,"render/look.js"],[79009,""],[79021,"render/lore-share.js"],[79044,""],[79085,"render/medieval-life.js"],[79453,""],[79481,"render/medieval-workshop.js"],[79675,""],[79682,"render/medieval-views.js"],[80179,""],[80208,"render/messenger.js"],[80575,""],[80599,"render/milestones.js"],[80878,""],[80911,"render/msg-feed.js"],[81444,""],[81473,"render/msg-parts.js"],[81885,""],[81899,"render/music-data.js"],[81959,""],[81989,"render/music-lib.js"],[82162,""],[82220,"render/music-stations.js"],[82351,""],[82354,"render/music-radio.js"],[82497,""],[82502,"render/music-free.js"],[82689,""],[82694,"render/music.js"],[85163,""],[85194,"render/notice-dice.js"],[85686,""],[85723,"render/omega-heat.js"],[86853,""],[86868,"render/omegaverse.js"],[87079,""],[87096,"render/pet-wounds.js"],[87257,""],[87283,"render/phone-common.js"],[87438,""],[87454,"render/phone-depth.js"],[87489,""],[87530,"render/phone-extra.js"],[88329,""],[88344,"render/phone-home-edit.js"],[88872,""],[88890,"render/phone-icons.js"],[89162,""],[89220,"render/phone-settings.js"],[90799,""],[90814,"render/phone-shade.js"],[91090,""],[91115,"render/phone-widget-list.js"],[91179,""],[91239,"render/phone-widgets.js"],[91668,""],[91701,"render/phone-apps.js"],[91989,""],[92002,"render/phone.js"],[92715,""],[92740,"render/place-lore.js"],[93049,""],[93087,"render/power-atlas.js"],[93137,""],[93140,"render/powers.js"],[93698,""],[93725,"render/pregnancy-plus.js"],[94030,""],[94064,"render/relations-graph.js"],[95449,""],[95465,"render/rumor-times.js"],[95589,""],[95638,"render/xray.js"],[97497,""],[97500,"render/scene-body.js"],[99441,""],[99459,"render/scene-clock.js"],[99695,""],[99727,"render/sti.js"],[100514,""],[100540,"render/summary-card.js"],[101097,""],[101122,"render/thread-due.js"],[101657,""],[101673,"render/token-note.js"],[101703,""],[101716,"render/tones.js"],[101756,""],[101773,"render/topbar-icons.js"],[101864,""],[101921,"render/trust-stages.js"],[103249,""],[103271,"render/vid-keeps.js"],[103564,""],[103593,"render/vid-look.js"],[103886,""],[103908,"render/vid-mind.js"],[104065,""],[104093,"render/vid-ties.js"],[104326,""],[104339,"render/view-icons.js"],[104479,""],[104501,"render/view-props-new.js"],[104652,""],[104655,"render/view-props-color.js"],[104814,""],[104817,"render/view-props.js"],[105144,""],[105167,"render/views-diary.js"],[105566,""],[105591,"render/views-plus.js"],[106170,""],[106196,"render/views-scenes.js"],[106500,""],[106527,"render/views-story.js"],[107641,""],[107673,"render/view-props-art.js"],[107848,""],[107851,"render/views-things.js"],[108043,""],[108091,"render/route-map.js"],[108270,""],[108305,"render/views.js"],[109747,""],[109776,"render/wallet-plan-logic.js"],[110199,""],[110220,"render/wallet-plan.js"],[110452,""],[110470,"render/wallet-transfers.js"],[110575,""],[110595,"render/world-life-art.js"],[110948,""],[110953,"render/world-life-views.js"],[111164,""],[111193,"render/world-views.js"],[111931,""],[111964,"render/world-city.js"],[112097,""],[112112,"render/world.js"],[112487,""],[112505,"reply-knowledge.js"],[112578,""],[112592,"reply-target.js"],[112623,""],[112641,"report-window.js"],[112954,""],[112978,"request-memory.js"],[113220,""],[113232,"sample-meta.js"],[113249,""],[113272,"scene-focus.js"],[113439,""],[113457,"scene-pieces.js"],[113622,""],[113648,"scene-ru.js"],[113756,""],[113761,"schema.js"],[114350,""],[114365,"secret-jump.js"],[114489,""],[114514,"settings-easy.js"],[115351,""],[115381,"settings-friendly.js"],[116139,""],[116158,"settings-sync.js"],[116398,""],[116434,"settings.js"],[117782,""],[117802,"snapshot-edits.js"],[117946,""],[117959,"st-css-fix.js"],[118143,""],[118168,"stats-chat.js"],[118359,""],[118378,"store.js"],[118673,""],[118701,"story-time.js"],[119162,""],[119195,"summary-fields.js"],[119732,""],[119744,"swipe-away.js"],[119815,""],[119831,"tabs-order.js"],[119921,""],[119943,"tavern-theme.js"],[120304,""],[120332,"theme-file.js"],[120538,""],[120551,"theme-shield.js"],[120790,""],[120824,"themes.js"],[121941,""],[121966,"token-budget.js"],[122201,""],[122221,"translate-guard.js"],[122746,""],[122767,"trouble-report.js"],[122913,""],[122933,"trust-curves.js"],[123351,""],[123438,"cue-sources.js"],[123484,""],[123541,"render/pregnancy-notes.js"],[123653,""],[123662,"kid-notes.js"],[123822,""],[123825,"turn-notes.js"],[126296,""],[126315,"units.js"],[126510,""],[126567,"user-chat.js"],[127623,""],[127675,"utils.js"],[128390,""],[128406,"whats-new.js"],[128578,""],[128594,"wide-layout.js"],[128877,""],[129073,"gen-ticket.js"],[129141,""],[129148,"hud-every.js"],[129191,""],[129218,"render/pet-looks.js"],[129408,""],[129413,"render/companions.js"],[129506,""],[129523,"card-menu.js"],[129666,""],[129697,"disputes-ui.js"],[129810,""],[129830,"field-edit.js"],[129910,""],[129929,"edit-target.js"],[130078,""],[130083,"milestone-form.js"],[130172,""],[130179,"edit-copies.js"],[130377,""],[130410,"render/dreams.js"],[130772,""],[130781,"render/intercepts.js"],[130993,""],[131010,"render/route-places.js"],[131075,""],[131088,"render/secrets-grid.js"],[131363,""],[131378,"render/misunderstandings.js"],[131653,""],[131656,"render/memory.js"],[132140,""],[132157,"render/medieval.js"],[132594,""],[132601,"family-edit-ui.js"],[132979,""],[132982,"render/scene-art.js"],[133479,""],[133482,"render/scene-plus.js"],[133874,""],[133877,"render/scene.js"],[134119,""],[134122,"render/scene-era.js"],[134622,""],[134627,"pregnancy-ui.js"],[134741,""],[134766,"render/era-fantasy.js"],[135564,""],[135567,"render/era-medieval.js"],[135942,""],[135959,"anim-rest.js"],[136109,""],[136112,"crash-hint.js"],[136177,""],[136182,"dom-patch.js"],[136250,""],[136259,"render/light.js"],[136327,""],[136338,"adapt-prompt.js"],[136450,""],[136461,"edit-window.js"],[136503,""],[136512,"chat-load-guard.js"],[136578,""],[136597,"phone-known.js"],[136825,""],[136832,"stream-rescue.js"],[136909,""],[136912,"palette.js"],[137197,""],[137208,"index.js"],[149033,""]],"i18n-en_js.js":[[16,"i18n-en.js"],[12844,""]],"memory-restore-ui_js.js":[[15,"memory-restore-ui.js"],[141,""]],"phone-float_js.js":[[24,"phone-float.js"],[571,""]],"prompt_js.js":[[35,"prompt-en.js"],[208,""],[229,"kids-watch.js"],[300,""],[303,"auto-sections.js"],[472,""],[479,"prompt-short.js"],[651,""],[674,"prompt.js"],[1650,""]],"regen_js.js":[[67,"phone-regen.js"],[183,""],[208,"regen.js"],[1419,""]],"render_archive_js.js":[[33,"render/archive-maps.js"],[180,""],[187,"render/archive-height.js"],[487,""],[496,"render/archive-trust.js"],[735,""],[750,"render/archive.js"],[2092,""]],"render_assistant-prompt-edit_js.js":[[29,"render/assistant-parts.js"],[196,""],[214,"render/assistant-prompt-edit.js"],[363,""],[376,"render/assistant-prompt.js"],[414,""]],"render_delivery-gen_js.js":[[23,"render/delivery-gen.js"],[286,""]],"render_heraldry-edit_js.js":[[16,"render/heraldry-edit.js"],[106,""]],"render_holiday-day_js.js":[[25,"render/holiday-day.js"],[322,""]],"render_holiday-prep_js.js":[[22,"render/holiday-prep.js"],[253,""]],"render_music-incompetech_js.js":[[13,"render/music-incompetech.js"],[1470,""]],"render_place-gen_js.js":[[23,"render/place-gen.js"],[244,""]],"render_sample-hud-en_js.js":[[27,"render/sample-hud-en.js"],[799,""]],"render_sample-hud_js.js":[[27,"render/sample-hud.js"],[834,""]],"settings-deep_js.js":[[32,"settings-deep.js"],[610,""]],"settings-history_js.js":[[17,"chat-copy.js"],[167,""],[182,"settings-file.js"],[309,""],[327,"settings-history.js"],[415,""]],"settings-ui_js.js":[[27,"hud-backup.js"],[219,""],[234,"settings-file.js"],[361,""],[379,"settings-history.js"],[467,""],[499,"size-preview.js"],[1006,""],[1011,"settings-sections.js"],[1099,""],[1104,"trust-stages-settings.js"],[1212,""],[1217,"cues-settings.js"],[1357,""],[1362,"home-cutoffs-settings.js"],[1428,""],[1487,"avatar-crop.js"],[1685,""],[1714,"settings-ui.js"],[4211,""]],"sidebar_js.js":[[22,"sidebar.js"],[426,""]],"translations_meta_js.js":[[13,"translations/meta.js"],[16,""]],"translations_table_js.js":[[19,"translations/table.js"],[145,""]],"user-chat-ui_js.js":[[53,"user-chat-ui.js"],[2287,""]]};

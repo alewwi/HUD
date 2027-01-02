@@ -13,11 +13,11 @@
 //
 // Текст модели в новую разметку идёт только через escapeHtml.
 
-import { адресДляCss, escapeHtml } from '../utils.js?v=23.91.43-omega.1';
-import { settings } from '../settings.js?v=23.91.43-omega.1';
-import { старина, фэнтези, современныйВид, естьПодМагию, магияОблика, блокПодМагию } from '../era.js?v=23.91.43-omega.1';
-import { преобразитьФэнтези, СЕЛЕКТОРЫ_ФЭНТЕЗИ, кошель } from './era-fantasy.js?v=23.91.43-omega.1';
-import { английский } from '../i18n.js?v=23.91.43-omega.1';
+import { адресДляCss, escapeHtml } from '../utils.js?v=23.91.44-omega.1';
+import { settings } from '../settings.js?v=23.91.44-omega.1';
+import { старина, фэнтези, современныйВид, естьПодМагию, магияОблика, блокПодМагию } from '../era.js?v=23.91.44-omega.1';
+import { преобразитьФэнтези, СЕЛЕКТОРЫ_ФЭНТЕЗИ, кошель } from './era-fantasy.js?v=23.91.44-omega.1';
+import { английский } from '../i18n.js?v=23.91.44-omega.1';
 
 // Средневековые виды — в старине; фэнтези-слой (era-fantasy.js) — в обоих фэнтези.
 const включено = () => старина() || фэнтези() || естьПодМагию();
@@ -194,10 +194,11 @@ function статус(st) {
 // Расписание: часослов — номер в буквице, час службы рубрикой, колокол.
 function расписание(sc) {
   const html = [...sc.querySelectorAll('.tk')].map((tk, i) => {
-    const поле = (...n) => { const f = [...tk.querySelectorAll('.fields > span')].find(x => n.includes(текст(x.querySelector('small')).toLowerCase())); if (!f) return ''; const k = f.cloneNode(true); k.querySelector('small')?.remove(); return текст(k); };
-    const время = поле('время', 'time'), день = поле('день', 'day');
+    // Поле ищем по data-f: на виду там может стоять «до» или английское слово.
+    const поле = (n) => { const м = tk.querySelector(`.fields small[data-f="${n}"]`); if (!м) return ''; const k = м.parentElement.cloneNode(true); k.querySelector('small')?.remove(); return (м.classList.contains('vth-pre') ? текст(м) + ' ' : '') + текст(k); };
+    const время = поле('время'), день = поле('день');
     const м = время.match(/(\d{1,2}):\d{2}/);
-    return `<div class="h"><span class="ini">${РИМ[i] || i + 1}</span><div class="what">${э(текст(tk.querySelector('.ev')))}<span>${м ? `<b>${часСлужбы(+м[1])}</b> · ${escapeHtml(время)}` : ''}${день && день !== '—' ? ' · ' + escapeHtml(день) : ''}</span></div>${колокол()}</div>`;
+    return `<div class="h"><span class="ini">${РИМ[i] || i + 1}</span><div class="what">${э(текст(tk.querySelector('.ev')))}<span>${[м ? `<b>${часСлужбы(+м[1])}</b> · ${escapeHtml(время)}` : escapeHtml(время), день && день !== '—' ? escapeHtml(день) : ''].filter(Boolean).join(' · ')}</span></div>${колокол()}</div>`;
   }).join('');
   return html ? блок('era era-hours sheet orn', `<div class="head"><span class="cap">Часослов</span>${ЧЕРТА}</div>${html}`) : null;
 }

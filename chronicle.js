@@ -20,8 +20,8 @@
 // <clock>, <date>. Это запасной источник дней, когда HUD нет ни в
 // сообщении, ни в летописи.
 
-import { ростДляЛетописи, сГодом } from './heights.js?v=23.91.43-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.91.43-omega.1';
+import { ростДляЛетописи, сГодом } from './heights.js?v=23.91.44-omega.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.44-omega.1';
 
 export const КЛЮЧ_ЛЕТОПИСИ = 'tavernosHudChronicle';
 

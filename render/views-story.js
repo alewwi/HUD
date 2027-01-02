@@ -17,15 +17,15 @@
 // Конечный вид рисуется сразу: анимации HUD держит на паузе, пока на вид не
 // навели мышь или не нажали (css/views.css), — петли и на паузе законченны.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.43-omega.1';
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.43-omega.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.43-omega.1';
-import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.43-omega.1';
-import { normalizeDiaryMood } from './diary.js?v=23.91.43-omega.1';
-import { пометка, календарь, времяСДнём } from './day-order.js?v=23.91.43-omega.1';
-import { relationVisualMeta, classifyRelationVisual, parseRelationList, списокСемьи } from './relations-graph.js?v=23.91.43-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.43-omega.1';
-import { побегПлюща, стволПлюща, запасные } from './vid-ties.js?v=23.91.43-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.44-omega.1';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.44-omega.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.44-omega.1';
+import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.44-omega.1';
+import { normalizeDiaryMood } from './diary.js?v=23.91.44-omega.1';
+import { пометка, календарь, времяСДнём } from './day-order.js?v=23.91.44-omega.1';
+import { короткаяПодпись, relationVisualMeta, classifyRelationVisual, parseRelationList, безБлизнеца, списокСемьи } from './relations-graph.js?v=23.91.44-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.44-omega.1';
+import { побегПлюща, стволПлюща, запасные } from './vid-ties.js?v=23.91.44-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);
@@ -362,8 +362,22 @@ const ГРУППА = {
   fear: 'fear', suspicious: 'fear', boss: 'power', subordinate: 'power', debt: 'debt', neutral: 'plain', other: 'plain',
 };
 export const группаСвязи = (тип) => ГРУППА[тип] || 'plain';
+// «Конрад Вайс: старший близнец» в карточке Феликса Орлова — близнец, но не его.
+// Та же защита, что у графа (family-tree.js, ложныеБлизнецы), по одной карточке:
+// фамилии разные или «близнецов» двое и больше. «Брат-близнец», «его близнец» — свой.
+const БЛИЗНЕЦ = /близн|(?<![\p{L}])twins?(?![\p{L}])/iu, СВОЙ_БЛИЗНЕЦ = /(?:брат|сестр\p{L}*)[-\s]близн|^\s*(?:мой|моя|моё|его|е[её]|свой|своя|my|his|her)\s|twin\s+(?:brother|sister)/iu;
+function чужойБлизнец(rel, target, чья, всего) {
+  const голова = короткаяПодпись(rel);
+  if (!БЛИЗНЕЦ.test(голова) || СВОЙ_БЛИЗНЕЦ.test(голова)) return false;
+  if (всего > 1) return true;
+  const фамилия = (и) => { const ч = имя(и).split(/\s+/).filter(x => /^\p{Lu}/u.test(x)); return ч.length > 1 ? ч[ч.length - 1].toLowerCase() : ''; };
+  const а = фамилия(target), б = фамилия(чья);
+  return !!а && !!б && /[а-яё]/.test(а) === /[а-яё]/.test(б) && а.slice(0, 4) !== б.slice(0, 4);
+}
 function связиИз(значение, чья = '') {
-  return parseRelationList(значение).map(({ target, rel }) => { const тип = classifyRelationVisual(rel, target, чья); return { кто: target.replace(/\s*\([^()]*\)\s*$/, '').trim() || target, что: rel, тип, группа: группаСвязи(тип), метка: relationVisualMeta(тип).label }; });
+  const список = parseRelationList(значение);
+  const близнецов = список.filter(x => БЛИЗНЕЦ.test(короткаяПодпись(x.rel)) && !СВОЙ_БЛИЗНЕЦ.test(короткаяПодпись(x.rel))).length;
+  return список.map(({ target, rel }) => { const тип = classifyRelationVisual(чужойБлизнец(rel, target, чья, близнецов) ? безБлизнеца(rel) : rel, target, чья); return { кто: target.replace(/\s*\([^()]*\)\s*$/, '').trim() || target, что: rel, тип, группа: группаСвязи(тип), метка: relationVisualMeta(тип).label }; });
 }
 
 // Формы медальонов: сердце у любви, овал у семьи, круг у дружбы, шестигранник
@@ -384,7 +398,7 @@ function отношенияМедальоны(связи) {
     + `<path class="shape" d="${МЕДАЛЬОН[с.группа]}"/><path class="filigree" d="${МЕДАЛЬОН[с.группа]}" transform="translate(40 54) scale(.86) translate(-40 -54)"/><path class="rim" d="${МЕДАЛЬОН[с.группа]}"/>`
     + (с.группа === 'hostile' ? '<path class="crack" d="M40 24l-4 14 6 8-5 12 4 10-3 14"/>' : '') + (с.группа === 'debt' ? '<circle class="mint" cx="40" cy="54" r="24"/>' : '')
     + `<path class="glint" d="M22 42c4-9 11-13 19-14"/></svg><span class="ph">${лицо(с.кто)}</span></div>`
-    + `<figcaption><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b><small>${э(с.метка)}</small><p data-i18n-skip${String(с.что || '').length > 60 ? ' data-rl-more role="button" tabindex="0" aria-expanded="false"' : ''} title="${э(с.что)}">${э(с.что)}</p></figcaption></figure>`).join('') + `</div>`;
+    + `<figcaption><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b>${с.тип === 'other' ? '' : `<small>${э(с.метка)}</small>`}<p data-i18n-skip${String(с.что || '').length > 60 ? ' data-rl-more role="button" tabindex="0" aria-expanded="false"' : ''} title="${э(с.что)}">${э(с.что)}</p></figcaption></figure>`).join('') + `</div>`;
 }
 
 /** Записная книжка: кожаная обложка с резинкой и скрепкой, разделы по
@@ -409,7 +423,7 @@ function отношенияКнижка(связи) {
 function отношенияПлющ(связи) {
   const запас = запасные(связи.map(с => с.кто + с.что), 4);
   return `<div class="hud-v hud-rl hud-rl-ivy"><ol>` + связи.map((с, i) => `<li class="g-${с.группа} k-${с.тип}" style="--i:${i}">${стволПлюща(с.кто, i)}`
-    + `<div class="txt"><span class="hd"><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b><small>${э(с.метка)}</small></span><p data-i18n-skip>${э(с.что)}</p></div>${побегПлюща(с.тип, с.кто + с.что, запас[i])}</li>`).join('') + `</ol></div>`;
+    + `<div class="txt"><span class="hd"><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b>${с.тип === 'other' ? '' : `<small>${э(с.метка)}</small>`}</span><p data-i18n-skip>${э(с.что)}</p></div>${побегПлюща(с.тип, с.кто + с.что, запас[i])}</li>`).join('') + `</ol></div>`;
 }
 
 /** Оглавление: страница содержания из книги. Люди собраны в части по роду

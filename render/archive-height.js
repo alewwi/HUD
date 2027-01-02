@@ -10,13 +10,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.91.43-omega.1';
-import { английский } from '../i18n.js?v=23.91.43-omega.1';
-import { подтянутьЛор } from './canon.js?v=23.91.43-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.44-omega.1';
+import { английский } from '../i18n.js?v=23.91.44-omega.1';
+import { подтянутьЛор } from './canon.js?v=23.91.44-omega.1';
 import { людиРоста, выбранныеРоста, эталонРоста, докудаДостаёт, шкалаРоста, ростИзВвода,
-  вписатьРост, запомнитьВыбор, запомнитьЭталон, запомнитьПорядок, порядокЛинейки } from '../heights.js?v=23.91.43-omega.1';
+  вписатьРост, запомнитьВыбор, запомнитьЭталон, запомнитьПорядок, порядокЛинейки } from '../heights.js?v=23.91.44-omega.1';
 // Порции и «Ещё» — общие с остальными вкладками (цикл импорта: зовутся только при показе).
-import { порцией } from './archive.js?v=23.91.43-omega.1';
+import { порцией } from './archive.js?v=23.91.44-omega.1';
 
 const L = (ru, en) => (английский() ? en : ru);
 const ЦВЕТА = ['pink', 'blue', 'amber', 'green', 'violet', 'orange', 'teal', 'red'];
